@@ -437,6 +437,24 @@ section{scroll-margin-top:88px}
  *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
 </style>
+<style id="ahmedko-display-settings-style">
+.quick-menu-settings{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;padding:8px 10px;border:0;border-top:1px solid #edf1f6;background:#fff;color:#173452;text-align:right;font:inherit;font-size:14px;font-weight:800;cursor:pointer}
+.quick-menu-settings>span:first-child{width:28px;text-align:center;font-size:18px}
+.quick-menu-settings .settings-chevron{margin-inline-start:auto;font-size:18px;color:#7b8798}
+.display-settings{padding:7px 9px 9px;background:#f5f8fc;border:1px solid #e4ebf3;border-radius:12px}
+.display-settings[hidden]{display:none!important}
+.display-settings label{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 2px;border-bottom:1px solid #e3eaf2;color:#173452;cursor:pointer}
+.display-settings label:last-child{border-bottom:0}
+.display-settings b{display:block;font-size:12px}
+.display-settings small{display:block;color:#718096;font-size:10px;font-weight:500}
+.display-settings input{width:19px;height:19px;accent-color:#dca900}
+body.ak-large-text{font-size:1.08em}
+body.ak-large-text .hero p,body.ak-large-text .card p,body.ak-large-text .nav a,body.ak-large-text .quick-menu>a{font-size:1.08em}
+body.ak-high-contrast{--muted:#dbe6f4}
+body.ak-high-contrast .card p,body.ak-high-contrast .date-label,body.ak-high-contrast .heading p{color:#f1f6ff!important}
+body.ak-high-contrast .card,body.ak-high-contrast .quick-menu{border-color:#f5c32b!important}
+body.ak-less-motion *,body.ak-less-motion *:before,body.ak-less-motion *:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+</style>
 </head>
 <body>
 <header class="top ahmedko-header">
@@ -453,6 +471,12 @@ section{scroll-margin-top:88px}
   <a href="#transport"><span>🚘</span> خدمات النقل</a>
   <a href="#contact"><span>☎️</span> تواصل مع أحمدكو</a>
   <a href="privacy.html"><span>🔒</span> الخصوصية والشروط</a>
+  <button class="quick-menu-settings" id="ahmedkoDisplaySettingsToggle" type="button" aria-expanded="false" aria-controls="ahmedkoDisplaySettings"><span>⚙️</span> إعدادات العرض <span class="settings-chevron">⌄</span></button>
+  <div class="display-settings" id="ahmedkoDisplaySettings" hidden>
+   <label><span><b>تكبير الخط</b><small>تسهيل قراءة النصوص</small></span><input id="akLargeText" type="checkbox"></label>
+   <label><span><b>تباين أوضح</b><small>زيادة وضوح النصوص والحدود</small></span><input id="akHighContrast" type="checkbox"></label>
+   <label><span><b>تقليل الحركة</b><small>حركات أقل أثناء التصفح</small></span><input id="akLessMotion" type="checkbox"></label>
+  </div>
   <div class="quick-menu-foot">أحمدكو ديلفري · غزة</div>
  </div>
 </header>
@@ -1733,6 +1757,15 @@ toggle.addEventListener("click",()=>{const opening=menu.hidden;menu.hidden=!open
 menu.addEventListener("click",event=>{if(event.target.closest("a"))close();});
 document.addEventListener("click",event=>{if(!menu.hidden&&!event.target.closest("#ahmedkoMenu")&&!event.target.closest("#ahmedkoMenuToggle"))close();});
 document.addEventListener("keydown",event=>{if(event.key==="Escape")close();});
+})();
+</script>
+<script id="ahmedko-display-settings-behavior">
+(()=>{const keys=[["akLargeText","ak-large-text"],["akHighContrast","ak-high-contrast"],["akLessMotion","ak-less-motion"]];
+const read=id=>{try{return localStorage.getItem("ahmedko:"+id)==="1"}catch(_){return false}};
+const write=(id,on)=>{try{localStorage.setItem("ahmedko:"+id,on?"1":"0")}catch(_){}};
+keys.forEach(([id,cls])=>{const el=document.getElementById(id);if(!el)return;el.checked=read(id);document.body.classList.toggle(cls,el.checked);el.addEventListener("change",()=>{document.body.classList.toggle(cls,el.checked);write(id,el.checked);});});
+const btn=document.getElementById("ahmedkoDisplaySettingsToggle"),panel=document.getElementById("ahmedkoDisplaySettings");
+if(btn&&panel){btn.addEventListener("click",()=>{panel.hidden=!panel.hidden;btn.setAttribute("aria-expanded",String(!panel.hidden));});}
 })();
 </script>
 </body>
