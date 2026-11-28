@@ -107,6 +107,26 @@ for (const asset of ['privacy.html','taj-menu.html','auto-o2-menu.js','manifest.
   }
 }
 
+const walletCheckout = await readFile("supabase/wallet_checkout.sql", "utf8");
+if (!walletCheckout.includes("wallet_claim_orders_by_phone") ||
+    !walletCheckout.includes("wallet_pay_delivery_order") ||
+    !walletCheckout.includes("customer_user_id") ||
+    !walletCheckout.includes("create_customer_order")) {
+  throw new Error("Wallet checkout migration is missing verified customer-order ownership or wallet RPCs.");
+}
+const setupGuide = await readFile("supabase/PRODUCTION_SETUP.md", "utf8");
+if (!setupGuide.includes("supabase/wallet_checkout.sql") ||
+    !setupGuide.includes("لا تشغّل") ||
+    !setupGuide.includes("wallet_order_payment.sql")) {
+  throw new Error("Production setup must document the canonical wallet migration and exclude the legacy alternative.");
+}
+const snowinuSeed = await readFile("supabase/snowinu_menu_seed.sql", "utf8");
+if (!snowinuSeed.includes("مطعم سنونو (SNOWINU)") ||
+    !snowinuSeed.includes("بوكس المشاركة 3 أفراد") ||
+    !snowinuSeed.includes("تشكن تندر")) {
+  throw new Error("Snowinu live catalog seed is incomplete.");
+}
+
 const manualPricing = await readFile("supabase/allow_manual_order_pricing.sql", "utf8");
 if (!manualPricing.includes("v_price_count = 0") ||
     !manualPricing.includes("v_delivery_price := null") ||
@@ -114,4 +134,4 @@ if (!manualPricing.includes("v_price_count = 0") ||
   throw new Error("Manual office-agreed delivery pricing migration is incomplete.");
 }
 
-console.log("AHMEDKO release validation passed: app pages, offline shell, WhatsApp OTP, wallet ledger, manual pricing migration and protected partner flows.");
+console.log("AHMEDKO release validation passed: app pages, offline shell, WhatsApp OTP, wallet ledger, manual pricing, wallet checkout, Snowinu catalog seed and protected partner flows.");
