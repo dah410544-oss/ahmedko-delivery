@@ -527,9 +527,11 @@ const babaStoreId="local-baba";
 const tameesStoreId="local-tamees-hameed";
 const thaiStoreId="local-thai-restaurant";
 const palmeraStoreId="local-palmera";
+const snowinuStoreId="local-snowinu";
 const canonicalRestaurantPlaces=[
  {id:muhandStoreId,store_name:"مطعم ومطبخ مهند",contact_name:"",phone:"",address:"",store_type:"restaurant",is_active:true},
  {id:alrimalStoreId,store_name:"مطعم ومطبخ الرمال",contact_name:"",phone:"",address:"غزة – الرمال",store_type:"restaurant",is_active:true},
+ {id:snowinuStoreId,store_name:"مطعم سنونو (SNOWINU)",contact_name:"",phone:"",address:"",store_type:"restaurant",is_active:true},
  {id:babaStoreId,store_name:"مطعم وملحمة البابا",contact_name:"",phone:"",address:"",store_type:"restaurant",is_active:true},
  {id:thaiStoreId,store_name:"مطعم التايلندي",contact_name:"",phone:"",address:"",store_type:"restaurant",is_active:true},
  {id:"local-jarjawi",store_name:"مطعم ومطبخ الجرجاوي",contact_name:"",phone:"",address:"",store_type:"restaurant",is_active:true},
@@ -544,6 +546,34 @@ const canonicalRestaurantPlaces=[
  {id:"local-ahed-alshawa",store_name:"مطعم عاهد الشوا",contact_name:"",phone:"",address:"",store_type:"restaurant",is_active:true},
 ];
 verifiedLocalPlaces.push(...canonicalRestaurantPlaces);
+
+const snowinuMenuData=[
+ ["الشاورما",[
+  ["فرشوحة شاورما","25"],["شاورما دبل","27"],["شاورما دبل لحم","35"],["مكس مسحب شاورما","45"],
+  ["صفيحة شاورما","40"],["شاورما سوري","35"],["شاورما عربي","40"],["بوكس المشاركة 3 أفراد","120"]
+ ]],
+ ["سندويشات سنونو",[
+  ["بطاطا","55"],["بيج سنونو","55"],["نوك أوت","55"],["تشيكن رول مقلي / مشوي","40"]
+ ]],
+ ["البرجر",[
+  ["كلاسيك برجر","45"],["تشيزي برجر","50"],["ماشوروم برجر","50"],["دبل برجر","58"]
+ ]],
+ ["برجر الدجاج المقلي",[
+  ["أوريجنال برجر","40"],["ناشفيل برجر","40"],["ديلوكس برجر","40"]
+ ]],
+ ["فرايز",[
+  ["تشكن فرايز","40"],["لودد فرايز","40"],["تشيزي فرايز","30"]
+ ]],
+ ["الصوصات",[
+  ["ناشفيل صوص","4"],["بيكاتا صوص","4"],["باربكيو / حار صوص","4"],["ثوم / حار صوص","4"],["شيدر صوص","4"]
+ ]],
+ ["السلطات / المقبلات",[
+  ["ذرة بالمايونيز","8"],["ملفوف أحمر بالمايونيز","8"],["كولسلو","8"],["صحن بطاطا","10"]
+ ]],
+ ["وجبات",[
+  ["تشكن تندر","50"]
+ ]]
+];
 
 const tameesHameedMenuData=[
  ["التميس",[
@@ -1183,6 +1213,10 @@ async function init(){
  if(!muhandExisting)stores.push(verifiedLocalPlaces.find(s=>s.id===muhandStoreId));
  if(!babaExisting)stores.push(verifiedLocalPlaces.find(s=>s.id===babaStoreId));
  mergeLocalMenu(muhandId,muhandMenuData);mergeLocalMenu(babaId,babaMenuData);
+ const snowinuExisting=stores.find(s=>normalize(s.store_name).includes(normalize("سنونو"))||normalize(s.store_name).includes("snowinu"));
+ const snowinuId=snowinuExisting?snowinuExisting.id:snowinuStoreId;
+ if(!snowinuExisting){const localSnowinu=verifiedLocalPlaces.find(s=>s.id===snowinuStoreId);if(localSnowinu)stores.push(localSnowinu);}
+ mergeLocalMenu(snowinuId,snowinuMenuData);
  const tameesExisting=stores.find(s=>normalize(s.store_name).includes(normalize("تميس حميد")));
  const tameesId=tameesExisting?tameesExisting.id:tameesStoreId;
  if(tameesExisting&&!tameesExisting.phone)tameesExisting.phone="0599028881";
