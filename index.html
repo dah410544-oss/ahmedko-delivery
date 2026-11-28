@@ -455,6 +455,31 @@ body.ak-high-contrast .card p,body.ak-high-contrast .date-label,body.ak-high-con
 body.ak-high-contrast .card,body.ak-high-contrast .quick-menu{border-color:#f5c32b!important}
 body.ak-less-motion *,body.ak-less-motion *:before,body.ak-less-motion *:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
 </style>
+<style id="ahmedko-edge-menu-finish">
+/* Pin the three-line menu to the physical right edge in RTL layouts */
+.ahmedko-header{position:sticky!important;isolation:isolate;min-height:82px!important;padding-right:76px!important;padding-left:clamp(14px,4vw,58px)!important;overflow:visible}
+.ahmedko-header .menu-trigger{position:absolute!important;right:clamp(10px,2vw,22px)!important;left:auto!important;top:50%!important;inset-inline-start:auto!important;inset-inline-end:clamp(10px,2vw,22px)!important;translate:0 -50%;transform:none!important;z-index:4;margin:0!important;order:0!important}
+.ahmedko-header .brand{margin-inline-start:8px;flex:0 0 auto;transition:opacity .22s ease}
+.ahmedko-header .menu-trigger{border-radius:15px;background:linear-gradient(145deg,#ffe27a 0%,#f5c32b 58%,#e8aa12 100%);border:1px solid #fff0ae;box-shadow:0 5px 0 #a9780c,0 9px 24px #f5c32b42,inset 0 1px 0 #fff9c9;transition:box-shadow .22s ease,filter .22s ease}
+.ahmedko-header .menu-trigger:hover{filter:brightness(1.06);box-shadow:0 5px 0 #a9780c,0 13px 30px #f5c32b55,inset 0 1px 0 #fff9c9}
+.ahmedko-header .menu-trigger:active{box-shadow:0 2px 0 #a9780c,0 5px 13px #f5c32b35;translate:0 calc(-50% + 3px)}
+.ahmedko-header .menu-trigger span{height:2.7px;width:22px;transition:transform .28s cubic-bezier(.2,.8,.2,1),opacity .18s ease,width .2s ease}
+.ahmedko-header .menu-trigger[aria-expanded=true]{background:linear-gradient(145deg,#fff0b1,#f5c32b)}
+.ahmedko-header .quick-menu{transform-origin:top right;animation:ahmedkoMenuReveal .2s cubic-bezier(.2,.8,.2,1)}
+.quick-menu[hidden]{display:none!important}
+@keyframes ahmedkoMenuReveal{from{opacity:0;transform:translateY(-7px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+.quick-menu>a,.quick-menu-settings{transition:background .16s ease,padding .16s ease,color .16s ease}
+.quick-menu>a:hover,.quick-menu-settings:hover{padding-right:15px;background:#fff8df}
+@media(max-width:699px){
+ .ahmedko-header{min-height:72px!important;padding-right:68px!important;padding-left:12px!important;gap:8px}
+ .ahmedko-header .menu-trigger{right:9px!important;inset-inline-end:9px!important;width:46px;height:45px;flex-basis:46px;border-radius:14px}
+ .ahmedko-header .brand{margin-inline-start:0;max-width:calc(100vw - 145px)}
+ .ahmedko-header .brand-ar{font-size:21px}
+ .ahmedko-header .brand-en{font-size:9px}
+ .ahmedko-header .quick-menu{right:9px!important;left:auto!important;top:calc(100% + 8px)}
+}
+@media(prefers-reduced-motion:reduce){.ahmedko-header .quick-menu{animation:none!important}.ahmedko-header .menu-trigger span,.quick-menu>a,.quick-menu-settings{transition:none!important}}
+</style>
 </head>
 <body>
 <header class="top ahmedko-header">
