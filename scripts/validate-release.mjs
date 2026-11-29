@@ -2,6 +2,7 @@ import { access, readFile } from "node:fs/promises";
 
 const requiredFiles = [
   "www/index.html",
+  "www/download.html",
   "www/account.html",
   "www/wallet.html",
   "www/customer.html",
