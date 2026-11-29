@@ -5,6 +5,12 @@
 
 begin;
 
+-- The app supports products whose price is not set yet ("السعر عند التواصل").
+-- The live database currently has products.price marked NOT NULL, so align it
+-- with the catalog schema before inserting menu items with unknown prices.
+alter table public.products
+  alter column price drop not null;
+
 do $menu$
 declare
   v_store_id uuid;
