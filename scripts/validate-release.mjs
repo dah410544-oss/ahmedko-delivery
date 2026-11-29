@@ -115,7 +115,8 @@ if (!walletCheckout.includes("wallet_claim_orders_by_phone") ||
   throw new Error("Wallet checkout migration is missing verified customer-order ownership or wallet RPCs.");
 }
 const secureTracking = await readFile("supabase/secure_customer_order_tracking.sql", "utf8");
-if (!secureTracking.includes("phone_confirmed_at") ||
+if (!secureTracking.includes("o.customer_user_id is null or o.customer_user_id = auth.uid()") ||
+    !secureTracking.includes("phone_confirmed_at") ||
     !secureTracking.includes("wallet_claim_orders_by_phone") ||
     !secureTracking.includes("v_phone_key") ||
     secureTracking.includes("right(regexp_replace")) {
