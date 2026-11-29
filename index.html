@@ -93,7 +93,7 @@ footer{text-align:center;background:#041124;color:#cbd5e1;padding:25px 6%;font-s
 .add-cart{display:block;width:100%;border:0;border-radius:9px;padding:10px;background:var(--yellow);color:var(--navy);font-weight:900;cursor:pointer;margin-top:8px}
 @media(max-width:520px){.cart-form{grid-template-columns:1fr}.cart-form textarea{grid-column:auto}.cart-box{padding:16px}}
 
-@media (display-mode: standalone){#ahmedkoInstallBtn{display:none!important}}
+@media (display-mode: standalone){#ahmedkoDownloadBtn{display:none!important}}
 </style>
 
 <style id="ahmedko-responsive-layout">
@@ -133,7 +133,7 @@ input, select, textarea { max-width:100%; min-width:0; }
 @media (max-width:699px) {
   .top { align-items:stretch; gap:10px; }
   .top .brand { align-self:flex-start; }
-  #ahmedkoInstallBtn { align-self:flex-start; }
+  #ahmedkoDownloadBtn { align-self:flex-start; }
   .nav { flex:1 1 100%; display:flex; flex-wrap:wrap; gap:8px 13px; }
   .nav a { padding:3px 0; }
   .hero { min-height:0; padding-block:48px 54px; }
@@ -320,7 +320,7 @@ body.store-modal-open{overflow:hidden}
 </style><style id="ahmedko-home-refresh">
 :root{--navy:#071a35;--blue:#102849;--blue2:#174574;--yellow:#f5c32b}
 .ahmedko-header{position:sticky;top:0;z-index:60;display:flex;flex-direction:row!important;align-items:center!important;justify-content:space-between;gap:14px;min-height:76px;padding:10px clamp(14px,4vw,58px)!important;background:linear-gradient(110deg,#06152d 0%,#0b2445 65%,#12365e 100%)!important;border-bottom:2px solid #f5c32b55!important;box-shadow:0 8px 26px #03112655!important}
-.ahmedko-header .menu-trigger{order:-1}.ahmedko-header .brand{order:0}.ahmedko-header .nav{order:1}.ahmedko-header #ahmedkoInstallBtn{order:2}
+.ahmedko-header .menu-trigger{order:-1}.ahmedko-header .brand{order:0}.ahmedko-header .nav{order:1}.ahmedko-header #ahmedkoDownloadBtn{order:2}
 .ahmedko-header .brand{display:flex;flex-direction:column;gap:0;line-height:1.2;color:#fff;text-decoration:none;white-space:nowrap}
 .ahmedko-header .brand-ar{font-size:23px;font-weight:900;color:#fff;letter-spacing:0}
 .ahmedko-header .brand-en{font-size:11px;font-weight:800;letter-spacing:1.1px;color:#dce8f7}
@@ -367,7 +367,7 @@ body.store-modal-open{overflow:hidden}
  .mobile-bottom-nav a{min-width:0}
 }
 @media(min-width:700px){.quick-menu{right:clamp(12px,4vw,58px)}}
-@media (display-mode:standalone){#ahmedkoInstallBtn{display:none!important}}
+@media (display-mode:standalone){#ahmedkoDownloadBtn{display:none!important}}
 </style>
 <style id="ahmedko-finish-polish">
 /* AHMEDKO visual finishing layer */
@@ -624,7 +624,7 @@ main>section:not(.hero):not(.home-shortcuts){max-width:1500px;margin-inline:auto
 <header class="top ahmedko-header">
  <a class="brand" href="#home" aria-label="أحمدكو ديلفري - الرئيسية"><span class="brand-ar">أحمدكو</span><span class="brand-en">AHMEDKO <b>DELIVERY</b></span></a>
  <nav class="nav" aria-label="التنقل الرئيسي"><a href="account.html">حسابي</a><a href="customer.html">طلب توصيل</a><a href="wallet.html">المحفظة</a><a href="#services">خدماتنا</a><a href="#market">المطاعم والمتاجر</a><a href="#contact">تواصل معنا</a></nav>
- <button id="ahmedkoInstallBtn" class="small" type="button" aria-label="تثبيت تطبيق أحمدكو" hidden style="cursor:pointer;white-space:nowrap;background:#F5C32B;color:#071A35;border:1px solid #ffdc65;box-shadow:0 5px 16px #f5c32b35">⬇ ثبّت تطبيق أحمدكو</button>
+ <a id="ahmedkoDownloadBtn" class="small" href="download.html" aria-label="تحميل تطبيق أحمدكو للأندرويد" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer;white-space:nowrap;background:#F5C32B;color:#071A35;border:1px solid #ffdc65;box-shadow:0 5px 16px #f5c32b35">⬇ تحميل تطبيق أندرويد</a>
  <button class="menu-trigger" id="ahmedkoMenuToggle" type="button" aria-expanded="false" aria-controls="ahmedkoMenu" aria-label="فتح القائمة والإعدادات"><span></span><span></span><span></span></button>
  <div class="quick-menu" id="ahmedkoMenu" hidden>
   <div class="quick-menu-title">القائمة والإعدادات <small>كل خدمات أحمدكو في مكان واحد</small></div>
@@ -1833,57 +1833,11 @@ async function refreshAhmedkoNow(){
 </script>
 <script>
 (()=>{
- const button=document.getElementById("ahmedkoInstallBtn");
+ const button=document.getElementById("ahmedkoDownloadBtn");
  if(!button)return;
- let deferredPrompt=null;
- const isStandalone=()=>window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true;
- const isNativeCapacitor=()=>{
-  const cap=window.Capacitor;
-  const bridgeDetected=!!(cap&&(
-   (typeof cap.isNativePlatform==="function"&&cap.isNativePlatform())||
-   (typeof cap.getPlatform==="function"&&cap.getPlatform()!=="web")||
-   (typeof cap.platform==="string"&&cap.platform!=="web")
-  ));
-  return bridgeDetected||/Capacitor/i.test(navigator.userAgent)||location.protocol==="capacitor:";
- };
- const hideButton=()=>{button.hidden=true;button.setAttribute("aria-hidden","true");button.style.display="none";};
- const showButton=()=>{button.hidden=false;button.removeAttribute("aria-hidden");button.style.display="";};
- // The install action belongs only on the public website, never inside the native app or installed PWA.
- if(isStandalone()||isNativeCapacitor()){hideButton();return;}
- showButton();
- window.addEventListener("beforeinstallprompt",event=>{
-  event.preventDefault();
-  deferredPrompt=event;
-  button.textContent="⬇ تثبيت تطبيق أحمدكو";
-  showButton();
- });
- button.addEventListener("click",async()=>{
-  if(!deferredPrompt){
-   const ua=navigator.userAgent||"";
-   const isIOS=/iPad|iPhone|iPod/.test(ua);
-   const isAndroid=/Android/i.test(ua);
-   const help=isIOS
-    ?"لتثبيت أحمدكو على iPhone:\\n1) افتح الموقع في Safari.\\n2) اضغط زر المشاركة.\\n3) اختر «إضافة إلى الشاشة الرئيسية».\\n4) اضغط «إضافة»."
-    :isAndroid
-     ?"لتثبيت أحمدكو على Android:\\n1) افتح الموقع في Chrome.\\n2) اضغط قائمة ⋮.\\n3) اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».\\n4) أكّد التثبيت."
-     :"افتح الموقع من متصفح يدعم تثبيت التطبيقات، ثم اختر «إضافة إلى الشاشة الرئيسية» من قائمة المتصفح.";
-   window.alert(help);
-   return;
-  }
-  const promptEvent=deferredPrompt;
-  deferredPrompt=null;
-  button.disabled=true;
-  button.textContent="جارٍ فتح التثبيت…";
-  try{
-   await promptEvent.prompt();
-   const choice=await promptEvent.userChoice;
-   button.textContent=choice&&choice.outcome==="accepted"?"تم طلب تثبيت تطبيق أحمدكو":"⬇ تثبيت تطبيق أحمدكو";
-  }catch(error){
-   button.textContent="⬇ تثبيت تطبيق أحمدكو";
-   console.warn("تعذر بدء تثبيت أحمدكو:",error);
-  }finally{button.disabled=false;}
- });
- window.addEventListener("appinstalled",()=>{deferredPrompt=null;hideButton();});
+ const native=!!(window.Capacitor&&typeof window.Capacitor.isNativePlatform==="function"&&window.Capacitor.isNativePlatform());
+ const standalone=window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true;
+ if(native||standalone){button.hidden=true;button.style.display="none";}
 })();
 </script>
 <script>
