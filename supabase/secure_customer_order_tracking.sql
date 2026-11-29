@@ -40,25 +40,30 @@ as $function$
   select o.id, o.pickup_address, o.delivery_address, o.order_type,
          o.status::text, o.delivery_price, o.created_at
   from public.orders o
-  where (o.customer_user_id is null or o.customer_user_id = auth.uid())
-    and exists (
-    select 1 from verified_phone v
-    where v.phone_key = (
-      case
-        when regexp_replace(coalesce(o.customer_phone, ''), '[^0-9]', '', 'g') like '00%' then
+  where (
+    o.customer_user_id = auth.uid()
+    or (
+      (o.customer_user_id is null or o.customer_user_id = auth.uid())
+      and exists (
+        select 1 from verified_phone v
+        where v.phone_key = (
           case
-            when substring(regexp_replace(coalesce(o.customer_phone, ''), '[^0-9]', '', 'g') from 3) like '970%'
-              or substring(regexp_replace(coalesce(o.customer_phone, ''), '[^0-9]', '', 'g') from 3) like '972%'
-              then '0' || substring(substring(regexp_replace(coalesce(o.customer_phone, ''), '[^0-9]', '', 'g') from 3) from 4)
-            else substring(regexp_replace(coalesce(o.customer_phone, ''), '[^0-9]', '', 'g') from 3)
+            when regexp_replace(coalesce(o.customer_phone, ''), '[^0-9]', '', 'g') like '00%' then
+              case
+                when substring(regexp_replace(coalesce(o.customer_phone, ''), '[^0-9]', '', 'g') from 3) like '970%'
+                  or substring(regexp_replace(coalesce(o.customer_phone, ''), '[^0-9]', '', 'g') from 3) like '972%'
+                  then '0' || substring(substring(regexp_replace(coalesce(o.customer_phone, ''), '[^0-9]', '', 'g') from 3) from 4)
+                else substring(regexp_replace(coalesce(o.customer_phone, ''), '[^0-9]', '', 'g') from 3)
+              end
+            when regexp_replace(coalesce(o.customer_phone, ''), '[^0-9]', '', 'g') like '970%'
+              or regexp_replace(coalesce(o.customer_phone, ''), '[^0-9]', '', 'g') like '972%'
+              then '0' || substring(regexp_replace(coalesce(o.customer_phone, ''), '[^0-9]', '', 'g') from 4)
+            when regexp_replace(coalesce(o.customer_phone, ''), '[^0-9]', '', 'g') ~ '^5[0-9]{8}$'
+              then '0' || regexp_replace(coalesce(o.customer_phone, ''), '[^0-9]', '', 'g')
+            else regexp_replace(coalesce(o.customer_phone, ''), '[^0-9]', '', 'g')
           end
-        when regexp_replace(coalesce(o.customer_phone, ''), '[^0-9]', '', 'g') like '970%'
-          or regexp_replace(coalesce(o.customer_phone, ''), '[^0-9]', '', 'g') like '972%'
-          then '0' || substring(regexp_replace(coalesce(o.customer_phone, ''), '[^0-9]', '', 'g') from 4)
-        when regexp_replace(coalesce(o.customer_phone, ''), '[^0-9]', '', 'g') ~ '^5[0-9]{8}$'
-          then '0' || regexp_replace(coalesce(o.customer_phone, ''), '[^0-9]', '', 'g')
-        else regexp_replace(coalesce(o.customer_phone, ''), '[^0-9]', '', 'g')
-      end
+        )
+      )
     )
   )
   order by o.created_at desc
