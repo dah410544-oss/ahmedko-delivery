@@ -47,26 +47,29 @@ begin
     raise exception 'نوع الطلب غير معتمد.';
   end if;
 
-  -- Both region IDs may be NULL when the customer enters free-text areas.
-  -- A single NULL is rejected to avoid a half-defined route.
-  if (p_pickup_region_id is null) <> (p_delivery_region_id is null) then
-    raise exception 'يرجى تحديد المنطقتين معاً أو إدخالهما يدوياً.';
-  end if;
-
-  if p_pickup_region_id is not null and p_delivery_region_id is not null then
+  -- Each route region can be selected from the list or entered manually.
+  -- A NULL region ID means that the corresponding free-text region is recorded in notes.
+  if p_pickup_region_id is not null then
     select count(*) into v_regions_count
     from public.regions r
-    where r.id in (p_pickup_region_id, p_delivery_region_id)
-      and r.is_active is true;
-
-    if p_pickup_region_id = p_delivery_region_id then
-      if v_regions_count <> 1 then
-        raise exception 'المنطقة المختارة غير مفعّلة أو غير موجودة.';
-      end if;
-    elsif v_regions_count <> 2 then
-      raise exception 'إحدى المناطق المختارة غير مفعّلة أو غير موجودة.';
+    where r.id = p_pickup_region_id and r.is_active is true;
+    if v_regions_count <> 1 then
+      raise exception 'منطقة الاستلام المختارة غير مفعّلة أو غير موجودة.';
     end if;
+  end if;
 
+  if p_delivery_region_id is not null then
+    select count(*) into v_regions_count
+    from public.regions r
+    where r.id = p_delivery_region_id and r.is_active is true;
+    if v_regions_count <> 1 then
+      raise exception 'منطقة التسليم المختارة غير مفعّلة أو غير موجودة.';
+    end if;
+  end if;
+
+  v_price_count := 0;
+  v_delivery_price := null;
+  if p_pickup_region_id is not null and p_delivery_region_id is not null then
     select count(*), min(dr.price)
       into v_price_count, v_delivery_price
     from public.delivery_rates dr
@@ -83,12 +86,8 @@ begin
         raise exception 'سعر التوصيل المعتمد غير صحيح. يرجى التواصل مع الإدارة.';
       end if;
     else
-      -- No configured rate: accept the request with a NULL price.
       v_delivery_price := null;
     end if;
-  else
-    -- Free-text route: office must agree the fare manually.
-    v_delivery_price := null;
   end if;
 
   insert into public.orders (
