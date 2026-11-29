@@ -119,8 +119,8 @@ $("orderForm").addEventListener("submit",async event=>{
  const pickupRegionLabel=pickupRegionId?$("pickupRegion").selectedOptions[0].textContent:pickupRegionText;
  const deliveryRegionLabel=deliveryRegionId?$("deliveryRegion").selectedOptions[0].textContent:deliveryRegionText;
  const noteParts=[];
- if(pickupRegionText)noteParts.push("منطقة الاستلام المكتوبة: "+pickupRegionText);
- if(deliveryRegionText)noteParts.push("منطقة التسليم المكتوبة: "+deliveryRegionText);
+ if(!pickupRegionId&&pickupRegionText)noteParts.push("منطقة الاستلام المكتوبة: "+pickupRegionText);
+ if(!deliveryRegionId&&deliveryRegionText)noteParts.push("منطقة التسليم المكتوبة: "+deliveryRegionText);
  const customerNotes=$("orderNotes").value.trim();if(customerNotes)noteParts.push(customerNotes);
  const button=$("submitOrder");button.disabled=true;
  setMessage("orderMessage","جارٍ حفظ طلبك لدى أحمدكو. سيتم الاتفاق على أجرة التوصيل مع المكتب قبل التأكيد...");
