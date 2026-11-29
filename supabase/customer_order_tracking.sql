@@ -48,7 +48,7 @@ as $$
     o.delivery_price,
     o.created_at
   from public.orders o
-  where o.customer_user_id = auth.uid()
+  where coalesce(to_jsonb(o)->>'customer_user_id', '') = auth.uid()::text
      or exists (
     select 1
     from verified_phone v
