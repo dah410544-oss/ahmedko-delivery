@@ -36,8 +36,8 @@ footer{text-align:center;color:#64748b;font-size:11px;padding:24px}
 <label for="customerPhone">رقم الهاتف</label><input id="customerPhone" maxlength="20" required inputmode="tel" autocomplete="tel" placeholder="059xxxxxxx">
 <label for="pickupAddress">عنوان الاستلام بالتفصيل</label><input id="pickupAddress" maxlength="250" required placeholder="الشارع، المعلم القريب، التفاصيل">
 <div class="row">
-<div><label for="pickupRegion">منطقة الاستلام</label><select id="pickupRegion" required><option value="">جارٍ تحميل المناطق...</option></select></div>
-<div><label for="deliveryRegion">منطقة التسليم</label><select id="deliveryRegion" required><option value="">جارٍ تحميل المناطق...</option></select></div>
+<div><label for="pickupRegion">منطقة الاستلام</label><select id="pickupRegion" required><option value="">جارٍ تحميل المناطق...</option></select><input id="pickupRegionManual" maxlength="100" placeholder="اكتب منطقة الاستلام يدوياً" aria-label="منطقة الاستلام يدوياً" hidden></div>
+<div><label for="deliveryRegion">منطقة التسليم</label><select id="deliveryRegion" required><option value="">جارٍ تحميل المناطق...</option></select><input id="deliveryRegionManual" maxlength="100" placeholder="اكتب منطقة التسليم يدوياً" aria-label="منطقة التسليم يدوياً" hidden></div>
 </div>
 <label for="deliveryAddress">عنوان التسليم بالتفصيل</label><input id="deliveryAddress" maxlength="250" required placeholder="الشارع، المعلم القريب، التفاصيل">
 <label for="vehicleType">وسيلة النقل</label>
@@ -92,6 +92,29 @@ function normalizePhone(value){
  if(digits.length===9&&digits.startsWith("5"))return "+970"+digits;
  return "+"+digits;
 }
+function configureManualRegion(selectId,inputId,enabled){
+ const select=$(selectId),input=$(inputId);
+ if(!select||!input)return;
+ select.querySelectorAll('option[data-manual="true"]').forEach(option=>option.remove());
+ const option=document.createElement("option");
+ option.value="__manual__";option.textContent="منطقة أخرى / اكتبها يدوياً";option.dataset.manual="true";
+ select.appendChild(option);
+ if(enabled)select.value="__manual__";
+ const sync=()=>{
+  const manual=select.value==="__manual__";
+  input.hidden=!manual;input.required=manual;input.disabled=!manual;
+  if(!manual)input.value="";
+ };
+ select.addEventListener("change",sync);
+ sync();
+}
+function selectedRegionId(selectId){
+ const value=$(selectId).value;
+ return value&&value!=="__manual__"?value:null;
+}
+function selectedRegionName(selectId,inputId){
+ return $(selectId).value==="__manual__"?$(inputId).value.trim():($(selectId).selectedOptions[0]?.textContent||"").trim();
+}
 async function loadRegions(){
  const selects=[$("pickupRegion"),$("deliveryRegion")];
  try{
@@ -103,9 +126,13 @@ async function loadRegions(){
    rows.forEach(region=>{const option=document.createElement("option");option.value=region.id;option.textContent=region.name;select.appendChild(option);});
   });
   if(!rows.length)throw new Error("لا توجد مناطق نشطة حالياً في قاعدة البيانات.");
+  configureManualRegion("pickupRegion","pickupRegionManual",false);
+  configureManualRegion("deliveryRegion","deliveryRegionManual",false);
  }catch(error){
-  selects.forEach(select=>select.innerHTML='<option value="">تعذر تحميل المناطق</option>');
-  setMessage("orderMessage",error.message+" لا يمكن إرسال طلب دون مناطق معتمدة.","error");
+  selects.forEach(select=>{select.innerHTML='<option value="">اختر المنطقة</option>';});
+  configureManualRegion("pickupRegion","pickupRegionManual",true);
+  configureManualRegion("deliveryRegion","deliveryRegionManual",true);
+  setMessage("orderMessage",error.message+" يمكنك الآن كتابة المنطقتين يدوياً، وسيتم إرسال التفاصيل للمكتب للاتفاق على الأجرة.","error");
  }
 }
 $("orderForm").addEventListener("submit",async event=>{
@@ -117,11 +144,11 @@ $("orderForm").addEventListener("submit",async event=>{
   p_customer_phone:$("customerPhone").value.trim(),
   p_pickup_address:$("pickupAddress").value.trim(),
   p_delivery_address:$("deliveryAddress").value.trim(),
-  p_pickup_region_id:$("pickupRegion").value,
-  p_delivery_region_id:$("deliveryRegion").value,
+  p_pickup_region_id:selectedRegionId("pickupRegion"),
+  p_delivery_region_id:selectedRegionId("deliveryRegion"),
   p_vehicle_type:$("vehicleType").value,
   p_order_type:"delivery",
-  p_notes:$("orderNotes").value.trim()||null
+  p_notes:[$("orderNotes").value.trim(),selectedRegionName("pickupRegion","pickupRegionManual")?"منطقة الاستلام: "+selectedRegionName("pickupRegion","pickupRegionManual"):null,selectedRegionName("deliveryRegion","deliveryRegionManual")?"منطقة التسليم: "+selectedRegionName("deliveryRegion","deliveryRegionManual"):null].filter(Boolean).join(" | ")||null
  };
  try{
   const result=await db.rpc("create_customer_order",payload);
@@ -131,7 +158,7 @@ $("orderForm").addEventListener("submit",async event=>{
   const feeIsSet=saved.delivery_price!==null&&saved.delivery_price!==undefined&&Number(saved.delivery_price)>0;
   const feeText=feeIsSet?("أجرة التوصيل المعتمدة: "+Number(saved.delivery_price).toLocaleString("ar-PS")+" ₪"):"أجرة التوصيل: قيد الاتفاق مع مكتب أحمدكو";
   setMessage("orderMessage","تم استلام طلبك وحفظه بنجاح.\nرقم الطلب: "+saved.order_id+"\n"+feeText+"\nسيتواصل معك المكتب لتأكيد الأجرة والتفاصيل.","success");
-  const whatsappText="مرحباً أحمدكو ديلفري، تم تسجيل طلب توصيل جديد.\nرقم الطلب: "+saved.order_id+"\nالاسم: "+payload.p_customer_name+"\nالهاتف: "+payload.p_customer_phone+"\nالاستلام: "+payload.p_pickup_address+" ("+$("pickupRegion").selectedOptions[0].textContent+")\nالتسليم: "+payload.p_delivery_address+" ("+$("deliveryRegion").selectedOptions[0].textContent+")\nوسيلة النقل: "+$("vehicleType").selectedOptions[0].textContent+"\nالأجرة: "+(feeIsSet?Number(saved.delivery_price).toLocaleString("ar-PS")+" ₪":"قيد الاتفاق مع المكتب");
+  const whatsappText="مرحباً أحمدكو ديلفري، تم تسجيل طلب توصيل جديد.\nرقم الطلب: "+saved.order_id+"\nالاسم: "+payload.p_customer_name+"\nالهاتف: "+payload.p_customer_phone+"\nالاستلام: "+payload.p_pickup_address+" ("+selectedRegionName("pickupRegion","pickupRegionManual")+")\nالتسليم: "+payload.p_delivery_address+" ("+selectedRegionName("deliveryRegion","deliveryRegionManual")+")\nوسيلة النقل: "+$("vehicleType").selectedOptions[0].textContent+"\nالأجرة: "+(feeIsSet?Number(saved.delivery_price).toLocaleString("ar-PS")+" ₪":"قيد الاتفاق مع المكتب");
   const whatsappLink=$("sendOrderWhatsapp");whatsappLink.href="https://wa.me/972598407547?text="+encodeURIComponent(whatsappText);whatsappLink.hidden=false;
   const homeLink=document.getElementById("returnHomeLink");if(homeLink)homeLink.hidden=false;
   $("trackingPhone").value=payload.p_customer_phone;
