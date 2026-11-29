@@ -114,6 +114,17 @@ if (!walletCheckout.includes("wallet_claim_orders_by_phone") ||
     !walletCheckout.includes("create_customer_order")) {
   throw new Error("Wallet checkout migration is missing verified customer-order ownership or wallet RPCs.");
 }
+const secureTracking = await readFile("supabase/secure_customer_order_tracking.sql", "utf8");
+if (!secureTracking.includes("phone_confirmed_at") ||
+    !secureTracking.includes("wallet_claim_orders_by_phone") ||
+    !secureTracking.includes("v_phone_key") ||
+    secureTracking.includes("right(regexp_replace")) {
+  throw new Error("Customer order tracking must use exact full verified-phone matching, never suffix matching.");
+}
+if (walletCheckout.includes("right(regexp_replace")) {
+  throw new Error("Wallet checkout must not claim orders using a phone-number suffix.");
+}
+
 const setupGuide = await readFile("supabase/PRODUCTION_SETUP.md", "utf8");
 if (!setupGuide.includes("supabase/wallet_checkout.sql") ||
     !setupGuide.includes("لا تشغّل") ||
