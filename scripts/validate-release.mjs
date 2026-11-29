@@ -73,8 +73,10 @@ if (!customer.includes('rpc("create_customer_order"') ||
 const account = await readFile("www/account.html", "utf8");
 if (!account.includes("signInWithOtp") ||
     !account.includes('signInWithPassword') ||
-    !account.includes('verifyOtp')) {
-  throw new Error("Unified account login and phone verification flow is incomplete.");
+    !account.includes('signUp({email,password') ||
+    !account.includes('verifyOtp') ||
+    !account.includes('id="customerEmailForm"')) {
+  throw new Error("Customer email/password registration, login or optional phone verification flow is incomplete.");
 }
 
 const restaurant = await readFile("www/restaurant.html", "utf8");
@@ -114,6 +116,18 @@ if (!walletCheckout.includes("wallet_claim_orders_by_phone") ||
     !walletCheckout.includes("create_customer_order")) {
   throw new Error("Wallet checkout migration is missing verified customer-order ownership or wallet RPCs.");
 }
+const secureTracking = await readFile("supabase/secure_customer_order_tracking.sql", "utf8");
+if (!secureTracking.includes("o.customer_user_id is null or o.customer_user_id = auth.uid()") ||
+    !secureTracking.includes("phone_confirmed_at") ||
+    !secureTracking.includes("wallet_claim_orders_by_phone") ||
+    !secureTracking.includes("v_phone_key") ||
+    secureTracking.includes("right(regexp_replace")) {
+  throw new Error("Customer order tracking must use exact full verified-phone matching, never suffix matching.");
+}
+if (walletCheckout.includes("right(regexp_replace")) {
+  throw new Error("Wallet checkout must not claim orders using a phone-number suffix.");
+}
+
 const setupGuide = await readFile("supabase/PRODUCTION_SETUP.md", "utf8");
 if (!setupGuide.includes("supabase/wallet_checkout.sql") ||
     !setupGuide.includes("لا تشغّل") ||
@@ -128,8 +142,10 @@ if (!snowinuSeed.includes("مطعم سنونو (SNOWINU)") ||
 }
 
 const manualPricing = await readFile("supabase/allow_manual_order_pricing.sql", "utf8");
-if (!manualPricing.includes("v_price_count = 0") ||
+if (!(manualPricing.includes("v_price_count := 0") || manualPricing.includes("v_price_count = 0")) ||
     !manualPricing.includes("v_delivery_price := null") ||
+    !manualPricing.includes("alter column pickup_region_id drop not null") ||
+    !manualPricing.includes("alter column delivery_region_id drop not null") ||
     !manualPricing.includes("notify pgrst, 'reload schema'")) {
   throw new Error("Manual office-agreed delivery pricing migration is incomplete.");
 }
