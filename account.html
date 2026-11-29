@@ -28,7 +28,15 @@ footer{text-align:center;color:#c5d2e2;font-size:11px;padding:20px}
 <div class="intro"><div class="mark">A</div><h1>حسابك في أحمدكو</h1><p>دخول واحد بسيط وآمن، وكل شخص يصل إلى حسابه وصلاحياته.</p></div>
 <section class="panel" aria-live="polite">
 <div id="customerArea">
-<h2>دخول العملاء</h2><p class="hint">أدخل رقم هاتفك لتصلك رسالة تحقق. لن نطلب منك كلمة مرور.</p>
+<h2>دخول العملاء</h2><p class="hint">سجّل بسهولة بالبريد الإلكتروني وكلمة المرور، دون الحاجة إلى رسائل هاتف مدفوعة.</p>
+<form id="customerEmailForm">
+<label for="customerEmail">البريد الإلكتروني</label><input id="customerEmail" type="email" autocomplete="email" required placeholder="name@example.com">
+<label for="customerPassword">كلمة المرور</label><input id="customerPassword" type="password" autocomplete="new-password" minlength="6" required placeholder="6 أحرف على الأقل">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:9px"><button id="customerSignIn" class="primary" type="submit">دخول الحساب</button><button id="customerSignUp" class="secondary" type="button">إنشاء حساب جديد</button></div>
+</form>
+<div id="emailMessage" class="message" role="status">يمكنك إنشاء حساب بالبريد الإلكتروني ثم استخدامه للدخول في أي وقت.</div>
+<details style="margin-top:14px"><summary style="cursor:pointer;color:#234a79;font-size:13px;font-weight:bold">خيارات أخرى: الدخول برقم الهاتف</summary>
+<p class="hint" style="margin-top:8px">يتطلب تفعيل مزود رسائل التحقق في Supabase. إذا لم يكن مفعلاً فلن يعمل حالياً.</p>
 <form id="phoneForm">
 <label for="phone">رقم الهاتف</label><input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="059xxxxxxx" maxlength="20" required>
 <button id="sendCode" class="primary" type="submit">إرسال رمز التحقق</button>
@@ -38,6 +46,7 @@ footer{text-align:center;color:#c5d2e2;font-size:11px;padding:20px}
 <button id="verifyCode" class="primary" type="button">تأكيد الدخول</button>
 </div>
 <div id="customerMessage" class="message" role="status">استخدم رقم الهاتف المسجل في طلباتك.</div>
+</details>
 <div id="accountArea"><h2 style="margin-top:18px">طلباتك</h2><div id="orders"></div><button id="refreshOrders" class="secondary" type="button">تحديث الطلبات</button><button id="logoutCustomer" class="switch" type="button">تسجيل الخروج</button></div>
 </div>
 <div style="border-top:1px solid #e5eaf1;margin:18px 0 8px;padding-top:12px;text-align:center">
@@ -159,6 +168,43 @@ async function routeStaff(user){
   throw new Error("بيانات الدخول صحيحة، لكن لا توجد صلاحية سائق أو مطعم أو مدير مرتبطة بهذا الحساب. تواصل مع مكتب أحمدكو لتفعيلها.");
 }
 
+async function openCustomerAccount(user){
+  $("accountArea").style.display="block";
+  $("customerEmailForm").style.display="none";
+  $("phoneForm").style.display="none";
+  setMsg("emailMessage","تم تسجيل الدخول بنجاح. أهلاً بك في أحمدكو.","success");
+  await loadOrders();
+}
+$("customerEmailForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const b=$("customerSignIn");b.disabled=true;
+  setMsg("emailMessage","جارٍ تسجيل الدخول...");
+  try{
+    const {data,error}=await db.auth.signInWithPassword({
+      email:$("customerEmail").value.trim(),
+      password:$("customerPassword").value
+    });
+    if(error)throw error;
+    if(!data.user)throw new Error("تعذر العثور على حساب صالح.");
+    await openCustomerAccount(data.user);
+  }catch(err){
+    setMsg("emailMessage",err.message||"تعذر تسجيل الدخول. تحقق من البريد وكلمة المرور.","error");
+  }finally{b.disabled=false;}
+});
+$("customerSignUp").addEventListener("click",async()=>{
+  const email=$("customerEmail").value.trim(),password=$("customerPassword").value;
+  if(!email||password.length<6){setMsg("emailMessage","أدخل بريداً إلكترونياً صحيحاً وكلمة مرور من 6 أحرف على الأقل.","error");return;}
+  const b=$("customerSignUp");b.disabled=true;
+  setMsg("emailMessage","جارٍ إنشاء الحساب...");
+  try{
+    const {data,error}=await db.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname}});
+    if(error)throw error;
+    if(data.session&&data.user)await openCustomerAccount(data.user);
+    else setMsg("emailMessage","تم إنشاء الحساب. افتح رسالة التأكيد التي أرسلناها إلى بريدك، ثم ارجع وسجّل الدخول. إذا لم تصل الرسالة افحص البريد غير الهام.","success");
+  }catch(err){
+    setMsg("emailMessage",err.message||"تعذر إنشاء الحساب.","error");
+  }finally{b.disabled=false;}
+});
 $("phoneForm").addEventListener("submit",sendCode);
 $("verifyCode").addEventListener("click",verifyCode);
 $("refreshOrders").addEventListener("click",loadOrders);
@@ -199,12 +245,17 @@ $("logoutCustomer").addEventListener("click",async()=>{
   try{
     const {data,error}=await db.auth.getSession();
     if(error)throw error;
-    if(data.session?.user?.phone){
-      verifiedPhone=data.session.user.phone;
-      $("phone").value=verifiedPhone;
-      $("phoneForm").style.display="none";
-      $("accountArea").style.display="block";
-      setMsg("customerMessage","أنت مسجل الدخول بالفعل.","success");
+    if(data.session?.user){
+      if(data.session.user.phone){
+        verifiedPhone=data.session.user.phone;
+        $("phone").value=verifiedPhone;
+        $("phoneForm").style.display="none";
+        $("customerEmailForm").style.display="none";
+        $("accountArea").style.display="block";
+        setMsg("customerMessage","أنت مسجل الدخول بالفعل.","success");
+      }else{
+        await openCustomerAccount(data.session.user);
+      }
       await loadOrders();
     }
   }catch(e){
