@@ -41,15 +41,28 @@ begin
      where id = v_store_id;
   end if;
 
+  -- Update existing categories first, then insert only missing ones.
+  update public.product_categories
+     set is_active = true
+   where store_id = v_store_id
+     and name in ('الفرشوحة', 'الفينو', 'المشروبات', 'الوجبات', 'السلطات', 'الصوصات');
+
   insert into public.product_categories (store_id, name, is_active)
-  values
-    (v_store_id, 'الفرشوحة', true),
-    (v_store_id, 'الفينو', true),
-    (v_store_id, 'المشروبات', true),
-    (v_store_id, 'الوجبات', true),
-    (v_store_id, 'السلطات', true),
-    (v_store_id, 'الصوصات', true)
-  on conflict (store_id, name) do update set is_active = true;
+  select v_store_id, x.category_name, true
+  from (values
+    ('الفرشوحة'),
+    ('الفينو'),
+    ('المشروبات'),
+    ('الوجبات'),
+    ('السلطات'),
+    ('الصوصات')
+  ) as x(category_name)
+  where not exists (
+    select 1
+    from public.product_categories c
+    where c.store_id = v_store_id
+      and c.name = x.category_name
+  );
 
   insert into public.products (store_id, category_id, name, description, price, is_available)
   select v_store_id, c.id, x.product_name, null, null, true
@@ -107,10 +120,11 @@ commit;
 -- Verification: should show 6 categories and 29 menu items.
 select s.store_name,
        count(distinct c.id) filter (where c.is_active) as active_categories,
-       count(p.id) filter (where p.is_available) as available_products,
-       count(p.id) filter (where p.is_available and p.price is null) as items_without_prices
+       (select count(*) from public.products p
+         where p.store_id = s.id and p.is_available) as available_products,
+       (select count(*) from public.products p
+         where p.store_id = s.id and p.is_available and p.price is null) as items_without_prices
 from public.stores s
 left join public.product_categories c on c.store_id = s.id
-left join public.products p on p.store_id = s.id
 where s.store_name = 'مطعم شاورما محمود وهاني'
 group by s.id, s.store_name;
