@@ -260,20 +260,6 @@ $("verifyOtp").addEventListener("click",async()=>{
 // Android back from the order page returns to Ahmedko home.
 history.pushState({ahmedkoCustomerPage:true}, "", location.href);
 window.addEventListener("popstate", () => { window.location.replace("./index.html#home"); });
-(async()=>{
- try{
-  const {data,error}=await db.auth.getSession();
-  if(error)throw error;
-  const user=data.session?.user;
-  if(user&&(user.email_confirmed_at||user.phone_confirmed_at)){
-   customerTrackingVerified=true;
-   const form=$("otpForm");
-   if(form)form.style.display="none";
-   setMessage("trackingMessage","تم التعرف على حسابك الموثّق. يمكنك متابعة طلباتك دون طلب رمز هاتف جديد.","success");
-   await loadCustomerOrders(false);
-  }
- }catch(error){console.warn("Ahmedko customer session:",error);}
-})();
 loadRegions();
 </script>
   <script src="live-app.js?v=1" defer></script>
