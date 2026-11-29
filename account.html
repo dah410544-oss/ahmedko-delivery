@@ -123,6 +123,8 @@ async function verifyCode(){
   try{
     const {error}=await db.auth.verifyOtp({phone:verifiedPhone,token,type:"sms"});
     if(error)throw error;
+    const {error:claimError}=await db.rpc("wallet_claim_orders_by_phone");
+    if(claimError)throw claimError;
     $("accountArea").style.display="block";
     $("phoneForm").style.display="none";
     showCode(false);
