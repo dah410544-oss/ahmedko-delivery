@@ -3,6 +3,13 @@
 -- Missing rate => order is saved with NULL delivery_price for office pricing.
 -- Duplicate active rates or invalid configured prices still reject the request.
 begin;
+
+-- Manual region text is stored in the order notes; region IDs must therefore be optional.
+-- This is non-destructive: existing IDs and foreign keys are preserved.
+alter table public.orders
+  alter column pickup_region_id drop not null,
+  alter column delivery_region_id drop not null;
+
 create or replace function public.create_customer_order(
   p_customer_name text,
   p_customer_phone text,
