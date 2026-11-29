@@ -265,11 +265,14 @@ $("verifyOtp").addEventListener("click",async()=>{
   if(verified.error)throw verified.error;
   customerTrackingVerified=true;
   const claimed=await db.rpc("wallet_claim_orders_by_phone");
-  if(claimed.error)throw claimed.error;
   await loadCustomerOrders(false);
-  setMessage("trackingMessage","تم التحقق من رقم الهاتف وربط طلباتك السابقة بحسابك. يمكنك الآن استخدام رصيد المحفظة للطلبات المؤهلة.","success");
+  if(claimed.error){
+   setMessage("trackingMessage","تم التحقق من الهاتف، لكن تعذر ربط الطلبات بالمحفظة بعد. تأكد من تطبيق ترحيل تتبع الطلبات الآمن في قاعدة البيانات. تفاصيل: "+(claimed.error.message||"تعذر الربط."),"error");
+  }else{
+   setMessage("trackingMessage","تم التحقق من رقم الهاتف وربط طلباتك السابقة بحسابك. يمكنك الآن متابعة الطلبات والدفع من المحفظة للطلبات المؤهلة.","success");
+  }
  }catch(error){
-  setMessage("trackingMessage","تعذر التحقق أو تحميل الطلبات: "+(error.message||"خطأ غير معروف."),"error");
+  setMessage("trackingMessage","تعذر التحقق من الرمز: "+(error.message||"تأكد من الرمز وحاول مجدداً."),"error");
  }finally{button.disabled=false;}
 });
 // Android back from the order page returns to Ahmedko home.
