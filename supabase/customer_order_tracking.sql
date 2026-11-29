@@ -48,7 +48,8 @@ as $$
     o.delivery_price,
     o.created_at
   from public.orders o
-  where exists (
+  where o.customer_user_id = auth.uid()
+     or exists (
     select 1
     from verified_phone v
     where
@@ -78,4 +79,4 @@ revoke all on function public.get_my_customer_orders() from anon;
 grant execute on function public.get_my_customer_orders() to authenticated;
 
 comment on function public.get_my_customer_orders() is
-  'Returns at most 100 orders matching the authenticated user''s verified Supabase phone number. No phone verification means no rows.';
+  'Returns at most 100 orders linked to auth.uid() or matching the authenticated user''s verified Supabase phone number. Backup phone metadata is never used as proof of ownership.';
