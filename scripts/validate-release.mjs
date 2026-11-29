@@ -73,8 +73,10 @@ if (!customer.includes('rpc("create_customer_order"') ||
 const account = await readFile("www/account.html", "utf8");
 if (!account.includes("signInWithOtp") ||
     !account.includes('signInWithPassword') ||
-    !account.includes('verifyOtp')) {
-  throw new Error("Unified account login and phone verification flow is incomplete.");
+    !account.includes('signUp({email,password') ||
+    !account.includes('verifyOtp') ||
+    !account.includes('id="customerEmailForm"')) {
+  throw new Error("Customer email/password registration, login or optional phone verification flow is incomplete.");
 }
 
 const restaurant = await readFile("www/restaurant.html", "utf8");
