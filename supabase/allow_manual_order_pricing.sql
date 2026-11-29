@@ -47,41 +47,47 @@ begin
     raise exception 'نوع الطلب غير معتمد.';
   end if;
 
-  if p_pickup_region_id is null or p_delivery_region_id is null then
-    raise exception 'يرجى اختيار منطقة الاستلام ومنطقة التسليم.';
+  -- Both region IDs may be NULL when the customer enters free-text areas.
+  -- A single NULL is rejected to avoid a half-defined route.
+  if (p_pickup_region_id is null) <> (p_delivery_region_id is null) then
+    raise exception 'يرجى تحديد المنطقتين معاً أو إدخالهما يدوياً.';
   end if;
 
-  select count(*) into v_regions_count
-  from public.regions r
-  where r.id in (p_pickup_region_id, p_delivery_region_id)
-    and r.is_active is true;
+  if p_pickup_region_id is not null and p_delivery_region_id is not null then
+    select count(*) into v_regions_count
+    from public.regions r
+    where r.id in (p_pickup_region_id, p_delivery_region_id)
+      and r.is_active is true;
 
-  if p_pickup_region_id = p_delivery_region_id then
-    if v_regions_count <> 1 then
-      raise exception 'المنطقة المختارة غير مفعّلة أو غير موجودة.';
+    if p_pickup_region_id = p_delivery_region_id then
+      if v_regions_count <> 1 then
+        raise exception 'المنطقة المختارة غير مفعّلة أو غير موجودة.';
+      end if;
+    elsif v_regions_count <> 2 then
+      raise exception 'إحدى المناطق المختارة غير مفعّلة أو غير موجودة.';
     end if;
-  elsif v_regions_count <> 2 then
-    raise exception 'إحدى المناطق المختارة غير مفعّلة أو غير موجودة.';
-  end if;
 
-  select count(*), min(dr.price)
-    into v_price_count, v_delivery_price
-  from public.delivery_rates dr
-  where dr.pickup_region_id = p_pickup_region_id
-    and dr.delivery_region_id = p_delivery_region_id
-    and dr.vehicle_type = p_vehicle_type
-    and dr.is_active is true
-    and dr.currency = 'ILS';
+    select count(*), min(dr.price)
+      into v_price_count, v_delivery_price
+    from public.delivery_rates dr
+    where dr.pickup_region_id = p_pickup_region_id
+      and dr.delivery_region_id = p_delivery_region_id
+      and dr.vehicle_type = p_vehicle_type
+      and dr.is_active is true
+      and dr.currency = 'ILS';
 
-  if v_price_count > 1 then
-    raise exception 'يوجد أكثر من سعر نشط لهذا المسار. يجب على الإدارة مراجعة جدول الأسعار قبل استقبال الطلب.';
-  elsif v_price_count = 1 then
-    if v_delivery_price is null or v_delivery_price <= 0 then
-      raise exception 'سعر التوصيل المعتمد غير صحيح. يرجى التواصل مع الإدارة.';
+    if v_price_count > 1 then
+      raise exception 'يوجد أكثر من سعر نشط لهذا المسار. يجب على الإدارة مراجعة جدول الأسعار قبل استقبال الطلب.';
+    elsif v_price_count = 1 then
+      if v_delivery_price is null or v_delivery_price <= 0 then
+        raise exception 'سعر التوصيل المعتمد غير صحيح. يرجى التواصل مع الإدارة.';
+      end if;
+    else
+      -- No configured rate: accept the request with a NULL price.
+      v_delivery_price := null;
     end if;
-  elsif v_price_count = 0 then
-    -- No configured rate: accept the request with a NULL price.
-    -- The office must set the price through its protected admin workflow.
+  else
+    -- Free-text route: office must agree the fare manually.
     v_delivery_price := null;
   end if;
 
