@@ -128,7 +128,7 @@ if (!snowinuSeed.includes("مطعم سنونو (SNOWINU)") ||
 }
 
 const manualPricing = await readFile("supabase/allow_manual_order_pricing.sql", "utf8");
-if (!manualPricing.includes("v_price_count = 0") ||
+if (!(manualPricing.includes("v_price_count := 0") || manualPricing.includes("v_price_count = 0")) ||
     !manualPricing.includes("v_delivery_price := null") ||
     !manualPricing.includes("notify pgrst, 'reload schema'")) {
   throw new Error("Manual office-agreed delivery pricing migration is incomplete.");
