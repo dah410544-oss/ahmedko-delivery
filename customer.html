@@ -58,9 +58,11 @@ footer{text-align:center;color:#64748b;font-size:11px;padding:24px}
 </form>
 </section>
 <section class="panel">
-<h2>تتبع طلباتك برقم الهاتف</h2>
-<p class="muted">أدخل رقم الهاتف المستخدم عند إنشاء الطلب. سنرسل رمز تحقق لمرة واحدة قبل عرض الطلبات.</p>
-<form id="otpForm">
+<h2>تتبع طلباتك بأمان</h2>
+<p class="muted">أصبح دخول العملاء والتحقق من الحساب عبر البريد الإلكتروني. افتح صفحة حسابك لتسجيل الدخول وعرض الطلبات المرتبطة بحسابك.</p>
+<a class="button yellow full" href="./account.html" style="text-align:center">الدخول بالبريد الإلكتروني وعرض حسابي</a>
+<p class="muted" style="margin-top:12px">رقم الهاتف الاحتياطي يُحفظ للتواصل معك، ولا يحتاج إلى تفعيل رسائل SMS. لا نعرض أي طلب قبل التحقق من ملكية الحساب.</p>
+<form id="otpForm" hidden>
 <label for="trackingPhone">رقم الهاتف</label>
 <div class="otp-row"><input id="trackingPhone" maxlength="20" required inputmode="tel" autocomplete="tel" placeholder="059xxxxxxx"><button id="sendOtp" type="submit" class="yellow">إرسال رمز التحقق</button></div>
 <label for="otpCode">رمز التحقق</label><input id="otpCode" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="أدخل الرمز الذي وصلك">
@@ -73,7 +75,7 @@ footer{text-align:center;color:#64748b;font-size:11px;padding:24px}
 </section>
 </div>
 </main>
-<footer>AHMEDKO DELIVERY © 2026 · بيانات طلباتك لا تظهر إلا بعد التحقق من الهاتف. · <a href="privacy.html">سياسة الخصوصية</a></footer>
+<footer>AHMEDKO DELIVERY © 2026 · بيانات طلباتك لا تظهر إلا بعد التحقق من حسابك. · <a href="privacy.html">سياسة الخصوصية</a></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 "use strict";
@@ -262,6 +264,6 @@ history.pushState({ahmedkoCustomerPage:true}, "", location.href);
 window.addEventListener("popstate", () => { window.location.replace("./index.html#home"); });
 loadRegions();
 </script>
-  <script src="live-app.js?v=1" defer></script>
+  <script src="live-app.js?v=2" defer></script>
 </body>
 </html>
