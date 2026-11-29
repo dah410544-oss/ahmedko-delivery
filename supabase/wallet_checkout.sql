@@ -102,31 +102,70 @@ $function$;
 revoke all on function public.create_customer_order(text,text,text,text,uuid,uuid,text,text,text) from public;
 grant execute on function public.create_customer_order(text,text,text,text,uuid,uuid,text,text,text) to anon, authenticated;
 
--- After OTP verification, safely attach previous anonymous orders matching this verified phone.
+-- After OTP verification, attach only orders with an exact normalized full-phone match.
+-- Never match only the last digits: that can merge different customers' orders.
 create or replace function public.wallet_claim_orders_by_phone()
 returns integer
 language plpgsql
 security definer
-set search_path = pg_catalog, public
+set search_path = pg_catalog, public, auth
 as $function$
 declare
-  v_phone text;
+  v_phone_key text;
   v_count integer;
 begin
-  if auth.uid() is null then raise exception 'سجّل الدخول برقم الهاتف أولاً.'; end if;
-  select right(regexp_replace(coalesce(phone,''), '[^0-9]', '', 'g'), 9)
-    into v_phone from auth.users where id = auth.uid();
-  if v_phone is null or length(v_phone) <> 9 then
-    raise exception 'تعذر التحقق من رقم الهاتف المرتبط بحسابك.';
+  if auth.uid() is null then
+    raise exception 'سجّل الدخول برقم الهاتف أولاً.';
   end if;
-  update public.orders
+
+  select case
+    when digits like '00%' then
+      case
+        when substring(digits from 3) like '970%' or substring(digits from 3) like '972%'
+          then '0' || substring(substring(digits from 3) from 4)
+        else substring(digits from 3)
+      end
+    when digits like '970%' or digits like '972%' then '0' || substring(digits from 4)
+    when digits ~ '^5[0-9]{8}$' then '0' || digits
+    else digits
+  end
+  into v_phone_key
+  from (
+    select regexp_replace(coalesce(u.phone, ''), '[^0-9]', '', 'g') as digits
+    from auth.users u
+    where u.id = auth.uid()
+      and u.phone_confirmed_at is not null
+  ) verified;
+
+  if v_phone_key is null or length(v_phone_key) < 7 then
+    raise exception 'رقم الهاتف غير موثق أو غير صالح.';
+  end if;
+
+  update public.orders o
   set customer_user_id = auth.uid()
-  where customer_user_id is null
-    and right(regexp_replace(coalesce(customer_phone,''), '[^0-9]', '', 'g'), 9) = v_phone;
+  where o.customer_user_id is null
+    and (
+      case
+        when regexp_replace(coalesce(o.customer_phone, ''), '[^0-9]', '', 'g') like '00%' then
+          case
+            when substring(regexp_replace(coalesce(o.customer_phone, ''), '[^0-9]', '', 'g') from 3) like '970%'
+              or substring(regexp_replace(coalesce(o.customer_phone, ''), '[^0-9]', '', 'g') from 3) like '972%'
+              then '0' || substring(substring(regexp_replace(coalesce(o.customer_phone, ''), '[^0-9]', '', 'g') from 3) from 4)
+            else substring(regexp_replace(coalesce(o.customer_phone, ''), '[^0-9]', '', 'g') from 3)
+          end
+        when regexp_replace(coalesce(o.customer_phone, ''), '[^0-9]', '', 'g') like '970%'
+          or regexp_replace(coalesce(o.customer_phone, ''), '[^0-9]', '', 'g') like '972%'
+          then '0' || substring(regexp_replace(coalesce(o.customer_phone, ''), '[^0-9]', '', 'g') from 4)
+        when regexp_replace(coalesce(o.customer_phone, ''), '[^0-9]', '', 'g') ~ '^5[0-9]{8}$'
+          then '0' || regexp_replace(coalesce(o.customer_phone, ''), '[^0-9]', '', 'g')
+        else regexp_replace(coalesce(o.customer_phone, ''), '[^0-9]', '', 'g')
+      end
+    ) = v_phone_key;
   get diagnostics v_count = row_count;
   return v_count;
 end;
 $function$;
+
 revoke all on function public.wallet_claim_orders_by_phone() from public, anon;
 grant execute on function public.wallet_claim_orders_by_phone() to authenticated;
 
