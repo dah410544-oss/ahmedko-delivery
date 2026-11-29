@@ -532,6 +532,93 @@ body.ak-less-motion *,body.ak-less-motion *:before,body.ak-less-motion *:after{s
  .shortcut-card,.card,.store{transition:none!important}
 }
 </style>
+
+<style id="ahmedko-world-home">
+/* AHMEDKO World Home — original marketplace-first interface */
+:root{--ak-ink:#102849;--ak-navy:#071a35;--ak-yellow:#f5c32b;--ak-paper:#f3f6fb;--ak-muted:#718096}
+body{background:var(--ak-paper)!important;color:#17243a!important}
+.ahmedko-header{background:rgba(255,255,255,.97)!important;color:var(--ak-navy)!important;border-bottom:1px solid #e4eaf2!important;box-shadow:0 6px 24px #071a3510!important;min-height:72px!important;padding:9px clamp(14px,4vw,58px)!important}
+.ahmedko-header .brand-ar{font-size:22px!important;color:var(--ak-navy)!important}
+.ahmedko-header .brand-en{color:#53647b!important}
+.ahmedko-header .nav a{color:#344761!important}
+.ahmedko-header .menu-trigger{box-shadow:0 5px 14px #f5c32b40!important}
+.date-strip{background:#fff!important;border-bottom:1px solid #e8edf4!important;padding:8px clamp(16px,5vw,70px)!important}
+.date-strip .today{color:#9b7100!important}
+.date-strip .date-label{color:#718096!important}
+.hero{isolation:isolate;max-width:1500px!important;margin:16px auto 0!important;width:calc(100% - 32px)!important;min-height:300px!important;border-radius:30px!important;border:1px solid #31577f!important;padding:clamp(28px,5vw,62px)!important;background:radial-gradient(ellipse at 12% 85%,#23629b 0,transparent 38%),radial-gradient(circle at 86% 15%,#28598a 0,transparent 32%),linear-gradient(120deg,#06152d 0%,#0b2a50 58%,#174574 100%)!important;box-shadow:0 18px 42px #071a3526!important;overflow:hidden}
+.hero:before{content:"";position:absolute;z-index:-1;width:360px;height:360px;border:1px solid #ffffff20;border-radius:50%;left:-100px;top:-155px;box-shadow:0 0 0 35px #ffffff08,0 0 0 70px #ffffff06}
+.hero:after{content:"🏍️";left:7%!important;right:auto!important;top:52%!important;transform:translateY(-50%) rotate(-5deg)!important;font-size:clamp(100px,19vw,205px)!important;opacity:.32!important;filter:drop-shadow(0 20px 18px #0008)!important}
+.hero .eyebrow{background:#f5c32b20!important;border-color:#f5c32b80!important;color:#ffda64!important}
+.hero h1{max-width:720px!important;font-size:clamp(34px,6vw,58px)!important;line-height:1.2!important;letter-spacing:-1px!important}
+.hero h1 span{color:#ffd23f!important}
+.hero p{max-width:600px!important;color:#e0eaf7!important;font-size:clamp(14px,1.7vw,18px)!important}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.hero .btn{min-height:48px!important;padding:12px 21px!important;border-radius:14px!important;margin:0!important}
+.hero .hero-secondary{background:#ffffff15!important;border:1px solid #ffffff45!important;color:#fff!important;text-decoration:none}
+#homeQuickSearch{max-width:1120px;width:calc(100% - 44px);margin:-2px auto 8px;position:relative;z-index:3;display:flex;align-items:center;gap:10px;padding:9px 10px 9px 16px;border:1px solid #e1e8f1;border-radius:20px;background:#fff;box-shadow:0 12px 30px #10284912}
+#homeQuickSearch .home-search-icon{font-size:21px;color:#102849}
+#homeQuickSearch input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:#17243a;font-size:15px;padding:8px}
+#homeQuickSearch input::placeholder{color:#8a98aa}
+#homeQuickSearch button{border:0;border-radius:13px;background:var(--ak-yellow);color:var(--ak-navy);font-weight:900;padding:10px 18px;min-height:44px;cursor:pointer}
+.home-shortcuts{max-width:1200px!important;margin:20px auto 0!important;padding:0 clamp(16px,4vw,50px)!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px!important}
+.shortcut-card{min-width:0!important;background:#fff!important;border:1px solid #e5ebf3!important;border-radius:18px!important;padding:14px!important;box-shadow:0 8px 22px #1028490b!important;transition:transform .2s,box-shadow .2s!important}
+.shortcut-card:hover{transform:translateY(-3px)!important;box-shadow:0 14px 28px #10284914!important}
+.shortcut-icon{background:#fff6d8!important;color:#102849!important;border:1px solid #f5dfa0!important}
+.shortcut-card strong{color:#102849!important}.shortcut-card small{color:#7a8799!important}.shortcut-card>b{color:#c18d00!important}
+main>section:not(.hero):not(.home-shortcuts){max-width:1500px;margin-inline:auto}
+#services,#transport,#market{padding-top:38px!important;padding-bottom:38px!important}
+.heading{display:flex;align-items:end;justify-content:space-between;gap:14px;margin-bottom:18px!important}
+.heading h2{font-size:clamp(21px,3vw,28px)!important;color:#102849!important;letter-spacing:-.3px}
+.heading h2:after{width:44px!important;height:4px!important}
+.heading p{color:#718096!important}
+#services .cards{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important}
+#services .card,#transport .card{position:relative;overflow:hidden;min-height:148px;padding:19px!important;border:1px solid #e3eaf2!important;border-radius:20px!important;background:linear-gradient(145deg,#fff,#f9fbfe)!important;box-shadow:0 9px 24px #1028490c!important}
+#services .card:after,#transport .card:after{content:"";position:absolute;left:-28px;bottom:-46px;width:110px;height:110px;border-radius:50%;background:#f5c32b18;pointer-events:none}
+#services .ico,#transport .ico{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:#fff4cf;color:#102849;font-size:27px;margin-bottom:12px;border:1px solid #f4dfa0}
+#services .card h3,#transport .card h3{color:#102849!important;font-size:16px!important}
+#services .card p,#transport .card p{color:#718096!important}
+#transport .transport{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+#market .store-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px!important}
+#market .store{border-radius:20px!important;border:1px solid #e3eaf2!important;box-shadow:0 10px 26px #1028490c!important}
+#market .restaurant-search-toolbar{border-radius:18px!important;padding:8px!important}
+.contact{max-width:1380px!important;background:linear-gradient(125deg,#071a35,#12365e)!important;border:1px solid #294b70!important}
+.mobile-bottom-nav{grid-template-columns:repeat(5,minmax(0,1fr))!important;background:rgba(255,255,255,.97)!important;border-top:1px solid #e4eaf2!important;box-shadow:0 -8px 26px #10284912!important;backdrop-filter:blur(16px)}
+.mobile-bottom-nav a{color:#68778d!important;font-size:20px!important}
+.mobile-bottom-nav a[href="#home"]{color:#102849!important}
+.mobile-bottom-nav a[href="#home"] span{display:grid;place-items:center;width:35px;height:29px;border-radius:11px;background:#fff1bf;color:#102849}
+.cart-fab{bottom:calc(84px + env(safe-area-inset-bottom))!important;left:14px!important}
+.assistant-toggle{bottom:calc(84px + env(safe-area-inset-bottom))!important;right:14px!important;background:#102849!important;border-radius:15px!important}
+@media(max-width:760px){
+ .hero{width:calc(100% - 20px)!important;margin-top:10px!important;border-radius:23px!important;min-height:270px!important;padding:28px 22px 34px!important}
+ .hero:after{left:2%!important;top:75%!important;font-size:104px!important;opacity:.22!important}
+ .hero h1{font-size:clamp(31px,8vw,43px)!important;max-width:85%}
+ .hero p{max-width:88%;font-size:14px!important}
+ #homeQuickSearch{width:calc(100% - 32px);margin:12px auto 4px;padding:7px 8px 7px 12px;border-radius:16px}
+ #homeQuickSearch input{font-size:14px}
+ #homeQuickSearch button{padding:9px 13px}
+ .home-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))!important;padding-inline:16px!important;gap:9px!important;margin-top:13px!important}
+ .shortcut-card{padding:11px!important;border-radius:15px!important}
+ .shortcut-card small{font-size:10px!important}
+ #services .cards,#transport .transport,#market .store-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ #services .card,#transport .card{padding:14px!important;min-height:135px}
+ #services .ico,#transport .ico{width:44px;height:44px;font-size:23px}
+ #services .card h3,#transport .card h3{font-size:14px!important}
+ #services .card p,#transport .card p{font-size:11px!important}
+ .heading{align-items:flex-start!important;flex-direction:column;gap:3px}
+ #services,#transport,#market{padding:27px 16px!important}
+ .mobile-bottom-nav a{min-height:52px!important}
+}
+@media(max-width:380px){
+ .hero h1{max-width:100%}.hero p{max-width:100%}
+ #services .cards,#transport .transport,#market .store-grid{grid-template-columns:1fr 1fr!important}
+ .home-shortcuts{grid-template-columns:1fr 1fr!important}
+ .shortcut-card{gap:8px!important}
+}
+@media(min-width:1100px){
+ .hero{min-height:350px!important}
+ #services .cards{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+</style>
 </head>
 <body>
 <header class="top ahmedko-header">
@@ -569,6 +656,12 @@ body.ak-less-motion *,body.ak-less-motion *:before,body.ak-less-motion *:after{s
   <a class="btn hero-secondary" href="#market">استكشف المطاعم والمنيو</a>
  </div>
 </section>
+
+<form id="homeQuickSearch" role="search" aria-label="البحث السريع في أحمدكو">
+ <span class="home-search-icon" aria-hidden="true">⌕</span>
+ <input id="homeQuickSearchInput" type="search" placeholder="ابحث عن مطعم أو متجر أو وجبة..." autocomplete="off">
+ <button type="submit">ابحث الآن</button>
+</form>
 <section class="home-shortcuts" aria-label="اختصارات خدمات أحمدكو">
  <a class="shortcut-card" href="account.html"><span class="shortcut-icon">👤</span><span><strong>حسابي</strong><small>دخول آمن وإدارة بياناتك</small></span><b aria-hidden="true">←</b></a>
  <a class="shortcut-card" href="wallet.html"><span class="shortcut-icon">💳</span><span><strong>المحفظة</strong><small>الرصيد وطرق الدفع</small></span><b aria-hidden="true">←</b></a>
@@ -1849,6 +1942,22 @@ keys.forEach(([id,cls])=>{const el=document.getElementById(id);if(!el)return;el.
 const btn=document.getElementById("ahmedkoDisplaySettingsToggle"),panel=document.getElementById("ahmedkoDisplaySettings");
 if(btn&&panel){btn.addEventListener("click",()=>{panel.hidden=!panel.hidden;btn.setAttribute("aria-expanded",String(!panel.hidden));});}
 })();
+</script>
+
+<script id="ahmedko-home-search">
+document.addEventListener("DOMContentLoaded",function(){
+ const form=document.getElementById("homeQuickSearch");
+ const input=document.getElementById("homeQuickSearchInput");
+ if(!form||!input)return;
+ form.addEventListener("submit",function(event){
+  event.preventDefault();
+  const target=document.getElementById("storeSearch");
+  const searchForm=document.getElementById("storeSearchForm");
+  const query=input.value.trim();
+  if(!query){document.getElementById("market")?.scrollIntoView({behavior:"smooth"});target?.focus();return;}
+  if(target){target.value=query;document.getElementById("market")?.scrollIntoView({behavior:"smooth"});if(searchForm)searchForm.requestSubmit();}
+ });
+});
 </script>
 </body>
 </html>
