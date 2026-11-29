@@ -76,7 +76,7 @@ async function sendCode(event){
   const b=$("sendCode"); b.disabled=true;
   setMsg("customerMessage","جارٍ إرسال رمز التحقق إلى بريدك الإلكتروني...");
   try{
-    const {error}=await db.auth.signInWithOtp({email,options:{shouldCreateUser:true}});
+    const {error}=await db.auth.signInWithOtp({email,options:{shouldCreateUser:true,emailRedirectTo:window.location.href}});
     if(error)throw error;
     pendingEmail=email; showCode(true);
     setMsg("customerMessage","تم إرسال طلب التحقق. افتح رسالة أحمدكو في بريدك، وانسخ الرمز المكوّن من أرقام ثم أدخله هنا. إذا وصلتك رسالة برابط فقط، افتح الرابط لإكمال الدخول.", "success");
