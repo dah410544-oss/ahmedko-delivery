@@ -35,6 +35,25 @@
   "a{ -webkit-tap-highlight-color:transparent }\n"+
   "@media(max-width:700px){main{width:calc(100% - 24px)!important;margin:14px auto 28px!important}.panel{padding:16px!important}.hero,.intro{border-radius:18px!important}.row{gap:9px}.actions{gap:8px}.actions button,.actions .btn{flex:1 1 auto}.nav-button{min-height:44px}}\n"+
   "@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}\n";
+
+  style.textContent += "\\n/* AHMEDKO FINAL RESPONSIVE POLISH — shared internal screens */\\n"+
+    "html{scroll-behavior:smooth;scroll-padding-top:82px}body{padding-bottom:env(safe-area-inset-bottom)}"+
+    "header{position:sticky;top:0;z-index:100;min-height:64px;gap:12px}"+
+    "main{width:min(1120px,94%)!important;margin:22px auto 36px!important}"+
+    ".grid,.row,.actions{align-items:stretch}"+
+    ".grid{gap:16px}"+
+    ".panel,.order,.balance,.recipient,.detail,.product,.cart-box{padding:clamp(15px,2.5vw,22px)!important}"+
+    "input,select,textarea{width:100%;max-width:100%;font:inherit;line-height:1.5}"+
+    "textarea{min-height:104px;resize:vertical}"+
+    "button,a.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;text-decoration:none}"+
+    "button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid rgba(245,195,43,.65)!important;outline-offset:2px}"+
+    "button:disabled{opacity:.62;cursor:not-allowed;transform:none!important}"+
+    ".message,[role=alert],[aria-live=polite]{overflow-wrap:anywhere}"+
+    "table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}"+
+    "img,svg,video{max-width:100%;height:auto}"+
+    "@media(max-width:700px){html{scroll-padding-top:70px}header{min-height:58px;padding:12px 14px!important}main{width:calc(100% - 22px)!important;margin:14px auto 28px!important}.grid{grid-template-columns:minmax(0,1fr)!important}.row{flex-wrap:wrap}.row>*{min-width:0;flex:1 1 100%}.actions{flex-wrap:wrap}.actions>*{flex:1 1 100%}button,.btn{min-height:46px}.panel{margin:11px 0!important;border-radius:17px!important}}"+
+    "@media(min-width:701px) and (max-width:980px){main{width:96%!important}.grid{gap:12px}}"+
+    "@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}\\n";
   document.head.appendChild(style);
   const indicator=document.createElement("div");
   indicator.id="ahmedkoLiveRefresh";
