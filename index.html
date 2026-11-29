@@ -480,6 +480,58 @@ body.ak-less-motion *,body.ak-less-motion *:before,body.ak-less-motion *:after{s
 }
 @media(prefers-reduced-motion:reduce){.ahmedko-header .quick-menu{animation:none!important}.ahmedko-header .menu-trigger span,.quick-menu>a,.quick-menu-settings{transition:none!important}}
 </style>
+<style id="ahmedko-professional-home-v2">
+/* AHMEDKO professional home: clear hierarchy, generous spacing and accessible controls */
+.hero{min-height:0!important;padding-block:clamp(48px,7vw,86px)!important}
+.hero h1{max-width:760px;font-size:clamp(34px,6vw,58px);line-height:1.32;letter-spacing:-.7px}
+.hero .eyebrow{font-size:13px;padding:7px 15px}
+.hero p{max-width:650px;line-height:2.05;font-size:clamp(15px,1.7vw,18px)}
+.hero-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:24px}
+.hero-actions .btn{min-height:54px;min-width:205px;display:inline-flex;align-items:center;justify-content:center;gap:12px;margin:0;padding:13px 22px;border-radius:15px}
+.hero-secondary{background:rgba(255,255,255,.08);color:#fff!important;border:1px solid rgba(255,255,255,.36);backdrop-filter:blur(8px)}
+.hero-secondary:hover{background:rgba(255,255,255,.14);border-color:#f5c32b}
+.home-shortcuts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:20px clamp(16px,5vw,76px) 28px;background:linear-gradient(180deg,#0b2240,#071a35)}
+.shortcut-card{min-width:0;display:flex;align-items:center;gap:11px;padding:15px 14px;text-decoration:none;color:#fff;background:linear-gradient(145deg,#163b64,#102849);border:1px solid rgba(245,195,43,.24);border-radius:17px;box-shadow:0 9px 24px #020d1e2b;transition:transform .18s,border-color .18s,background .18s}
+.shortcut-card:hover{transform:translateY(-3px);border-color:#f5c32b;background:linear-gradient(145deg,#1a4776,#102849)}
+.shortcut-icon{flex:0 0 43px;width:43px;height:43px;display:grid;place-items:center;border-radius:13px;background:#f5c32b1c;border:1px solid #f5c32b55;font-size:21px}
+.shortcut-card>span:nth-child(2){min-width:0;flex:1}
+.shortcut-card strong,.shortcut-card small{display:block}
+.shortcut-card strong{font-size:14px;color:#fff}
+.shortcut-card small{font-size:11px;line-height:1.6;color:#c4d2e3;margin-top:2px}
+.shortcut-card>b{font-size:18px;color:#f5c32b}
+#services,#transport,#market{padding-top:clamp(34px,5vw,58px);padding-bottom:clamp(34px,5vw,58px)}
+.heading{margin-bottom:23px}
+.heading h2{font-size:clamp(22px,3vw,29px)}
+.card,.store{transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.card:focus-within,.store:focus-within{border-color:#f5c32b!important;box-shadow:0 14px 30px #020d1e55!important}
+.btn:focus-visible,.small:focus-visible,.shortcut-card:focus-visible{outline:3px solid #ffe27a!important;outline-offset:3px}
+#storeSearchForm{gap:10px}
+#storeSearch{min-height:49px}
+#submitStoreSearch{min-width:82px;min-height:47px}
+.store-title-button{font-size:16px;line-height:1.6}
+@media(max-width:850px){.home-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:699px){
+ .hero{padding:43px 20px 38px!important}
+ .hero h1{font-size:clamp(32px,9vw,43px);line-height:1.42}
+ .hero p{font-size:14px;line-height:1.95}
+ .hero-actions{display:grid;grid-template-columns:1fr;gap:10px;margin-top:19px}
+ .hero-actions .btn{width:100%;min-width:0;min-height:52px}
+ .home-shortcuts{padding:15px 14px 22px;gap:9px}
+ .shortcut-card{padding:12px 10px;gap:8px;border-radius:14px}
+ .shortcut-icon{width:37px;height:37px;flex-basis:37px;font-size:18px;border-radius:11px}
+ .shortcut-card strong{font-size:12px}
+ .shortcut-card small{font-size:10px}
+ .shortcut-card>b{font-size:15px}
+ #services,#transport,#market{padding-inline:16px}
+}
+@media(max-width:360px){
+ .home-shortcuts{grid-template-columns:1fr}
+ .shortcut-card{padding:11px 13px}
+}
+@media(prefers-reduced-motion:reduce){
+ .shortcut-card,.card,.store{transition:none!important}
+}
+</style>
 </head>
 <body>
 <header class="top ahmedko-header">
@@ -512,11 +564,16 @@ body.ak-less-motion *,body.ak-less-motion *:before,body.ak-less-motion *:after{s
  <div class="eyebrow">أهلاً بك في عالم أحمدكو</div>
  <h1>طلبك علينا…<br><span>وصوله علينا.</span></h1>
  <p>أحمدكو ديلفري — خدمات التوصيل والشحن والنقل والخدمات اللوجستية، وربطك بالمطاعم والمتاجر في غزة والجنوب حسب التوفر.</p>
- <a class="btn yellow" href="customer.html">اطلب توصيلاً وتابع طلبك</a>
- <a class="btn" style="border:1px solid #ffffff66;color:white" href="wallet.html">💳 محفظتي وطرق الدفع</a>
- <a class="btn" style="border:1px solid #ffffff66;color:white" href="#market">تصفح المطاعم والمنيو</a>
- <a class="btn" style="border:1px solid #ffffff66;color:white" href="https://wa.me/972598407547" target="_blank" rel="noopener">اطلب عبر واتساب</a>
- <div class="actions" style="position:relative;z-index:2;display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><a class="btn yellow" href="account.html">دخول حسابي</a></div>
+ <div class="hero-actions">
+  <a class="btn yellow" href="customer.html">ابدأ طلب توصيل <span aria-hidden="true">←</span></a>
+  <a class="btn hero-secondary" href="#market">استكشف المطاعم والمنيو</a>
+ </div>
+</section>
+<section class="home-shortcuts" aria-label="اختصارات خدمات أحمدكو">
+ <a class="shortcut-card" href="account.html"><span class="shortcut-icon">👤</span><span><strong>حسابي</strong><small>دخول آمن وإدارة بياناتك</small></span><b aria-hidden="true">←</b></a>
+ <a class="shortcut-card" href="wallet.html"><span class="shortcut-icon">💳</span><span><strong>المحفظة</strong><small>الرصيد وطرق الدفع</small></span><b aria-hidden="true">←</b></a>
+ <a class="shortcut-card" href="https://wa.me/972598407547" target="_blank" rel="noopener"><span class="shortcut-icon">💬</span><span><strong>واتساب أحمدكو</strong><small>تواصل مباشر مع المكتب</small></span><b aria-hidden="true">←</b></a>
+ <a class="shortcut-card" href="#transport"><span class="shortcut-icon">🚘</span><span><strong>خدمات النقل</strong><small>اختر وسيلة النقل المناسبة</small></span><b aria-hidden="true">←</b></a>
 </section>
 <section id="services">
  <div class="heading"><h2>خدمات أحمدكو</h2><p>خدمات متنوعة في مكان واحد</p></div>
