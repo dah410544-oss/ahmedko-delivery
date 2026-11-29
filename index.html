@@ -860,10 +860,12 @@ const tameesStoreId="local-tamees-hameed";
 const thaiStoreId="local-thai-restaurant";
 const palmeraStoreId="local-palmera";
 const snowinuStoreId="local-snowinu";
+const mahmoudHaniStoreId="local-mahmoud-hani";
 const canonicalRestaurantPlaces=[
  {id:muhandStoreId,store_name:"مطعم ومطبخ مهند",contact_name:"",phone:"",address:"",store_type:"restaurant",is_active:true},
  {id:alrimalStoreId,store_name:"مطعم ومطبخ الرمال",contact_name:"",phone:"",address:"غزة – الرمال",store_type:"restaurant",is_active:true},
  {id:snowinuStoreId,store_name:"مطعم سنونو (SNOWINU)",contact_name:"",phone:"",address:"",store_type:"restaurant",is_active:true},
+ {id:mahmoudHaniStoreId,store_name:"مطعم شاورما محمود وهاني",contact_name:"",phone:"",address:"",store_type:"restaurant",is_active:true},
  {id:babaStoreId,store_name:"مطعم وملحمة البابا",contact_name:"",phone:"",address:"",store_type:"restaurant",is_active:true},
  {id:thaiStoreId,store_name:"مطعم التايلندي",contact_name:"",phone:"",address:"",store_type:"restaurant",is_active:true},
  {id:"local-jarjawi",store_name:"مطعم ومطبخ الجرجاوي",contact_name:"",phone:"",address:"",store_type:"restaurant",is_active:true},
@@ -1053,6 +1055,29 @@ const muhandMenuData=[
   ["ملوخيا أحمر","10"],["كول سلو","10"],["سلطة ساخنة (متنوع)","10"]
  ]],
  ["المشارب",[["مشروب غازي","حسب المتوفر"],["مياه معدنية","حسب المتوفر"]]]
+];
+const mahmoudHaniMenuData=[
+ ["الفرشوحة",[
+  ["عادي","حسب المتوفر"],["دبل عادي","حسب المتوفر"],["دبل شاورما","حسب المتوفر"],["دبل دبل","حسب المتوفر"],
+  ["صاروخ","حسب المتوفر"],["فرشوحة مندي","حسب المتوفر"],["بيتا","حسب المتوفر"],["فرشوحة محمود وهاني","حسب المتوفر"]
+ ]],
+ ["الفينو",[
+  ["ببجي","حسب المتوفر"],["ببجي بالجبنة والزيتون","حسب المتوفر"],["فينو فرنسي","حسب المتوفر"],["فينو فرنسي بالجبنة والزيتون","حسب المتوفر"]
+ ]],
+ ["المشروبات",[
+  ["مشروبات غازية","حسب المتوفر"],["مياه معدنية","حسب المتوفر"]
+ ]],
+ ["الوجبات",[
+  ["سوري","حسب المتوفر"],["صفيحة مثلثات","حسب المتوفر"],["صفيحة بالجبنة والزيتون","حسب المتوفر"],
+  ["أساور","حسب المتوفر"],["أساور بالجبنة","حسب المتوفر"],["وجبة نابلسي","حسب المتوفر"],
+  ["وجبة لشخص","حسب المتوفر"],["وجبة لشخصين","حسب المتوفر"],["وجبة عرسان","حسب المتوفر"],["كيك شاورما","حسب المتوفر"]
+ ]],
+ ["السلطات",[
+  ["ذرة","حسب المتوفر"],["ملفوف أحمر","حسب المتوفر"],["تركية","حسب المتوفر"]
+ ]],
+ ["الصوصات",[
+  ["ثومية","حسب المتوفر"],["بيكانتي","حسب المتوفر"]
+ ]]
 ];
 const babaMenuData=[
  ["الشاورما",[
@@ -1545,6 +1570,10 @@ async function init(){
  if(!muhandExisting)stores.push(verifiedLocalPlaces.find(s=>s.id===muhandStoreId));
  if(!babaExisting)stores.push(verifiedLocalPlaces.find(s=>s.id===babaStoreId));
  mergeLocalMenu(muhandId,muhandMenuData);mergeLocalMenu(babaId,babaMenuData);
+ const mahmoudHaniExisting=stores.find(s=>normalize(s.store_name).includes(normalize("محمود"))&&normalize(s.store_name).includes(normalize("هاني")));
+ const mahmoudHaniId=mahmoudHaniExisting?mahmoudHaniExisting.id:mahmoudHaniStoreId;
+ if(!mahmoudHaniExisting)stores.push(verifiedLocalPlaces.find(s=>s.id===mahmoudHaniStoreId));
+ mergeLocalMenu(mahmoudHaniId,mahmoudHaniMenuData);
  const snowinuExisting=stores.find(s=>normalize(s.store_name).includes(normalize("سنونو"))||normalize(s.store_name).includes("snowinu"));
  const snowinuId=snowinuExisting?snowinuExisting.id:snowinuStoreId;
  if(!snowinuExisting){const localSnowinu=verifiedLocalPlaces.find(s=>s.id===snowinuStoreId);if(localSnowinu)stores.push(localSnowinu);}
