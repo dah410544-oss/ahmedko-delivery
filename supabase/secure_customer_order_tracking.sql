@@ -40,7 +40,8 @@ as $function$
   select o.id, o.pickup_address, o.delivery_address, o.order_type,
          o.status::text, o.delivery_price, o.created_at
   from public.orders o
-  where exists (
+  where (o.customer_user_id is null or o.customer_user_id = auth.uid())
+    and exists (
     select 1 from verified_phone v
     where v.phone_key = (
       case
