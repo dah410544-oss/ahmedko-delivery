@@ -19,6 +19,8 @@ for (const file of htmlFiles) {
   let index = 0;
   for (const match of scripts) {
     if (/\bsrc\s*=/.test(match[1])) continue;
+    const type = (match[1].match(/\btype\s*=\s*["']?([^"'\s>]+)/i)?.[1] || "text/javascript").toLowerCase();
+    if (!/^(?:(?:text|application)\/(?:javascript|ecmascript)|module)$/.test(type)) continue;
     const code = match[2].trim();
     if (!code) continue;
     new vm.Script(code, { filename: file + "#inline-script-" + (++index) });
