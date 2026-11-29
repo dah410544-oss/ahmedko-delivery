@@ -69,7 +69,7 @@ function showCode(on){$("codeArea").style.display=on?"block":"none";}
 async function sendCode(event){
   event.preventDefault();
   const email=$("customerEmail").value.trim().toLowerCase();
-  if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
     setMsg("customerMessage","أدخل بريداً إلكترونياً صحيحاً.", "error");
     return;
   }
