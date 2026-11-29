@@ -28,17 +28,17 @@ footer{text-align:center;color:#c5d2e2;font-size:11px;padding:20px}
 <div class="intro"><div class="mark">A</div><h1>حسابك في أحمدكو</h1><p>دخول واحد بسيط وآمن، وكل شخص يصل إلى حسابه وصلاحياته.</p></div>
 <section class="panel" aria-live="polite">
 <div id="customerArea">
-<h2>دخول العملاء</h2><p class="hint">أدخل رقم هاتفك لتصلك رسالة تحقق. لن نطلب منك كلمة مرور.</p>
+<h2>دخول العملاء</h2><p class="hint">أدخل بريدك الإلكتروني، وسنرسل إليك رمز تحقق. لا تحتاج إلى كلمة مرور.</p>
 <form id="phoneForm">
-<label for="phone">رقم الهاتف</label><input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="059xxxxxxx" maxlength="20" required>
-<button id="sendCode" class="primary" type="submit">إرسال رمز التحقق</button>
+<label for="customerEmail">البريد الإلكتروني</label><input id="customerEmail" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com" maxlength="254" required>
+<button id="sendCode" class="primary" type="submit">إرسال رمز التحقق إلى البريد</button>
 </form>
 <div id="codeArea">
-<label for="code">رمز التحقق</label><input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="أدخل الرمز الذي وصلك">
+<label for="code">رمز التحقق</label><input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="أدخل الرمز الذي وصلك إلى بريدك">
 <button id="verifyCode" class="primary" type="button">تأكيد الدخول</button>
 </div>
-<div id="customerMessage" class="message" role="status">استخدم رقم الهاتف المسجل في طلباتك.</div>
-<div id="accountArea"><h2 style="margin-top:18px">طلباتك</h2><div id="orders"></div><button id="refreshOrders" class="secondary" type="button">تحديث الطلبات</button><button id="logoutCustomer" class="switch" type="button">تسجيل الخروج</button></div>
+<div id="customerMessage" class="message" role="status">سجّل ببريدك الإلكتروني المفعّل للوصول إلى حسابك وطلباتك.</div>
+<div id="accountArea"><h2 style="margin-top:18px">بيانات التواصل</h2><p class="hint">رقم الهاتف الاحتياطي للتواصل معك فقط، ولا يُستخدم لتسجيل الدخول أو استعادة الحساب قبل التحقق منه.</p><label for="backupPhone">رقم الهاتف الاحتياطي (اختياري)</label><input id="backupPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="059xxxxxxx" maxlength="20"><button id="saveBackupPhone" class="secondary" type="button">حفظ رقم الهاتف الاحتياطي</button><div id="backupPhoneMessage" class="message" role="status"></div><h2 style="margin-top:18px">طلباتك</h2><div id="orders"></div><button id="refreshOrders" class="secondary" type="button">تحديث الطلبات</button><button id="logoutCustomer" class="switch" type="button">تسجيل الخروج</button></div>
 </div>
 <div style="border-top:1px solid #e5eaf1;margin:18px 0 8px;padding-top:12px;text-align:center">
 <button id="teamToggle" class="switch" type="button">دخول فريق أحمدكو</button>
@@ -63,37 +63,27 @@ const $=id=>document.getElementById(id);
 const setMsg=(id,text,type)=>{$(id).textContent=text;$(id).className="message"+(type?" "+type:"");};
 const normalizePhone=value=>{let d=String(value||"").replace(/\D/g,"");if(d.startsWith("00"))d=d.slice(2);if(d.startsWith("970")||d.startsWith("972"))return "+"+d;if(d.startsWith("0"))return "+970"+d.slice(1);if(d.length===9&&d.startsWith("5"))return "+970"+d;return "+"+d;};
 const esc=v=>String(v??"—").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#039;");
-let verifiedPhone="";
+let pendingEmail="";
 function showCode(on){$("codeArea").style.display=on?"block":"none";}
 
 async function sendCode(event){
   event.preventDefault();
-  const phone=normalizePhone($("phone").value);
-  if(phone.length<10){
-    setMsg("customerMessage","تحقق من رقم الهاتف وحاول مرة أخرى.","error");
+  const email=$("customerEmail").value.trim().toLowerCase();
+  if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){
+    setMsg("customerMessage","أدخل بريداً إلكترونياً صحيحاً.", "error");
     return;
   }
-  const b=$("sendCode");
-  b.disabled=true;
-  setMsg("customerMessage","جارٍ إرسال رمز التحقق عبر واتساب...");
+  const b=$("sendCode"); b.disabled=true;
+  setMsg("customerMessage","جارٍ إرسال رمز التحقق إلى بريدك الإلكتروني...");
   try{
-    const {error}=await db.auth.signInWithOtp({
-      phone,
-      options:{
-        shouldCreateUser:true,
-        channel:"whatsapp"
-      }
-    });
+    const {error}=await db.auth.signInWithOtp({email,options:{shouldCreateUser:true}});
     if(error)throw error;
-    verifiedPhone=phone;
-    showCode(true);
-    setMsg("customerMessage","تم طلب الرمز عبر واتساب. أدخل رمز التحقق الذي وصلك لإكمال الدخول.","success");
+    pendingEmail=email; showCode(true);
+    setMsg("customerMessage","تم إرسال طلب التحقق. افتح رسالة أحمدكو في بريدك، وانسخ الرمز المكوّن من أرقام ثم أدخله هنا. إذا وصلتك رسالة برابط فقط، افتح الرابط لإكمال الدخول.", "success");
     $("code").focus();
   }catch(e){
-    setMsg("customerMessage","لم نتمكن من إرسال الرمز: "+(e.message||"تحقق من إعداد مزود WhatsApp في Supabase وبيانات Twilio."),"error");
-  }finally{
-    b.disabled=false;
-  }
+    setMsg("customerMessage","تعذر إرسال رسالة التحقق: "+(e.message||"تحقق من إعداد البريد وSMTP في Supabase."),"error");
+  }finally{b.disabled=false;}
 }
 
 async function loadOrders(){
@@ -113,26 +103,40 @@ async function loadOrders(){
 
 async function verifyCode(){
   const token=$("code").value.trim();
-  if(!verifiedPhone||!token){
-    setMsg("customerMessage","أدخل رمز التحقق أولاً.","error");
-    return;
-  }
-  const b=$("verifyCode");
-  b.disabled=true;
-  setMsg("customerMessage","جارٍ تأكيد الرمز...");
+  if(!pendingEmail||!token){setMsg("customerMessage","أدخل رمز التحقق الذي وصلك إلى البريد أولاً.","error");return;}
+  const b=$("verifyCode"); b.disabled=true;
+  setMsg("customerMessage","جارٍ التحقق من البريد الإلكتروني...");
   try{
-    const {error}=await db.auth.verifyOtp({phone:verifiedPhone,token,type:"sms"});
+    const {data,error}=await db.auth.verifyOtp({email:pendingEmail,token,type:"email"});
     if(error)throw error;
     $("accountArea").style.display="block";
-    $("phoneForm").style.display="none";
-    showCode(false);
-    setMsg("customerMessage","تم التحقق من رقمك بنجاح. أهلاً بك في أحمدكو.","success");
+    $("phoneForm").style.display="none"; showCode(false);
+    setMsg("customerMessage","تم التحقق من بريدك الإلكتروني وتسجيل الدخول بنجاح. أهلاً بك في أحمدكو.","success");
+    await loadBackupPhone(data.user);
     await loadOrders();
   }catch(e){
-    setMsg("customerMessage","لم ينجح التحقق: "+(e.message||"الرمز غير صحيح أو انتهت صلاحيته."),"error");
-  }finally{
-    b.disabled=false;
-  }
+    setMsg("customerMessage","تعذر التحقق: "+(e.message||"الرمز غير صحيح أو انتهت صلاحيته. تأكد من قالب رسالة البريد في Supabase."),"error");
+  }finally{b.disabled=false;}
+}
+
+async function loadBackupPhone(user){
+  try{
+    const current=user||((await db.auth.getUser()).data.user);
+    $("backupPhone").value=current?.user_metadata?.backup_phone||"";
+  }catch(_){}
+}
+async function saveBackupPhone(){
+  const raw=$("backupPhone").value.trim();
+  const phone=raw?normalizePhone(raw):"";
+  if(raw&&phone.length<10){setMsg("backupPhoneMessage","أدخل رقم هاتف صحيحاً أو اترك الحقل فارغاً.","error");return;}
+  const b=$("saveBackupPhone");b.disabled=true;
+  try{
+    const {data,error}=await db.auth.updateUser({data:{backup_phone:phone||null}});
+    if(error)throw error;
+    $("backupPhone").value=phone;
+    setMsg("backupPhoneMessage",phone?"تم حفظ رقم الهاتف الاحتياطي كبيانات تواصل. لم يتم توثيقه بعد.":"تم حذف رقم الهاتف الاحتياطي من بيانات التواصل.","success");
+  }catch(e){setMsg("backupPhoneMessage","تعذر حفظ الرقم: "+(e.message||"حاول مرة أخرى."),"error");}
+  finally{b.disabled=false;}
 }
 
 async function routeStaff(user){
@@ -152,6 +156,7 @@ async function routeStaff(user){
 }
 
 $("phoneForm").addEventListener("submit",sendCode);
+$("saveBackupPhone").addEventListener("click",saveBackupPhone);
 $("verifyCode").addEventListener("click",verifyCode);
 $("refreshOrders").addEventListener("click",loadOrders);
 
@@ -191,18 +196,17 @@ $("logoutCustomer").addEventListener("click",async()=>{
   try{
     const {data,error}=await db.auth.getSession();
     if(error)throw error;
-    if(data.session?.user?.phone){
-      verifiedPhone=data.session.user.phone;
-      $("phone").value=verifiedPhone;
+    const user=data.session?.user;
+    if(user&&(user.email_confirmed_at||user.phone_confirmed_at)){
+      $("customerEmail").value=user.email||"";
       $("phoneForm").style.display="none";
       $("accountArea").style.display="block";
       setMsg("customerMessage","أنت مسجل الدخول بالفعل.","success");
+      await loadBackupPhone(user);
       await loadOrders();
     }
-  }catch(e){
-    console.warn("Ahmedko session check:",e);
-  }
-})();
+  }catch(e){console.warn("Ahmedko session check:",e);}
+})();;
 </script>
 </body>
 </html>
