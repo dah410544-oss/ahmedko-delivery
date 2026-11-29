@@ -36,7 +36,7 @@
   "@media(max-width:700px){main{width:calc(100% - 24px)!important;margin:14px auto 28px!important}.panel{padding:16px!important}.hero,.intro{border-radius:18px!important}.row{gap:9px}.actions{gap:8px}.actions button,.actions .btn{flex:1 1 auto}.nav-button{min-height:44px}}\n"+
   "@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}\n";
 
-  style.textContent += "\\n/* AHMEDKO FINAL RESPONSIVE POLISH — shared internal screens */\\n"+
+  style.textContent += "\n/* AHMEDKO FINAL RESPONSIVE POLISH — shared internal screens */\\n"+
     "html{scroll-behavior:smooth;scroll-padding-top:82px}body{padding-bottom:env(safe-area-inset-bottom)}"+
     "header{position:sticky;top:0;z-index:100;min-height:64px;gap:12px}"+
     "main{width:min(1120px,94%)!important;margin:22px auto 36px!important}"+
@@ -53,7 +53,7 @@
     "img,svg,video{max-width:100%;height:auto}"+
     "@media(max-width:700px){html{scroll-padding-top:70px}header{min-height:58px;padding:12px 14px!important}main{width:calc(100% - 22px)!important;margin:14px auto 28px!important}.grid{grid-template-columns:minmax(0,1fr)!important}.row{flex-wrap:wrap}.row>*{min-width:0;flex:1 1 100%}.actions{flex-wrap:wrap}.actions>*{flex:1 1 100%}button,.btn{min-height:46px}.panel{margin:11px 0!important;border-radius:17px!important}}"+
     "@media(min-width:701px) and (max-width:980px){main{width:96%!important}.grid{gap:12px}}"+
-    "@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}\\n";
+    "@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}\n";
   document.head.appendChild(style);
   const indicator=document.createElement("div");
   indicator.id="ahmedkoLiveRefresh";
