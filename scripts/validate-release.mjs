@@ -71,10 +71,12 @@ if (!customer.includes('rpc("create_customer_order"') ||
 }
 
 const account = await readFile("www/account.html", "utf8");
-if (!account.includes("signInWithOtp") ||
-    !account.includes('signInWithPassword') ||
-    !account.includes('verifyOtp')) {
-  throw new Error("Unified account login and phone verification flow is incomplete.");
+if (!account.includes('signInWithOtp({email') ||
+    !account.includes('type:"email"') ||
+    !account.includes('backup_phone') ||
+    !account.includes('emailRedirectTo:window.location.href') ||
+    !account.includes('signInWithPassword')) {
+  throw new Error("Customer email verification, backup phone contact or staff login is incomplete.");
 }
 
 const restaurant = await readFile("www/restaurant.html", "utf8");
@@ -134,4 +136,4 @@ if (!manualPricing.includes("v_price_count = 0") ||
   throw new Error("Manual office-agreed delivery pricing migration is incomplete.");
 }
 
-console.log("AHMEDKO release validation passed: app pages, offline shell, WhatsApp OTP, wallet ledger, manual pricing, wallet checkout, Snowinu catalog seed and protected partner flows.");
+console.log("AHMEDKO release validation passed: app pages, offline shell, email OTP with backup phone contact, WhatsApp fallback, wallet ledger, manual pricing, wallet checkout, Snowinu catalog seed and protected partner flows.");
