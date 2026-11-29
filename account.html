@@ -90,7 +90,11 @@ async function sendCode(event){
     setMsg("customerMessage","تم طلب الرمز عبر واتساب. أدخل رمز التحقق الذي وصلك لإكمال الدخول.","success");
     $("code").focus();
   }catch(e){
-    setMsg("customerMessage","لم نتمكن من إرسال الرمز: "+(e.message||"تحقق من إعداد مزود WhatsApp في Supabase وبيانات Twilio."),"error");
+    const detail=String(e.message||"");
+    const providerOff=/unsupported phone provider|phone provider/i.test(detail);
+    setMsg("customerMessage",providerOff
+      ?"خدمة رمز التحقق غير مفعّلة حالياً في Supabase. يمكنك متابعة طلب التوصيل كزائر؛ تسجيل الدخول والمحفظة يحتاجان إعداد مزود الرسائل لاحقاً."
+      :"لم نتمكن من إرسال الرمز: "+(detail||"تحقق من إعداد مزود WhatsApp في Supabase."),"error");
   }finally{
     b.disabled=false;
   }
