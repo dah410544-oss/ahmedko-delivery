@@ -1180,7 +1180,8 @@ function waLink(store,product){
 function productHTML(store,p){
  const price=p.price_display?esc(p.price_display):((p.price===null||p.price===undefined||p.price==="")?"السعر عند التواصل":esc(p.price)+" ₪");
  const unavailable=p.is_available===false;
- return '<article class="product"><div>🍽️</div><h5>'+esc(p.name||"منتج")+'</h5><p>'+esc(p.description||"")+'</p><div class="price">'+(unavailable?"غير متوفر حالياً":price)+'</div><button type="button" class="add-cart" data-product-id="'+esc(p.id)+'" data-store-id="'+esc(p.store_id)+'" '+(unavailable?"disabled":"")+'>'+(unavailable?"غير متوفر حالياً":"أضف إلى السلة")+'</button></article>';
+ const rawPrice=p.price===null||p.price===undefined?"":String(p.price);
+ return '<article class="product"><div>🍽️</div><h5>'+esc(p.name||"منتج")+'</h5><p>'+esc(p.description||"")+'</p><div class="price">'+(unavailable?"غير متوفر حالياً":price)+'</div><button type="button" class="add-cart" data-product-id="'+esc(p.id)+'" data-store-id="'+esc(p.store_id)+'" data-product-name="'+esc(p.name||"منتج")+'" data-store-name="'+esc(store.store_name||"مطعم أو متجر")+'" data-store-address="'+esc(store.address||"")+'" data-product-price="'+esc(rawPrice)+'" '+(unavailable?"disabled aria-disabled=\"true\"":"")+'>'+(unavailable?"غير متوفر حالياً":"أضف إلى السلة")+'</button></article>';
 }
 
 function renderMenu(store,holder){
@@ -1237,32 +1238,52 @@ function drawCart(){
  document.getElementById("cartTotal").textContent=(allPriced?"الإجمالي: ":"الإجمالي المبدئي: ")+money(total)+" ₪"+(allPriced?"":" — توجد أصناف تحتاج تأكيد السعر");
 }
 drawCart();
-document.addEventListener("click",e=>{
- const add=e.target.closest(".add-cart");
+document.addEventListener("click",event=>{
+ const target=event.target instanceof Element?event.target:null;
+ const add=target?.closest(".add-cart");
  if(add){
-  const p=products.find(x=>String(x.id)===add.dataset.productId);
-  const s=stores.find(x=>String(x.id)===add.dataset.storeId);
-  if(!p||!s){alert("تعذر تحديد المنتج أو المتجر. حدّث الصفحة وحاول مجدداً.");return;}
-  const n=Number(p.price),fixed=p.price!==null&&p.price!==""&&Number.isFinite(n)&&n>=0;
-  if(shoppingCart.length&&String(shoppingCart[0].storeId)!==String(s.id)){
-   alert("لضمان دقة الاستلام، أنشئ طلباً منفصلاً لكل مطعم أو متجر.");
-   return;
+  event.preventDefault();
+  if(add.disabled)return;
+  try{
+   const productId=add.dataset.productId||"";
+   const storeId=add.dataset.storeId||"";
+   const p=products.find(item=>String(item.id)===String(productId)&&String(item.store_id)===String(storeId));
+   const s=stores.find(item=>String(item.id)===String(storeId));
+   const product=p||{id:productId,name:add.dataset.productName||"منتج",price:add.dataset.productPrice??null,is_available:true};
+   const store=s||{id:storeId,store_name:add.dataset.storeName||"مطعم أو متجر",address:add.dataset.storeAddress||""};
+   if(!productId||!storeId)throw new Error("بيانات المنتج أو المتجر غير مكتملة. حدّث الصفحة وحاول مجدداً.");
+   if(product.is_available===false)throw new Error("هذا المنتج غير متوفر حالياً.");
+   if(shoppingCart.length&&String(shoppingCart[0].storeId)!==String(store.id)){
+    alert("لضمان دقة الاستلام، أنشئ طلباً منفصلاً لكل مطعم أو متجر.");
+    return;
+   }
+   const rawPrice=product.price;
+   const numericPrice=Number(rawPrice);
+   const fixed=rawPrice!==null&&rawPrice!==undefined&&rawPrice!==""&&Number.isFinite(numericPrice)&&numericPrice>=0;
+   const old=shoppingCart.find(item=>String(item.id)===String(product.id)&&String(item.storeId)===String(store.id));
+   if(old)old.qty=Math.min(99,old.qty+1);
+   else shoppingCart.push({id:product.id,name:String(product.name||"منتج"),store:String(store.store_name||"مطعم أو متجر"),storeId:store.id,storeAddress:store.address||"",price:fixed?numericPrice:null,qty:1});
+   const pickupField=document.getElementById("buyerPickup");
+   if(shoppingCart.length===1&&pickupField&&!pickupField.value&&store.address)pickupField.value=store.address;
+   drawCart();
+   add.textContent="تمت الإضافة ✓";
+   add.classList.add("added-to-cart");
+   add.setAttribute("aria-live","polite");
+  }catch(error){
+   console.error("AHMEDKO add-to-cart error:",error);
+   alert(error.message||"تعذرت إضافة المنتج إلى السلة. حاول تحديث الصفحة.");
   }
-  const old=shoppingCart.find(x=>String(x.id)===String(p.id));
-  if(old)old.qty++;else shoppingCart.push({id:p.id,name:p.name,store:s.store_name,storeId:s.id,storeAddress:s.address||"",price:fixed?n:null,qty:1});
-  const pickupField=document.getElementById("buyerPickup");
-  if(shoppingCart.length===1&&!pickupField.value&&s.address)pickupField.value=s.address;
-  drawCart();add.textContent="تمت الإضافة ✓";
+  return;
  }
- const qtyButton=e.target.closest("[data-cart-qty]");
+ const qtyButton=target?.closest("[data-cart-qty]");
  if(qtyButton){
   const index=Number(qtyButton.dataset.cartIndex),item=shoppingCart[index];
   if(item){item.qty=Math.max(1,Math.min(99,item.qty+Number(qtyButton.dataset.cartQty)));drawCart();}
   return;
  }
- const rem=e.target.closest("[data-remove-cart]");
+ const rem=target?.closest("[data-remove-cart]");
  if(rem){shoppingCart.splice(Number(rem.dataset.removeCart),1);drawCart();}
-});
+},true);
 document.getElementById("cartOpen").addEventListener("click",()=>document.getElementById("cartPanel").classList.add("open"));
 document.getElementById("cartClose").addEventListener("click",()=>document.getElementById("cartPanel").classList.remove("open"));
 document.getElementById("cartPanel").addEventListener("click",e=>{if(e.target.id==="cartPanel")e.currentTarget.classList.remove("open");});
