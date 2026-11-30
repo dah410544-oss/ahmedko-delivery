@@ -405,7 +405,7 @@ footer{
    </div>
    <div class="workflow-controls">
     <input id="product-name" required maxlength="150" placeholder="اسم المنتج" style="padding:10px;border:1px solid var(--border);border-radius:8px;flex:1;min-width:160px">
-    <input id="product-price" required type="number" min="0" step="0.01" placeholder="السعر بالشيكل" style="padding:10px;border:1px solid var(--border);border-radius:8px;width:150px">
+    <input id="product-price" type="number" min="0" step="0.01" placeholder="السعر بالشيكل (اختياري)" style="padding:10px;border:1px solid var(--border);border-radius:8px;width:150px">
    </div>
    <textarea id="product-description" maxlength="700" rows="2" placeholder="وصف المنتج (اختياري)" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;margin-top:10px;font:inherit"></textarea>
    <label style="display:flex;gap:8px;align-items:center;margin:12px 0"><input id="product-available" type="checkbox" checked> المنتج متاح للطلب</label>
@@ -1208,8 +1208,8 @@ function resetProductForm(){
 $("product-form").addEventListener("submit",async event=>{
  event.preventDefault();
  const id=$("product-id").value,storeId=$("product-store").value,categoryId=$("product-category").value;
- const name=$("product-name").value.trim(),price=Number($("product-price").value),description=$("product-description").value.trim();
- if(!storeId||!categoryId||!name||!Number.isFinite(price)||price<0){menuMessage("product-message","أكمل المتجر والقسم واسم المنتج والسعر الصحيح.",true);return;}
+ const name=$("product-name").value.trim(),rawPrice=$("product-price").value.trim(),price=rawPrice===""?null:Number(rawPrice),description=$("product-description").value.trim();
+ if(!storeId||!categoryId||!name||(price!==null&&(!Number.isFinite(price)||price<0))){menuMessage("product-message","أكمل المتجر والقسم واسم المنتج، وأدخل سعراً صحيحاً أو اتركه فارغاً إذا كان قيد الاتفاق.",true);return;}
  const cat=menuCategories.find(x=>x.id===categoryId&&x.store_id===storeId&&x.is_active!==false);
  if(!cat){menuMessage("product-message","القسم المختار لا يتبع المتجر المحدد أو أنه مخفي.",true);return;}
  const payload={store_id:storeId,category_id:categoryId,name,price,description:description||null,is_available:$("product-available").checked};
