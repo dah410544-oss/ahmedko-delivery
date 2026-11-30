@@ -215,3 +215,44 @@
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",initCartUX,{once:true});
  else initCartUX();
 })();
+
+
+/* AHMEDKO CART DIALOG FINISH — keep drawer state and keyboard focus in sync. */
+(()=>{
+ const boot=()=>{
+  const panel=document.getElementById("cartPanel");
+  const opener=document.getElementById("cartOpen");
+  const closer=document.getElementById("cartClose");
+  if(!panel||!opener||!closer||window.__ahmedkoCartDialogFinish)return;
+  window.__ahmedkoCartDialogFinish=true;
+  const sync=()=>{
+   const opened=panel.classList.contains("open");
+   opener.setAttribute("aria-expanded",String(opened));
+   if(opened){
+    panel.setAttribute("role","dialog");
+    panel.setAttribute("aria-modal","true");
+    panel.setAttribute("aria-label","سلة المشتريات");
+   }
+  };
+  new MutationObserver(sync).observe(panel,{attributes:true,attributeFilter:["class"]});
+  sync();
+  panel.addEventListener("keydown",event=>{
+   if(event.key!=="Tab"||!panel.classList.contains("open"))return;
+   const focusable=[...panel.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')]
+    .filter(el=>el.getClientRects().length);
+   if(!focusable.length){event.preventDefault();closer.focus();return;}
+   const first=focusable[0],last=focusable[focusable.length-1];
+   if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}
+   else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
+  });
+  document.addEventListener("click",event=>{
+   const target=event.target instanceof Element?event.target:null;
+   if(target?.closest(".add-cart")&&panel.classList.contains("open")){
+    sync();
+    closer.focus({preventScroll:true});
+   }
+  });
+ };
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot,{once:true});
+ else boot();
+})();
