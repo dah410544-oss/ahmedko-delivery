@@ -79,3 +79,75 @@
     });
   }
 })();
+
+/* AHMEDKO EASY HOME — clearer, task-first navigation; no database changes. */
+(()=>{
+  if(window.__ahmedkoEasyHomeInstalled)return;
+  window.__ahmedkoEasyHomeInstalled=true;
+  const install=()=>{
+    const home=document.getElementById("home");
+    const shortcuts=document.querySelector(".home-shortcuts");
+    if(!home||!shortcuts)return;
+    const items=[
+      {icon:"📦",title:"اطلب توصيل",detail:"أنشئ طلبك بخطوات واضحة",href:"customer.html"},
+      {icon:"🍽️",title:"المطاعم والمنيو",detail:"اختر مطعمك وشاهد الأصناف",href:"#market"},
+      {icon:"🧾",title:"تتبع طلباتي",detail:"راجع حالة طلباتك",href:"customer.html"},
+      {icon:"💳",title:"محفظتي",detail:"طرق الدفع وحسابك",href:"wallet.html"},
+      {icon:"👤",title:"حسابي",detail:"الدخول وبياناتك الشخصية",href:"account.html"},
+      {icon:"💬",title:"تواصل مع المكتب",detail:"مساعدة مباشرة عبر واتساب",href:"https://wa.me/972598407547",external:true}
+    ];
+    shortcuts.setAttribute("aria-label","الخدمات السريعة في أحمدكو");
+    shortcuts.innerHTML=items.map(item=>
+      '<a class="shortcut-card ak-easy-shortcut" href="'+item.href+'"'+
+      (item.external?' target="_blank" rel="noopener"':'')+'>'+
+      '<span class="shortcut-icon" aria-hidden="true">'+item.icon+'</span>'+
+      '<span><strong>'+item.title+'</strong><small>'+item.detail+'</small></span>'+
+      '<b aria-hidden="true">←</b></a>'
+    ).join("");
+    const heroActions=document.querySelector(".hero-actions");
+    if(heroActions){
+      const download=heroActions.querySelector('a[href="download.html"]');
+      if(download)download.textContent="⬇ تحميل تطبيق أحمدكو";
+    }
+    const quickSearch=document.getElementById("homeQuickSearchInput");
+    if(quickSearch){
+      quickSearch.setAttribute("aria-label","ابحث عن مطعم أو متجر أو وجبة");
+      quickSearch.setAttribute("enterkeyhint","search");
+    }
+    const nav=document.querySelector(".mobile-bottom-nav");
+    if(nav){
+      const sync=()=>{
+        const hash=location.hash||"#home";
+        nav.querySelectorAll("a").forEach(link=>{
+          const active=link.getAttribute("href")===hash ||
+            (hash==="#home"&&link.getAttribute("href")==="#home");
+          if(active)link.setAttribute("aria-current","page");
+          else link.removeAttribute("aria-current");
+        });
+      };
+      window.addEventListener("hashchange",sync);
+      nav.addEventListener("click",event=>{
+        const link=event.target.closest("a");
+        if(link&&link.getAttribute("href")?.startsWith("#"))setTimeout(sync,0);
+      });
+      sync();
+    }
+  };
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",install,{once:true});
+  else install();
+  const style=document.createElement("style");
+  style.id="ahmedko-easy-home-style";
+  style.textContent=`
+    .home-shortcuts{max-width:1200px!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:13px!important}
+    .ak-easy-shortcut{min-height:88px!important;padding:14px 15px!important;border-radius:17px!important}
+    .ak-easy-shortcut .shortcut-icon{width:46px!important;height:46px!important;flex-basis:46px!important;font-size:22px!important}
+    .ak-easy-shortcut strong{font-size:14px!important}
+    .ak-easy-shortcut small{font-size:11px!important;line-height:1.55!important}
+    .ak-easy-shortcut:focus-visible{outline:3px solid #f5c32b!important;outline-offset:3px}
+    .mobile-bottom-nav a[aria-current="page"]{color:#071a35!important}
+    .mobile-bottom-nav a[aria-current="page"] span{background:#fff1bf!important;border-radius:11px;padding:2px 9px}
+    @media(max-width:760px){.home-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}.ak-easy-shortcut{min-height:78px!important;padding:11px!important}}
+    @media(max-width:360px){.ak-easy-shortcut{gap:7px!important}.ak-easy-shortcut strong{font-size:12px!important}.ak-easy-shortcut small{font-size:10px!important}}
+  `;
+  document.head.appendChild(style);
+})();
