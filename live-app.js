@@ -151,3 +151,67 @@
   `;
   document.head.appendChild(style);
 })();
+
+
+/* AHMEDKO CART UX — accessible open/close, live announcements and safer mobile checkout. */
+(()=>{
+ const initCartUX=()=>{
+  const panel=document.getElementById("cartPanel");
+  const open=document.getElementById("cartOpen");
+  const close=document.getElementById("cartClose");
+  const count=document.getElementById("cartCount");
+  const lines=document.getElementById("cartLines");
+  const total=document.getElementById("cartTotal");
+  const status=document.getElementById("checkoutStatus");
+  const form=document.getElementById("checkoutForm");
+  if(!panel||!open||!close||!form)return;
+  if(window.__ahmedkoCartUXReady)return;
+  window.__ahmedkoCartUXReady=true;
+  let previousFocus=null;
+  const setOpen=()=>{
+   previousFocus=document.activeElement;
+   panel.classList.add("open");
+   document.body.classList.add("ahmedko-cart-open");
+   open.setAttribute("aria-expanded","true");
+   close.focus({preventScroll:true});
+  };
+  const setClosed=()=>{
+   panel.classList.remove("open");
+   document.body.classList.remove("ahmedko-cart-open");
+   open.setAttribute("aria-expanded","false");
+   if(previousFocus&&typeof previousFocus.focus==="function")previousFocus.focus({preventScroll:true});
+  };
+  open.setAttribute("aria-haspopup","dialog");
+  open.setAttribute("aria-expanded","false");
+  open.addEventListener("click",setOpen);
+  close.addEventListener("click",setClosed);
+  panel.addEventListener("click",event=>{if(event.target===panel)setClosed();});
+  document.addEventListener("keydown",event=>{
+   if(event.key==="Escape"&&panel.classList.contains("open"))setClosed();
+  });
+  if(count){count.setAttribute("role","status");count.setAttribute("aria-live","polite");count.setAttribute("aria-atomic","true");}
+  if(lines){lines.setAttribute("aria-live","polite");lines.setAttribute("aria-relevant","additions text");}
+  if(total){total.setAttribute("aria-live","polite");total.setAttribute("aria-atomic","true");}
+  if(status){status.setAttribute("aria-live","polite");status.setAttribute("aria-atomic","true");}
+  form.querySelectorAll("input,select,textarea").forEach(field=>{
+   field.addEventListener("input",()=>field.removeAttribute("aria-invalid"));
+   field.addEventListener("change",()=>field.removeAttribute("aria-invalid"));
+  });
+  const style=document.createElement("style");
+  style.id="ahmedko-cart-ux-style";
+  style.textContent=`
+   body.ahmedko-cart-open{overflow:hidden!important}
+   .cart-panel{overscroll-behavior:contain}
+   .cart-box{overscroll-behavior:contain}
+   .cart-line{gap:12px;align-items:center}
+   .cart-qty button{min-width:36px;min-height:36px;touch-action:manipulation}
+   .cart-submit:disabled{opacity:.65;cursor:wait}
+   #checkoutStatus{line-height:1.8;overflow-wrap:anywhere}
+   #cartCount{font-variant-numeric:tabular-nums}
+   @media(max-width:560px){.cart-qty{flex-wrap:wrap}.cart-qty button{min-height:40px}}
+  `;
+  document.head.appendChild(style);
+ };
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",initCartUX,{once:true});
+ else initCartUX();
+})();
