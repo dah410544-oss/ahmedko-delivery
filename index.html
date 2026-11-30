@@ -1266,6 +1266,8 @@ document.addEventListener("click",event=>{
    const pickupField=document.getElementById("buyerPickup");
    if(shoppingCart.length===1&&pickupField&&!pickupField.value&&store.address)pickupField.value=store.address;
    drawCart();
+   // Open the cart immediately so the customer can clearly see the item was added.
+   document.getElementById("cartPanel")?.classList.add("open");
    add.textContent="تمت الإضافة ✓";
    add.classList.add("added-to-cart");
    add.setAttribute("aria-live","polite");
