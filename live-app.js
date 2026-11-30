@@ -256,3 +256,109 @@
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot,{once:true});
  else boot();
 })();
+
+
+/* AHMEDKO VISUAL REBUILD — unified, calm, mobile-first design layer. */
+(()=>{
+ if(window.__ahmedkoVisualRebuild)return;
+ window.__ahmedkoVisualRebuild=true;
+ const css=`
+ :root{--ak-navy:#071a35;--ak-blue:#102849;--ak-gold:#f5c32b;--ak-bg:#f5f7fb;--ak-card:#fff;--ak-text:#17243a;--ak-muted:#68778d;--ak-line:#e5eaf1}
+ html{scroll-behavior:smooth;scroll-padding-top:88px}
+ body{background:var(--ak-bg)!important;color:var(--ak-text)!important;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif!important}
+ .ahmedko-header{position:sticky!important;top:0;z-index:40!important;min-height:64px!important;padding:8px clamp(14px,4vw,44px)!important;display:flex!important;align-items:center!important;gap:14px!important;background:rgba(255,255,255,.96)!important;border-bottom:1px solid var(--ak-line)!important;box-shadow:0 4px 18px #071a3509!important;backdrop-filter:blur(14px)}
+ .ahmedko-header .brand{display:flex!important;flex-direction:column!important;gap:0!important;text-decoration:none!important;line-height:1.15}
+ .ahmedko-header .brand-ar{font-size:21px!important;font-weight:950!important;color:var(--ak-navy)!important}
+ .ahmedko-header .brand-en{font-size:9px!important;letter-spacing:1.1px!important;color:#68778d!important}
+ .ahmedko-header .nav{gap:clamp(8px,1.5vw,20px)!important;align-items:center}
+ .ahmedko-header .nav a{font-size:12px!important;font-weight:750!important;color:#344761!important;text-decoration:none!important}
+ .ahmedko-header .nav a:hover{color:#9a7000!important}
+ #ahmedkoDownloadBtn{min-height:40px!important;padding:9px 13px!important;border-radius:12px!important;font-size:11px!important;font-weight:900!important;box-shadow:none!important}
+ .date-strip{max-width:1440px;margin:auto;background:transparent!important;border:0!important;padding:12px 22px 0!important;display:flex;gap:8px;align-items:center;font-size:11px}
+ .hero{width:calc(100% - 32px)!important;max-width:1440px!important;min-height:260px!important;margin:12px auto 0!important;padding:clamp(26px,5vw,58px)!important;border:0!important;border-radius:25px!important;background:linear-gradient(115deg,#071a35 0%,#102f55 65%,#174574 100%)!important;box-shadow:0 15px 38px #071a351c!important}
+ .hero:before{width:270px!important;height:270px!important;left:auto!important;right:-100px!important;top:-145px!important;border-color:#ffffff14!important;box-shadow:0 0 0 32px #ffffff07,0 0 0 64px #ffffff05!important}
+ .hero:after{content:none!important;display:none!important}
+ .hero .eyebrow{display:inline-flex!important;border:1px solid #f5c32b66!important;background:#f5c32b18!important;border-radius:999px!important;padding:7px 13px!important;color:#ffdf78!important;font-size:11px!important;font-weight:800!important}
+ .hero h1{max-width:700px!important;font-size:clamp(32px,5vw,54px)!important;line-height:1.3!important;margin:16px 0 10px!important;letter-spacing:-.6px!important}
+ .hero h1 span{color:#ffd34f!important}
+ .hero p{max-width:600px!important;font-size:14px!important;line-height:1.9!important;color:#d9e4f2!important}
+ .hero-actions{display:flex!important;flex-wrap:wrap!important;gap:9px!important;margin-top:20px!important}
+ .hero-actions .btn{min-height:46px!important;min-width:0!important;padding:11px 17px!important;border-radius:12px!important;font-size:12px!important;font-weight:850!important;box-shadow:none!important}
+ .hero-actions .hero-secondary{background:#ffffff12!important;border:1px solid #ffffff44!important;color:#fff!important}
+ #homeQuickSearch{width:calc(100% - 36px)!important;max-width:900px!important;margin:18px auto 0!important;padding:7px 8px 7px 14px!important;border:1px solid #e3e9f1!important;border-radius:15px!important;box-shadow:0 6px 20px #10284908!important}
+ #homeQuickSearch input{font-size:14px!important}
+ #homeQuickSearch button{border-radius:10px!important;font-size:12px!important;font-weight:850!important}
+ .home-shortcuts{max-width:1120px!important;margin:14px auto 4px!important;padding:0 18px!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important}
+ .shortcut-card,.ak-easy-shortcut{min-height:72px!important;padding:12px!important;border:1px solid var(--ak-line)!important;border-radius:15px!important;background:#fff!important;box-shadow:0 5px 16px #10284907!important;color:var(--ak-text)!important}
+ .shortcut-card:hover,.ak-easy-shortcut:hover{transform:translateY(-2px)!important;border-color:#e7c75f!important;box-shadow:0 9px 20px #10284910!important}
+ .shortcut-icon{width:39px!important;height:39px!important;flex-basis:39px!important;background:#fff7dc!important;border:1px solid #f3e3ad!important;border-radius:12px!important;font-size:19px!important}
+ .shortcut-card strong{font-size:12px!important;color:var(--ak-navy)!important}
+ .shortcut-card small{font-size:10px!important;color:var(--ak-muted)!important}
+ .shortcut-card>b{color:#ad8000!important}
+ main>section:not(.hero):not(.home-shortcuts){max-width:1440px!important}
+ #services,#transport,#market{padding:34px clamp(16px,3vw,34px)!important}
+ .heading{margin-bottom:17px!important}
+ .heading h2{font-size:clamp(20px,2.7vw,26px)!important;color:var(--ak-navy)!important;font-weight:900!important}
+ .heading p,.search-hint{font-size:12px!important;color:var(--ak-muted)!important;line-height:1.8!important}
+ #storeSearchForm{display:flex!important;gap:8px!important;padding:8px!important;border:1px solid var(--ak-line)!important;border-radius:14px!important;background:#fff!important}
+ #storeSearch{min-height:44px!important;border:0!important;background:transparent!important;box-shadow:none!important;font-size:14px!important}
+ #submitStoreSearch{min-height:42px!important;border-radius:10px!important;padding-inline:18px!important}
+ .store-grid{gap:14px!important}
+ .store{border:1px solid var(--ak-line)!important;border-radius:17px!important;background:#fff!important;box-shadow:0 5px 18px #10284908!important;overflow:hidden!important}
+ .store:hover{transform:translateY(-2px)!important;box-shadow:0 12px 25px #10284912!important;border-color:#e5cb79!important}
+ .store h3,.store-title-button{color:var(--ak-navy)!important;font-weight:900!important}
+ .product{border:1px solid var(--ak-line)!important;border-radius:13px!important;background:#fff!important}
+ .product h5{font-size:13px!important;color:var(--ak-navy)!important}
+ .product p{font-size:11px!important;color:var(--ak-muted)!important}
+ .add-cart,.small.yellow,.btn.yellow{border-radius:11px!important;font-weight:850!important}
+ #contact.contact{max-width:1380px!important;margin:16px auto 28px!important;padding:26px!important;border-radius:20px!important}
+ .mobile-bottom-nav{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:2px!important;padding:6px 5px calc(6px + env(safe-area-inset-bottom))!important;background:rgba(255,255,255,.97)!important;border-top:1px solid var(--ak-line)!important;box-shadow:0 -6px 22px #1028490b!important;backdrop-filter:blur(14px)}
+ .mobile-bottom-nav a{min-height:49px!important;gap:2px!important;color:#65738a!important;font-size:18px!important}
+ .mobile-bottom-nav a small{font-size:9px!important;font-weight:800!important}
+ .mobile-bottom-nav a[href="#market"]{color:var(--ak-navy)!important}
+ .cart-fab{border-radius:14px!important;box-shadow:0 8px 22px #071a3530!important}
+ .cart-panel{z-index:60!important}
+ .cart-box{border-radius:22px 22px 0 0!important}
+ .cart-head{border-bottom:1px solid var(--ak-line)!important}
+ .cart-form input,.cart-form select,.cart-form textarea{min-height:45px!important;border-radius:11px!important;font-size:14px!important}
+ #checkoutStatus{font-size:12px!important;line-height:1.8!important}
+ .assistant-toggle{border-radius:13px!important;box-shadow:0 5px 16px #10284922!important}
+ @media(max-width:760px){
+  .ahmedko-header{min-height:58px!important;padding:7px 12px!important}
+  .ahmedko-header .nav{display:none!important}
+  #ahmedkoDownloadBtn{margin-inline-start:auto!important;max-width:130px!important;white-space:normal!important;text-align:center!important;font-size:10px!important}
+  .hero{width:calc(100% - 20px)!important;margin-top:9px!important;padding:25px 19px!important;border-radius:20px!important;min-height:0!important}
+  .hero h1{font-size:clamp(29px,8vw,39px)!important}
+  .hero p{font-size:12px!important}
+  .hero-actions{display:grid!important;grid-template-columns:1fr 1fr!important}
+  .hero-actions .btn{width:100%!important;min-height:44px!important;padding:9px 7px!important;font-size:11px!important}
+  .hero-actions .btn:last-child{grid-column:1/-1}
+  #homeQuickSearch{width:calc(100% - 24px)!important;margin-top:13px!important}
+  #homeQuickSearch button{padding-inline:12px!important}
+  .home-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))!important;padding-inline:12px!important;gap:8px!important}
+  .shortcut-card,.ak-easy-shortcut{min-height:68px!important;padding:9px!important;gap:7px!important}
+  .shortcut-icon{width:34px!important;height:34px!important;flex-basis:34px!important;font-size:17px!important}
+  .shortcut-card strong{font-size:11px!important}
+  .shortcut-card small{font-size:9px!important}
+  #services,#transport,#market{padding:26px 13px!important}
+  .store-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+  #contact.contact{margin:12px!important;padding:19px!important}
+  .assistant-toggle{right:10px!important;bottom:calc(78px + env(safe-area-inset-bottom))!important}
+ }
+ @media(max-width:380px){
+  .store-grid{grid-template-columns:1fr 1fr!important}
+  .hero-actions{grid-template-columns:1fr!important}
+  .hero-actions .btn:last-child{grid-column:auto}
+  .shortcut-card small{display:none!important}
+ }
+ @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.store,.shortcut-card{transition:none!important}}
+ `;
+ const apply=()=>{
+  if(!document.getElementById("ahmedko-visual-rebuild-style")){
+   const style=document.createElement("style");style.id="ahmedko-visual-rebuild-style";style.textContent=css;document.head.appendChild(style);
+  }
+  const nav=document.querySelector(".mobile-bottom-nav");
+  if(nav)nav.setAttribute("aria-label","التنقل الرئيسي");
+ };
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",apply,{once:true});else apply();
+})();
