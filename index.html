@@ -710,6 +710,23 @@ body{background:var(--ak-paper)!important;color:var(--ak-ink)!important}
 @media(prefers-reduced-motion:reduce){.ak-market-rail a,.shortcut-card,#market .store{transition:none!important}}
 </style>
 
+<style id="ahmedko-store-experience-style">
+.ak-store-filters{display:flex;align-items:center;gap:8px;overflow-x:auto;padding:12px 2px 15px;margin:0 0 7px;scrollbar-width:none}
+.ak-store-filters::-webkit-scrollbar{display:none}
+.ak-store-filters button{flex:0 0 auto;min-height:39px;padding:8px 14px;border:1px solid #e1e8f0;border-radius:999px;background:#fff;color:#31445d;font-size:12px;font-weight:850;white-space:nowrap;box-shadow:0 4px 12px #10284908}
+.ak-store-filters button[aria-pressed="true"]{background:#071a35;color:#fff;border-color:#f5c32b;box-shadow:0 5px 16px #071a3522}
+.ak-filter-count{flex:0 0 auto;margin-inline-start:auto;color:#718096;font-size:11px;font-weight:800;white-space:nowrap}
+#storeGrid .store[hidden]{display:none!important}
+#storeGrid .store{position:relative;isolation:isolate;overflow:hidden}
+#storeGrid .store:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,#f5c32b,#fbe7a1,#102849);opacity:.9;z-index:-1}
+#storeGrid .store .ico{display:grid;place-items:center;width:58px;height:58px;border-radius:17px;background:linear-gradient(145deg,#fff8df,#ffedb2);border:1px solid #f1dfa4;font-size:29px;margin-bottom:12px}
+#storeGrid .store .menu-tag{display:inline-flex;align-items:center;margin:8px 0;padding:5px 9px;border-radius:999px;background:#e9f8ef;color:#187344;font-size:10px;font-weight:900}
+#storeGrid .store .menu-tag.no-menu{background:#f0f2f6;color:#69778a}
+#storeGrid .store .meta{line-height:1.9}
+#storeGrid .store .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#storeGrid .store .actions>*{flex:1 1 110px;text-align:center}
+@media(max-width:760px){.ak-store-filters{margin-inline:-2px;padding-inline:2px}.ak-store-filters button{font-size:11px;padding-inline:12px}#storeGrid .store .ico{width:49px;height:49px;font-size:25px}}
+</style>
 </head>
 <body>
 <header class="top ahmedko-header">
@@ -796,7 +813,14 @@ body{background:var(--ak-paper)!important;color:var(--ak-ink)!important}
 <section id="market">
  <div class="heading"><h2>المطاعم والمتاجر والمنيو</h2><p>بيانات من قاعدة أحمدكو وأماكن تم التحقق من معلوماتها قبل عرضها.</p></div>
  <form id="storeSearchForm" class="toolbar restaurant-search-toolbar" role="search"><input id="storeSearch" class="search" type="search" placeholder="🔎 اكتب اسم المطعم أو المتجر…" aria-label="ابحث باسم المطعم أو المتجر أو الوجبة" autocomplete="off" enterkeyhint="search"><button id="submitStoreSearch" class="small yellow" type="submit" aria-label="تنفيذ البحث">بحث</button></form>
- <p class="search-hint">اكتب الاسم ثم اضغط «بحث». اضغط على بطاقة المطعم لفتح تفاصيله والمنيو.</p>
+ <p class="search-hint">ابحث باسم المكان أو الوجبة، أو اختر التصنيف المناسب. المتاجر ذات المنيو تظهر أولاً.</p>
+ <div id="ahmedko-store-filters" class="ak-store-filters" role="group" aria-label="تصفية المتاجر">
+ <button type="button" data-filter="all" aria-pressed="true">الكل <span>✦</span></button>
+ <button type="button" data-filter="restaurant" aria-pressed="false">🍽️ المطاعم</button>
+ <button type="button" data-filter="cafe" aria-pressed="false">☕ الكافيهات</button>
+ <button type="button" data-filter="store" aria-pressed="false">🛒 المتاجر</button>
+ <button type="button" data-filter="menu" aria-pressed="false">📋 لديها منيو</button>
+</div>
  <div id="storeStatus" class="notice" role="status">جارٍ تحميل بيانات المطاعم والمتاجر…</div>
  <div id="storeGrid" class="store-grid"></div>
 </section>
@@ -1541,6 +1565,8 @@ document.addEventListener("click",event=>{
 document.addEventListener("keydown",event=>{if(event.key==="Escape")closeStoreDetails();});
 function storeCard(store){
  const card=document.createElement("article");card.className="store";
+ card.dataset.storeType=String(store.store_type||"restaurant").toLowerCase();
+ card.dataset.hasMenu=String(storeHasMenu(store));
  const normalizedName=normalize(store.store_name);
  const displayName=normalizedName==="فهد"?"مطعم فهد":(normalizedName==="ايوان"?"مطعم إيوان":(store.store_name||"مطعم أو متجر"));
  const menuTag=storeHasMenu(store)?'<span class="menu-tag">📋 منيو متوفر</span>':'<span class="menu-tag no-menu">المنيو غير منشور</span>';
@@ -2032,7 +2058,7 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
   });
 }
 </script>
-<script src="live-app.js?v=53" defer></script>
+<script src="live-app.js?v=54" defer></script>
 <script id="ahmedko-menu-behavior">
 (()=>{const toggle=document.getElementById("ahmedkoMenuToggle");const menu=document.getElementById("ahmedkoMenu");if(!toggle||!menu)return;
 const close=()=>{menu.hidden=true;toggle.setAttribute("aria-expanded","false");};
@@ -2066,6 +2092,33 @@ document.addEventListener("DOMContentLoaded",function(){
   if(target){target.value=query;document.getElementById("market")?.scrollIntoView({behavior:"smooth"});if(searchForm)searchForm.requestSubmit();}
  });
 });
+</script>
+<script id="ahmedko-market-experience-v1">
+(()=>{
+ const boot=()=>{
+  const filters=document.getElementById("ahmedko-store-filters"),grid=document.getElementById("storeGrid"),search=document.getElementById("storeSearch"),form=document.getElementById("storeSearchForm");
+  if(!filters||!grid||filters.dataset.ready)return;
+  filters.dataset.ready="1";
+  let active="all",timer=0;
+  const apply=()=>{
+   const cards=[...grid.querySelectorAll(".store")];let visible=0;
+   cards.forEach(card=>{
+    const type=(card.dataset.storeType||"restaurant").toLowerCase();
+    const hasMenu=card.dataset.hasMenu==="true"||!!card.querySelector(".menu-tag:not(.no-menu)");
+    const show=active==="all"||(active==="menu"?hasMenu:type===active);
+    card.hidden=!show;if(show)visible++;
+   });
+   filters.querySelectorAll("button").forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.filter===active)));
+   filters.querySelector(".ak-filter-count")?.remove();
+   if(cards.length){const count=document.createElement("span");count.className="ak-filter-count";count.textContent="المعروض: "+visible;filters.appendChild(count);}
+  };
+  filters.addEventListener("click",event=>{const button=event.target.closest("button[data-filter]");if(!button)return;active=button.dataset.filter;apply();});
+  new MutationObserver(()=>requestAnimationFrame(apply)).observe(grid,{childList:true});
+  if(search&&form)search.addEventListener("input",()=>{clearTimeout(timer);timer=setTimeout(()=>form.requestSubmit(),260);});
+  apply();
+ };
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot,{once:true});else boot();
+})();
 </script>
 </body>
 </html>
