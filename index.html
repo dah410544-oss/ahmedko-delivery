@@ -1278,7 +1278,7 @@ document.addEventListener("click",event=>{
  const qtyButton=target?.closest("[data-cart-qty]");
  if(qtyButton){
   const index=Number(qtyButton.dataset.cartIndex),item=shoppingCart[index];
-  if(item){item.qty=Math.max(1,Math.min(99,item.qty+Number(qtyButton.dataset.cartQty)));drawCart();}
+  if(item){const nextQty=item.qty+Number(qtyButton.dataset.cartQty);if(nextQty<=0)shoppingCart.splice(index,1);else item.qty=Math.min(99,nextQty);drawCart();}
   return;
  }
  const rem=target?.closest("[data-remove-cart]");
