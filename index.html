@@ -1437,8 +1437,10 @@ function addProductToShoppingCart(add){
   if(!productId||!storeId)throw new Error("بيانات المنتج أو المتجر غير مكتملة. حدّث الصفحة وحاول مجدداً.");
   if(product.is_available===false)throw new Error("هذا المنتج غير متوفر حالياً.");
   if(shoppingCart.length&&String(shoppingCart[0].storeId)!==String(store.id)){
-   alert("لضمان دقة الاستلام، أنشئ طلباً منفصلاً لكل مطعم أو متجر.");
-   return false;
+   const previousStore=shoppingCart[0].store||"المتجر السابق";
+   const switchStore=confirm("السلة تحتوي حالياً على طلب من: "+previousStore+"\nلا يمكن جمع طلبات مطاعم مختلفة في طلب واحد. هل تريد تفريغ السلة الحالية والبدء بطلب جديد من "+(store.store_name||"هذا المتجر")+"؟");
+   if(!switchStore)return false;
+   shoppingCart=[];
   }
   const rawPrice=product.price;
   const numericPrice=Number(rawPrice);
