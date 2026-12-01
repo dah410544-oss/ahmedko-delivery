@@ -727,6 +727,16 @@ body{background:var(--ak-paper)!important;color:var(--ak-ink)!important}
 #storeGrid .store .actions>*{flex:1 1 110px;text-align:center}
 @media(max-width:760px){.ak-store-filters{margin-inline:-2px;padding-inline:2px}.ak-store-filters button{font-size:11px;padding-inline:12px}#storeGrid .store .ico{width:49px;height:49px;font-size:25px}}
 </style>
+<style id="ahmedko-expansion-filters-v2">
+.ak-store-filters{align-items:center;gap:9px;padding-block:14px 16px}
+.ak-store-filters button{min-height:42px;padding:9px 15px;border-radius:13px;font-weight:900;transition:background .16s,border-color .16s,transform .16s}
+.ak-store-filters button:active{transform:scale(.97)}
+.ak-store-filters button[aria-pressed="true"]{background:linear-gradient(135deg,#071a35,#153d68);border-color:#f5c32b;color:#fff}
+#storeGrid .store[hidden]{display:none!important}
+#storeGrid .store .menu-tag{letter-spacing:0}
+.ak-filter-count{padding:6px 9px;border-radius:9px;background:#eef3f8;color:#43546a}
+@media(max-width:760px){.ak-store-filters{gap:7px;padding-block:11px 13px}.ak-store-filters button{min-height:39px;padding:8px 12px;font-size:11px}}
+</style>
 </head>
 <body>
 <header class="top ahmedko-header">
@@ -815,10 +825,13 @@ body{background:var(--ak-paper)!important;color:var(--ak-ink)!important}
  <form id="storeSearchForm" class="toolbar restaurant-search-toolbar" role="search"><input id="storeSearch" class="search" type="search" placeholder="🔎 اكتب اسم المطعم أو المتجر…" aria-label="ابحث باسم المطعم أو المتجر أو الوجبة" autocomplete="off" enterkeyhint="search"><button id="submitStoreSearch" class="small yellow" type="submit" aria-label="تنفيذ البحث">بحث</button></form>
  <p class="search-hint">ابحث باسم المكان أو الوجبة، أو اختر التصنيف المناسب. المتاجر ذات المنيو تظهر أولاً.</p>
  <div id="ahmedko-store-filters" class="ak-store-filters" role="group" aria-label="تصفية المتاجر">
- <button type="button" data-filter="all" aria-pressed="true">الكل <span>✦</span></button>
+ <button type="button" data-filter="all" aria-pressed="true">الكل ✦</button>
  <button type="button" data-filter="restaurant" aria-pressed="false">🍽️ المطاعم</button>
- <button type="button" data-filter="cafe" aria-pressed="false">☕ الكافيهات</button>
- <button type="button" data-filter="store" aria-pressed="false">🛒 المتاجر</button>
+ <button type="button" data-filter="cafe" aria-pressed="false">☕ المقاهي</button>
+ <button type="button" data-filter="supermarket" aria-pressed="false">🛒 السوبر ماركت</button>
+ <button type="button" data-filter="produce" aria-pressed="false">🥬 خضار وفواكه</button>
+ <button type="button" data-filter="bakery" aria-pressed="false">🥐 مخابز وحلويات</button>
+ <button type="button" data-filter="store" aria-pressed="false">🏬 المتاجر</button>
  <button type="button" data-filter="menu" aria-pressed="false">📋 لديها منيو</button>
 </div>
  <div id="storeStatus" class="notice" role="status">جارٍ تحميل بيانات المطاعم والمتاجر…</div>
@@ -2058,7 +2071,7 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
   });
 }
 </script>
-<script src="live-app.js?v=54" defer></script>
+<script src="live-app.js?v=55" defer></script>
 <script id="ahmedko-menu-behavior">
 (()=>{const toggle=document.getElementById("ahmedkoMenuToggle");const menu=document.getElementById("ahmedkoMenu");if(!toggle||!menu)return;
 const close=()=>{menu.hidden=true;toggle.setAttribute("aria-expanded","false");};
@@ -2093,19 +2106,30 @@ document.addEventListener("DOMContentLoaded",function(){
  });
 });
 </script>
-<script id="ahmedko-market-experience-v1">
+<script id="ahmedko-market-experience-v2">
 (()=>{
  const boot=()=>{
   const filters=document.getElementById("ahmedko-store-filters"),grid=document.getElementById("storeGrid"),search=document.getElementById("storeSearch"),form=document.getElementById("storeSearchForm");
   if(!filters||!grid||filters.dataset.ready)return;
   filters.dataset.ready="1";
-  let active="all",timer=0;
+  let active="all",timer=0,frame=0;
+  const classify=card=>{
+   const type=(card.dataset.storeType||"").toLowerCase();
+   const name=(card.querySelector(".store-title-button")?.textContent||"").toLowerCase();
+   const value=type+" "+name;
+   if(/restaurant|مطعم|مطبخ/.test(value))return "restaurant";
+   if(/cafe|coffee|كافيه|مقهى|قهوة/.test(value))return "cafe";
+   if(/supermarket|grocery|market|سوبر|بقال|تموين|مواد غذائية/.test(value))return "supermarket";
+   if(/produce|fruit|vegetable|خضار|فواكه|فواكه|خضروات/.test(value))return "produce";
+   if(/bakery|pastry|حلويات|مخبز|مخبوزات|كيك|معجنات/.test(value))return "bakery";
+   return "store";
+  };
   const apply=()=>{
    const cards=[...grid.querySelectorAll(".store")];let visible=0;
    cards.forEach(card=>{
-    const type=(card.dataset.storeType||"restaurant").toLowerCase();
+    const category=classify(card);
     const hasMenu=card.dataset.hasMenu==="true"||!!card.querySelector(".menu-tag:not(.no-menu)");
-    const show=active==="all"||(active==="menu"?hasMenu:type===active);
+    const show=active==="all"||(active==="menu"?hasMenu:category===active);
     card.hidden=!show;if(show)visible++;
    });
    filters.querySelectorAll("button").forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.filter===active)));
@@ -2113,8 +2137,9 @@ document.addEventListener("DOMContentLoaded",function(){
    if(cards.length){const count=document.createElement("span");count.className="ak-filter-count";count.textContent="المعروض: "+visible;filters.appendChild(count);}
   };
   filters.addEventListener("click",event=>{const button=event.target.closest("button[data-filter]");if(!button)return;active=button.dataset.filter;apply();});
-  new MutationObserver(()=>requestAnimationFrame(apply)).observe(grid,{childList:true});
-  if(search&&form)search.addEventListener("input",()=>{clearTimeout(timer);timer=setTimeout(()=>form.requestSubmit(),260);});
+  const schedule=()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(apply);};
+  new MutationObserver(schedule).observe(grid,{childList:true});
+  if(search&&form)search.addEventListener("input",()=>{clearTimeout(timer);timer=setTimeout(()=>form.requestSubmit(),320);});
   apply();
  };
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot,{once:true});else boot();
