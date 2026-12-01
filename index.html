@@ -831,6 +831,7 @@ body{background:var(--ak-paper)!important;color:var(--ak-ink)!important}
  <button type="button" data-filter="supermarket" aria-pressed="false">🛒 السوبر ماركت</button>
  <button type="button" data-filter="produce" aria-pressed="false">🥬 خضار وفواكه</button>
  <button type="button" data-filter="bakery" aria-pressed="false">🥐 مخابز وحلويات</button>
+ <button type="button" data-filter="seafood" aria-pressed="false">🐟 الأسماك والمسمكات</button>
  <button type="button" data-filter="store" aria-pressed="false">🏬 المتاجر</button>
  <button type="button" data-filter="menu" aria-pressed="false">📋 لديها منيو</button>
 </div>
@@ -1322,7 +1323,7 @@ function normalize(v){
   .replace(/\s+/g," ").trim();
 }
 function setStatus(message,error=false){statusBox.hidden=false;statusBox.className=error?"notice error":"notice";statusBox.textContent=message;}
-function icon(type){const t=normalize(type);if(t.includes("restaurant")||t.includes("مطعم"))return "🍔";if(t.includes("cafe")||t.includes("مقهي"))return "☕";return "🛍️";}
+function icon(type,name=""){const n=normalize(name),t=normalize(type);if(n.includes("مسمكه")||n.includes("سمك"))return "🐟";if(t.includes("restaurant")||t.includes("مطعم"))return "🍔";if(t.includes("cafe")||t.includes("مقهي"))return "☕";return "🛍️";}
 async function readTable(table,params){
  const url=new URL(SUPABASE_URL+"/rest/v1/"+table);
  Object.entries(params).forEach(([k,v])=>url.searchParams.set(k,v));
@@ -1607,12 +1608,14 @@ document.addEventListener("click",event=>{
 document.addEventListener("keydown",event=>{if(event.key==="Escape")closeStoreDetails();});
 function storeCard(store){
  const card=document.createElement("article");card.className="store";
+ const isHamadaFish=normalize(store.store_name).includes(normalize("مسمكة حمادة"));
+ if(isHamadaFish)card.classList.add("seafood-store");
  card.dataset.storeType=String(store.store_type||"restaurant").toLowerCase();
  card.dataset.hasMenu=String(storeHasMenu(store));
  const normalizedName=normalize(store.store_name);
  const displayName=normalizedName==="فهد"?"مطعم فهد":(normalizedName==="ايوان"?"مطعم إيوان":(store.store_name||"مطعم أو متجر"));
  const menuTag=storeHasMenu(store)?'<span class="menu-tag">📋 منيو متوفر</span>':'<span class="menu-tag no-menu">المنيو غير منشور</span>';
- card.innerHTML='<div class="ico">'+icon(store.store_type)+'</div><button type="button" class="store-title-button">'+esc(displayName)+'</button>'+menuTag+'<div class="meta">'+(store.address?"📍 "+esc(store.address)+"<br>":"📍 العنوان غير مضاف بعد<br>")+(store.phone?"📞 "+esc(store.phone)+"<br>":"📞 رقم التواصل غير منشور حالياً<br>")+'</div><div class="actions"><button type="button" class="small dark menuButton">فتح واجهة المطعم</button><a class="small yellow" href="'+waLink(store)+'" target="_blank" rel="noopener">اطلب عبر أحمدكو</a></div>';
+ card.innerHTML='<div class="ico">'+icon(store.store_type,store.store_name)+'</div><button type="button" class="store-title-button">'+esc(displayName)+'</button>'+menuTag+'<div class="meta">'+(store.address?"📍 "+esc(store.address)+"<br>":"📍 العنوان غير مضاف بعد<br>")+(store.phone?"📞 "+esc(store.phone)+"<br>":"📞 رقم التواصل غير منشور حالياً<br>")+'</div><div class="actions"><button type="button" class="small dark menuButton">فتح واجهة المطعم</button>'+(isHamadaFish&&store.phone?'<a class="small dark" href="tel:'+esc(store.phone)+'">اتصل بالمسمكة</a>':'')+'<a class="small yellow" href="'+waLink(store)+'" target="_blank" rel="noopener">اطلب عبر أحمدكو</a></div>';
  const open=()=>openStoreDetails(store);
  card.setAttribute("role","button");card.setAttribute("tabindex","0");card.setAttribute("aria-label","فتح "+displayName+" وعرض المنيو والتفاصيل");
  card.addEventListener("click",event=>{if(event.target.closest("a,button"))return;open();});
@@ -1752,6 +1755,8 @@ async function init(){
  const canonicalByKey=new Map(canonicalRestaurantPlaces.map(place=>[restaurantNameKey(place.store_name),place.store_name]));
  stores.forEach(store=>{const canonicalName=canonicalByKey.get(restaurantNameKey(store.store_name));if(canonicalName)store.store_name=canonicalName;});
  canonicalRestaurantPlaces.forEach(place=>{const key=restaurantNameKey(place.store_name);if(!stores.some(store=>restaurantNameKey(store.store_name)===key))stores.push({...place});});
+ // Keep verified local partner listings visible if a database refresh omits them; database records remain authoritative.
+ verifiedLocalPlaces.forEach(place=>{const key=restaurantNameKey(place.store_name);if(!stores.some(store=>restaurantNameKey(store.store_name)===key))stores.push({...place});});
  stores.sort((a,b)=>Number(storeHasMenu(b))-Number(storeHasMenu(a)));
  const uniqueStores=[],uniqueRestaurantKeys=new Set();
  stores.forEach(store=>{const key=restaurantNameKey(store.store_name);if(!uniqueRestaurantKeys.has(key)){uniqueStores.push(store);uniqueRestaurantKeys.add(key);}});
@@ -2146,6 +2151,7 @@ document.addEventListener("DOMContentLoaded",function(){
    const type=(card.dataset.storeType||"").toLowerCase();
    const name=(card.querySelector(".store-title-button")?.textContent||"").toLowerCase();
    const value=type+" "+name;
+   if(/سمك|مسمكه|بحري/.test(value))return "seafood";
    if(/restaurant|مطعم|مطبخ/.test(value))return "restaurant";
    if(/cafe|coffee|كافيه|مقهى|قهوة/.test(value))return "cafe";
    if(/supermarket|grocery|market|سوبر|بقال|تموين|مواد غذائية/.test(value))return "supermarket";
