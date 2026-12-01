@@ -825,6 +825,61 @@ main>section:not(.hero){margin-inline:auto!important;width:calc(100% - 34px)!imp
 }
 </style>
 
+
+<style id="ahmedko-marketplace-cards-v4">
+/* Marketplace cards and menu details — premium, readable and touch friendly */
+#market .heading{margin-bottom:17px!important}
+#storeGrid{align-items:stretch!important;gap:14px!important}
+#storeGrid .store{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ padding:16px!important;border:1px solid #e1e8f0!important;border-radius:21px!important;
+ background:linear-gradient(155deg,#fff 0%,#fbfcff 100%)!important;
+ box-shadow:0 9px 25px #071a3510!important;color:#102849!important;
+}
+#storeGrid .store:before{height:4px!important;background:linear-gradient(90deg,#f5c32b,#ffe9a1,#173c68)!important}
+#storeGrid .store .ico{width:54px!important;height:54px!important;margin:3px 0 10px!important;border-radius:16px!important;background:linear-gradient(145deg,#fff7d8,#ffedb1)!important;border:1px solid #f0dfa5!important;font-size:26px!important}
+#storeGrid .store .store-title-button{display:block!important;margin:0 0 8px!important;color:#102849!important;font-size:16px!important;font-weight:950!important;line-height:1.65!important;text-align:right!important}
+#storeGrid .store .menu-tag{align-self:flex-start!important;margin:2px 0 9px!important;padding:5px 10px!important;background:#e9f8ef!important;border:1px solid #c9eed8!important;color:#187344!important;font-size:10px!important;font-weight:900!important}
+#storeGrid .store .menu-tag.no-menu{background:#f3f5f8!important;border-color:#e4e8ee!important;color:#748195!important}
+#storeGrid .store .meta{color:#66778d!important;font-size:12px!important;line-height:2!important;overflow-wrap:anywhere!important}
+#storeGrid .store .actions{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important;margin-top:auto!important;padding-top:13px!important}
+#storeGrid .store .actions>*{display:flex!important;align-items:center!important;justify-content:center!important;min-height:42px!important;margin:0!important;padding:9px 8px!important;border-radius:12px!important;font-size:11px!important;font-weight:900!important;white-space:normal!important}
+#storeGrid .store .actions .menuButton{grid-column:1/-1!important;background:#102849!important;color:#fff!important;border:1px solid #24496f!important}
+#storeGrid .store .actions .yellow{background:linear-gradient(135deg,#ffdc62,#f4bb0a)!important;color:#071a35!important}
+#storeGrid .store.seafood-store{background:linear-gradient(155deg,#f2fffc,#fff)!important;border:1px solid #8edfd1!important}
+#storeGrid .store.seafood-store .store-title-button{color:#075e55!important}
+.store-modal-card{background:#f7f9fc!important;border:1px solid #dce5ef!important;border-radius:25px!important}
+.store-modal-top{padding:15px 18px!important;background:linear-gradient(110deg,#071a35,#153d68)!important}
+#storeDetailsBody{padding:15px!important}
+.store-modal-hero{border:1px solid #24496f!important;box-shadow:0 10px 25px #071a3518!important}
+.store-modal-info{gap:10px!important}
+.store-modal-info>*{border:1px solid #e2e8f0!important;border-radius:14px!important;background:#fff!important;padding:12px!important}
+.store-modal-actions{gap:9px!important}
+.store-modal-actions>*{min-height:45px!important;border-radius:13px!important;font-weight:900!important}
+.store-modal-menu{padding-top:14px!important}
+.store-modal-menu h3,.store-modal-menu h4{color:#102849!important;font-weight:950!important}
+.store-modal-menu .products{gap:10px!important}
+.store-modal-menu .product{background:#fff!important;border:1px solid #e3e9f1!important;border-radius:15px!important;padding:12px!important;box-shadow:0 5px 15px #071a3508!important}
+.store-modal-menu .product h5{color:#102849!important;font-size:13px!important;line-height:1.6!important}
+.store-modal-menu .product p{color:#718096!important;line-height:1.6!important}
+.store-modal-menu .price{color:#987000!important;font-weight:950!important}
+@media(max-width:699px){
+ #storeGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ #storeGrid .store{padding:12px!important;border-radius:17px!important}
+ #storeGrid .store .ico{width:46px!important;height:46px!important;font-size:23px!important}
+ #storeGrid .store .store-title-button{font-size:14px!important;line-height:1.55!important}
+ #storeGrid .store .meta{font-size:10px!important;line-height:1.85!important}
+ #storeGrid .store .actions{grid-template-columns:1fr!important;gap:7px!important;padding-top:10px!important}
+ #storeGrid .store .actions .menuButton{grid-column:auto!important}
+ #storeGrid .store .actions>*{min-height:39px!important;font-size:10px!important}
+ #storeDetailsBody{padding:11px!important}
+ .store-modal-hero{padding:14px!important;border-radius:17px!important}
+ .store-modal-heading h2{font-size:20px!important}
+ .store-modal-menu .products{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:360px){#storeGrid{grid-template-columns:1fr!important}}
+</style>
+
 </head>
 <body>
 <header class="top ahmedko-header">
