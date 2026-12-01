@@ -1576,7 +1576,7 @@ function openStoreDetails(store){
  const type=({restaurant:"مطعم",store:"متجر",cafe:"كافيه ومطعم"})[normalize(store.store_type)]||"مطعم أو متجر";
  body.replaceChildren();
  const hero=document.createElement("div");hero.className="store-modal-hero";
- const iconBox=document.createElement("div");iconBox.className="store-modal-icon";iconBox.textContent=icon(store.store_type);
+ const iconBox=document.createElement("div");iconBox.className="store-modal-icon";iconBox.textContent=icon(store.store_type,store.store_name);
  const heading=document.createElement("div");heading.className="store-modal-heading";
  const title=document.createElement("h2");title.textContent=name;
  const kind=document.createElement("span");kind.textContent=type;
@@ -1615,7 +1615,7 @@ function storeCard(store){
  const normalizedName=normalize(store.store_name);
  const displayName=normalizedName==="فهد"?"مطعم فهد":(normalizedName==="ايوان"?"مطعم إيوان":(store.store_name||"مطعم أو متجر"));
  const menuTag=storeHasMenu(store)?'<span class="menu-tag">📋 منيو متوفر</span>':'<span class="menu-tag no-menu">المنيو غير منشور</span>';
- card.innerHTML='<div class="ico">'+icon(store.store_type,store.store_name)+'</div><button type="button" class="store-title-button">'+esc(displayName)+'</button>'+menuTag+'<div class="meta">'+(store.address?"📍 "+esc(store.address)+"<br>":"📍 العنوان غير مضاف بعد<br>")+(store.phone?"📞 "+esc(store.phone)+"<br>":"📞 رقم التواصل غير منشور حالياً<br>")+'</div><div class="actions"><button type="button" class="small dark menuButton">فتح واجهة المطعم</button>'+(isHamadaFish&&store.phone?'<a class="small dark" href="tel:'+esc(store.phone)+'">اتصل بالمسمكة</a>':'')+'<a class="small yellow" href="'+waLink(store)+'" target="_blank" rel="noopener">اطلب عبر أحمدكو</a></div>';
+ card.innerHTML='<div class="ico">'+icon(store.store_type,store.store_name)+'</div><button type="button" class="store-title-button">'+esc(displayName)+'</button>'+menuTag+'<div class="meta">'+(store.address?"📍 "+esc(store.address)+"<br>":"📍 العنوان غير مضاف بعد<br>")+(store.phone?"📞 "+esc(store.phone)+"<br>":"📞 رقم التواصل غير منشور حالياً<br>")+'</div><div class="actions"><button type="button" class="small dark menuButton">فتح واجهة المطعم</button>'+(isHamadaFish?'<a class="small dark" href="https://gazasouq.com/shop/مسمكة-ومطعم-حمادة/" target="_blank" rel="noopener noreferrer">استعراض منتجات حمادة</a>':'')+(isHamadaFish&&store.phone?'<a class="small dark" href="tel:'+esc(store.phone)+'">اتصل بالمسمكة</a>':'')+'<a class="small yellow" href="'+waLink(store)+'" target="_blank" rel="noopener">اطلب عبر أحمدكو</a></div>';
  const open=()=>openStoreDetails(store);
  card.setAttribute("role","button");card.setAttribute("tabindex","0");card.setAttribute("aria-label","فتح "+displayName+" وعرض المنيو والتفاصيل");
  card.addEventListener("click",event=>{if(event.target.closest("a,button"))return;open();});
@@ -2105,7 +2105,7 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
   });
 }
 </script>
-<script src="live-app.js?v=55" defer></script>
+<script src="live-app.js?v=56" defer></script>
 <script id="ahmedko-menu-behavior">
 (()=>{const toggle=document.getElementById("ahmedkoMenuToggle");const menu=document.getElementById("ahmedkoMenu");if(!toggle||!menu)return;
 const close=()=>{menu.hidden=true;toggle.setAttribute("aria-expanded","false");};
