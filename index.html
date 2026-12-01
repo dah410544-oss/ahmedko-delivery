@@ -742,6 +742,37 @@ body{background:var(--ak-paper)!important;color:var(--ak-ink)!important}
 .ak-filter-count{padding:6px 9px;border-radius:9px;background:#eef3f8;color:#43546a}
 @media(max-width:760px){.ak-store-filters{gap:7px;padding-block:11px 13px}.ak-store-filters button{min-height:39px;padding:8px 12px;font-size:11px}}
 </style>
+
+<style id="ahmedko-header-premium-v2">
+/* Premium, uncluttered mobile header: keep the wordmark fully visible */
+.ahmedko-header{direction:rtl!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important}
+.ahmedko-header .brand{order:0!important;flex:0 1 auto!important;min-width:0!important;margin:0!important;text-align:right!important;position:relative!important;z-index:2}
+.ahmedko-header .menu-trigger{order:3!important;flex:0 0 46px!important;width:46px!important;height:46px!important;margin:0!important;margin-inline-start:0!important;margin-inline-end:auto!important;position:relative!important;z-index:3!important}
+.ahmedko-header .nav{order:1!important}
+.ahmedko-header #ahmedkoDownloadBtn{order:2!important}
+.ahmedko-header .brand-ar{display:block!important;line-height:1.15!important;font-size:clamp(21px,5vw,25px)!important;font-weight:950!important;white-space:nowrap!important}
+.ahmedko-header .brand-en{display:block!important;line-height:1.25!important;font-size:10px!important;letter-spacing:1.2px!important;white-space:nowrap!important}
+.ahmedko-header .menu-trigger{border:1px solid #f5c32b!important;border-radius:14px!important;background:linear-gradient(145deg,#ffdc65,#f5b900)!important;box-shadow:0 5px 15px #071a351c!important}
+.ahmedko-header .menu-trigger span{background:#071a35!important}
+.ahmedko-header .quick-menu{right:auto!important;left:clamp(10px,4vw,58px)!important;top:calc(100% + 8px)!important}
+@media(max-width:699px){
+ .ahmedko-header{min-height:74px!important;padding:9px 15px!important;gap:10px!important}
+ .ahmedko-header .brand{max-width:calc(100% - 68px)!important}
+ .ahmedko-header .brand-ar{font-size:22px!important}
+ .ahmedko-header .brand-en{font-size:9px!important;letter-spacing:1px!important}
+ .ahmedko-header .nav{display:none!important}
+ .ahmedko-header .menu-trigger{width:46px!important;height:46px!important;flex-basis:46px!important;margin-inline-start:0!important;margin-inline-end:auto!important}
+ .ahmedko-header .quick-menu{left:10px!important;right:auto!important;width:min(330px,calc(100vw - 20px))!important}
+ .hero{margin-top:14px!important;border-radius:25px!important}
+ .date-strip{min-height:48px!important}
+ .store-grid,.cards{gap:12px!important}
+ .store,.card{border-radius:17px!important}
+}
+@media(min-width:700px){
+ .ahmedko-header .quick-menu{left:clamp(12px,4vw,58px)!important;right:auto!important}
+}
+</style>
+
 </head>
 <body>
 <header class="top ahmedko-header">
