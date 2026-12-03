@@ -60,6 +60,8 @@ input:focus{outline:2px solid rgba(245,195,43,.55);border-color:#f5c32b}
 .recipient{background:rgba(255,255,255,.06);border-color:rgba(173,197,225,.18)}
 .recipient small{color:#b9c7d9}
 .recipient strong{color:#f5c32b}
+input[type=file]{font-size:12px;padding:10px;background:#071a35;border:1px dashed #8fa4bf}
+input[type=file]::file-selector-button{border:0;border-radius:8px;background:#f5c32b;color:#071a35;padding:8px 10px;margin-left:8px;font-weight:bold}
 .copy{background:#f5c32b;color:#071a35}
 .primary{background:linear-gradient(120deg,#ffd95d,#f5c32b);box-shadow:0 10px 24px #f5c32b20}
 .secondary{background:#1a416c;border:1px solid rgba(245,195,43,.32)}
@@ -165,6 +167,9 @@ button:focus-visible,a:focus-visible{outline:3px solid #f5c32b;outline-offset:3p
  <p class="hint">اطلب بيانات الاستلام المعتمدة من المكتب أولاً. بعد تنفيذ التحويل أدخل مرجع العملية إن توفر، ثم أرسل طلب المراجعة.</p>
  <label for="reference">رقم مرجع العملية (اختياري)</label>
  <input id="reference" maxlength="100" placeholder="رقم العملية من إيصال التحويل">
+ <label for="receiptFile">صورة إيصال التحويل (اختياري — صورة أو PDF، حتى 5MB)</label>
+ <input id="receiptFile" type="file" accept="image/jpeg,image/png,image/webp,application/pdf">
+ <p class="hint">سيُحفظ الإيصال في مساحة خاصة، ولا يظهر إلا لصاحب الطلب ومكتب أحمدكو المخوّل.</p>
  <button class="secondary" id="notifyOffice" type="button">تسجيل طلب الشحن وإبلاغ المكتب</button>
  <div class="note safe">لن يُضاف الرصيد بمجرد فتح التحويل أو إرسال رسالة. يعتمد المكتب المبلغ بعد التحقق من وصوله فعلياً.</div>
 </section>
@@ -229,7 +234,7 @@ async function loadWallet(){
  walletAccountState.textContent="حساب موثّق: "+(walletUser.phone||"عميل أحمدكو");
  const [wallet,requests,ledger,orders]=await Promise.all([
   db.from("customer_wallets").select("balance,currency").eq("user_id",walletUser.id).maybeSingle(),
-  db.from("wallet_topup_requests").select("id,amount,payment_method,status,created_at,payment_reference").eq("user_id",walletUser.id).order("created_at",{ascending:false}).limit(8),
+  db.from("wallet_topup_requests").select("id,amount,payment_method,status,created_at,payment_reference,receipt_path,office_note").eq("user_id",walletUser.id).order("created_at",{ascending:false}).limit(8),
   db.from("wallet_transactions").select("id,order_id,transaction_type,amount,balance_after,description,created_at").eq("user_id",walletUser.id).order("created_at",{ascending:false}).limit(20),
   db.rpc("get_my_customer_orders")
  ]);
@@ -244,7 +249,7 @@ async function loadWallet(){
  walletBalanceEl.textContent=Number(wallet.data?.balance||0).toFixed(2)+" ₪";
  walletLoginHint.textContent="رصيدك وسجل عملياتك مرتبطان بحسابك الموثّق فقط.";
  const labels={pending:"بانتظار مراجعة المكتب",approved:"تم اعتماد الشحن",rejected:"لم تتم الموافقة"};
- walletHistoryEl.innerHTML=requests.data.length?requests.data.map(r=>'<div style="display:flex;justify-content:space-between;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid #ffffff20"><div><b>'+safeText(Number(r.amount).toFixed(2))+' ₪</b><div style="font-size:11px;color:#b9c7d9">'+safeText(new Date(r.created_at).toLocaleString("ar"))+'</div></div><span style="font-size:11px;color:'+(r.status==="approved"?"#9de5b7":r.status==="rejected"?"#ffb2b2":"#ffe49a")+'">'+(labels[r.status]||"قيد المراجعة")+'</span></div>').join(""):'لا توجد طلبات شحن مسجلة بعد.';
+ walletHistoryEl.innerHTML=requests.data.length?requests.data.map(r=>'<div style="padding:10px 0;border-bottom:1px solid #ffffff20"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><div><b>'+safeText(Number(r.amount).toFixed(2))+' ₪</b><div style="font-size:11px;color:#b9c7d9">'+safeText(new Date(r.created_at).toLocaleString("ar"))+'</div></div><span style="font-size:11px;color:'+(r.status==="approved"?"#9de5b7":r.status==="rejected"?"#ffb2b2":"#ffe49a")+'">'+(labels[r.status]||"قيد المراجعة")+'</span></div>'+(r.office_note?'<div style="font-size:11px;color:#b9c7d9;margin-top:5px">ملاحظة المكتب: '+safeText(r.office_note)+'</div>':'')+'</div>').join(""):'لا توجد طلبات شحن مسجلة بعد.';
  const types={topup:"شحن محفظة",adjustment:"تسوية رصيد",delivery_debit:"خصم توصيل",refund:"استرداد"};
  walletLedgerEl.innerHTML=ledger.data.length?ledger.data.map(t=>{
   const positive=Number(t.amount)>=0;
@@ -265,7 +270,21 @@ document.getElementById("notifyOffice").addEventListener("click",async()=>{
   const {data,error}=await db.rpc("wallet_request_topup",{p_amount:Number(amount),p_payment_method:methods[selected],p_payment_reference:ref||null});
   if(error)throw error;
   requestId=data;
-  statusEl.textContent="تم تسجيل طلب الشحن بانتظار مراجعة المكتب. لا يصبح الرصيد متاحاً إلا بعد اعتماد الدفعة.";
+  const receipt=document.getElementById("receiptFile").files[0];
+  if(receipt){
+   const allowed=["image/jpeg","image/png","image/webp","application/pdf"];
+   if(!allowed.includes(receipt.type)||receipt.size>5*1024*1024){
+    statusEl.textContent="تم تسجيل طلب الشحن رقم "+requestId+"، لكن ملف الإيصال غير مقبول. ارفع صورة JPG/PNG/WebP أو PDF لا تتجاوز 5MB، ولا تُعد إنشاء الطلب.";
+   }else{
+    const safeName=receipt.name.replace(/[^a-zA-Z0-9._-]/g,"_").slice(-90)||"receipt";
+    const path=session.user.id+"/"+requestId+"/"+Date.now()+"_"+safeName;
+    const upload=await db.storage.from("wallet-receipts").upload(path,receipt,{contentType:receipt.type,upsert:false});
+    if(upload.error)throw new Error("تم إنشاء طلب الشحن رقم "+requestId+" لكن تعذر رفع الإيصال: "+upload.error.message+". لا تُعد إنشاء الطلب؛ أعد المحاولة مع المكتب.");
+    const attach=await db.rpc("wallet_attach_topup_receipt",{p_request_id:requestId,p_receipt_path:path});
+    if(attach.error)throw new Error("تم رفع الإيصال للطلب "+requestId+" لكن تعذر ربطه: "+attach.error.message+". تواصل مع المكتب واذكر رقم الطلب.");
+   }
+  }
+  statusEl.textContent="تم تسجيل طلب الشحن"+(receipt?" وإرفاق الإيصال":"")+" بانتظار مراجعة المكتب. لا يصبح الرصيد متاحاً إلا بعد اعتماد الدفعة.";
   try{await loadWallet();}
   catch(refreshError){
    walletAccountState.textContent="تم تسجيل طلبك، لكن تعذر تحديث عرض الرصيد الآن. اضغط «تحديث الرصيد» لاحقاً.";
