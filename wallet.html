@@ -77,6 +77,38 @@ button:active{transform:scale(.98)}
 .quick-amounts button:focus,.quick-amounts button:hover{background:#f5c32b;color:#071a35}
 #walletHistory{margin-top:10px;color:#d8e4f1;line-height:1.8}
 #notifyOffice:disabled,#startTransfer:disabled{opacity:.6;cursor:wait}
+
+/* AHMEDKO wallet experience — responsive, clear and mobile-first */
+.balance-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.wallet-chip{font-size:11px;font-weight:800;color:#ffe08a;border:1px solid #f5c32b55;background:#f5c32b14;border-radius:30px;padding:5px 10px}
+.wallet-shortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.wallet-shortcuts a{min-width:0;text-decoration:none;color:#fff;background:linear-gradient(145deg,#14365d,#0a203b);border:1px solid rgba(173,197,225,.18);border-radius:17px;padding:13px 10px;display:flex;flex-direction:column;gap:4px;box-shadow:0 10px 24px #0002;transition:transform .18s,border-color .18s}
+.wallet-shortcuts a:hover{transform:translateY(-2px);border-color:#f5c32b88}
+.wallet-shortcuts a>span{width:31px;height:31px;display:grid;place-items:center;border-radius:10px;background:#f5c32b;color:#071a35;font-size:20px;font-weight:900;margin-bottom:3px}
+.wallet-shortcuts b{font-size:13px}.wallet-shortcuts small{font-size:10px;color:#b9c7d9;line-height:1.5}
+.section-kicker{color:#f5c32b;font-size:11px;font-weight:900;letter-spacing:.3px;margin-bottom:3px}
+.panel h3{color:#f5c32b;font-size:15px}
+.panel{scroll-margin-top:16px}
+.methods{grid-template-columns:repeat(3,minmax(0,1fr))}
+.method{position:relative;gap:4px;display:flex;flex-direction:column;justify-content:center}
+.method[aria-pressed=true]:after{content:"✓";position:absolute;top:5px;left:7px;width:18px;height:18px;display:grid;place-items:center;border-radius:50%;background:#f5c32b;color:#071a35;font-size:11px;font-weight:900}
+.quick-amounts button{min-height:42px}
+#walletHistoryPanel,#walletPayOrdersPanel,#topupPanel{scroll-margin-top:14px}
+#status{padding:8px 10px;border-radius:10px;background:rgba(245,195,43,.07)}
+input,button,a{ -webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible{outline:3px solid #f5c32b;outline-offset:3px}
+@media(max-width:520px){
+ .wallet-shortcuts{gap:7px}
+ .wallet-shortcuts a{padding:11px 8px;border-radius:14px}
+ .wallet-shortcuts b{font-size:11px}
+ .wallet-shortcuts small{font-size:9px}
+ .wallet-shortcuts a>span{width:28px;height:28px}
+ .methods{grid-template-columns:1fr}
+ .method{min-height:62px;flex-direction:row;align-items:center;justify-content:space-between;padding:12px 15px}
+ .method small{font-size:11px}
+ .method[aria-pressed=true]:after{top:50%;transform:translateY(-50%)}
+}
+
 </style>
 </head>
 <body>
@@ -85,8 +117,17 @@ button:active{transform:scale(.98)}
 <section class="hero">
  <h1>محفظة أحمدكو 💙💛</h1>
  <p>اشحن رصيدك بخطوات واضحة — اختر وسيلة الدفع، أدخل المبلغ، ثم أكمل التحويل بنفسك.</p>
- <div class="balance"><small>رصيدك المتاح</small><strong id="walletBalance">— ₪</strong><small id="walletAccountState">سجّل الدخول لعرض رصيدك بأمان.</small></div>
+ <div class="balance">
+  <div class="balance-top"><small>رصيدك المتاح في محفظة أحمدكو</small><span class="wallet-chip">💳 محفظتك</span></div>
+  <strong id="walletBalance">— ₪</strong>
+  <small id="walletAccountState">سجّل الدخول لعرض رصيدك بأمان.</small>
+ </div>
 </section>
+<nav class="wallet-shortcuts" aria-label="اختصارات المحفظة">
+ <a href="#topupPanel"><span>＋</span><b>شحن الرصيد</b><small>أضف رصيداً لمحفظتك</small></a>
+ <a href="#walletPayOrdersPanel"><span>↗</span><b>دفع الطلبات</b><small>ادفع أجرة التوصيل</small></a>
+ <a href="#walletHistoryPanel"><span>≡</span><b>حركات المحفظة</b><small>راجع عملياتك السابقة</small></a>
+</nav>
 <section class="panel" id="walletHistoryPanel">
  <h2>حسابك وحركات المحفظة</h2>
  <p class="hint" id="walletLoginHint">يظهر رصيدك وسجل عملياتك بعد تسجيل الدخول برقم الهاتف.</p>
@@ -119,7 +160,7 @@ button:active{transform:scale(.98)}
  <div id="status" aria-live="polite"></div>
 </section>
 <section class="panel">
- <h2>3. بعد استلام بيانات الدفع وإتمام التحويل</h2>
+ <div class="section-kicker">تأكيد الشحن</div>\n <h2>أرسِل تفاصيل عملية الشحن</h2>
  <p class="hint">اطلب بيانات الاستلام المعتمدة من المكتب أولاً. بعد تنفيذ التحويل أدخل مرجع العملية إن توفر، ثم أرسل طلب المراجعة.</p>
  <label for="reference">رقم مرجع العملية (اختياري)</label>
  <input id="reference" maxlength="100" placeholder="رقم العملية من إيصال التحويل">
