@@ -1509,7 +1509,7 @@ async function loadWalletTopups(){
  message.textContent="جارٍ تحميل طلبات الشحن...";
  try{
   const result=await db.from("wallet_topup_requests")
-   .select("id,user_id,amount,payment_method,payment_reference,status,office_note,created_at")
+   .select("id,user_id,amount,payment_method,payment_reference,status,office_note,created_at,receipt_path")
    .order("created_at",{ascending:false}).limit(100);
   if(result.error)throw result.error;
   const rows=result.data||[],pending=rows.filter(x=>x.status==="pending");
@@ -1517,12 +1517,20 @@ async function loadWalletTopups(){
   if(!rows.length){box.innerHTML='<p class="muted">لا توجد طلبات شحن حتى الآن.</p>';setDiagnostic("طلبات شحن المحفظة",true,"لا توجد طلبات مسجلة.");return;}
   const labels={palpay:"PalPay",jawwal_pay:"جوال باي",bank_transfer:"تحويل بنكي",cash:"نقداً"};
   const states={pending:"بانتظار المراجعة",approved:"معتمد",rejected:"مرفوض"};
+  const receiptLinks={};
+  await Promise.all(rows.filter(row=>row.receipt_path).map(async row=>{
+   const signed=await db.storage.from("wallet-receipts").createSignedUrl(row.receipt_path,300);
+   if(!signed.error&&signed.data?.signedUrl)receiptLinks[row.id]=signed.data.signedUrl;
+  }));
   box.innerHTML=rows.map(row=>{
    const date=row.created_at?new Date(row.created_at).toLocaleString("ar-PS"):"—";
    const actions=row.status==="pending"
     ?'<div class="workflow-controls"><button type="button" data-wallet-action="approve" data-id="'+escapeHTML(row.id)+'">تأكيد وصول المبلغ واعتماد الشحن</button><button type="button" class="secondary" data-wallet-action="reject" data-id="'+escapeHTML(row.id)+'">رفض الطلب</button></div>'
     :'<p class="workflow-status">'+escapeHTML(row.office_note||"تمت مراجعة الطلب.")+'</p>';
-   return '<article class="workflow-card"><h4>طلب شحن — '+escapeHTML(row.amount)+' ₪ <span class="status">'+escapeHTML(states[row.status]||row.status)+'</span></h4><div class="workflow-meta">رقم الطلب: '+escapeHTML(row.id)+'<br>معرّف العميل: '+escapeHTML(row.user_id)+'<br>وسيلة الدفع: '+escapeHTML(labels[row.payment_method]||row.payment_method)+'<br>مرجع التحويل: '+escapeHTML(row.payment_reference||"لم يُدخل")+'<br>تاريخ الطلب: '+escapeHTML(date)+'</div>'+actions+'</article>';
+   const receiptLink=receiptLinks[row.id]
+    ?'<p class="workflow-status"><a href="'+escapeHTML(receiptLinks[row.id])+'" target="_blank" rel="noopener" style="color:#17365f;font-weight:bold">📎 عرض إيصال التحويل (رابط مؤقت)</a></p>'
+    :'<p class="workflow-status">'+(row.receipt_path?"تعذر إنشاء رابط الإيصال؛ حدّث القائمة.":"لم يرفق العميل إيصالاً.")+'</p>';
+   return '<article class="workflow-card"><h4>طلب شحن — '+escapeHTML(row.amount)+' ₪ <span class="status">'+escapeHTML(states[row.status]||row.status)+'</span></h4><div class="workflow-meta">رقم الطلب: '+escapeHTML(row.id)+'<br>معرّف العميل: '+escapeHTML(row.user_id)+'<br>وسيلة الدفع: '+escapeHTML(labels[row.payment_method]||row.payment_method)+'<br>مرجع التحويل: '+escapeHTML(row.payment_reference||"لم يُدخل")+'<br>تاريخ الطلب: '+escapeHTML(date)+'</div>'+receiptLink+actions+'</article>';
   }).join("");
   box.querySelectorAll("[data-wallet-action]").forEach(button=>button.addEventListener("click",async()=>{
    const approve=button.dataset.walletAction==="approve";
