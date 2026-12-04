@@ -3,6 +3,9 @@ import vm from "node:vm";
 
 const htmlFiles = [
   "index.html",
+  "account.html",
+  "wallet.html",
+  "download.html",
   "admin.html",
   "driver.html",
   "customer.html",
@@ -10,7 +13,7 @@ const htmlFiles = [
   "privacy.html",
   "taj-menu.html"
 ];
-const standaloneScripts = ["auto-o2-menu.js", "service-worker.js"];
+const standaloneScripts = ["auto-o2-menu.js", "service-worker.js", "live-app.js"];
 let checked = 0;
 
 for (const file of htmlFiles) {
