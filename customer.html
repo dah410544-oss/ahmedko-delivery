@@ -26,7 +26,7 @@ footer{text-align:center;color:#64748b;font-size:11px;padding:24px}
 <body>
 <header><div class="brand">AHMEDKO <span>DELIVERY</span></div><div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><a href="./wallet.html">محفظتي 💳</a><a href="./index.html#home">العودة إلى الرئيسية ←</a></div></header>
 <main>
-<section class="intro"><h1>طلباتك مع أحمدكو 🚚</h1><p>أرسل طلب توصيل دون إنشاء حساب. ولمتابعة طلباتك، تحقق من رقم هاتفك برسالة تحقق عبر WhatsApp.</p></section>
+<section class="intro"><h1>طلباتك مع أحمدكو 🚚</h1><p>يمكنك إرسال الطلب مباشرة. لربط طلباتك بحسابك ومتابعتها، سجّل الدخول بالبريد الإلكتروني أولاً؛ الطلبات التي ترسلها أثناء تسجيل الدخول ترتبط بحسابك تلقائياً.</p></section>
 <div class="grid">
 <section class="panel">
 <h2>إنشاء طلب توصيل</h2>
@@ -60,8 +60,9 @@ footer{text-align:center;color:#64748b;font-size:11px;padding:24px}
 <section class="panel">
 <h2>تتبع طلباتك بأمان</h2>
 <p class="muted">أصبح دخول العملاء والتحقق من الحساب عبر البريد الإلكتروني. افتح صفحة حسابك لتسجيل الدخول وعرض الطلبات المرتبطة بحسابك.</p>
-<a class="button yellow full" href="./account.html" style="text-align:center">الدخول بالبريد الإلكتروني وعرض حسابي</a>
-<p class="muted" style="margin-top:12px">رقم الهاتف الاحتياطي يُحفظ للتواصل معك، ولا يحتاج إلى تفعيل رسائل SMS. لا نعرض أي طلب قبل التحقق من ملكية الحساب.</p>
+<a class="button yellow full" href="./account.html" style="text-align:center">تسجيل الدخول بالبريد الإلكتروني</a>
+ <div id="emailTrackingState" class="message" role="status" aria-live="polite">سجّل الدخول بالبريد الإلكتروني، ثم ارجع إلى هنا لعرض طلباتك الجديدة المرتبطة بحسابك.</div>
+<p class="muted" style="margin-top:12px">بعد تسجيل الدخول بالبريد الإلكتروني، ارجع إلى هذه الصفحة لتظهر الطلبات المرتبطة بحسابك تلقائياً. الهاتف الاحتياطي وسيلة تواصل فقط ولا يُستخدم وحده لإثبات ملكية الطلبات القديمة.</p>
 <form id="otpForm" hidden>
 <label for="trackingPhone">رقم الهاتف</label>
 <div class="otp-row"><input id="trackingPhone" maxlength="20" required inputmode="tel" autocomplete="tel" placeholder="059xxxxxxx"><button id="sendOtp" type="submit" class="yellow">إرسال رمز التحقق</button></div>
@@ -148,6 +149,8 @@ $("orderForm").addEventListener("submit",async event=>{
   const whatsappText="مرحباً أحمدكو ديلفري، تم تسجيل طلب توصيل جديد.\nرقم الطلب: "+saved.order_id+"\nالاسم: "+payload.p_customer_name+"\nالهاتف: "+payload.p_customer_phone+"\nالاستلام: "+payload.p_pickup_address+" ("+pickupRegionLabel+")\nالتسليم: "+payload.p_delivery_address+" ("+deliveryRegionLabel+")\nوسيلة النقل: "+$("vehicleType").selectedOptions[0].textContent+"\nالأجرة: "+(feeIsSet?Number(saved.delivery_price).toLocaleString("ar-PS")+" ₪":"قيد الاتفاق مع المكتب");
   const whatsappLink=$("sendOrderWhatsapp");whatsappLink.href="https://wa.me/972598407547?text="+encodeURIComponent(whatsappText);whatsappLink.hidden=false;
   const homeLink=document.getElementById("returnHomeLink");if(homeLink)homeLink.hidden=false;
+  const {data:{session:customerSession}}=await db.auth.getSession();
+  if(customerSession?.user){customerTrackingVerified=true;await loadCustomerOrders(false);}
   $("trackingPhone").value=payload.p_customer_phone;
   $("orderForm").reset();
  }catch(error){
@@ -262,7 +265,19 @@ $("verifyOtp").addEventListener("click",async()=>{
 // Android back from the order page returns to Ahmedko home.
 history.pushState({ahmedkoCustomerPage:true}, "", location.href);
 window.addEventListener("popstate", () => { window.location.replace("./index.html#home"); });
+async function restoreEmailAccountTracking(){
+ try{
+  const {data:{session},error}=await db.auth.getSession();
+  if(error)throw error;
+  if(!session?.user)return;
+  customerTrackingVerified=true;
+  $("emailTrackingState").textContent="تم التعرف على حسابك. جارٍ تحميل الطلبات المرتبطة بهذا البريد الإلكتروني...";
+  await loadCustomerOrders(false);
+  $("emailTrackingState").textContent="حسابك متصل. تظهر هنا الطلبات التي أنشأتها أثناء تسجيل الدخول؛ الهاتف الاحتياطي لا يُستخدم لإثبات ملكية الطلبات القديمة.";
+ }catch(error){$("emailTrackingState").textContent="تعذر استعادة جلسة الحساب: "+(error.message||"يرجى تسجيل الدخول مجدداً.");}
+}
 loadRegions();
+restoreEmailAccountTracking();
 </script>
   <script src="live-app.js?v=52" defer></script>
 </body>
