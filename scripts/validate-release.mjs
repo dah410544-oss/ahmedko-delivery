@@ -126,6 +126,9 @@ if (!customer.includes('channel:"whatsapp"') || !customer.includes('type:"sms"')
 }
 
 const wallet = await readFile("www/wallet.html", "utf8");
+if (wallet.includes("سجّل الدخول برقم الهاتف أولاً")) {
+  throw new Error("Wallet customer sign-in guidance must use the email login flow.");
+}
 if (!wallet.includes('from("wallet_transactions")') ||
     !wallet.includes('.eq("user_id",walletUser.id)') ||
     !wallet.includes('rpc("wallet_request_topup"')) {
