@@ -67,7 +67,9 @@ for (const file of [
 const customer = await readFile("www/customer.html", "utf8");
 if (!customer.includes("restoreEmailAccountTracking") ||
     !customer.includes("customerSession?.user") ||
-    !customer.includes("emailTrackingState")) {
+    !customer.includes("emailTrackingState") ||
+    !customer.includes("enable-order-notifications") ||
+    customer.indexOf("enable-order-notifications") < customer.indexOf('<form id="otpForm" hidden>')) {
   throw new Error("Email-authenticated customer order tracking is incomplete.");
 }
 
