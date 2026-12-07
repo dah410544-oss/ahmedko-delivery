@@ -63,15 +63,13 @@ footer{text-align:center;color:#64748b;font-size:11px;padding:24px}
 <a class="button yellow full" href="./account.html" style="text-align:center">تسجيل الدخول بالبريد الإلكتروني</a>
  <div id="emailTrackingState" class="message" role="status" aria-live="polite">سجّل الدخول بالبريد الإلكتروني، ثم ارجع إلى هنا لعرض طلباتك الجديدة المرتبطة بحسابك.</div>
  <button id="enable-order-notifications" class="full" type="button" style="background:#102849;margin-top:8px">🔔 تفعيل إشعارات حالة الطلب</button>
- <p id="order-notification-state" class="muted" aria-live="polite">يمكنك تفعيل تنبيهات تغيّر حالة طلبك على هذا الجهاز.</p>
+ <p id="order-notification-state" class="muted" aria-live="polite">يمكنك تفعيل تنبيهات تغيّر الحالة أثناء متابعة صفحة الطلبات على هذا الجهاز؛ لا تعمل التنبيهات عند إغلاق الصفحة.</p>
 <p class="muted" style="margin-top:12px">بعد تسجيل الدخول بالبريد الإلكتروني، ارجع إلى هذه الصفحة لتظهر الطلبات المرتبطة بحسابك تلقائياً. الهاتف الاحتياطي وسيلة تواصل فقط ولا يُستخدم وحده لإثبات ملكية الطلبات القديمة.</p>
 <form id="otpForm" hidden>
 <label for="trackingPhone">رقم الهاتف</label>
 <div class="otp-row"><input id="trackingPhone" maxlength="20" required inputmode="tel" autocomplete="tel" placeholder="059xxxxxxx"><button id="sendOtp" type="submit" class="yellow">إرسال رمز التحقق</button></div>
 <label for="otpCode">رمز التحقق</label><input id="otpCode" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="أدخل الرمز الذي وصلك">
 <button id="verifyOtp" class="full" type="button">تحقق واعرض طلباتي</button>
-<button id="enable-order-notifications" class="full" type="button" style="background:#102849;margin-top:8px">🔔 تفعيل إشعارات حالة الطلب</button>
-<p id="order-notification-state" class="muted" aria-live="polite">يمكنك تفعيل تنبيهات وصول الطلب وتغيّر حالته على هذا الجهاز.</p>
 <div id="trackingMessage" class="message" role="status" aria-live="polite">لن تظهر الطلبات إلا بعد نجاح التحقق من ملكية رقم الهاتف.</div>
 </form>
 <div id="ordersList" class="orders" aria-live="polite"></div>
@@ -170,8 +168,8 @@ async function notifyCustomerOrder(title,body,orderId){
 $("enable-order-notifications")?.addEventListener("click",async()=>{
  if(!("Notification" in window)){ $("order-notification-state").textContent="هذا المتصفح لا يدعم إشعارات النظام.";return; }
  try{customerNotificationPermission=await Notification.requestPermission();
-  $("order-notification-state").textContent=customerNotificationPermission==="granted"?"تم تفعيل إشعارات طلباتك على هذا الجهاز.":"لم يتم السماح بالإشعارات. يمكنك تفعيلها من إعدادات المتصفح.";
-  if(customerNotificationPermission==="granted")await notifyCustomerOrder("أحمدكو ديلفري","سننبهك عند تغيّر حالة طلبك.","welcome");
+  $("order-notification-state").textContent=customerNotificationPermission==="granted"?"تم تفعيل التنبيهات أثناء بقاء صفحة الطلبات مفتوحة.":"لم يتم السماح بالإشعارات. يمكنك تفعيلها من إعدادات المتصفح.";
+  if(customerNotificationPermission==="granted")await notifyCustomerOrder("أحمدكو ديلفري","ستظهر تنبيهات عند رصد تغيّر حالة الطلب أثناء متابعة الصفحة.","welcome");
  }catch(_){$("order-notification-state").textContent="تعذر تفعيل الإشعارات.";}
 });
 async function loadCustomerOrders(silent=true){
