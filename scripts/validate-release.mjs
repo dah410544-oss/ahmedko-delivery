@@ -64,6 +64,13 @@ for (const file of [
   }
 }
 
+const home = await readFile("www/index.html", "utf8");
+if (!home.includes("async function getOrderRpcHeaders()") ||
+    home.split("headers:await getOrderRpcHeaders()").length - 1 !== 2 ||
+    !home.includes('headers.Authorization="Bearer "+token')) {
+  throw new Error("Authenticated customer checkout must forward the active Supabase session to both order RPCs.");
+}
+
 const customer = await readFile("www/customer.html", "utf8");
 if (!customer.includes("restoreEmailAccountTracking") ||
     !customer.includes("customerSession?.user") ||
