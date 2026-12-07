@@ -71,6 +71,19 @@ if (!home.includes("async function getOrderRpcHeaders()") ||
   throw new Error("Authenticated customer checkout must forward the active Supabase session to both order RPCs.");
 }
 
+const storeOrderHardening = await readFile("supabase/harden_store_order_customer_auth.sql", "utf8");
+if (!storeOrderHardening.includes("auth.uid()") ||
+    !storeOrderHardening.includes("o.customer_user_id = auth.uid()") ||
+    !storeOrderHardening.includes("revoke all on function public.create_store_order_for_delivery") ||
+    !storeOrderHardening.includes("to authenticated")) {
+  throw new Error("Restaurant checkout must be restricted to the authenticated owner of the delivery order.");
+}
+if (!home.includes("if(canCreateStoreOrder)") ||
+    !home.includes("catalogRealtimeClient.auth.getSession()") ||
+    !home.includes("تسجيل الدخول إلى حسابك")) {
+  throw new Error("Restaurant checkout must request customer sign-in before creating a store order.");
+}
+
 const customer = await readFile("www/customer.html", "utf8");
 if (!customer.includes("restoreEmailAccountTracking") ||
     !customer.includes("customerSession?.user") ||
