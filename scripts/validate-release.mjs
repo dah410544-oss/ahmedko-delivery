@@ -110,6 +110,14 @@ for (const asset of ['privacy.html','taj-menu.html','auto-o2-menu.js','manifest.
   }
 }
 
+const walletReceipts = await readFile("supabase/migrations/20261203_wallet_receipts.sql", "utf8");
+if (!walletReceipts.includes("wallet-receipts") ||
+    !walletReceipts.includes("public = false") ||
+    !walletReceipts.includes("wallet_attach_topup_receipt") ||
+    !walletReceipts.includes("wallet receipt owner or admin read")) {
+  throw new Error("Private wallet receipt storage migration or ownership policies are incomplete.");
+}
+
 const walletCheckout = await readFile("supabase/wallet_checkout.sql", "utf8");
 if (!walletCheckout.includes("wallet_claim_orders_by_phone") ||
     !walletCheckout.includes("wallet_pay_delivery_order") ||
@@ -137,4 +145,4 @@ if (!manualPricing.includes("v_price_count = 0") ||
   throw new Error("Manual office-agreed delivery pricing migration is incomplete.");
 }
 
-console.log("AHMEDKO release validation passed: app pages, offline shell, email OTP with backup phone contact, WhatsApp fallback, wallet ledger, manual pricing, wallet checkout, Snowinu catalog seed and protected partner flows.");
+console.log("AHMEDKO release validation passed: app pages, offline shell, email OTP with backup phone contact, WhatsApp fallback, wallet ledger, private receipt storage, manual pricing, wallet checkout, Snowinu catalog seed and protected partner flows.");
