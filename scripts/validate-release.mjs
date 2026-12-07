@@ -65,6 +65,12 @@ for (const file of [
 }
 
 const customer = await readFile("www/customer.html", "utf8");
+if (!customer.includes("restoreEmailAccountTracking") ||
+    !customer.includes("customerSession?.user") ||
+    !customer.includes("emailTrackingState")) {
+  throw new Error("Email-authenticated customer order tracking is incomplete.");
+}
+
 if (!customer.includes('rpc("create_customer_order"') ||
     !customer.includes("signInWithOtp") ||
     !customer.includes('rpc("get_my_customer_orders"')) {
