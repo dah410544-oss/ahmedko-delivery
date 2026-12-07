@@ -1640,6 +1640,17 @@ async function loadOrderRegions(){
 }
 loadOrderRegions();
 
+async function getOrderRpcHeaders(){
+ const headers={"apikey":SUPABASE_KEY,"Content-Type":"application/json","Accept":"application/json"};
+ if(catalogRealtimeClient){
+  const {data,error}=await catalogRealtimeClient.auth.getSession();
+  if(error)throw error;
+  const token=data?.session?.access_token;
+  if(token)headers.Authorization="Bearer "+token;
+ }
+ return headers;
+}
+
 document.getElementById("checkoutForm").addEventListener("submit",async e=>{
  e.preventDefault();
  const status=document.getElementById("checkoutStatus");
@@ -1677,7 +1688,7 @@ document.getElementById("checkoutForm").addEventListener("submit",async e=>{
  try{
   const response=await fetch(SUPABASE_URL+"/rest/v1/rpc/create_customer_order",{
    method:"POST",
-   headers:{"apikey":SUPABASE_KEY,"Content-Type":"application/json","Accept":"application/json"},
+   headers:await getOrderRpcHeaders(),
    body:JSON.stringify({
     p_customer_name:name,p_customer_phone:phone,p_pickup_address:pickup,p_delivery_address:address,
     p_pickup_region_id:pickupRegion,p_delivery_region_id:deliveryRegion,p_vehicle_type:vehicle,
@@ -1696,7 +1707,7 @@ document.getElementById("checkoutForm").addEventListener("submit",async e=>{
    try{
     const restaurantResponse=await fetch(SUPABASE_URL+"/rest/v1/rpc/create_store_order_for_delivery",{
      method:"POST",
-     headers:{"apikey":SUPABASE_KEY,"Content-Type":"application/json","Accept":"application/json"},
+     headers:await getOrderRpcHeaders(),
      body:JSON.stringify({
       p_store_id:shoppingCart[0].storeId,
       p_delivery_order_id:saved.order_id,
