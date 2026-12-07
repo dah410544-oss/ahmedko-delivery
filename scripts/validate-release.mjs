@@ -69,7 +69,8 @@ if (!customer.includes("restoreEmailAccountTracking") ||
     !customer.includes("customerSession?.user") ||
     !customer.includes("emailTrackingState") ||
     !customer.includes("enable-order-notifications") ||
-    customer.indexOf("enable-order-notifications") < customer.indexOf('<form id="otpForm" hidden>')) {
+    customer.indexOf("enable-order-notifications") < customer.indexOf("emailTrackingState") ||
+    customer.indexOf("enable-order-notifications") > customer.indexOf('<form id="otpForm" hidden>')) {
   throw new Error("Email-authenticated customer order tracking is incomplete.");
 }
 
