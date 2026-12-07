@@ -1684,6 +1684,17 @@ document.getElementById("checkoutForm").addEventListener("submit",async e=>{
  const pickupRegionLabel=pickupRegion?document.getElementById("buyerPickupRegion").selectedOptions[0].textContent:pickupRegionText;
  const deliveryRegionLabel=deliveryRegion?document.getElementById("buyerDeliveryRegion").selectedOptions[0].textContent:deliveryRegionText;
  const itemsNote="المتجر: "+shoppingCart[0].store+"\nمنطقة الاستلام: "+pickupRegionLabel+"\nمنطقة التسليم: "+deliveryRegionLabel+"\nالأصناف:\n"+lines+"\nملاحظات الزبون: "+(customerNotes||"لا يوجد");
+ if(canCreateStoreOrder){
+  try{
+   if(!catalogRealtimeClient)throw new Error("تعذر تهيئة حساب العميل.");
+   const {data,error}=await catalogRealtimeClient.auth.getSession();
+   if(error)throw error;
+   if(!data?.session?.user){
+    status.innerHTML="لإرسال الطلب مباشرة إلى صندوق المطعم، سجّل الدخول أولاً عبر البريد الإلكتروني، ثم ارجع إلى السلة لإكمال الطلب. <a href=\"./account.html\" style=\"color:#102849;font-weight:bold\">تسجيل الدخول إلى حسابك</a>";
+    return;
+   }
+  }catch(error){status.textContent="تعذر التحقق من حسابك: "+(error.message||"حاول تسجيل الدخول مجدداً.");return;}
+ }
  button.disabled=true;status.textContent="جارٍ حفظ طلبك لدى أحمدكو. سيتم الاتفاق على أجرة التوصيل مع المكتب قبل التأكيد...";
  try{
   const response=await fetch(SUPABASE_URL+"/rest/v1/rpc/create_customer_order",{
