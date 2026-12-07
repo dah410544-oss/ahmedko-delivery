@@ -132,7 +132,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #f5c32b;outline-offset:3p
 </nav>
 <section class="panel" id="walletHistoryPanel">
  <h2>حسابك وحركات المحفظة</h2>
- <p class="hint" id="walletLoginHint">يظهر رصيدك وسجل عملياتك بعد تسجيل الدخول برقم الهاتف.</p>
+ <p class="hint" id="walletLoginHint">يظهر رصيدك وسجل عملياتك بعد تسجيل الدخول بحسابك عبر البريد الإلكتروني.</p>
  <div id="walletHistory" class="hint" aria-live="polite">جارٍ التحقق من جلسة الحساب...</div>
  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:20px"><h3 style="margin:0">دفتر الحركات المالية</h3><button id="refreshWallet" type="button" class="secondary" style="padding:8px 12px">تحديث الرصيد</button></div>
  <div id="walletLedger" class="hint" aria-live="polite">جارٍ تحميل الحركات...</div>
@@ -226,7 +226,7 @@ async function loadWallet(){
  if(!walletUser){
   walletBalanceEl.textContent="— ₪";
   walletAccountState.textContent="يلزم تسجيل الدخول أولاً لعرض الرصيد وتسجيل الشحن.";
-  walletLoginHint.innerHTML='<a href="customer.html" style="color:#f5c32b">انتقل إلى التحقق من رقم الهاتف</a>';
+  walletLoginHint.innerHTML='<a href="customer.html" style="color:#f5c32b">انتقل إلى تسجيل الدخول بالبريد الإلكتروني</a>';
   walletHistoryEl.textContent="لا توجد جلسة دخول نشطة.";
   walletLedgerEl.textContent="سجّل الدخول لعرض دفتر الحركات.";
   return;
