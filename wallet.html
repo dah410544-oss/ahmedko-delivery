@@ -264,7 +264,7 @@ document.getElementById("notifyOffice").addEventListener("click",async()=>{
  try{
   const {data:{session},error:sessionError}=await db.auth.getSession();
   if(sessionError)throw sessionError;
-  if(!session?.user){statusEl.textContent="سجّل الدخول برقم الهاتف أولاً قبل تسجيل طلب الشحن.";return;}
+  if(!session?.user){statusEl.textContent="سجّل الدخول بالبريد الإلكتروني أولاً قبل تسجيل طلب الشحن.";return;}
   const methods={palpay:"palpay",jawwal:"jawwal_pay",bank:"bank_transfer"};
   const ref=document.getElementById("reference").value.trim();
   const {data,error}=await db.rpc("wallet_request_topup",{p_amount:Number(amount),p_payment_method:methods[selected],p_payment_reference:ref||null});
