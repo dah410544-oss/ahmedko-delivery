@@ -53,7 +53,7 @@ begin
       and o.customer_user_id = auth.uid()
       and o.order_type = 'restaurant_order'
       and lower(trim(o.customer_name)) = lower(trim(p_customer_name))
-      and regexp_replace(o.customer_phone, '\\D', '', 'g') = regexp_replace(p_customer_phone, '\\D', '', 'g')
+      and regexp_replace(o.customer_phone, '\D', '', 'g') = regexp_replace(p_customer_phone, '\D', '', 'g')
       and trim(o.delivery_address) = trim(p_delivery_address)
   ) then
     raise exception 'طلب التوصيل غير مرتبط بحسابك أو لا تتطابق بياناته.';
