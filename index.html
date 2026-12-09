@@ -93,7 +93,7 @@ footer{text-align:center;background:#041124;color:#cbd5e1;padding:25px 6%;font-s
 .add-cart{display:block;width:100%;border:0;border-radius:9px;padding:10px;background:var(--yellow);color:var(--navy);font-weight:900;cursor:pointer;margin-top:8px}
 @media(max-width:520px){.cart-form{grid-template-columns:1fr}.cart-form textarea{grid-column:auto}.cart-box{padding:16px}}
 
-@media (display-mode: standalone){#ahmedkoDownloadBtn{display:none!important}}
+@media (display-mode: standalone){.app-download-link{display:none!important}}
 </style>
 
 <style id="ahmedko-responsive-layout">
@@ -885,7 +885,7 @@ main>section:not(.hero){margin-inline:auto!important;width:calc(100% - 34px)!imp
 <header class="top ahmedko-header">
  <a class="brand" href="#home" aria-label="أحمدكو ديلفري - الرئيسية"><span class="brand-ar">أحمدكو</span><span class="brand-en">AHMEDKO <b>DELIVERY</b></span></a>
  <nav class="nav" aria-label="التنقل الرئيسي"><a href="account.html">حسابي</a><a href="customer.html">طلب توصيل</a><a href="wallet.html">المحفظة</a><a href="#services">خدماتنا</a><a href="#market">المطاعم والمتاجر</a><a href="#whatsapp-channel">قناة أحمدكو</a><a href="#contact">تواصل معنا</a></nav>
- <a id="ahmedkoDownloadBtn" class="small" href="download.html" aria-label="تحميل وتثبيت تطبيق أحمدكو للأندرويد" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer;white-space:nowrap;background:#F5C32B;color:#071A35;border:1px solid #ffdc65;box-shadow:0 5px 16px #f5c32b35">⬇ تحميل وتثبيت التطبيق</a>
+ <a id="ahmedkoDownloadBtn" class="small app-download-link" href="download.html" aria-label="تحميل وتثبيت تطبيق أحمدكو للأندرويد" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer;white-space:nowrap;background:#F5C32B;color:#071A35;border:1px solid #ffdc65;box-shadow:0 5px 16px #f5c32b35">⬇ تحميل وتثبيت التطبيق</a>
  <button class="menu-trigger" id="ahmedkoMenuToggle" type="button" aria-expanded="false" aria-controls="ahmedkoMenu" aria-label="فتح القائمة والإعدادات"><span></span><span></span><span></span></button>
  <div class="quick-menu" id="ahmedkoMenu" hidden>
   <div class="quick-menu-title">القائمة والإعدادات <small>كل خدمات أحمدكو في مكان واحد</small></div>
@@ -916,7 +916,7 @@ main>section:not(.hero){margin-inline:auto!important;width:calc(100% - 34px)!imp
  <div class="hero-actions">
   <a class="btn yellow" href="customer.html">ابدأ طلب توصيل <span aria-hidden="true">←</span></a>
   <a class="btn hero-secondary" href="#market">استكشف المطاعم والمنيو</a>
-  <a class="btn yellow" href="download.html" aria-label="تحميل وتثبيت تطبيق أحمدكو للأندرويد">⬇ تحميل وتثبيت تطبيق أحمدكو</a>
+  <a class="btn yellow app-download-link" href="download.html" aria-label="تحميل وتثبيت تطبيق أحمدكو للأندرويد">⬇ تحميل وتثبيت تطبيق أحمدكو</a>
  </div>
 </section>
 
@@ -2364,6 +2364,23 @@ document.addEventListener("DOMContentLoaded",function(){
   apply();
  };
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot,{once:true});else boot();
+})();
+</script>
+<script id="ahmedko-hide-installer-inside-native-app">
+(()=> {
+  const hideInstaller = () => {
+    const nativeApp = !!(window.Capacitor && typeof window.Capacitor.isNativePlatform === "function" && window.Capacitor.isNativePlatform());
+    const standalonePwa = window.matchMedia && window.matchMedia("(display-mode: standalone)").matches;
+    if (nativeApp || standalonePwa) {
+      document.querySelectorAll('a[href="download.html"], .app-download-link').forEach(link => {
+        link.hidden = true;
+        link.setAttribute("aria-hidden", "true");
+        link.setAttribute("tabindex", "-1");
+      });
+    }
+  };
+  hideInstaller();
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", hideInstaller, { once: true });
 })();
 </script>
 </body>
