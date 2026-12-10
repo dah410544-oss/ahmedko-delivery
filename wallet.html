@@ -130,6 +130,18 @@ button:focus-visible,a:focus-visible{outline:3px solid #f5c32b;outline-offset:3p
  <a href="#walletPayOrdersPanel"><span>↗</span><b>دفع الطلبات</b><small>ادفع أجرة التوصيل</small></a>
  <a href="#walletHistoryPanel"><span>≡</span><b>حركات المحفظة</b><small>راجع عملياتك السابقة</small></a>
 </nav>
+<section class="panel" id="loyaltyPanel">
+ <div class="section-kicker">مكافآت أحمدكو</div>
+ <h2>نقاط الولاء ⭐</h2>
+ <p class="hint">اكسب نقطة عن كل طلب مكتمل ومدفوع بعد مراجعة المكتب. النقاط منفصلة تماماً عن رصيدك النقدي.</p>
+ <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px;border:1px solid rgba(245,195,43,.3);border-radius:15px;background:rgba(245,195,43,.07)">
+  <div><small style="color:#b9c7d9">رصيد نقاطك</small><div id="loyaltyPoints" style="font-size:30px;font-weight:900;color:#f5c32b">—</div></div>
+  <div style="text-align:left"><small style="color:#b9c7d9">التقدم إلى 10 نقاط</small><div id="loyaltyProgressText" style="font-weight:800;color:#fff">— / 10</div></div>
+ </div>
+ <div style="height:9px;background:#ffffff18;border-radius:20px;overflow:hidden;margin-top:13px"><div id="loyaltyProgress" style="height:100%;width:0;background:linear-gradient(90deg,#f5c32b,#ffe69a);border-radius:20px"></div></div>
+ <p class="hint" style="margin-top:12px">تفاصيل المكافأة وشروط استبدال النقاط ستُعلن بعد اعتماد نوع المكافأة وقيمتها. لا يمكن سحب النقاط نقداً أو تحويلها بين العملاء.</p>
+ <div id="loyaltyHistory" class="hint" aria-live="polite">سجّل الدخول لعرض سجل نقاطك.</div>
+</section>
 <section class="panel" id="walletHistoryPanel">
  <h2>حسابك وحركات المحفظة</h2>
  <p class="hint" id="walletLoginHint">يظهر رصيدك وسجل عملياتك بعد تسجيل الدخول بحسابك عبر البريد الإلكتروني.</p>
@@ -238,10 +250,29 @@ async function loadWallet(){
   db.from("wallet_transactions").select("id,order_id,transaction_type,amount,balance_after,description,created_at").eq("user_id",walletUser.id).order("created_at",{ascending:false}).limit(20),
   db.rpc("get_my_customer_orders")
  ]);
+ await loadLoyalty();
  if(wallet.error)throw wallet.error;
  if(requests.error)throw requests.error;
  if(ledger.error)throw ledger.error;
  if(orders.error)throw orders.error;
+ async function loadLoyalty(){
+  const pointsEl=document.getElementById("loyaltyPoints");
+  const progressText=document.getElementById("loyaltyProgressText");
+  const progress=document.getElementById("loyaltyProgress");
+  const history=document.getElementById("loyaltyHistory");
+  if(!walletUser){pointsEl.textContent="—";progressText.textContent="— / 10";history.textContent="سجّل الدخول لعرض سجل نقاطك.";return;}
+  const {data,error}=await db.from("customer_loyalty_transactions")
+   .select("id,order_id,transaction_type,points_delta,description,created_at")
+   .eq("user_id",walletUser.id).order("created_at",{ascending:false}).limit(50);
+  if(error){pointsEl.textContent="—";progressText.textContent="— / 10";progress.style.width="0%";history.textContent="برنامج النقاط بانتظار تفعيل ترحيله الآمن على قاعدة البيانات.";return;}
+  const total=(data||[]).reduce((sum,row)=>sum+Number(row.points_delta||0),0);
+  const safeTotal=Math.max(0,total), step=Math.min(safeTotal,10);
+  pointsEl.textContent=String(safeTotal);
+  progressText.textContent=step+" / 10";
+  progress.style.width=(step*10)+"%";
+  const kinds={earned:"نقطة مكتسبة",redeemed:"استبدال نقاط",adjustment:"تسوية نقاط"};
+  history.innerHTML=data.length?data.map(row=>'<div style="display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #ffffff20"><span>'+safeText(kinds[row.transaction_type]||"حركة نقاط")+'<small style="display:block;color:#b9c7d9">'+safeText(new Date(row.created_at).toLocaleString("ar"))+'</small></span><b style="color:'+(Number(row.points_delta)>0?"#9de5b7":"#ffb2b2")+'">'+(Number(row.points_delta)>0?"+":"")+safeText(row.points_delta)+' نقطة</b></div>').join(""):"لم تُسجل نقاط بعد. ستضاف النقطة بعد اكتمال الطلب والتحقق من دفعه من المكتب.";
+ }
  const payableOrdersEl=document.getElementById("walletPayOrders");
  const paidOrderIds=new Set((ledger.data||[]).filter(t=>t.transaction_type==="delivery_debit"&&t.order_id).map(t=>t.order_id));
  const payable=(orders.data||[]).filter(o=>o.status==="confirmed"&&Number(o.delivery_price)>0&&!paidOrderIds.has(o.order_id));

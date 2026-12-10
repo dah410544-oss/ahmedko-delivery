@@ -201,7 +201,7 @@ jobs:
         with:
           tag_name: android-v${{ github.run_number }}
           name: AHMEDKO DELIVERY Android v1.0.0 (Build ${{ github.run_number }})
-          prerelease: true
+          prerelease: false
           generate_release_notes: true
           fail_on_unmatched_files: true
           files: |
