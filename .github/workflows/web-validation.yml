@@ -32,5 +32,26 @@ jobs:
       - name: Check JavaScript syntax
         run: npm run check:javascript
 
+      - name: Validate hosted PWA assembly
+        run: |
+          set -euo pipefail
+          node --check scripts/prepare-pages.mjs
+          mkdir -p site/app
+          cp -R www/. site/app/
+          node scripts/prepare-pages.mjs
+          node --input-type=module <<'NODE'
+          import { readFile } from 'node:fs/promises';
+          const manifest = JSON.parse(await readFile('site/app/manifest.webmanifest', 'utf8'));
+          const html = await readFile('site/app/index.html', 'utf8');
+          if (manifest.start_url !== '/ahmedko-delivery/app/' ||
+              manifest.scope !== '/ahmedko-delivery/app/' ||
+              !html.includes('navigator.serviceWorker.register') ||
+              !html.includes('beforeinstallprompt')) {
+            throw new Error('Hosted PWA install configuration is incomplete.');
+          }
+          console.log('Hosted PWA manifest, offline registration and install prompt passed.');
+          NODE
+
+
       - name: Lint GitHub Actions workflows
         uses: reviewdog/action-actionlint@v1
