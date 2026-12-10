@@ -66,7 +66,7 @@ function startStoreRealtime(){
   const row=payload.new||{};
   await notifyStore(payload.eventType==="INSERT"?"طلب جديد لمطعمك":"تحديث طلب المطعم",payload.eventType==="INSERT"?"وصل طلب جديد من خلال أحمدكو.":"تم تحديث حالة الطلب: "+(labels[row.status]||row.status||"تحديث"),row.id||"order");
   loadOrders(true);
- }).subscribe(status=>{if(status==="CHANNEL_ERROR")$("store-notification-state").textContent="التحديث الفوري غير متاح حالياً؛ يستمر التحديث الدوري.";});
+ }).subscribe(status=>{const state=$("store-notification-state");if(!state)return;if(status==="SUBSCRIBED")state.textContent=storeNotificationPermission==="granted"?"الاتصال الفوري نشط؛ تنبيهات النظام مسموحة أثناء اتصال لوحة المطعم.":"الاتصال الفوري نشط؛ فعّل إذن الإشعارات. لا تصل التنبيهات بعد إغلاق الصفحة.";else if(status==="CHANNEL_ERROR")state.textContent="تعذر الاتصال الفوري؛ يستمر التحديث الدوري. تحقق من Realtime وسياسات المتجر.";else if(status==="TIMED_OUT")state.textContent="انتهت مهلة اتصال المطعم؛ جارٍ إعادة المحاولة.";else if(status==="CLOSED")state.textContent="أُغلق اتصال المطعم؛ أعد فتح الصفحة للاتصال.";});
 }
 function msg(id,text,type){$(id).textContent=text;$(id).className="message"+(type?" "+type:"");}
 function showLogin(){ $("login").hidden=false;$("dashboard").hidden=true;}

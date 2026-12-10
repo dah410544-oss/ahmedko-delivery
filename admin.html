@@ -593,9 +593,10 @@ function startAdminRealtime(){
   .on("postgres_changes",{event:"INSERT",schema:"public",table:"store_orders"},payload=>handleOfficeRealtime("store_orders",payload))
   .subscribe(status=>{
    const state=$("office-alert-state");
-   if(state&&status==="SUBSCRIBED")state.textContent="الاتصال الفوري بالمكتب نشط";
-   else if(state&&status==="CHANNEL_ERROR")state.textContent="يلزم تفعيل Realtime في قاعدة البيانات";
-   else if(state&&status==="TIMED_OUT")state.textContent="إعادة الاتصال بالتنبيهات...";
+   if(state&&status==="SUBSCRIBED")state.textContent=officeNotificationPermission==="granted"?"الاتصال الفوري نشط؛ تنبيهات النظام مسموحة على هذا الجهاز، وتحتاج بقاء لوحة المكتب مفتوحة.":"الاتصال الفوري نشط؛ فعّل إذن إشعارات النظام على هذا الجهاز. التنبيهات الخلفية غير مفعّلة بعد.";
+   else if(state&&status==="CHANNEL_ERROR")state.textContent="تعذر الاتصال الفوري؛ تحقق من Realtime وسياسات القراءة في Supabase.";
+   else if(state&&status==="TIMED_OUT")state.textContent="انتهت مهلة الاتصال؛ جارٍ انتظار إعادة الاتصال.";
+   else if(state&&status==="CLOSED")state.textContent="أُغلق اتصال التنبيهات؛ أعد فتح لوحة المكتب للاتصال مجدداً.";
   });
 }
 $("enable-office-alerts")?.addEventListener("click",async()=>{
