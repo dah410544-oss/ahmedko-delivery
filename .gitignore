@@ -1,0 +1,21 @@
+# Generated dependencies and web bundle
+node_modules/
+www/
+assets/
+
+# Capacitor Android project is generated in CI
+android/
+local.properties
+
+# Never commit private Android signing material
+*.jks
+*.keystore
+*.p12
+*.pfx
+
+# Local environment and tooling files
+.env
+.env.*
+!.env.example
+npm-debug.log*
+.DS_Store
