@@ -880,6 +880,60 @@ main>section:not(.hero){margin-inline:auto!important;width:calc(100% - 34px)!imp
 @media(max-width:360px){#storeGrid{grid-template-columns:1fr!important}}
 </style>
 
+<style id="ahmedko-native-customer-home">
+/* Native customer app: one calm home screen; the public website keeps its full layout. */
+.ak-app-home{display:none;direction:rtl;max-width:980px;margin:0 auto;padding:24px 18px 30px;color:#17243a}
+.ak-app-home *{box-sizing:border-box}
+.ak-app-welcome{padding:24px 20px;border-radius:22px;background:linear-gradient(125deg,#071a35,#173c68);color:#fff;border:1px solid #294466;box-shadow:0 12px 28px #10284918}
+.ak-app-kicker{display:inline-flex;align-items:center;gap:7px;color:#f5c32b;font-size:12px;font-weight:900}
+.ak-app-welcome h1{font-size:clamp(24px,5vw,32px);line-height:1.35;margin:9px 0 5px;color:#fff}
+.ak-app-welcome p{margin:0;color:#dce5f0;font-size:14px;line-height:1.8}
+.ak-app-primary{display:flex;align-items:center;justify-content:center;gap:9px;min-height:52px;margin-top:18px;padding:12px 16px;border-radius:14px;background:#f5c32b;color:#071a35;text-decoration:none;font-weight:900}
+.ak-app-section-title{display:flex;align-items:end;justify-content:space-between;gap:10px;margin:24px 2px 12px}
+.ak-app-section-title h2{font-size:18px;color:#102849;margin:0}
+.ak-app-section-title p{font-size:11px;color:#68778d;margin:0}
+.ak-app-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.ak-app-action{display:flex;align-items:center;gap:12px;min-height:88px;padding:14px 12px;border:1px solid #e5eaf1;border-radius:17px;background:#fff;color:#102849;text-decoration:none;box-shadow:0 5px 17px #10284908;transition:transform .16s,border-color .16s}
+.ak-app-action:active{transform:scale(.985);border-color:#f5c32b}
+.ak-app-action-icon{display:grid;place-items:center;flex:0 0 46px;width:46px;height:46px;border-radius:14px;background:#fff5d2;font-size:23px}
+.ak-app-action strong{display:block;font-size:14px;line-height:1.5}
+.ak-app-action small{display:block;color:#68778d;font-size:11px;line-height:1.5;margin-top:2px}
+.ak-app-trust{display:flex;align-items:flex-start;gap:10px;margin-top:17px;padding:14px;border:1px solid #e8edf4;border-radius:15px;background:#fff;color:#52627a;font-size:12px;line-height:1.8}
+.ak-app-trust b{color:#102849}
+.ak-app-support{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:13px;padding:14px;border-radius:15px;background:#edf3fa;color:#102849}
+.ak-app-support p{margin:0;font-size:12px;line-height:1.7}
+.ak-app-support a{flex:0 0 auto;padding:9px 12px;border-radius:10px;background:#102849;color:#fff;text-decoration:none;font-size:12px;font-weight:800}
+body.ak-native-app .nav,body.ak-native-app #ahmedkoDownloadBtn{display:none!important}
+body.ak-native-app .top{min-height:62px;flex-wrap:nowrap;flex-direction:row;align-items:center;padding:10px 16px;background:#fff}
+body.ak-native-app .top .brand{font-size:19px}
+body.ak-native-app .top .menu-trigger{margin-inline-start:auto}
+body.ak-native-app .date-strip{padding:8px 18px;background:#fff}
+body.ak-native-app .date-strip .today{color:#102849}
+body.ak-native-app .date-strip .date-label{color:#68778d}
+body.ak-native-app .ak-app-home{display:block}
+body.ak-native-app main>.hero,
+body.ak-native-app #homeQuickSearch,
+body.ak-native-app #ahmedko-market-rail,
+body.ak-native-app .home-shortcuts,
+body.ak-native-app #ak-trust-standard,
+body.ak-native-app #services,
+body.ak-native-app #transport,
+body.ak-native-app #ahmedko-merchant-partner,
+body.ak-native-app #whatsapp-channel{display:none!important}
+body.ak-native-app #market{padding:24px 16px}
+body.ak-native-app #market .heading h2{font-size:20px}
+body.ak-native-app #market .search-hint{line-height:1.7}
+body.ak-native-app .mobile-bottom-nav{grid-template-columns:repeat(5,minmax(0,1fr))}
+body.ak-native-app .mobile-bottom-nav a[href="#whatsapp-channel"]{display:none}
+body.ak-native-app .mobile-bottom-nav a{min-height:54px}
+body.ak-native-app .cart-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
+body.ak-native-app .assistant-toggle{bottom:calc(78px + env(safe-area-inset-bottom));right:12px}
+body.ak-native-app .assistant-panel{bottom:calc(135px + env(safe-area-inset-bottom))}
+body.ak-native-app .contact{margin:18px 16px 28px;width:auto}
+@media(min-width:700px){.ak-app-home{padding:34px 28px}.ak-app-actions{grid-template-columns:repeat(4,minmax(0,1fr))}.ak-app-action{flex-direction:column;align-items:flex-start;min-height:125px}.ak-app-action-icon{margin-bottom:3px}}
+@media(max-width:360px){.ak-app-actions{grid-template-columns:1fr}.ak-app-action{min-height:74px}}
+@media(prefers-reduced-motion:reduce){.ak-app-action{transition:none}}
+</style>
 </head>
 <body>
 <header class="top ahmedko-header">
@@ -907,6 +961,23 @@ main>section:not(.hero){margin-inline:auto!important;width:calc(100% - 34px)!imp
  </div>
 </header>
 <div class="date-strip"><span class="today">اليوم في أحمدكو</span><span class="date-label" id="publicDate">جارٍ تحميل التاريخ…</span></div>
+<section id="akAppHome" class="ak-app-home" aria-label="الرئيسية في تطبيق أحمدكو">
+ <div class="ak-app-welcome">
+  <span class="ak-app-kicker">✦ أهلاً بك في أحمدكو</span>
+  <h1>شو حابب نوصّلك اليوم؟</h1>
+  <p>طلبك بخطوات بسيطة، وتفاصيل واضحة قبل اعتماد الخدمة.</p>
+  <a class="ak-app-primary" href="customer.html#orderForm">＋ اطلب توصيلاً الآن <span aria-hidden="true">←</span></a>
+ </div>
+ <div class="ak-app-section-title"><h2>خدماتك السريعة</h2><p>اختار الخدمة وابدأ مباشرة</p></div>
+ <div class="ak-app-actions">
+  <a class="ak-app-action" href="customer.html#orderForm"><span class="ak-app-action-icon">📦</span><span><strong>إرسال طرد أو غرض</strong><small>حدد الاستلام والتسليم</small></span></a>
+  <a class="ak-app-action" href="#market"><span class="ak-app-action-icon">🍽️</span><span><strong>مطاعم ومتاجر</strong><small>تصفح الأماكن والمنيو</small></span></a>
+  <a class="ak-app-action" href="customer.html#ordersList"><span class="ak-app-action-icon">📍</span><span><strong>تتبع طلباتي</strong><small>راجع حالة طلباتك</small></span></a>
+  <a class="ak-app-action" href="wallet.html"><span class="ak-app-action-icon">💳</span><span><strong>محفظتي</strong><small>الرصيد والحركات المالية</small></span></a>
+ </div>
+ <div class="ak-app-trust"><span aria-hidden="true">🛡️</span><span><b>الوضوح أولاً:</b> نراجع تفاصيل طلبك ونؤكد السعر والتوفر قبل اعتماد الخدمة.</span></div>
+ <div class="ak-app-support"><p><b>تحتاج مساعدة؟</b><br>فريق أحمدكو قريب منك للإجابة عن استفسارك.</p><a href="https://wa.me/972598407547" target="_blank" rel="noopener">تواصل معنا</a></div>
+</section>
 <section id="publicAnnouncement" class="public-announcement" aria-live="polite"><h2 id="publicAnnouncementTitle"></h2><p id="publicAnnouncementText"></p></section>
 <main>
 <section class="hero" id="home">
@@ -2407,6 +2478,15 @@ document.addEventListener("DOMContentLoaded",function(){
   };
   hideInstaller();
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", hideInstaller, { once: true });
+})();
+</script>
+<script id="ahmedko-native-app-mode">
+(function(){
+  try{
+    var cap=window.Capacitor;
+    var isNative=!!(cap&&typeof cap.isNativePlatform==="function"&&cap.isNativePlatform());
+    if(isNative){document.body.classList.add("ak-native-app");}
+  }catch(e){console.warn("تعذر تحديد وضع تطبيق أحمدكو:",e);}
 })();
 </script>
 </body>
