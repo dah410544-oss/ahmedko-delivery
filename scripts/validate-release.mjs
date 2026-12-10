@@ -47,8 +47,9 @@ if (!publicSite.includes('id="apkDownload"') ||
 const appSource = await readFile("_app/index.html", "utf8");
 const bundledApp = await readFile("www/index.html", "utf8");
 if (!appSource.includes('id="akAppHome"') ||
-    !appSource.includes('id="orderForm"') ||
+    !appSource.includes('customer.html#orderForm') ||
     !bundledApp.includes('id="akAppHome"') ||
+    !bundledApp.includes('customer.html#orderForm') ||
     bundledApp.includes('navigator.serviceWorker.register')) {
   throw new Error("The native app source/bundle is missing its customer home or still registers a website service worker.");
 }
