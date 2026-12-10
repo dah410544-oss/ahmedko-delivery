@@ -1,9 +1,8 @@
 name: Build AHMEDKO signed Android release
 
-# Manual-only: website/PWA updates are served live through Capacitor's remote URL.
-# Build a new signed APK/AAB only for native Android changes and after verifying the
-# original persistent signing keystore. This prevents routine website edits from
-# triggering a failed or unnecessary Android release build.
+# Manual-only signed release. The native app is packaged from the local www bundle;
+# the public website is a separate download-only portal and is never loaded by the app.
+# Build only after the persistent signing keystore has been verified.
 on:
   workflow_dispatch:
 

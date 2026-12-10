@@ -29,24 +29,31 @@ jobs:
       - name: Install dependencies
         run: npm install --no-audit --no-fund
 
-      - name: Build website and app bundle
+      - name: Build standalone native app bundle
         run: npm run build:web
 
-      - name: Validate release bundle
+      - name: Validate app bundle and download-only website
         run: |
           npm run validate:release
           npm run check:javascript
 
-      - name: Keep GitHub Pages from processing the static bundle
-        run: touch www/.nojekyll
+      - name: Assemble public download-only website
+        run: |
+          set -euo pipefail
+          mkdir -p site
+          cp index.html site/index.html
+          cp download.html site/download.html
+          cp privacy.html site/privacy.html
+          cp icon.svg site/icon.svg
+          touch site/.nojekyll
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v6
 
-      - name: Upload website bundle
+      - name: Upload download-only website
         uses: actions/upload-pages-artifact@v5
         with:
-          path: www
+          path: site
 
   deploy:
     environment:

@@ -3,6 +3,7 @@ import vm from "node:vm";
 
 const htmlFiles = [
   "index.html",
+  "_app/index.html",
   "admin.html",
   "driver.html",
   "customer.html",

@@ -34,8 +34,24 @@ if (!Array.isArray(manifest.icons) || manifest.icons.length === 0) {
   throw new Error("PWA manifest has no application icon.");
 }
 const config = JSON.parse(await readFile("capacitor.config.json", "utf8"));
-if (config.appId !== "com.ahmedko.delivery" || config.webDir !== "www") {
-  throw new Error("Unexpected Capacitor appId or webDir.");
+if (config.appId !== "com.ahmedko.delivery" || config.webDir !== "www" || config.server?.url) {
+  throw new Error("Capacitor must load the standalone local app bundle and must not point to the public download website.");
+}
+const publicSite = await readFile("index.html", "utf8");
+if (!publicSite.includes('id="apkDownload"') ||
+    !publicSite.includes("الموقع الرسمي لتحميل التطبيق") ||
+    publicSite.includes('id="akAppHome"') ||
+    publicSite.includes('id="storeGrid"')) {
+  throw new Error("The public website must be a download-only portal, not the customer browsing app.");
+}
+const appSource = await readFile("_app/index.html", "utf8");
+const bundledApp = await readFile("www/index.html", "utf8");
+if (!appSource.includes('id="akAppHome"') ||
+    !appSource.includes('customer.html#orderForm') ||
+    !bundledApp.includes('id="akAppHome"') ||
+    !bundledApp.includes('customer.html#orderForm') ||
+    bundledApp.includes('navigator.serviceWorker.register')) {
+  throw new Error("The native app source/bundle is missing its customer home or still registers a website service worker.");
 }
 
 for (const file of [
