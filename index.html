@@ -941,7 +941,9 @@ body.ak-native-app .contact{margin:18px 16px 28px;width:auto}
   try{
     var cap=window.Capacitor;
     var isNative=!!(cap&&typeof cap.isNativePlatform==="function"&&cap.isNativePlatform());
-    if(isNative){document.body.classList.add("ak-native-app");}
+    var isStandalone=!!(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches);
+    var isCapacitorWebView=/Capacitor/i.test(navigator.userAgent||"");
+    if(isNative||isStandalone||isCapacitorWebView){document.body.classList.add("ak-native-app");}
   }catch(e){console.warn("تعذر تحديد وضع تطبيق أحمدكو:",e);}
 })();
 </script>
