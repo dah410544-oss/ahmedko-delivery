@@ -66,7 +66,7 @@ Keep the public website/PWA and store applications distinct at the delivery laye
 - Confirm Apple Developer Program membership, App Store Connect app record, bundle ID, certificates/profiles, and signing.
 - Test on supported iPhone/iPad devices and current supported iOS versions.
 - Provide accurate privacy disclosures, privacy policy, support URL, screenshots, age rating, review notes, and a working demo account or demo mode.
-- If users can create accounts, implement in-app account deletion and explain any legally required retention.
+- If users can create accounts, implement in-app account deletion and explain any legally required retention. Apple requires an in-app account-deletion path for apps that support account creation.
 - Confirm location/notification permissions are requested only when their feature is used and with clear explanations.
 - Submit through TestFlight first, resolve review feedback, then request App Store review. Approval is controlled by Apple and cannot be guaranteed.
 
