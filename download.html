@@ -5,41 +5,100 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#071A35">
 <meta name="robots" content="noindex,nofollow">
-<title>تحميل تطبيق أحمدكو للأندرويد | AHMEDKO DELIVERY</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="أحمدكو">
+<title>تثبيت تطبيق أحمدكو | AHMEDKO DELIVERY</title>
 <style>
 :root{color-scheme:dark;--navy:#071A35;--blue:#102849;--yellow:#F5C32B;--white:#fff}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 0,#173c67 0,var(--navy) 56%);color:var(--white);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;display:grid;place-items:center;padding:22px}
 main{width:min(100%,520px);text-align:center;background:linear-gradient(160deg,#102849ee,#081a32f5);border:1px solid #ffffff1b;border-radius:25px;padding:30px 22px;box-shadow:0 22px 70px #0006}
 .logo{width:94px;height:94px;object-fit:contain;margin:0 auto 15px}.eyebrow{color:var(--yellow);font-size:12px;font-weight:900;letter-spacing:1.6px}
 h1{font-size:clamp(27px,7vw,38px);margin:8px 0}.sub{color:#d7e2f1;line-height:1.9;margin:0 auto 23px;max-width:390px}
-.download{display:none;width:100%;padding:16px 18px;border-radius:14px;background:var(--yellow);color:var(--navy);font-weight:950;font-size:18px;text-decoration:none;box-shadow:0 9px 26px #f5c32b35}
-.status{margin:16px 0;padding:14px;border:1px solid #ffffff22;border-radius:12px;color:#e7edf6;line-height:1.8}
-.steps{text-align:right;background:#06152b99;border-radius:14px;padding:16px 20px;margin-top:20px;color:#e7edf6;line-height:2}
-.steps strong{color:var(--yellow)}.foot{font-size:12px;color:#aebed2;margin-top:20px}
-a.back{display:inline-block;margin-top:17px;color:#fff;text-decoration:none}
+.section{margin-top:18px;padding:17px;border:1px solid #ffffff22;border-radius:15px;background:#06152b99;text-align:right}
+.section h2{font-size:17px;color:var(--yellow);margin:0 0 9px}.section p{font-size:13px;line-height:1.9;color:#e7edf6;margin:7px 0}
+.button{display:block;width:100%;padding:15px 18px;border:0;border-radius:13px;background:var(--yellow);color:var(--navy);font-weight:950;font-size:17px;text-decoration:none;text-align:center;cursor:pointer}
+.download{display:none;margin-top:12px}.status{margin:12px 0 0;padding:12px;border:1px solid #ffffff22;border-radius:12px;color:#e7edf6;line-height:1.8;font-size:13px}
+.steps{padding-right:22px;color:#e7edf6;font-size:13px;line-height:2}.steps strong{color:var(--yellow)}
+.foot{font-size:12px;color:#aebed2;margin-top:20px}a.back{display:inline-block;margin-top:17px;color:#fff;text-decoration:none}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
 <main>
-<img class="logo" src="icon.svg" alt="شعار أحمدكو">
+<img class="logo" src="./icon.svg" alt="شعار أحمدكو">
 <div class="eyebrow">AHMEDKO DELIVERY</div>
-<h1>تطبيق أحمدكو للأندرويد</h1>
-<p class="sub">حمّل التطبيق الرسمي بصيغة APK وثبّته على هاتفك لتصل إلى خدمات أحمدكو بسهولة.</p>
-<a id="apkDownload" class="download" href="#" rel="noopener">⬇ تحميل تطبيق أحمدكو APK</a>
-<div id="downloadStatus" class="status" role="status" aria-live="polite">جارٍ التحقق من توفر أحدث إصدار رسمي…</div>
-<section class="steps">
-<strong>طريقة التثبيت على الهاتف</strong>
-<ol>
-<li>اضغط زر تحميل التطبيق بعد ظهوره.</li>
-<li>افتح ملف APK من التنزيلات.</li>
-<li>إذا طلب الهاتف الإذن، اسمح للمتصفح بتثبيت التطبيقات من هذا المصدر.</li>
-<li>اضغط «تثبيت» ثم افتح أحمدكو ديلفري.</li>
-</ol>
+<h1>ثبّت أحمدكو على هاتفك</h1>
+<p class="sub">استخدم أحمدكو كتطبيق من شاشة هاتفك الرئيسية، أو نزّل نسخة Android الرسمية عندما تتوفر.</p>
+
+<section class="section" aria-labelledby="pwaTitle">
+<h2 id="pwaTitle">التثبيت من الموقع</h2>
+<p>هذه طريقة التثبيت المباشرة من المتصفح، ولا تحتاج إلى ملف APK.</p>
+<button id="pwaInstall" class="button" type="button">تثبيت أحمدكو على الهاتف</button>
+<div id="pwaStatus" class="status" role="status" aria-live="polite">إذا لم تظهر نافذة التثبيت، افتح قائمة المتصفح واختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</div>
+<div id="manualSteps" hidden>
+<p><strong>على Android — Chrome:</strong></p>
+<ol class="steps"><li>افتح القائمة ⋮ في Chrome.</li><li>اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</li><li>اضغط «تثبيت» إذا ظهرت نافذة التأكيد.</li></ol>
+<p><strong>على iPhone — Safari:</strong></p>
+<ol class="steps"><li>اضغط زر المشاركة.</li><li>اختر «إضافة إلى الشاشة الرئيسية».</li><li>اضغط «إضافة».</li></ol>
+</div>
 </section>
-<p class="foot">نزّل ملفات APK من موقع أحمدكو الرسمي فقط. قد تختلف خطوات السماح بالتثبيت حسب إصدار Android.</p>
-<a class="back" href="./">→ العودة إلى موقع أحمدكو</a>
+
+<section class="section" aria-labelledby="apkTitle">
+<h2 id="apkTitle">نسخة Android APK</h2>
+<p>ملف APK منفصل عن تثبيت الموقع. سيظهر زر التنزيل فقط بعد نشر إصدار رسمي موقع والتحقق من وجوده.</p>
+<a id="apkDownload" class="button download" href="#" rel="noopener">⬇ تحميل تطبيق أحمدكو APK</a>
+<div id="downloadStatus" class="status" role="status" aria-live="polite">جارٍ التحقق من توفر إصدار Android الرسمي…</div>
+</section>
+
+<p class="foot">استخدم الموقع الرسمي لأحمدكو فقط. تثبيت الموقع لا يعني أن نسخة APK قد نُشرت.</p>
+<a class="back" href="./index.html">→ العودة إلى موقع أحمدكو</a>
 </main>
 <script>
+let deferredInstallPrompt=null;
+const installButton=document.getElementById("pwaInstall");
+const pwaStatus=document.getElementById("pwaStatus");
+const manualSteps=document.getElementById("manualSteps");
+window.addEventListener("beforeinstallprompt",event=>{
+ event.preventDefault();
+ deferredInstallPrompt=event;
+ installButton.textContent="تثبيت أحمدكو الآن";
+ pwaStatus.textContent="جهازك يدعم التثبيت المباشر. اضغط الزر لفتح نافذة التثبيت.";
+});
+window.addEventListener("appinstalled",()=>{
+ deferredInstallPrompt=null;
+ installButton.hidden=true;
+ manualSteps.hidden=true;
+ pwaStatus.textContent="تم تثبيت أحمدكو على هاتفك بنجاح. افتحه من شاشة التطبيقات.";
+});
+installButton.addEventListener("click",async()=>{
+ if(!deferredInstallPrompt){
+  manualSteps.hidden=false;
+  pwaStatus.textContent="التثبيت التلقائي غير متاح في هذا المتصفح حالياً. اتبع الخطوات المناسبة لجهازك أدناه.";
+  return;
+ }
+ const promptEvent=deferredInstallPrompt;
+ deferredInstallPrompt=null;
+ try{
+  await promptEvent.prompt();
+  const choice=await promptEvent.userChoice;
+  if(choice&&choice.outcome==="accepted"){
+   pwaStatus.textContent="وافقت على التثبيت. أكمل الخطوات التي تظهر على هاتفك.";
+  }else{
+   pwaStatus.textContent="لم يتم التثبيت بعد. يمكنك المحاولة مرة أخرى من قائمة المتصفح.";
+  }
+ }catch(error){
+  pwaStatus.textContent="تعذر فتح نافذة التثبيت. استخدم خطوات قائمة المتصفح أدناه.";
+  manualSteps.hidden=false;
+  console.warn("AHMEDKO PWA install:",error);
+ }
+});
+if("serviceWorker" in navigator && location.protocol==="https:"){
+ navigator.serviceWorker.register("./service-worker.js").catch(error=>console.warn("AHMEDKO service worker:",error));
+}
+
 (async()=>{
  const button=document.getElementById("apkDownload");
  const status=document.getElementById("downloadStatus");
@@ -48,13 +107,13 @@ a.back{display:inline-block;margin-top:17px;color:#fff;text-decoration:none}
   if(!response.ok)throw new Error("تعذر التحقق من الإصدارات");
   const releases=await response.json();
   const release=releases.find(item=>/^android-v\d+$/i.test(item.tag_name||"")&&Array.isArray(item.assets)&&item.assets.some(asset=>asset.name==="app-release.apk"&&asset.size>0));
-  if(!release){status.textContent="الإصدار الرسمي بصيغة APK لم يُنشر بعد. نجهّز ملفاً موقعاً وآمناً، وسيظهر زر التحميل هنا تلقائياً بعد نشره.";return;}
+  if(!release){status.textContent="لم يُنشر APK رسمي قابل للتنزيل بعد. يمكنك تثبيت نسخة الموقع من القسم أعلاه، وسيظهر زر APK بعد نشر إصدار Android والتحقق منه.";return;}
   const asset=release.assets.find(item=>item.name==="app-release.apk"&&item.size>0);
   button.href=asset.browser_download_url;
   button.style.display="block";
-  status.textContent="أحدث إصدار متاح: "+release.tag_name.replace("android-","")+" · حجم الملف: "+(asset.size/1048576).toFixed(1)+" ميغابايت";
+  status.textContent="إصدار Android المتاح: "+release.tag_name.replace("android-","")+" · حجم الملف: "+(asset.size/1048576).toFixed(1)+" ميغابايت";
  }catch(error){
-  status.textContent="لم نتمكن من التحقق من الإصدار الآن. حاول تحديث الصفحة بعد قليل.";
+  status.textContent="تعذر التحقق من إصدار APK الآن. يمكنك استخدام تثبيت الموقع أعلاه والمحاولة لاحقاً.";
   console.warn("AHMEDKO APK availability:",error);
  }
 })();
