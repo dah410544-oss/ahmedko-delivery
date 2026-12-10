@@ -84,7 +84,7 @@ const SUPABASE_URL="https://pqulzfhisidcatrakxsx.supabase.co";
 const SUPABASE_KEY="sb_publishable_AvzTA7z_LiZNlWTYomSocg_sybVgx2x";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
-const statusNames={new:"تم استلام الطلب",confirmed:"تم تأكيد الطلب",assigned:"تم تعيين السائق",picked_up:"تم استلام الطلب من نقطة الانطلاق",in_transit:"الطلب في الطريق",delivered:"تم التسليم",cancelled:"تم إلغاء الطلب"};
+const statusNames={new:"تم استلام الطلب",confirmed:"تم تأكيد الطلب",assigned:"تم تعيين السائق",picked_up:"استلم السائق الطلب — جارٍ التوصيل",in_transit:"الطلب في الطريق",delivered:"تم التسليم",cancelled:"تم إلغاء الطلب"};
 const esc=v=>String(v??"—").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#039;");
 function setMessage(id,text,type){const el=$(id);el.textContent=text;el.className="message"+(type?" "+type:"");}
 function normalizePhone(value){
@@ -197,11 +197,14 @@ async function loadCustomerOrders(silent=true){
   }else{
    orders.forEach(order=>{
     const article=document.createElement("article");article.className="order";
-    const stages=[["new","استلام"],["confirmed","تأكيد"],["assigned","تعيين السائق"],["picked_up","استلام السائق"],["delivered","تسليم"]];
-    const stageIndex=stages.findIndex(stage=>stage[0]===order.status);
+    const stages=[["new","استلام"],["confirmed","تأكيد"],["assigned","تعيين السائق"],["picked_up","في الطريق"],["delivered","تسليم"]];
+    const stageRank={new:0,confirmed:1,assigned:2,picked_up:3,in_transit:3,delivered:4};
+    const stageIndex=Object.prototype.hasOwnProperty.call(stageRank,order.status)?stageRank[order.status]:-1;
     const progress=order.status==="cancelled"
      ?'<div class="cancelled-note">تم إلغاء هذا الطلب. تواصل مع المكتب إذا كنت بحاجة إلى توضيح.</div>'
-     :'<div class="order-progress" aria-label="مراحل الطلب">'+stages.map((stage,index)=>'<div class="progress-step '+(index<stageIndex?'done':index===stageIndex?'current':'')+'"><span>'+stage[1]+'</span></div>').join("")+'</div>';
+     :stageIndex<0
+      ?'<div class="message">حالة الطلب قيد المراجعة من المكتب، وسيظهر مسار التتبع عند تحديثها.</div>'
+      :'<div class="order-progress" aria-label="مراحل الطلب">'+stages.map((stage,index)=>'<div class="progress-step '+(index<stageIndex?'done':index===stageIndex?'current':'')+'"><span>'+stage[1]+'</span></div>').join("")+'</div>';
     article.innerHTML='<h3>طلب أحمدكو <span class="tag">'+esc(statusNames[order.status]||order.status)+'</span></h3>'+progress+'<p>رقم الطلب: <span class="order-id">'+esc(order.order_id)+'</span></p><p>الاستلام: '+esc(order.pickup_address)+'</p><p>التسليم: '+esc(order.delivery_address)+'</p><p>وسيلة الطلب: '+esc(order.order_type)+'</p><p>أجرة التوصيل: '+(order.delivery_price===null||order.delivery_price===undefined?"قيد الاتفاق مع المكتب":esc(order.delivery_price)+" ₪")+'</p><p>تاريخ الطلب: '+esc(new Date(order.created_at).toLocaleString("ar-PS"))+'</p>';
     if(order.status==="confirmed"&&Number(order.delivery_price)>0){
      const pay=document.createElement("button");pay.type="button";pay.className="yellow full";pay.textContent="ادفع أجرة التوصيل من محفظتي";
@@ -219,6 +222,10 @@ async function loadCustomerOrders(silent=true){
      article.appendChild(pay);
     }
     const walletLink=document.createElement("a");walletLink.href="./wallet.html";walletLink.className="button yellow";walletLink.textContent="فتح محفظة أحمدكو";article.appendChild(walletLink);
+    const supportLink=document.createElement("a");
+    supportLink.href="https://wa.me/972598463438?text="+encodeURIComponent("مرحباً أحمدكو، أستفسر عن حالة طلبي رقم: "+String(order.order_id));
+    supportLink.target="_blank";supportLink.rel="noopener noreferrer";supportLink.className="button";supportLink.style.background="#e8f7ef";supportLink.style.color="#12633d";supportLink.style.textAlign="center";supportLink.textContent="💬 استفسر عن هذا الطلب عبر واتساب";
+    article.appendChild(supportLink);
     $("ordersList").appendChild(article);
    });
   }
