@@ -93,7 +93,7 @@ async function loadOrders(){
     const {data,error}=await db.rpc("get_my_customer_orders");
     if(error)throw error;
     const rows=data||[];
-    $("orders").innerHTML=rows.length?rows.map(o=>'<article class="order"><strong>طلب #'+esc(String(o.order_id).slice(0,8))+'</strong><small>الحالة: '+esc(o.status)+'</small><small>من: '+esc(o.pickup_address)+'</small><small>إلى: '+esc(o.delivery_address)+'</small><small>الأجرة: '+(o.delivery_price==null?"قيد الاتفاق":esc(o.delivery_price)+" ₪")+'</small></article>').join(""):'<div class="message">لا توجد طلبات مرتبطة بحسابك حتى الآن. إذا أنشأت طلباً قبل تسجيل الدخول، فقد يحتاج ربطه بحسابك إلى مراجعة آمنة من مكتب أحمدكو.</div>';
+    $("orders").innerHTML=rows.length?rows.map(o=>'<article class="order"><strong>طلب #'+esc(String(o.order_id).slice(0,8))+'</strong><small>الحالة: '+esc(o.status)+'</small><small>من: '+esc(o.pickup_address)+'</small><small>إلى: '+esc(o.delivery_address)+'</small><small>الأجرة: '+(o.delivery_price==null?"قيد الاتفاق":esc(o.delivery_price)+" ₪")+'</small></article>').join(""):'<div class="message">لا توجد طلبات مرتبطة بحسابك حتى الآن. إذا كان لديك طلب سابق أُرسل قبل تسجيل الدخول، يمكن لمكتب أحمدكو مراجعة ملكيته قبل ربطه. لا ترسل رمز التحقق أو كلمة المرور لأي شخص. <a href="https://wa.me/972598463438?text="+encodeURIComponent("مرحباً أحمدكو، أريد التحقق من طلب توصيل سابق وربطه بحسابي بعد التحقق من ملكيتي.")+" target="_blank" rel="noopener noreferrer">تواصل مع المكتب عبر واتساب</a></div>';
   }catch(e){
     setMsg("customerMessage","تم تسجيل الدخول، لكن تعذر تحميل طلبات حسابك: "+e.message,"error");
   }finally{
