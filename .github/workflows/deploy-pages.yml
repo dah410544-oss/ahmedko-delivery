@@ -37,14 +37,37 @@ jobs:
           npm run validate:release
           npm run check:javascript
 
-      - name: Assemble public download-only website
+      - name: Assemble download portal and installable web app
         run: |
           set -euo pipefail
-          mkdir -p site
+          mkdir -p site/app
           cp index.html site/index.html
           cp download.html site/download.html
           cp privacy.html site/privacy.html
           cp icon.svg site/icon.svg
+          cp -R www/. site/app/
+          npm install --no-save --no-package-lock sharp
+          node --input-type=module <<'NODE'
+          import sharp from 'sharp';
+          await sharp('icon.svg').resize(192, 192).png().toFile('site/app/icon-192.png');
+          await sharp('icon.svg').resize(512, 512).png().toFile('site/app/icon-512.png');
+          NODE
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path('site/app/manifest.webmanifest')
+          data = json.loads(p.read_text())
+          data['id'] = '/ahmedko-delivery/app/'
+          data['start_url'] = '/ahmedko-delivery/app/'
+          data['scope'] = '/ahmedko-delivery/app/'
+          data['icons'] = [
+            {'src':'icon-192.png','sizes':'192x192','type':'image/png','purpose':'any'},
+            {'src':'icon-512.png','sizes':'512x512','type':'image/png','purpose':'any maskable'}
+          ]
+          for shortcut in data.get('shortcuts', []):
+            shortcut['url'] = shortcut.get('url','').replace('/ahmedko-delivery/','/ahmedko-delivery/app/')
+          p.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\\n')
+          PY
           touch site/.nojekyll
 
       - name: Configure GitHub Pages
