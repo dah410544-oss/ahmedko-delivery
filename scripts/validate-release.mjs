@@ -67,10 +67,21 @@ if (!appSource.includes('href="money-transfer.html"') ||
 if (!appSource.includes('id="akHomeSearch"') ||
     !appSource.includes('id="akHomeSearchInput"') ||
     !appSource.includes('data-home-filter="restaurant"') ||
+    !appSource.includes('data-home-filter="spices"') ||
+    !appSource.includes('data-home-filter="clothing"') ||
+    !appSource.includes('data-filter="produce"') ||
+    !appSource.includes('data-filter="shoes"') ||
+    !appSource.includes('data-filter="electronics"') ||
+    !appSource.includes('data-filter="home"') ||
+    !appSource.includes('return "spices"') ||
+    !appSource.includes('return "clothing"') ||
+    !appSource.includes('return "shoes"') ||
     !appSource.includes('ahmedko-native-home-discovery') ||
     !bundledApp.includes('id="akHomeSearch"') ||
+    !bundledApp.includes('data-filter="spices"') ||
+    !bundledApp.includes('data-filter="clothing"') ||
     !bundledApp.includes('ahmedko-premium-home-v2')) {
-  throw new Error("The native app premium home search and marketplace discovery controls are missing.");
+  throw new Error("The lightweight marketplace search and expanded grocery, produce, spices, clothing, footwear, electronics and home categories are incomplete.");
 }
 
 for (const file of [
