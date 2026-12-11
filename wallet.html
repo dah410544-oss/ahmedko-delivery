@@ -206,7 +206,7 @@ footer{padding-bottom:calc(22px + env(safe-area-inset-bottom))}
  <h2>آخر نشاط لمحفظتك</h2>
  <p class="hint" id="walletLoginHint">يظهر رصيدك وسجل عملياتك بعد تسجيل الدخول بحسابك عبر البريد الإلكتروني.</p>
  <div id="walletHistory" class="hint" aria-live="polite">جارٍ التحقق من جلسة الحساب...</div>
- <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:20px"><h3 style="margin:0">الحركات الأخيرة</h3><button id="refreshWallet" type="button" class="secondary" style="padding:8px 12px">تحديث الرصيد</button></div>
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:20px;flex-wrap:wrap"><h3 style="margin:0">الحركات الأخيرة</h3><div style="display:flex;gap:7px;flex-wrap:wrap"><button id="enableWalletNotifications" type="button" class="secondary" style="padding:8px 12px">تفعيل تنبيهات المحفظة</button><button id="refreshWallet" type="button" class="secondary" style="padding:8px 12px">تحديث الرصيد</button></div></div>
  <div id="walletLedger" class="hint" aria-live="polite">جارٍ تحميل الحركات...</div>
 </section>
 <section class="panel" id="walletPayOrdersPanel">
@@ -264,6 +264,18 @@ const safeText=v=>String(v??"").replaceAll("&","&amp;").replaceAll("<","&lt;").r
 const money=v=>new Intl.NumberFormat("ar-PS",{minimumFractionDigits:2,maximumFractionDigits:2}).format(Number(v||0));
 const when=v=>{const d=new Date(v);return Number.isNaN(d.getTime())?"التاريخ غير متاح":new Intl.DateTimeFormat("ar-PS",{dateStyle:"medium",timeStyle:"short"}).format(d);};
 const receiver="0598407547";
+let previousWalletBalance=null;
+let previousTopupStatuses=null;
+async function showWalletNotice(title,body,tag){
+ if(!("Notification" in window)||Notification.permission!=="granted")return;
+ const options={body,icon:"./icon.svg",badge:"./icon.svg",tag:tag||"ahmedko-wallet",renotify:true,data:{url:"./wallet.html"}};
+ try{if("serviceWorker" in navigator){const reg=await navigator.serviceWorker.getRegistration();if(reg)await reg.showNotification(title,options);else new Notification(title,options);}else new Notification(title,options);}catch(_){ }
+}
+document.getElementById("enableWalletNotifications").addEventListener("click",async()=>{
+ if(!("Notification" in window)){statusEl.textContent="هذا المتصفح لا يدعم تنبيهات النظام؛ ستبقى تحديثات الرصيد ظاهرة داخل المحفظة.";return;}
+ try{const permission=await Notification.requestPermission();statusEl.textContent=permission==="granted"?"تم تفعيل تنبيهات المحفظة أثناء استخدام التطبيق ووجود الصفحة نشطة.":"لم تسمح بتنبيهات النظام؛ يمكنك متابعة التحديثات داخل المحفظة.";if(permission==="granted")await showWalletNotice("أحمدكو ديلفري","سننبهك عند رصد تحديث جديد للمحفظة أثناء فتح التطبيق.","wallet-enabled");}
+ catch(_){statusEl.textContent="تعذر تفعيل تنبيهات النظام. ستظل حالة الرصيد ظاهرة داخل المحفظة.";}
+});
 document.querySelectorAll("[data-amount]").forEach(b=>b.addEventListener("click",()=>{amountEl.value=b.dataset.amount;statusEl.textContent="تم اختيار "+b.dataset.amount+" شيكل.";}));
 const amountEl=document.getElementById("amount");
 const statusEl=document.getElementById("status");
@@ -315,6 +327,21 @@ async function loadWallet(){
  if(wallet.error)throw wallet.error;
  if(requests.error)throw requests.error;
  if(ledger.error)throw ledger.error;
+ const currentBalance=Number(wallet.data?.balance||0);
+ const currentTopupStatuses=new Map((requests.data||[]).map(r=>[String(r.id),String(r.status||"")]));
+ if(previousWalletBalance!==null&&currentBalance!==previousWalletBalance){
+  const difference=currentBalance-previousWalletBalance;
+  await showWalletNotice("تحديث رصيد محفظة أحمدكو",difference>0?"تمت إضافة "+money(difference)+" ₪ إلى رصيدك.":"تم خصم "+money(Math.abs(difference))+" ₪ من رصيدك.","ahmedko-wallet-balance");
+ }
+ if(previousTopupStatuses){
+  for(const request of requests.data||[]){
+   const oldStatus=previousTopupStatuses.get(String(request.id));
+   if(oldStatus==="pending"&&request.status==="approved")await showWalletNotice("تم اعتماد شحن محفظتك","أضيف مبلغ "+money(request.amount)+" ₪ إلى رصيدك.","ahmedko-topup-"+request.id);
+   if(oldStatus==="pending"&&request.status==="rejected")await showWalletNotice("تحديث طلب شحن المحفظة","لم تتم الموافقة على طلب الشحن. راجع ملاحظة المكتب داخل المحفظة.","ahmedko-topup-"+request.id);
+  }
+ }
+ previousWalletBalance=currentBalance;
+ previousTopupStatuses=currentTopupStatuses;
  const payableOrdersEl=document.getElementById("walletPayOrders");
  const paidOrderIds=new Set((ledger.data||[]).filter(t=>t.transaction_type==="delivery_debit"&&t.order_id).map(t=>t.order_id));
  const payable=(orders.data||[]).filter(o=>o.status==="confirmed"&&Number(o.delivery_price)>0&&!paidOrderIds.has(o.order_id));
@@ -387,6 +414,7 @@ document.getElementById("walletPayOrders").addEventListener("click",async(event)
   const {data,error}=await db.rpc("wallet_pay_delivery_order",{p_order_id:orderId});
   if(error)throw error;
   statusEl.textContent=data?.already_paid?"هذا الطلب مدفوع مسبقاً، لم يتم خصم مبلغ جديد.":"تم دفع أجرة الطلب بنجاح. الرصيد المتبقي: "+Number(data?.balance||0).toFixed(2)+" ₪";
+  if(!data?.already_paid)await showWalletNotice("تم دفع طلبك من محفظة أحمدكو","تم خصم أجرة الطلب بنجاح. الرصيد المتبقي: "+money(data?.balance)+" ₪","ahmedko-paid-"+orderId);
   await loadWallet();
  }catch(e){
   statusEl.textContent="تعذر الدفع: "+(e.message||"حاول مجدداً.");
