@@ -63,16 +63,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 <section class="panel">
 <h2>أرسل طلبك إلى أحمدكو</h2>
 <p class="muted">أكمل البيانات التالية لإرسال طلبك مباشرة إلى المكتب.</p>
-<div class="message" style="background:#fff8df;color:#665319;border:1px solid #f0dfa6">💳 <b>تريد دفع أجرة التوصيل من محفظة أحمدكو؟</b> سجّل الدخول من <a href="./account.html" style="color:#071A35;font-weight:900">حسابي</a> قبل إرسال الطلب. عند تسجيل الدخول سيرتبط الطلب بحسابك، وبعد اعتماد الأجرة سيظهر لك زر الدفع من رصيدك. يمكنك أيضاً إرسال الطلب كضيف، لكن لن يظهر في محفظتك تلقائياً.</div>
 <form id="orderForm">
 <label for="customerName">الاسم الكامل</label><input id="customerName" maxlength="100" required autocomplete="name" placeholder="اسمك">
 <label for="customerPhone">رقم الهاتف</label><input id="customerPhone" maxlength="20" required inputmode="tel" autocomplete="tel" placeholder="059xxxxxxx">
-<label for="pickupAddress">عنوان الاستلام بالتفصيل</label><input id="pickupAddress" maxlength="250" required placeholder="الشارع، المعلم القريب، التفاصيل">
-<div class="row">
-<div><label for="pickupRegion">منطقة الاستلام</label><select id="pickupRegion"><option value="">بدون تحديد منطقة</option></select><input id="pickupRegionText" maxlength="120" placeholder="اكتب منطقة الاستلام إذا لم تجدها" style="margin-top:8px"></div>
-<div><label for="deliveryRegion">منطقة التسليم</label><select id="deliveryRegion"><option value="">بدون تحديد منطقة</option></select><input id="deliveryRegionText" maxlength="120" placeholder="اكتب منطقة التسليم إذا لم تجدها" style="margin-top:8px"></div>
-</div>
-<label for="deliveryAddress">عنوان التسليم بالتفصيل</label><input id="deliveryAddress" maxlength="250" required placeholder="الشارع، المعلم القريب، التفاصيل">
+<label for="pickupAddress">موقع الاستلام</label><input id="pickupAddress" maxlength="350" required placeholder="المنطقة، الشارع، أقرب معلم أو اسم المحل">
+<label for="deliveryAddress">موقع التسليم وتفاصيله</label><textarea id="deliveryAddress" maxlength="500" required placeholder="المنطقة والشارع، بالقرب من مطعم أو معلم معروف، رقم هاتف المستلم وأي تفاصيل تساعد السائق على الوصول"></textarea>
 <label for="vehicleType">وسيلة النقل</label>
 <select id="vehicleType" required>
 <option value="">اختر وسيلة النقل</option>
@@ -83,7 +78,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 <option value="bicycle">دراجة عادية</option>
 <option value="motorcycle">دراجة نارية</option>
 </select>
-<label for="orderNotes">تفاصيل إضافية (اختياري)</label><textarea id="orderNotes" maxlength="1000" placeholder="نوع الطلب أو أي تعليمات للسائق"></textarea>
+<label for="orderNotes">تفاصيل إضافية (اختياري)</label><textarea id="orderNotes" maxlength="1000" placeholder="مثلاً: نوع الطلب، وقت مناسب، أو تعليمات خاصة للسائق"></textarea>
 <button id="submitOrder" class="yellow full order-submit" type="submit">تأكيد الطلب وحفظه لدى أحمدكو</button>
 <p class="form-hint">سيُحفظ طلبك أولاً لدى أحمدكو، ثم اضغط زر واتساب لإرسال تفاصيل الطلب إلى المكتب.</p>
 <div id="orderMessage" class="message" role="status" aria-live="polite">أجرة التوصيل تُحدد بالاتفاق مع مكتب أحمدكو بعد مراجعة الطلب.</div>
@@ -129,37 +124,18 @@ function normalizePhone(value){
  if(digits.length===9&&digits.startsWith("5"))return "+970"+digits;
  return "+"+digits;
 }
-async function loadRegions(){
- const selects=[$("pickupRegion"),$("deliveryRegion")];
- try{
-  const response=await fetch(SUPABASE_URL+"/rest/v1/regions?select=id,name&is_active=eq.true&order=name.asc",{headers:{apikey:SUPABASE_KEY,Accept:"application/json"}});
-  if(!response.ok)throw new Error("تعذر تحميل قائمة المناطق.");
-  const rows=await response.json();
-  selects.forEach(select=>rows.forEach(region=>{const option=document.createElement("option");option.value=region.id;option.textContent=region.name;select.appendChild(option);}));
- }catch(_){
-  selects.forEach(select=>select.innerHTML='<option value="">يمكنك تركها فارغة أو كتابة المنطقة</option>');
- }
-}
 $("orderForm").addEventListener("submit",async event=>{
  event.preventDefault();
- const pickupRegionId=$("pickupRegion").value||null;
- const deliveryRegionId=$("deliveryRegion").value||null;
- const pickupRegionText=$("pickupRegionText").value.trim();
- const deliveryRegionText=$("deliveryRegionText").value.trim();
- const pickupRegionLabel=pickupRegionId?$("pickupRegion").selectedOptions[0].textContent:pickupRegionText;
- const deliveryRegionLabel=deliveryRegionId?$("deliveryRegion").selectedOptions[0].textContent:deliveryRegionText;
+ const pickupRegionId=null;
+ const deliveryRegionId=null;
+ const pickupRegionLabel="";
+ const deliveryRegionLabel="";
  const noteParts=[];
- if(pickupRegionText)noteParts.push("منطقة الاستلام المكتوبة: "+pickupRegionText);
- if(deliveryRegionText)noteParts.push("منطقة التسليم المكتوبة: "+deliveryRegionText);
  const customerNotes=$("orderNotes").value.trim();if(customerNotes)noteParts.push(customerNotes);
  const button=$("submitOrder");
  const whatsappLink=$("sendOrderWhatsapp");
  const {data:{session:preOrderSession},error:preOrderSessionError}=await db.auth.getSession();
  if(preOrderSessionError){setMessage("orderMessage","تعذر التحقق من حسابك. حدّث الصفحة وحاول مجدداً.","error");return;}
- if(!preOrderSession?.user&&!confirm("أنت غير مسجل الدخول. إذا تابعت كضيف فسيُحفظ الطلب، لكنه لن يرتبط بمحفظتك ولن يظهر زر الدفع من الرصيد تلقائياً. هل تريد المتابعة كضيف؟")){
-  setMessage("orderMessage","سجّل الدخول من صفحة «حسابي» أولاً، ثم ارجع لإرسال طلبك والدفع من محفظة أحمدكو.","error");
-  return;
- }
  button.disabled=true;whatsappLink.hidden=true;
  setMessage("orderMessage","جارٍ حفظ طلبك لدى أحمدكو أولاً...");
  const payload={
@@ -317,7 +293,6 @@ async function restoreEmailAccountTracking(){
   $("emailTrackingState").textContent="حسابك متصل. تظهر هنا الطلبات التي أنشأتها أثناء تسجيل الدخول؛ الهاتف الاحتياطي لا يُستخدم لإثبات ملكية الطلبات القديمة.";
  }catch(error){$("emailTrackingState").textContent="تعذر استعادة جلسة الحساب: "+(error.message||"يرجى تسجيل الدخول مجدداً.");}
 }
-loadRegions();
 restoreEmailAccountTracking();
 </script>
   <script src="live-app.js?v=52" defer></script>
