@@ -154,6 +154,22 @@ main{width:min(620px,92%);margin:18px auto 34px}
 footer{padding-bottom:calc(22px + env(safe-area-inset-bottom))}
 @media(max-width:520px){.methods{grid-template-columns:1fr}.method{min-height:56px}.wallet-shortcuts a{min-height:96px}.hero{padding:20px 17px}}
 @media(prefers-reduced-motion:reduce){button{transition:none}}
+
+/* Clear wallet activity cards */
+.wallet-activity-list{display:grid;gap:9px;margin:9px 0 2px}
+.wallet-activity{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:10px;padding:12px;border:1px solid rgba(173,197,225,.18);border-radius:15px;background:linear-gradient(135deg,rgba(255,255,255,.065),rgba(255,255,255,.025));}
+.wallet-activity-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:rgba(245,195,43,.13);color:#ffdc69;font-size:18px}
+.wallet-activity-main{min-width:0;display:grid;gap:2px}
+.wallet-activity-main b{font-size:12px;color:#fff}
+.wallet-activity-main small{font-size:10px;line-height:1.55;color:#b9c7d9;overflow-wrap:anywhere}
+.wallet-activity-amount{font-size:13px;font-weight:900;white-space:nowrap;direction:ltr}
+.wallet-positive{color:#9de5b7}.wallet-negative{color:#ffb2b2}
+.wallet-status{display:inline-flex;align-items:center;width:max-content;border-radius:20px;padding:3px 8px;font-size:10px;font-weight:800;background:rgba(245,195,43,.12);color:#ffe49a}
+.wallet-status.approved{background:rgba(31,151,91,.16);color:#9de5b7}
+.wallet-status.rejected{background:rgba(220,70,70,.14);color:#ffb2b2}
+.wallet-empty{padding:15px;border:1px dashed rgba(173,197,225,.25);border-radius:13px;text-align:center;color:#b9c7d9;font-size:11px}
+@media(max-width:380px){.wallet-activity{grid-template-columns:34px minmax(0,1fr) auto;padding:10px;gap:8px}.wallet-activity-icon{width:33px;height:33px}}
+
 </style>
 </head>
 <body>
@@ -245,6 +261,8 @@ const walletHistoryEl=document.getElementById("walletHistory");
 const walletLedgerEl=document.getElementById("walletLedger");
 const walletLoginHint=document.getElementById("walletLoginHint");
 const safeText=v=>String(v??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll(String.fromCharCode(34),"&quot;");
+const money=v=>new Intl.NumberFormat("ar-PS",{minimumFractionDigits:2,maximumFractionDigits:2}).format(Number(v||0));
+const when=v=>{const d=new Date(v);return Number.isNaN(d.getTime())?"التاريخ غير متاح":new Intl.DateTimeFormat("ar-PS",{dateStyle:"medium",timeStyle:"short"}).format(d);};
 const receiver="0598407547";
 document.querySelectorAll("[data-amount]").forEach(b=>b.addEventListener("click",()=>{amountEl.value=b.dataset.amount;statusEl.textContent="تم اختيار "+b.dataset.amount+" شيكل.";}));
 const amountEl=document.getElementById("amount");
@@ -294,42 +312,27 @@ async function loadWallet(){
   db.from("wallet_transactions").select("id,order_id,transaction_type,amount,balance_after,description,created_at").eq("user_id",walletUser.id).order("created_at",{ascending:false}).limit(20),
   db.rpc("get_my_customer_orders")
  ]);
- await loadLoyalty();
  if(wallet.error)throw wallet.error;
  if(requests.error)throw requests.error;
  if(ledger.error)throw ledger.error;
- if(orders.error)throw orders.error;
- async function loadLoyalty(){
-  const pointsEl=document.getElementById("loyaltyPoints");
-  const progressText=document.getElementById("loyaltyProgressText");
-  const progress=document.getElementById("loyaltyProgress");
-  const history=document.getElementById("loyaltyHistory");
-  if(!walletUser){pointsEl.textContent="—";progressText.textContent="— / 10";history.textContent="سجّل الدخول لعرض سجل نقاطك.";return;}
-  const {data,error}=await db.from("customer_loyalty_transactions")
-   .select("id,order_id,transaction_type,points_delta,description,created_at")
-   .eq("user_id",walletUser.id).order("created_at",{ascending:false}).limit(50);
-  if(error){pointsEl.textContent="—";progressText.textContent="— / 10";progress.style.width="0%";history.textContent="برنامج النقاط بانتظار تفعيل ترحيله الآمن على قاعدة البيانات.";return;}
-  const total=(data||[]).reduce((sum,row)=>sum+Number(row.points_delta||0),0);
-  const safeTotal=Math.max(0,total), step=Math.min(safeTotal,10);
-  pointsEl.textContent=String(safeTotal);
-  progressText.textContent=step+" / 10";
-  progress.style.width=(step*10)+"%";
-  const kinds={earned:"نقطة مكتسبة",redeemed:"استبدال نقاط",adjustment:"تسوية نقاط"};
-  history.innerHTML=data.length?data.map(row=>'<div style="display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #ffffff20"><span>'+safeText(kinds[row.transaction_type]||"حركة نقاط")+'<small style="display:block;color:#b9c7d9">'+safeText(new Date(row.created_at).toLocaleString("ar"))+'</small></span><b style="color:'+(Number(row.points_delta)>0?"#9de5b7":"#ffb2b2")+'">'+(Number(row.points_delta)>0?"+":"")+safeText(row.points_delta)+' نقطة</b></div>').join(""):"لم تُسجل نقاط بعد. ستضاف النقطة بعد اكتمال الطلب والتحقق من دفعه من المكتب.";
- }
  const payableOrdersEl=document.getElementById("walletPayOrders");
  const paidOrderIds=new Set((ledger.data||[]).filter(t=>t.transaction_type==="delivery_debit"&&t.order_id).map(t=>t.order_id));
  const payable=(orders.data||[]).filter(o=>o.status==="confirmed"&&Number(o.delivery_price)>0&&!paidOrderIds.has(o.order_id));
- payableOrdersEl.innerHTML=payable.length?payable.map(o=>'<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #ffffff20"><div><b>طلب #'+safeText(String(o.order_id).slice(0,8))+'</b><div style="font-size:11px;color:#b9c7d9">'+safeText(o.delivery_address||"طلب توصيل")+'</div><strong style="color:#f5c32b">'+safeText(Number(o.delivery_price).toFixed(2))+' ₪</strong></div><button type="button" class="copy" data-wallet-pay="'+safeText(o.order_id)+'">ادفع من المحفظة</button></div>').join(""):((orders.data||[]).length?'لا توجد طلبات مؤكدة بانتظار الدفع حالياً.':'لا توجد طلبات مرتبطة بهذا الحساب حتى الآن. إذا كان لديك طلب سابق أُرسل قبل تسجيل الدخول، تواصل مع المكتب للتحقق من ملكيته بأمان؛ لا ترسل رمز التحقق أو كلمة المرور لأي شخص. <a href="https://wa.me/972598463438?text='+encodeURIComponent("مرحباً أحمدكو، أريد التحقق من طلب توصيل سابق وربطه بحسابي بعد التحقق من ملكيتي.")+'" target="_blank" rel="noopener noreferrer" style="color:#f5c32b">تواصل مع المكتب عبر واتساب</a>');
- walletBalanceEl.textContent=Number(wallet.data?.balance||0).toFixed(2)+" ₪";
+ payableOrdersEl.innerHTML=orders.error?'<div class="wallet-empty">تعذر تحميل طلباتك الآن، لكن رصيد المحفظة وسجل الحركات يعملان بشكل مستقل. حدّث الصفحة لاحقاً.</div>':payable.length?payable.map(o=>'<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #ffffff20"><div><b>طلب #'+safeText(String(o.order_id).slice(0,8))+'</b><div style="font-size:11px;color:#b9c7d9">'+safeText(o.delivery_address||"طلب توصيل")+'</div><strong style="color:#f5c32b">'+safeText(money(o.delivery_price))+' ₪</strong></div><button type="button" class="copy" data-wallet-pay="'+safeText(o.order_id)+'">ادفع من المحفظة</button></div>').join(""):((orders.data||[]).length?'لا توجد طلبات مؤكدة بانتظار الدفع حالياً.':'لا توجد طلبات مرتبطة بهذا الحساب حتى الآن. إذا كان لديك طلب سابق أُرسل قبل تسجيل الدخول، تواصل مع المكتب للتحقق من ملكيته بأمان؛ لا ترسل رمز التحقق أو كلمة المرور لأي شخص. <a href="https://wa.me/972598463438?text='+encodeURIComponent("مرحباً أحمدكو، أريد التحقق من طلب توصيل سابق وربطه بحسابي بعد التحقق من ملكيتي.")+'" target="_blank" rel="noopener noreferrer" style="color:#f5c32b">تواصل مع المكتب عبر واتساب</a>');
+ walletBalanceEl.textContent=money(wallet.data?.balance)+" ₪";
  walletLoginHint.textContent="رصيدك وسجل عملياتك مرتبطان بحسابك الموثّق فقط.";
  const labels={pending:"بانتظار مراجعة المكتب",approved:"تم اعتماد الشحن",rejected:"لم تتم الموافقة"};
- walletHistoryEl.innerHTML=requests.data.length?requests.data.map(r=>'<div style="padding:10px 0;border-bottom:1px solid #ffffff20"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><div><b>'+safeText(Number(r.amount).toFixed(2))+' ₪</b><div style="font-size:11px;color:#b9c7d9">'+safeText(new Date(r.created_at).toLocaleString("ar"))+'</div></div><span style="font-size:11px;color:'+(r.status==="approved"?"#9de5b7":r.status==="rejected"?"#ffb2b2":"#ffe49a")+'">'+(labels[r.status]||"قيد المراجعة")+'</span></div>'+(r.office_note?'<div style="font-size:11px;color:#b9c7d9;margin-top:5px">ملاحظة المكتب: '+safeText(r.office_note)+'</div>':'')+'</div>').join(""):'لا توجد طلبات شحن مسجلة بعد.';
+ const methodsLabel={palpay:"PalPay",jawwal_pay:"جوال Pay",bank_transfer:"تحويل بنكي",cash:"نقداً"};
+ walletHistoryEl.innerHTML=requests.data.length?'<div class="wallet-activity-list">'+requests.data.map(r=>{
+  const state=r.status==="approved"?"approved":r.status==="rejected"?"rejected":"pending";
+  return '<article class="wallet-activity"><span class="wallet-activity-icon">↗</span><div class="wallet-activity-main"><b>طلب شحن · '+safeText(money(r.amount))+' ₪</b><small>'+safeText(methodsLabel[r.payment_method]||"وسيلة دفع")+' · '+safeText(when(r.created_at))+'</small><span class="wallet-status '+state+'">'+safeText(labels[r.status]||"قيد المراجعة")+'</span>'+(r.payment_reference?'<small>مرجع العملية: '+safeText(r.payment_reference)+'</small>':'')+(r.receipt_path?'<small>تم إرفاق الإيصال</small>':'')+(r.office_note?'<small>ملاحظة المكتب: '+safeText(r.office_note)+'</small>':'')+'</div><strong class="wallet-activity-amount">'+(r.status==="approved"?"+":"")+safeText(money(r.amount))+' ₪</strong></article>';
+ }).join("")+'</div>':'<div class="wallet-empty">لا توجد طلبات شحن مسجلة بعد.</div>';
  const types={topup:"شحن محفظة",adjustment:"تسوية رصيد",delivery_debit:"خصم توصيل",refund:"استرداد"};
- walletLedgerEl.innerHTML=ledger.data.length?ledger.data.map(t=>{
-  const positive=Number(t.amount)>=0;
-  return '<div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start;padding:11px 0;border-bottom:1px solid #ffffff20"><div><b>'+safeText(types[t.transaction_type]||t.transaction_type)+'</b><div style="font-size:11px;color:#b9c7d9">'+safeText(t.description||"حركة محفظة")+'<br>'+safeText(new Date(t.created_at).toLocaleString("ar"))+'</div><small style="color:#b9c7d9">الرصيد بعد الحركة: '+safeText(Number(t.balance_after).toFixed(2))+' ₪</small></div><strong style="white-space:nowrap;color:'+(positive?"#9de5b7":"#ffb2b2")+'">'+(positive?"+":"")+safeText(Number(t.amount).toFixed(2))+' ₪</strong></div>';
- }).join(""):'لا توجد حركات مالية مسجلة بعد.';
+ walletLedgerEl.innerHTML=ledger.data.length?'<div class="wallet-activity-list">'+ledger.data.map(t=>{
+  const amount=Number(t.amount),positive=amount>=0;
+  const icons={topup:"＋",adjustment:"✦",delivery_debit:"↗",refund:"↩"};
+  return '<article class="wallet-activity"><span class="wallet-activity-icon">'+(icons[t.transaction_type]||"•")+'</span><div class="wallet-activity-main"><b>'+safeText(types[t.transaction_type]||"حركة محفظة")+'</b><small>'+safeText(t.description||"حركة محفظة")+'</small><small>'+safeText(when(t.created_at))+' · الرصيد بعد الحركة: '+safeText(money(t.balance_after))+' ₪</small></div><strong class="wallet-activity-amount '+(positive?"wallet-positive":"wallet-negative")+'">'+(positive?"+":"")+safeText(money(amount))+' ₪</strong></article>';
+ }).join("")+'</div>':'<div class="wallet-empty">لا توجد حركات مالية مسجلة بعد.</div>';
 }
 document.getElementById("notifyOffice").addEventListener("click",async()=>{
  const amount=validAmount();if(!amount)return;
@@ -340,26 +343,25 @@ document.getElementById("notifyOffice").addEventListener("click",async()=>{
   const {data:{session},error:sessionError}=await db.auth.getSession();
   if(sessionError)throw sessionError;
   if(!session?.user){statusEl.textContent="سجّل الدخول بالبريد الإلكتروني أولاً قبل تسجيل طلب الشحن.";return;}
+  const receipt=document.getElementById("receiptFile").files[0];
+  const allowed=["image/jpeg","image/png","image/webp","application/pdf"];
+  if(receipt&&(!allowed.includes(receipt.type)||receipt.size>5*1024*1024))throw new Error("الإيصال يجب أن يكون JPG أو PNG أو WebP أو PDF، وبحجم لا يتجاوز 5MB.");
   const methods={palpay:"palpay",jawwal:"jawwal_pay",bank:"bank_transfer"};
   const ref=document.getElementById("reference").value.trim();
   const {data,error}=await db.rpc("wallet_request_topup",{p_amount:Number(amount),p_payment_method:methods[selected],p_payment_reference:ref||null});
   if(error)throw error;
   requestId=data;
-  const receipt=document.getElementById("receiptFile").files[0];
+  let receiptAttached=false;
   if(receipt){
-   const allowed=["image/jpeg","image/png","image/webp","application/pdf"];
-   if(!allowed.includes(receipt.type)||receipt.size>5*1024*1024){
-    statusEl.textContent="تم تسجيل طلب الشحن رقم "+requestId+"، لكن ملف الإيصال غير مقبول. ارفع صورة JPG/PNG/WebP أو PDF لا تتجاوز 5MB، ولا تُعد إنشاء الطلب.";
-   }else{
-    const safeName=receipt.name.replace(/[^a-zA-Z0-9._-]/g,"_").slice(-90)||"receipt";
-    const path=session.user.id+"/"+requestId+"/"+Date.now()+"_"+safeName;
-    const upload=await db.storage.from("wallet-receipts").upload(path,receipt,{contentType:receipt.type,upsert:false});
-    if(upload.error)throw new Error("تم إنشاء طلب الشحن رقم "+requestId+" لكن تعذر رفع الإيصال: "+upload.error.message+". لا تُعد إنشاء الطلب؛ أعد المحاولة مع المكتب.");
-    const attach=await db.rpc("wallet_attach_topup_receipt",{p_request_id:requestId,p_receipt_path:path});
-    if(attach.error)throw new Error("تم رفع الإيصال للطلب "+requestId+" لكن تعذر ربطه: "+attach.error.message+". تواصل مع المكتب واذكر رقم الطلب.");
-   }
+   const safeName=receipt.name.replace(/[^a-zA-Z0-9._-]/g,"_").slice(-90)||"receipt";
+   const path=session.user.id+"/"+requestId+"/"+Date.now()+"_"+safeName;
+   const upload=await db.storage.from("wallet-receipts").upload(path,receipt,{contentType:receipt.type,upsert:false});
+   if(upload.error)throw new Error("تم إنشاء طلب الشحن رقم "+requestId+" لكن تعذر رفع الإيصال: "+upload.error.message+". لا تُعد إنشاء الطلب؛ تواصل مع المكتب واذكر الرقم.");
+   const attach=await db.rpc("wallet_attach_topup_receipt",{p_request_id:requestId,p_receipt_path:path});
+   if(attach.error)throw new Error("تم رفع الإيصال للطلب "+requestId+" لكن تعذر ربطه: "+attach.error.message+". تواصل مع المكتب واذكر رقم الطلب.");
+   receiptAttached=true;
   }
-  statusEl.textContent="تم تسجيل طلب الشحن"+(receipt?" وإرفاق الإيصال":"")+" بانتظار مراجعة المكتب. لا يصبح الرصيد متاحاً إلا بعد اعتماد الدفعة.";
+  statusEl.textContent="تم تسجيل طلب الشحن"+(receiptAttached?" وإرفاق الإيصال":"")+" بانتظار مراجعة المكتب. لا يصبح الرصيد متاحاً إلا بعد اعتماد الدفعة.";
   try{await loadWallet();}
   catch(refreshError){
    walletAccountState.textContent="تم تسجيل طلبك، لكن تعذر تحديث عرض الرصيد الآن. اضغط «تحديث الرصيد» لاحقاً.";

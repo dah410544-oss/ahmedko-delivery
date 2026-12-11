@@ -39,6 +39,8 @@
 
 **توحيد دوال المحفظة:** لا تشغّل `supabase/wallet_order_payment.sql` مع `supabase/wallet_checkout.sql`؛ الملف الأول بديل أقدم يعرّف `wallet_pay_delivery_order()` بطريقة ملكية مختلفة. النسخة المعتمدة للتطبيق الحالي هي `wallet_checkout.sql` لأنها تتكامل مع `customer_user_id` و`wallet_claim_orders_by_phone()`. لا تعِد تشغيل `allow_manual_order_pricing.sql` بعد `wallet_checkout.sql`، وإلا ستستبدل دالة إنشاء الطلب بنسخة لا تربط الطلب تلقائياً بحساب العميل.
 
+**تفعيل المحفظة للواجهة الحالية:** نفّذ `customer_wallet.sql` أولاً؛ يتضمن الآن أعمدة `wallet_topup_requests.receipt_path` و`wallet_transactions.order_id` المطلوبة لعرض آخر الحركات وطلبات الشحن، ويضيفهما أيضاً بأمان إذا كانت الجداول موجودة مسبقاً. بعد ذلك نفّذ `allow_manual_order_pricing.sql` ثم `wallet_checkout.sql` بالترتيب أعلاه حتى تعمل عملية دفع أجرة الطلب المرتبط بحساب العميل. أخيراً نفّذ `migrations/20261203_wallet_receipts.sql` لتفعيل رفع الإيصالات إلى التخزين الخاص. لا تشغّل `wallet_order_payment.sql` لأنه إصدار بديل قديم يعتمد توثيق الهاتف، بينما دخول العملاء الحالي يعتمد البريد الإلكتروني وربط `customer_user_id`. وجود الملفات في GitHub لا يعني أنها نُفذت على Supabase؛ يلزم تشغيلها في SQL Editor ثم اختبارها بحساب عميل وحساب مكتب.
+
 بعد تشغيل `catalog_realtime.sql` بنجاح، يشترك الموقع في تغييرات `stores` و`product_categories` و`products` ويعيد تحميل الكتالوج تلقائياً. إذا لم تكن Realtime مفعّلة بعد أو تعذر الاتصال بها، يستمر التحديث الاحتياطي الدوري كل 45 ثانية وعند العودة إلى الصفحة. إضافة ملف SQL إلى GitHub وحدها لا تفعّل البث؛ يجب تشغيله في مشروع Supabase الصحيح.
 
 ## نطاق وظائف المطاعم الحالي

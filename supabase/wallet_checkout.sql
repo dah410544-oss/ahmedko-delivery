@@ -141,6 +141,7 @@ declare
   v_order public.orders%rowtype;
   v_balance numeric(12,2);
   v_new_balance numeric(12,2);
+  v_existing_transaction uuid;
 begin
   if auth.uid() is null then
     raise exception 'سجّل الدخول إلى حسابك أولاً لاستخدام المحفظة.';
@@ -161,11 +162,22 @@ begin
     raise exception 'أجرة التوصيل لم تعتمد بعد.';
   end if;
 
-  if exists (
-    select 1 from public.wallet_transactions
-    where order_id = p_order_id and transaction_type = 'delivery_debit'
-  ) then
-    raise exception 'تم دفع هذا الطلب من المحفظة مسبقاً.';
+  select id into v_existing_transaction
+  from public.wallet_transactions
+  where order_id = p_order_id and transaction_type = 'delivery_debit'
+  limit 1;
+
+  if v_existing_transaction is not null then
+    select balance into v_balance
+    from public.customer_wallets
+    where user_id = auth.uid();
+
+    return jsonb_build_object(
+      'success', true,
+      'already_paid', true,
+      'transaction_id', v_existing_transaction,
+      'balance', coalesce(v_balance, 0)
+    );
   end if;
 
   insert into public.customer_wallets(user_id)
@@ -194,6 +206,7 @@ begin
 
   return jsonb_build_object(
     'success', true,
+    'already_paid', false,
     'order_id', p_order_id,
     'paid_amount', v_order.delivery_price,
     'balance', v_new_balance

@@ -19,6 +19,7 @@ create table if not exists public.wallet_topup_requests (
   currency text not null default 'ILS' check (currency = 'ILS'),
   payment_method text not null check (payment_method in ('palpay','jawwal_pay','bank_transfer','cash')),
   payment_reference text,
+  receipt_path text,
   status text not null default 'pending' check (status in ('pending','approved','rejected')),
   office_note text,
   reviewed_by uuid references auth.users(id),
@@ -29,6 +30,7 @@ create table if not exists public.wallet_topup_requests (
 create table if not exists public.wallet_transactions (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references auth.users(id) on delete cascade,
+  order_id uuid references public.orders(id) on delete restrict,
   topup_request_id uuid unique references public.wallet_topup_requests(id),
   transaction_type text not null check (transaction_type in ('topup','adjustment','delivery_debit','refund')),
   amount numeric(12,2) not null check (amount <> 0),
@@ -37,6 +39,9 @@ create table if not exists public.wallet_transactions (
   created_by uuid references auth.users(id),
   created_at timestamptz not null default now()
 );
+
+alter table public.wallet_topup_requests add column if not exists receipt_path text;
+alter table public.wallet_transactions add column if not exists order_id uuid references public.orders(id) on delete restrict;
 
 create index if not exists wallet_topup_requests_user_created_idx
   on public.wallet_topup_requests(user_id, created_at desc);
