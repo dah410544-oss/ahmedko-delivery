@@ -166,8 +166,8 @@ if (!driver.includes('rpc("driver_update_order_status"')) {
   throw new Error("Driver status updates are not routed through the protected RPC.");
 }
 
-if (!customer.includes('channel:"whatsapp"') || !customer.includes('type:"sms"')) {
-  throw new Error("Customer tracking must request WhatsApp OTP and verify it with Supabase type sms.");
+if (customer.includes('channel:"whatsapp"') || customer.includes('type:"sms"')) {
+  throw new Error("Phone OTP must remain disabled until a verified SMS/WhatsApp provider is configured; customer login uses email.");
 }
 
 const wallet = await readFile("www/wallet.html", "utf8");
