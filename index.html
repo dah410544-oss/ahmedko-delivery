@@ -43,12 +43,11 @@ footer a{color:#dce5f0;text-decoration:none;margin:0 8px}
  <div class="brand"><img src="icon.svg" alt="شعار أحمدكو"><span>AHMEDKO <b>DELIVERY</b></span></div>
  <span class="eyebrow">الموقع الرسمي لتحميل التطبيق</span>
  <h1>كل خدمات أحمدكو،<br><span style="color:#F5C32B">في تطبيق واحد.</span></h1>
- <p class="lead">ثبّت أحمدكو على هاتفك من نسخة الويب، أو حمّل ملف Android الرسمي عند اعتماده. هذا الموقع مخصص للتثبيت والتحميل فقط.</p>
+ <p class="lead">هذا الموقع مخصص لتحميل ملف Android الرسمي فقط. بعد تثبيت التطبيق على هاتفك، افتحه من أيقونة أحمدكو على شاشة الهاتف.</p>
  <section class="panel" aria-live="polite">
   <h2>حمّل تطبيق أحمدكو</h2>
   <p>اختر نظام هاتفك للحصول على النسخة الرسمية عند توفرها.</p>
   <a id="apkDownload" class="download" href="#" rel="noopener">⬇ تحميل تطبيق أحمدكو للأندرويد</a>
-  <a class="download" href="app/" style="display:flex;margin-top:10px;background:linear-gradient(135deg,#fff,#dce8f6);color:#071A35" rel="noopener">📲 فتح التطبيق وتثبيته من المتصفح</a>
   <p style="margin:10px 0 0;color:#c5d2e2;font-size:11px;line-height:1.8">يمكنك استخدام نسخة الويب القابلة للتثبيت من المتصفح. ملف APK الرسمي سيظهر هنا فقط بعد بناءه وتوقيعه والتحقق منه.</p>
   <div id="downloadStatus" class="status" role="status">جارٍ التحقق من أحدث إصدار رسمي…</div>
   <div class="platforms">
@@ -96,18 +95,6 @@ footer a{color:#dce5f0;text-decoration:none;margin:0 8px}
  }
 })();
 </script>
-<script id="ahmedko-installed-app-entrypoint">
-/* Older home-screen installs may still launch the download portal URL.
-   Keep the portal in normal browser mode, but route installed launches into the real app. */
-(()=>{
-  const isInstalled = window.matchMedia?.("(display-mode: standalone)").matches
-    || window.matchMedia?.("(display-mode: fullscreen)").matches
-    || window.navigator.standalone === true;
-  const isPortal = location.pathname === "/ahmedko-delivery/" || location.pathname === "/ahmedko-delivery/index.html";
-  if (isInstalled && isPortal) {
-    location.replace(new URL("/ahmedko-delivery/app/", location.origin).href);
-  }
-})();
-</script>
+
 </body>
 </html>
