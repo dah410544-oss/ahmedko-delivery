@@ -5,11 +5,6 @@ name: Build AHMEDKO signed Android release
 # Build only after the persistent signing keystore has been verified.
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/android-release.yml'
-      - 'android-release-trigger.txt'
 
 permissions:
   contents: write
