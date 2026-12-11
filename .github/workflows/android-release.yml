@@ -70,6 +70,9 @@ jobs:
           set -euo pipefail
           npx cap add android
           npx cap sync android
+          sudo apt-get update
+          sudo apt-get install -y librsvg2-bin
+          bash scripts/prepare-android-icons.sh
           grep -Eq 'targetSdkVersion[[:space:]]*=[[:space:]]*36' android/variables.gradle
 
       - name: Configure persistent release signing
