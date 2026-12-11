@@ -48,6 +48,8 @@ if (config.appId !== "com.ahmedko.delivery" || config.webDir !== "www" || config
 const publicSite = await readFile("index.html", "utf8");
 if (!publicSite.includes('id="apkDownload"') ||
     !publicSite.includes("الموقع الرسمي لتحميل التطبيق") ||
+    publicSite.includes('href="app/"') ||
+    publicSite.includes("ahmedko-installed-app-entrypoint") ||
     publicSite.includes('id="akAppHome"') ||
     publicSite.includes('id="storeGrid"')) {
   throw new Error("The public website must be a download-only portal, not the customer browsing app.");
