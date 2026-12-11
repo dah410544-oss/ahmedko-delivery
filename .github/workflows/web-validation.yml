@@ -32,26 +32,23 @@ jobs:
       - name: Check JavaScript syntax
         run: npm run check:javascript
 
-      - name: Validate hosted PWA assembly
+      - name: Validate download-only public portal
         run: |
           set -euo pipefail
-          node --check scripts/prepare-pages.mjs
-          mkdir -p site/app
-          cp -R www/. site/app/
-          node scripts/prepare-pages.mjs
           node --input-type=module <<'NODE'
           import { readFile } from 'node:fs/promises';
-          const manifest = JSON.parse(await readFile('site/app/manifest.webmanifest', 'utf8'));
-          const html = await readFile('site/app/index.html', 'utf8');
-          if (manifest.start_url !== '/ahmedko-delivery/app/' ||
-              manifest.scope !== '/ahmedko-delivery/app/' ||
-              !html.includes('navigator.serviceWorker.register') ||
-              !html.includes('beforeinstallprompt')) {
-            throw new Error('Hosted PWA install configuration is incomplete.');
+          const html = await readFile('index.html', 'utf8');
+          if (!html.includes('id="apkDownload"') ||
+              !html.includes('الموقع الرسمي لتحميل التطبيق') ||
+              html.includes('href="app/"') ||
+              html.includes('ahmedko-installed-app-entrypoint') ||
+              html.includes('navigator.serviceWorker.register') ||
+              html.includes('beforeinstallprompt') ||
+              html.includes('فتح التطبيق وتثبيته من المتصفح')) {
+            throw new Error('The public website must remain a download-only portal and must not launch/install the app as a browser page.');
           }
-          console.log('Hosted PWA manifest, offline registration and install prompt passed.');
+          console.log('Download-only portal passed: no browser app route or PWA launch controls.');
           NODE
-
 
       - name: Lint GitHub Actions workflows
         uses: reviewdog/action-actionlint@v1
