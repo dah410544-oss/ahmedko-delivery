@@ -5,6 +5,11 @@ name: Build AHMEDKO signed Android release
 # Build only after the persistent signing keystore has been verified.
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'package.json'
+      - '.github/workflows/android-release.yml'
 
 permissions:
   contents: write
@@ -51,11 +56,12 @@ jobs:
       - name: Install dependencies
         run: npm install --no-audit --no-fund
 
-      - name: Apply compatible security updates
-        run: npm audit fix --no-fund
-
       - name: Audit dependencies
-        run: npm audit --audit-level=high
+        run: |
+          set -euo pipefail
+          npm audit --audit-level=high
+          npm ls tar
+          npx cap --version
 
       - name: Prepare and validate web app
         run: |
@@ -63,28 +69,6 @@ jobs:
           npm run build:web
           npm run validate:release
           npm run check:javascript
-
-      - name: Generate Android artwork
-        run: |
-          set -euo pipefail
-          npm install --no-save sharp --no-audit --no-fund
-          npm audit fix --no-fund
-          npm audit --audit-level=high
-          mkdir -p assets
-          node --input-type=module <<'NODE'
-          import sharp from 'sharp';
-          await sharp('icon.svg').resize(1024, 1024).png().toFile('assets/icon.png');
-          const splashMark = await sharp('icon.svg').resize(1200, 1200).png().toBuffer();
-          await sharp({
-            create: {
-              width: 2732,
-              height: 2732,
-              channels: 4,
-              background: '#071A35'
-            }
-          }).composite([{ input: splashMark, gravity: 'centre' }]).png().toFile('assets/splash.png');
-          NODE
-          npx capacitor-assets generate --android --iconBackgroundColor "#071A35" --splashBackgroundColor "#071A35"
 
       - name: Create Android project and sync
         run: |
