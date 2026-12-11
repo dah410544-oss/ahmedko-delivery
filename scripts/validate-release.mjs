@@ -5,6 +5,7 @@ const requiredFiles = [
   "www/download.html",
   "www/account.html",
   "www/wallet.html",
+  "www/money-transfer.html",
   "www/customer.html",
   "www/driver.html",
   "www/restaurant.html",
@@ -27,6 +28,13 @@ for (const file of requiredFiles) {
 }
 
 const manifest = JSON.parse(await readFile("www/manifest.webmanifest", "utf8"));
+const moneyTransfer = await readFile("www/money-transfer.html", "utf8");
+if (!moneyTransfer.includes("لم يبدأ استقبال الحوالات بعد") ||
+    !moneyTransfer.includes("جهة مالية مرخّصة") ||
+    !moneyTransfer.includes("هذا استفسار اهتمام فقط") ||
+    !moneyTransfer.includes("لا ترسل أموالاً")) {
+  throw new Error("Future money-transfer page must remain interest-only and clearly state licensed-partner and customer-safety limits.");
+}
 if (manifest.display !== "standalone" || !manifest.start_url || !manifest.scope) {
   throw new Error("PWA manifest is missing standalone install settings.");
 }
@@ -46,7 +54,9 @@ if (!publicSite.includes('id="apkDownload"') ||
 }
 const appSource = await readFile("_app/index.html", "utf8");
 const bundledApp = await readFile("www/index.html", "utf8");
-if (!appSource.includes('id="akAppHome"') ||
+if (!appSource.includes('href="money-transfer.html"') ||
+    !appSource.includes("خدمات الحوالات") ||
+    !appSource.includes('id="akAppHome"') ||
     !appSource.includes('customer.html#orderForm') ||
     !bundledApp.includes('id="akAppHome"') ||
     !bundledApp.includes('customer.html#orderForm') ||
@@ -64,7 +74,7 @@ if (!appSource.includes('id="akHomeSearch"') ||
 }
 
 for (const file of [
-  "www/index.html", "www/account.html", "www/wallet.html",
+  "www/index.html", "www/account.html", "www/wallet.html", "www/money-transfer.html",
   "www/customer.html", "www/driver.html", "www/restaurant.html", "www/admin.html"
 ]) {
   const source = await readFile(file, "utf8");
@@ -161,6 +171,9 @@ if (!wallet.includes('from("wallet_transactions")') ||
 }
 
 const serviceWorker = await readFile("www/service-worker.js", "utf8");
+if (!serviceWorker.includes('appUrl("money-transfer.html")')) {
+  throw new Error("Offline app shell is missing the future money-transfer information page.");
+}
 for (const asset of ['privacy.html','taj-menu.html','auto-o2-menu.js','manifest.webmanifest','icon.svg']) {
   if (!serviceWorker.includes('appUrl("' + asset + '")')) {
     throw new Error("Offline app shell is missing " + asset);
