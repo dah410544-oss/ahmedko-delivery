@@ -7,6 +7,7 @@ const htmlFiles = [
   "account.html",
   "wallet.html",
   "download.html",
+  "money-transfer.html",
   "admin.html",
   "driver.html",
   "customer.html",
