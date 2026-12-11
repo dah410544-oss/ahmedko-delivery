@@ -20,6 +20,36 @@ button.yellow,.btn.yellow{background:var(--yellow);color:var(--navy)}button:disa
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.hidden{display:none!important}
 footer{text-align:center;color:var(--muted);font-size:11px;padding:25px}
 @media(max-width:560px){.row{grid-template-columns:1fr}main{margin:15px auto}.hero{padding:18px}.hero h1{font-size:20px}}
+
+/* AHMEDKO driver workspace — premium, calm and mobile-first */
+:root{--navy:#071a35;--blue:#102849;--yellow:#f5c32b;--bg:#eef3f9;--text:#17243a;--muted:#718096;--border:#dfe7f1}
+body{background:radial-gradient(ellipse at 85% 0%,#dce8f5 0,transparent 36%),linear-gradient(180deg,#edf2f8,#f8fafc 50%,#edf2f8);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
+header{position:relative;background:linear-gradient(110deg,#06152d,#102849 65%,#173c68);box-shadow:0 8px 26px #071a3520;padding:16px max(5%,calc((100% - 1120px)/2))}
+.brand{letter-spacing:.7px;font-size:21px}
+main{max-width:960px;margin:28px auto;padding:0 16px}
+.hero{position:relative;overflow:hidden;border-radius:24px;padding:clamp(24px,4vw,38px);background:radial-gradient(circle at 90% 8%,#f5c32b2b,transparent 28%),linear-gradient(125deg,#071a35,#102849 68%,#174574);border:1px solid #24476f;border-bottom:4px solid var(--yellow);box-shadow:0 20px 44px #071a3528}
+.hero:after{content:"";position:absolute;width:210px;height:210px;border:1px solid #ffffff20;border-radius:50%;left:-85px;bottom:-145px;box-shadow:0 0 0 24px #ffffff08,0 0 0 48px #ffffff05;pointer-events:none}
+.hero h1{font-size:clamp(23px,4vw,32px);letter-spacing:-.4px}
+.hero p{max-width:650px;font-size:14px;line-height:1.9}
+.panel{border:1px solid #dfe7f1;border-radius:20px;padding:clamp(17px,3vw,25px);margin:16px 0;box-shadow:0 13px 34px #1028490d;background:linear-gradient(150deg,#fff,#fbfcfe)}
+.panel h2{font-size:19px;color:var(--navy)}
+label{color:#26364c;font-size:13px;margin-top:15px}
+input,select{min-height:47px;border:1px solid #d5dfeb;border-radius:12px;background:#fbfcfe;padding:12px 14px}
+input:focus,select:focus{outline:0;border-color:#d9a900;box-shadow:0 0 0 4px #f5c32b26}
+button,.btn{border-radius:12px;min-height:44px;padding:11px 16px;transition:transform .16s,box-shadow .16s}
+button:hover,.btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px #071a3520}
+button.yellow,.btn.yellow{background:linear-gradient(115deg,#ffe27a,#f5c32b);border:1px solid #e4b51e;color:#071a35;box-shadow:0 9px 22px #f5c32b30}
+.order{border:1px solid #dfe7f1;border-radius:16px;padding:16px;margin:12px 0;background:#fff;box-shadow:0 7px 20px #10284909}
+.order h3{font-size:16px;color:#071a35}
+.order p{line-height:1.8}
+.tag{background:#fff5d2;color:#725400;border:1px solid #f2df9d;padding:4px 10px}
+.actions{gap:9px}
+.message{border:1px solid #dfe7f1;border-radius:12px;line-height:1.8}
+footer{padding:28px 14px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #f5c32b;outline-offset:3px}
+@media(max-width:560px){main{margin:17px auto;padding:0 12px}.hero{border-radius:20px;padding:21px}.panel{border-radius:17px}.actions button{flex:1 1 auto}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
+
 </style>
 </head>
 <body>
