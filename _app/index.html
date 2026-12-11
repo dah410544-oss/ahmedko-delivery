@@ -1049,6 +1049,87 @@ body.ak-native-app button,body.ak-native-app a{-webkit-tap-highlight-color:trans
 @media(prefers-reduced-motion:reduce){body.ak-native-app *,body.ak-native-app *:before,body.ak-native-app *:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 
+<style id="ahmedko-customer-theme-and-compact-home">
+/* One clear type scale; customers can choose only light or dark appearance. */
+:root{font-size:16px;color-scheme:light}
+body{font-family:Tahoma,Arial,sans-serif;font-size:16px;line-height:1.75}
+h1,h2,h3,h4,h5,button,input{font-family:Tahoma,Arial,sans-serif}
+.ak-theme-label{font-size:13px;font-weight:900;color:#173452;padding:4px 2px 9px}
+.ak-theme-options{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ak-theme-option{min-height:44px;border:1px solid #dce4ee;border-radius:11px;background:#fff;color:#173452;font-size:13px;font-weight:900}
+.ak-theme-option[aria-pressed="true"]{background:#102849;color:#fff;border-color:#f5c32b;box-shadow:0 4px 12px #10284920}
+.ak-theme-note{display:block;padding:8px 2px 2px;color:#718096;font-size:10px;line-height:1.7}
+#akAppHome{max-width:1160px;margin:12px auto 18px;padding:clamp(18px,3vw,30px);border:1px solid #e4eaf2;border-radius:22px;background:#fff;box-shadow:0 10px 28px #1028490b}
+#akAppHome .ak-app-welcome h1{font-size:clamp(25px,4vw,36px);line-height:1.4}
+#akAppHome .ak-app-welcome p{font-size:14px}
+#akAppHome .ak-home-categories{gap:7px}
+#akAppHome .ak-home-categories button{font-size:12px;min-height:40px}
+#akAppHome .ak-app-actions{gap:9px}
+#akAppHome .ak-app-action{min-height:68px;padding:10px 12px}
+#akAppHome .ak-app-action small{font-size:11px}
+#akAppHome .ak-app-trust{font-size:12px;margin-top:12px}
+#home,#homeQuickSearch,#ahmedko-market-rail,.home-shortcuts,#ak-trust-standard{display:none!important}
+#market .heading p{font-size:13px}
+#storeGrid .store .store-title-button{font-size:16px;line-height:1.7}
+#storeGrid .store .meta{font-size:12px;line-height:1.9}
+#storeGrid .store .menu-tag{font-size:11px}
+#storeGrid .store .actions>*{font-size:12px!important}
+#market .ak-store-filters button{font-size:12px}
+body.ak-dark-theme{background:#071a35!important;color:#edf3fb!important;color-scheme:dark}
+body.ak-dark-theme .ahmedko-header{background:rgba(7,26,53,.97)!important;border-color:#294466!important;color:#fff!important}
+body.ak-dark-theme .ahmedko-header .brand-ar,body.ak-dark-theme .ahmedko-header .nav a{color:#fff!important}
+body.ak-dark-theme .ahmedko-header .brand-en{color:#c4d2e3!important}
+body.ak-dark-theme .date-strip,body.ak-dark-theme #akAppHome,body.ak-dark-theme #homeQuickSearch,body.ak-dark-theme .restaurant-search-toolbar,body.ak-dark-theme #storeSearchForm{background:#102849!important;border-color:#294466!important;color:#edf3fb!important}
+body.ak-dark-theme #akAppHome .ak-app-welcome h1,body.ak-dark-theme #akAppHome .ak-app-section-title h2{color:#fff!important}
+body.ak-dark-theme #akAppHome .ak-app-welcome p,body.ak-dark-theme #akAppHome .ak-app-section-title p{color:#c5d3e4!important}
+body.ak-dark-theme #akAppHome .ak-app-action{background:#0b203c!important;border-color:#365477!important;color:#fff!important}
+body.ak-dark-theme #akAppHome .ak-app-action strong{color:#fff!important}
+body.ak-dark-theme #akAppHome .ak-app-action small{color:#c5d3e4!important}
+body.ak-dark-theme #akAppHome .ak-app-trust{background:#0b203c!important;color:#dce7f5!important}
+body.ak-dark-theme section:not(.hero),body.ak-dark-theme main{background:#071a35!important}
+body.ak-dark-theme .heading h2,body.ak-dark-theme .card h3,body.ak-dark-theme .store .store-title-button{color:#fff!important}
+body.ak-dark-theme .heading p,body.ak-dark-theme .card p,body.ak-dark-theme .meta{color:#c0cddd!important}
+body.ak-dark-theme #services .card,body.ak-dark-theme #transport .card,body.ak-dark-theme #storeGrid .store,body.ak-dark-theme .shortcut-card{background:linear-gradient(150deg,#102849,#0b203c)!important;border-color:#294466!important;color:#edf3fb!important}
+body.ak-dark-theme #services .card h3,body.ak-dark-theme #transport .card h3,body.ak-dark-theme .shortcut-card strong{color:#fff!important}
+body.ak-dark-theme #services .card p,body.ak-dark-theme #transport .card p,body.ak-dark-theme .shortcut-card small{color:#c0cddd!important}
+body.ak-dark-theme #storeSearch,body.ak-dark-theme .search,body.ak-dark-theme #homeQuickSearch input{background:#0b203c!important;color:#fff!important;border-color:#365477!important}
+body.ak-dark-theme .ak-store-filters button{background:#102849!important;color:#e5edf7!important;border-color:#365477!important}
+body.ak-dark-theme .ak-store-filters button[aria-pressed="true"]{background:#f5c32b!important;color:#071a35!important}
+body.ak-dark-theme .ak-filter-count{background:#173c68!important;color:#ffdf78!important}
+body.ak-dark-theme .notice{background:#102849!important;border-color:#365477!important;color:#dce7f5!important}
+body.ak-dark-theme .contact{background:linear-gradient(125deg,#102849,#071a35)!important;border-color:#365477!important;color:#fff!important}
+body.ak-dark-theme #contact.contact{background:#102849!important;color:#fff!important;border-color:#365477!important}
+body.ak-dark-theme #contact h2,body.ak-dark-theme #contact .brand{color:#fff!important}
+body.ak-dark-theme #contact p{color:#dce7f5!important}
+body.ak-dark-theme #contact .contact-item{background:#0b203c!important;border-color:#365477!important;color:#e5edf7!important}
+body.ak-dark-theme .quick-menu,body.ak-dark-theme .display-settings{background:#102849!important;border-color:#365477!important;color:#fff!important}
+body.ak-dark-theme .quick-menu-title,body.ak-dark-theme .quick-menu-settings,body.ak-dark-theme .display-settings label{background:#102849!important;color:#fff!important;border-color:#365477!important}
+body.ak-dark-theme .quick-menu>a{color:#edf3fb!important;border-color:#294466!important}
+body.ak-dark-theme .quick-menu-foot,body.ak-dark-theme .display-settings small,body.ak-dark-theme .ak-theme-note{color:#c0cddd!important}
+body.ak-dark-theme .ak-theme-label{color:#fff!important}
+body.ak-dark-theme .ak-theme-option{background:#0b203c!important;color:#edf3fb!important;border-color:#365477!important}
+body.ak-dark-theme .ak-theme-option[aria-pressed="true"]{background:#f5c32b!important;color:#071a35!important}
+body.ak-dark-theme .mobile-bottom-nav{background:rgba(7,26,53,.97)!important;border-color:#365477!important}
+body.ak-dark-theme .mobile-bottom-nav a{color:#c0cddd!important}
+body.ak-dark-theme .mobile-bottom-nav a[href="#home"],body.ak-dark-theme .mobile-bottom-nav a[href="#market"]{color:#ffda59!important}
+body.ak-dark-theme .store-modal-card{background:#102849!important;color:#edf3fb!important;border-color:#365477!important}
+body.ak-dark-theme .store-modal-top{background:#06152d!important}
+body.ak-dark-theme .store-modal-info>div,body.ak-dark-theme .store-modal-menu .product{background:#0b203c!important;border-color:#365477!important}
+body.ak-dark-theme .store-modal-info strong,body.ak-dark-theme .store-modal-menu h3,body.ak-dark-theme .store-modal-menu h4,body.ak-dark-theme .store-modal-menu .product h5{color:#fff!important}
+body.ak-dark-theme .store-modal-info span,body.ak-dark-theme .store-modal-menu .product p{color:#c0cddd!important}
+body.ak-dark-theme .menu{background:#0b203c!important;color:#edf3fb!important;border-color:#365477!important}
+body.ak-dark-theme .menu h4{color:#fff!important}
+body.ak-dark-theme .product{background:#102849!important;border-color:#365477!important}
+body.ak-dark-theme .product h5{color:#fff!important}
+body.ak-dark-theme .product p{color:#c0cddd!important}
+@media(max-width:699px){
+ #akAppHome{margin:9px 10px 14px;padding:16px 13px;border-radius:18px}
+ #akAppHome .ak-app-actions{grid-template-columns:1fr 1fr}
+ #market .store-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #storeGrid .store{min-height:unset!important;padding:12px!important}
+}
+@media(max-width:380px){#akAppHome .ak-app-actions{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <script id="ahmedko-native-app-mode">
@@ -1080,9 +1161,12 @@ body.ak-native-app button,body.ak-native-app a{-webkit-tap-highlight-color:trans
   <a href="privacy.html"><span>🔒</span> الخصوصية والشروط</a>
   <button class="quick-menu-settings" id="ahmedkoDisplaySettingsToggle" type="button" aria-expanded="false" aria-controls="ahmedkoDisplaySettings"><span>⚙️</span> إعدادات العرض <span class="settings-chevron">⌄</span></button>
   <div class="display-settings" id="ahmedkoDisplaySettings" hidden>
-   <label><span><b>تكبير الخط</b><small>تسهيل قراءة النصوص</small></span><input id="akLargeText" type="checkbox"></label>
-   <label><span><b>تباين أوضح</b><small>زيادة وضوح النصوص والحدود</small></span><input id="akHighContrast" type="checkbox"></label>
-   <label><span><b>تقليل الحركة</b><small>حركات أقل أثناء التصفح</small></span><input id="akLessMotion" type="checkbox"></label>
+   <div class="ak-theme-label">مظهر التطبيق</div>
+   <div class="ak-theme-options" role="group" aria-label="اختيار مظهر التطبيق">
+    <button type="button" class="ak-theme-option" data-theme-choice="light" aria-pressed="true">☀️ فاتح</button>
+    <button type="button" class="ak-theme-option" data-theme-choice="dark" aria-pressed="false">🌙 داكن</button>
+   </div>
+   <small class="ak-theme-note">اختر المظهر الذي يريح عينيك، وسيحفظه أحمدكو على جهازك.</small>
   </div>
   <div class="quick-menu-foot">أحمدكو ديلفري · غزة</div>
  </div>
@@ -2456,12 +2540,22 @@ document.addEventListener("keydown",event=>{if(event.key==="Escape")close();});
 </script>
 
 <script id="ahmedko-display-settings-behavior">
-(()=>{const keys=[["akLargeText","ak-large-text"],["akHighContrast","ak-high-contrast"],["akLessMotion","ak-less-motion"]];
-const read=id=>{try{return localStorage.getItem("ahmedko:"+id)==="1"}catch(_){return false}};
-const write=(id,on)=>{try{localStorage.setItem("ahmedko:"+id,on?"1":"0")}catch(_){}};
-keys.forEach(([id,cls])=>{const el=document.getElementById(id);if(!el)return;el.checked=read(id);document.body.classList.toggle(cls,el.checked);el.addEventListener("change",()=>{document.body.classList.toggle(cls,el.checked);write(id,el.checked);});});
-const btn=document.getElementById("ahmedkoDisplaySettingsToggle"),panel=document.getElementById("ahmedkoDisplaySettings");
-if(btn&&panel){btn.addEventListener("click",()=>{panel.hidden=!panel.hidden;btn.setAttribute("aria-expanded",String(!panel.hidden));});}
+(()=> {
+ const key="ahmedko:theme";
+ const read=()=>{try{return localStorage.getItem(key)==="dark"?"dark":"light"}catch(_){return "light"}};
+ const write=value=>{try{localStorage.setItem(key,value)}catch(_){}};
+ const apply=value=>{
+  const theme=value==="dark"?"dark":"light";
+  document.body.classList.toggle("ak-dark-theme",theme==="dark");
+  document.documentElement.dataset.ahmedkoTheme=theme;
+  document.querySelectorAll("[data-theme-choice]").forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.themeChoice===theme)));
+  const meta=document.querySelector('meta[name="theme-color"]');
+  if(meta)meta.content=theme==="dark"?"#071A35":"#F4F7FB";
+ };
+ apply(read());
+ document.querySelectorAll("[data-theme-choice]").forEach(button=>button.addEventListener("click",()=>{const value=button.dataset.themeChoice;write(value);apply(value);}));
+ const btn=document.getElementById("ahmedkoDisplaySettingsToggle"),panel=document.getElementById("ahmedkoDisplaySettings");
+ if(btn&&panel){btn.addEventListener("click",()=>{panel.hidden=!panel.hidden;btn.setAttribute("aria-expanded",String(!panel.hidden));});}
 })();
 </script>
 
@@ -2486,7 +2580,7 @@ document.addEventListener("DOMContentLoaded",function(){
   const filters=document.getElementById("ahmedko-store-filters"),grid=document.getElementById("storeGrid"),search=document.getElementById("storeSearch"),form=document.getElementById("storeSearchForm");
   if(!filters||!grid||filters.dataset.ready)return;
   filters.dataset.ready="1";
-  let active="all",timer=0,frame=0;
+  let active="restaurant",timer=0,frame=0;
   const classify=card=>{
    const type=(card.dataset.storeType||"").toLowerCase();
    const name=(card.querySelector(".store-title-button")?.textContent||"").toLowerCase();
@@ -2504,7 +2598,7 @@ document.addEventListener("DOMContentLoaded",function(){
    if(/bakery|pastry|حلويات|مخبز|مخبوزات|كيك|معجنات/.test(value))return "bakery";
    return "store";
   };
-  let pageLimit=9;
+  let pageLimit=5;
   let pagination=null;
   const ensurePagination=()=>{
    if(pagination&&pagination.isConnected)return pagination;
@@ -2516,7 +2610,7 @@ document.addEventListener("DOMContentLoaded",function(){
    return pagination;
   };
   const apply=(reset=false)=>{
-   if(reset)pageLimit=9;
+   if(reset)pageLimit=active==="restaurant"?5:9;
    const cards=[...grid.querySelectorAll(".store")];let matching=0,shown=0;
    cards.forEach(card=>{
     const category=classify(card);
@@ -2525,11 +2619,18 @@ document.addEventListener("DOMContentLoaded",function(){
     card.dataset.filterHidden=String(!matches);
     if(matches)matching++;
    });
-   let position=0;
+   const visibleOrder=cards.filter(card=>card.dataset.filterHidden!=="true");
+   if(active==="restaurant"){
+    visibleOrder.sort((a,b)=>{
+     const aMenu=a.dataset.hasMenu==="true"||!!a.querySelector(".menu-tag:not(.no-menu)");
+     const bMenu=b.dataset.hasMenu==="true"||!!b.querySelector(".menu-tag:not(.no-menu)");
+     return Number(bMenu)-Number(aMenu);
+    });
+   }
+   visibleOrder.forEach((card,index)=>{card.style.order=String(index);});
+   const visibleSet=new Set(visibleOrder.slice(0,pageLimit));
    cards.forEach(card=>{
-    const matches=card.dataset.filterHidden!=="true";
-    const withinPage=matches&&position<pageLimit;
-    if(matches)position++;
+    const withinPage=visibleSet.has(card);
     card.hidden=!withinPage;
     if(withinPage)shown++;
    });
@@ -2540,8 +2641,9 @@ document.addEventListener("DOMContentLoaded",function(){
    pager.replaceChildren();
    if(matching>shown){
     const button=document.createElement("button");button.type="button";button.className="ak-show-more";
-    button.innerHTML='عرض المزيد <span>+'+Math.min(9,matching-shown)+'</span>';
-    button.addEventListener("click",()=>{pageLimit+=9;apply(false);});
+    const batch=active==="restaurant"?5:9;
+    button.innerHTML='عرض المزيد <span>+'+Math.min(batch,matching-shown)+'</span>';
+    button.addEventListener("click",()=>{pageLimit+=batch;apply(false);});
     const note=document.createElement("small");note.textContent="نعرض الأماكن على دفعات حتى تبقى القائمة خفيفة وسريعة.";
     pager.append(button,note);
    }else if(matching>9){
@@ -2553,6 +2655,8 @@ document.addEventListener("DOMContentLoaded",function(){
   const schedule=()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>apply(true));};
   new MutationObserver(schedule).observe(grid,{childList:true});
   if(search&&form)search.addEventListener("input",()=>{clearTimeout(timer);timer=setTimeout(()=>form.requestSubmit(),320);});
+  const restaurantFilter=filters.querySelector('[data-filter="restaurant"]');
+  if(restaurantFilter){filters.querySelectorAll("button[data-filter]").forEach(button=>button.setAttribute("aria-pressed",String(button===restaurantFilter)));}
   apply();
  };
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot,{once:true});else boot();
