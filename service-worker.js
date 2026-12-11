@@ -1,6 +1,6 @@
-const CACHE_NAME = "ahmedko-live-v77";
+const CACHE_NAME = "ahmedko-live-v78";
 const appUrl = path => new URL(path, self.registration.scope).toString();
-const APP_SHELL = [appUrl("index.html"), appUrl("account.html"), appUrl("wallet.html"), appUrl("customer.html"), appUrl("admin.html"), appUrl("driver.html"), appUrl("restaurant.html"), appUrl("privacy.html"), appUrl("taj-menu.html"), appUrl("auto-o2-menu.js"), appUrl("manifest.webmanifest"), appUrl("icon.svg"), appUrl("live-app.js")];
+const APP_SHELL = [appUrl("index.html"), appUrl("account.html"), appUrl("wallet.html"), appUrl("money-transfer.html"), appUrl("customer.html"), appUrl("admin.html"), appUrl("driver.html"), appUrl("restaurant.html"), appUrl("privacy.html"), appUrl("taj-menu.html"), appUrl("auto-o2-menu.js"), appUrl("manifest.webmanifest"), appUrl("icon.svg"), appUrl("live-app.js")];
 const NAVIGATION_TIMEOUT_MS = 1400;
 
 async function cacheResponse(request, response) {
