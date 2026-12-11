@@ -79,8 +79,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 <option value="motorcycle">دراجة نارية</option>
 </select>
 <label for="orderNotes">تفاصيل إضافية (اختياري)</label><textarea id="orderNotes" maxlength="1000" placeholder="مثلاً: رقم هاتف المستلم، نوع الطلب (طعام، طرد، مشتريات)، وقت مناسب للاستلام، أو تعليمات خاصة للسائق"></textarea>
-<button id="submitOrder" class="yellow full order-submit" type="submit">حفظ وإرسال الطلب عبر واتساب</button>
-<p class="form-hint">سيُحفظ طلبك أولاً لدى أحمدكو، ثم يُفتح واتساب برسالة جاهزة لإرسال تفاصيل الطلب إلى المكتب.</p>
+<button id="submitOrder" class="yellow full order-submit" type="submit">تأكيد وإرسال الطلب إلى أحمدكو</button>
+<p class="form-hint">سيُسجّل طلبك داخل نظام أحمدكو مباشرة. يمكنك متابعة حالته من حسابك، وواتساب وسيلة مساعدة اختيارية فقط.</p>
 <div id="orderMessage" class="message" role="status" aria-live="polite">أجرة التوصيل تُحدد بالاتفاق مع مكتب أحمدكو بعد مراجعة الطلب.</div>
 
 <a id="returnHomeLink" class="button full" hidden style="text-align:center" href="./index.html#home">العودة إلى الصفحة الرئيسية</a>
@@ -159,12 +159,23 @@ $("orderForm").addEventListener("submit",async event=>{
   const vehicleLabel=$("vehicleType").selectedOptions[0].textContent;
   const whatsappText="مرحباً أحمدكو ديلفري، أرسل لكم طلب التوصيل التالي:\n\nرقم الطلب: "+saved.order_id+"\nالاسم: "+payload.p_customer_name+"\nرقم الهاتف: "+payload.p_customer_phone+"\nعنوان الاستلام: "+payload.p_pickup_address+(pickupRegionLabel?"\nمنطقة الاستلام: "+pickupRegionLabel:"")+"\nعنوان التسليم: "+payload.p_delivery_address+(deliveryRegionLabel?"\nمنطقة التسليم: "+deliveryRegionLabel:"")+"\nوسيلة النقل: "+vehicleLabel+"\nتفاصيل إضافية: "+(customerNotes||"لا يوجد")+"\n"+feeText;
   const whatsappUrl="https://wa.me/972598407547?text="+encodeURIComponent(whatsappText);
-  setMessage("orderMessage","تم حفظ طلبك بنجاح لدى أحمدكو ✓\nرقم الطلب: "+saved.order_id+"\n"+feeText+"\nجارٍ فتح واتساب لإرسال التفاصيل إلى المكتب...","success");
-  window.location.assign(whatsappUrl);
+  setMessage("orderMessage","تم استلام طلبك داخل نظام أحمدكو بنجاح ✓\nرقم الطلب: "+saved.order_id+"\n"+feeText+"\nسيظهر الطلب في لوحة المكتب لمراجعته. يمكنك متابعة حالته من حسابك.","success");
+  button.disabled=true;
+  button.textContent="تم استلام الطلب ✓";
+  const whatsappAction=document.createElement("a");
+  whatsappAction.className="button full";
+  whatsappAction.href=whatsappUrl;
+  whatsappAction.target="_blank";
+  whatsappAction.rel="noopener noreferrer";
+  whatsappAction.style.textAlign="center";
+  whatsappAction.style.background="#16845b";
+  whatsappAction.textContent="إرسال نسخة للمكتب عبر واتساب (اختياري)";
+  $("orderMessage").insertAdjacentElement("afterend",whatsappAction);
+  $("returnHomeLink").hidden=false;
  }catch(error){
   setMessage("orderMessage","لم يتم تأكيد الطلب: "+(error.message||"حدث خطأ غير معروف.") ,"error");
   button.disabled=false;
-  button.textContent="حفظ وإرسال الطلب عبر واتساب";
+  button.textContent="تأكيد وإرسال الطلب إلى أحمدكو";
  }
 });
 let customerTrackingVerified=false,customerOrdersLoading=false;
