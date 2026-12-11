@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#071A35">
 <meta name="description" content="شحن رصيد أحمدكو بطرق دفع واضحة وآمنة.">
-<title>محفظة أحمدكو</title>
+<title>محفظة أحمدكو | رصيدك بأمان</title>
 <style>
 :root{--n:#071A35;--b:#102849;--y:#F5C32B;--ink:#17243a;--muted:#64748b;--line:#e1e7f0;--bg:#f3f6fb}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.7}
@@ -111,6 +111,49 @@ button:focus-visible,a:focus-visible{outline:3px solid #f5c32b;outline-offset:3p
  .method[aria-pressed=true]:after{top:50%;transform:translateY(-50%)}
 }
 
+
+/* Premium compact wallet: calm hierarchy, fewer details, clear money actions */
+:root{--gold:#f5c32b;--wallet-glass:rgba(255,255,255,.075)}
+body{background:radial-gradient(ellipse at 50% -12%,rgba(245,195,43,.16),transparent 38%),linear-gradient(180deg,#06152d 0%,#0b2442 52%,#06152d 100%)}
+header{position:sticky;top:0;z-index:20;padding-top:calc(13px + env(safe-area-inset-top));padding-bottom:13px}
+main{width:min(620px,92%);margin:18px auto 34px}
+.hero{padding:23px 21px 20px;border-radius:25px;min-height:225px;box-shadow:0 24px 55px #0005;border-color:#f5c32b55}
+.wallet-brandline{display:flex;align-items:center;gap:10px;margin-bottom:17px;position:relative;z-index:1}
+.wallet-mark{width:39px;height:39px;border-radius:13px;background:linear-gradient(145deg,#ffe58b,#f5c32b);color:#071a35;display:grid;place-items:center;font-size:23px;font-weight:1000;box-shadow:0 7px 20px #f5c32b30}
+.wallet-brandline b{display:block;font-size:11px;letter-spacing:1.4px;color:#ffe08a}
+.wallet-brandline small{display:block;font-size:10px;color:#d6e1ef}
+.wallet-secure{margin-right:auto;font-size:10px;color:#b8f0d0;border:1px solid #7bd6a455;background:#1c9c6218;border-radius:30px;padding:5px 9px}
+.hero h1{font-size:clamp(23px,5vw,29px);margin:0 0 5px;position:relative;z-index:1}
+.hero>p{font-size:12px;color:#d7e3f2;position:relative;z-index:1}
+.balance{margin-top:16px;padding:15px 16px;border-radius:17px;background:linear-gradient(110deg,rgba(255,255,255,.14),rgba(255,255,255,.045));border:1px solid #ffffff30}
+.balance strong{font-size:clamp(29px,7vw,36px);letter-spacing:.2px;color:#ffdc69}
+.balance-top small{font-size:11px}
+.wallet-chip{background:#f5c32b20;color:#ffe08a}
+.wallet-shortcuts{gap:9px;margin:13px 0}
+.wallet-shortcuts a{padding:13px 11px;border-radius:16px;min-height:105px}
+.wallet-shortcuts a>span{width:34px;height:34px;border-radius:11px}
+.wallet-shortcuts b{font-size:12px}
+.wallet-shortcuts small{font-size:10px}
+.panel{padding:17px;border-radius:18px;margin-top:12px;background:linear-gradient(145deg,#102b4b,#0a203b);border-color:#ffffff1c}
+.panel h2{font-size:17px;margin-bottom:4px}
+.hint{font-size:11px;line-height:1.7}
+#loyaltyPanel{display:none!important}
+#walletHistoryPanel>h2{color:#fff}
+#walletHistory{font-size:12px}
+#walletLedger{font-size:11px}
+#topupPanel{border-color:#f5c32b55;box-shadow:0 18px 38px #0003,0 0 0 1px #f5c32b0d}
+.methods{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.method{min-height:74px;border-radius:13px;padding:10px 7px}
+.method b{font-size:12px}
+.method small{font-size:10px}
+.quick-amounts button{border-radius:11px;font-weight:900}
+.primary{min-height:52px;border-radius:14px;font-size:15px}
+.secondary{border-radius:12px}
+#status{font-size:11px;line-height:1.7}
+.note{font-size:11px;line-height:1.7}
+footer{padding-bottom:calc(22px + env(safe-area-inset-bottom))}
+@media(max-width:520px){.methods{grid-template-columns:1fr}.method{min-height:56px}.wallet-shortcuts a{min-height:96px}.hero{padding:20px 17px}}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
 </style>
 </head>
 <body>
@@ -143,10 +186,10 @@ button:focus-visible,a:focus-visible{outline:3px solid #f5c32b;outline-offset:3p
  <div id="loyaltyHistory" class="hint" aria-live="polite">سجّل الدخول لعرض سجل نقاطك.</div>
 </section>
 <section class="panel" id="walletHistoryPanel">
- <h2>حسابك وحركات المحفظة</h2>
+ <h2>آخر نشاط لمحفظتك</h2>
  <p class="hint" id="walletLoginHint">يظهر رصيدك وسجل عملياتك بعد تسجيل الدخول بحسابك عبر البريد الإلكتروني.</p>
  <div id="walletHistory" class="hint" aria-live="polite">جارٍ التحقق من جلسة الحساب...</div>
- <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:20px"><h3 style="margin:0">دفتر الحركات المالية</h3><button id="refreshWallet" type="button" class="secondary" style="padding:8px 12px">تحديث الرصيد</button></div>
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:20px"><h3 style="margin:0">الحركات الأخيرة</h3><button id="refreshWallet" type="button" class="secondary" style="padding:8px 12px">تحديث الرصيد</button></div>
  <div id="walletLedger" class="hint" aria-live="polite">جارٍ تحميل الحركات...</div>
 </section>
 <section class="panel" id="walletPayOrdersPanel">
@@ -156,8 +199,8 @@ button:focus-visible,a:focus-visible{outline:3px solid #f5c32b;outline-offset:3p
 </section>
 <section class="panel" id="topupPanel">
  <div class="section-kicker">إضافة رصيد</div>
- <h2>اشحن محفظتك بسهولة</h2>
- <p class="hint">اختر الوسيلة التي تفضلها، وسنطلب من المكتب بيانات الاستلام الرسمية قبل أي تحويل.</p>
+ <h2>أضف رصيداً</h2>
+ <p class="hint">اختر طريقة الدفع، وحدد المبلغ، ثم اتبع التعليمات. لا تحوّل قبل استلام بيانات الدفع المعتمدة من المكتب.</p>
  <div class="methods" role="group" aria-label="وسيلة الدفع">
   <button class="method" type="button" data-method="palpay" aria-pressed="true"><b>💙 PalPay</b><small>تحويل USSD</small></button>
   <button class="method" type="button" data-method="jawwal" aria-pressed="false"><b>📱 جوال Pay</b><small>قائمة الخدمة</small></button>
