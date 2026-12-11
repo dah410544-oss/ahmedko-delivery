@@ -93,13 +93,13 @@ begin
   insert into public.orders (
     customer_name, customer_phone, pickup_address, delivery_address,
     order_type, notes, status, delivery_price,
-    pickup_region_id, delivery_region_id, vehicle_type
+    pickup_region_id, delivery_region_id, vehicle_type, customer_user_id
   )
   values (
     trim(p_customer_name), trim(p_customer_phone), trim(p_pickup_address),
     trim(p_delivery_address), coalesce(nullif(trim(p_order_type), ''), 'delivery'),
     nullif(trim(coalesce(p_notes, '')), ''), 'new', v_delivery_price,
-    p_pickup_region_id, p_delivery_region_id, p_vehicle_type
+    p_pickup_region_id, p_delivery_region_id, p_vehicle_type, auth.uid()
   )
   returning id into v_order_id;
 
