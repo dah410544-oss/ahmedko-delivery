@@ -246,6 +246,35 @@ footer{
 
 
 #ahmedko-office-toast{position:fixed;top:12px;left:12px;right:12px;z-index:100000;max-width:520px;margin:auto;background:#071a35;color:#fff;border:2px solid #f5c542;border-radius:14px;padding:14px 16px;box-shadow:0 12px 35px #0005;display:none}#ahmedko-office-toast.show{display:block;animation:ahmedkoToastIn .2s ease-out}#ahmedko-office-toast strong{display:block;color:#f5c542;margin-bottom:3px}#ahmedko-office-toast small{color:#e2e8f0}@keyframes ahmedkoToastIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+
+/* AHMEDKO operations center — premium command workspace */
+:root{--navy:#071a35;--blue:#102849;--yellow:#f5c32b;--bg:#edf2f8;--border:#dce5ef}
+body{background:radial-gradient(ellipse at 90% 0%,#dce8f5 0,transparent 34%),linear-gradient(180deg,#edf2f8,#f7f9fc 52%,#edf2f8);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
+header{background:linear-gradient(110deg,#06152d,#102849 68%,#173c68);box-shadow:0 8px 28px #071a3522;padding:16px clamp(14px,3vw,28px);border-bottom:3px solid var(--yellow)}
+.brand{letter-spacing:.65px;font-size:22px}
+.layout{grid-template-columns:238px minmax(0,1fr)}
+aside{background:linear-gradient(180deg,#fff,#f7f9fc);border-left:1px solid #dce5ef;padding:18px 13px}
+.nav-button{border:1px solid transparent;border-radius:11px;font-weight:700;transition:background .16s,border-color .16s,transform .16s}
+.nav-button:hover{background:#eef3f9;color:var(--navy);border-color:#dce5ef;transform:translateX(-2px)}
+.nav-button.active,.nav-button.active:hover{background:linear-gradient(110deg,#071a35,#173c68);color:#fff;border-color:#f5c32b55;box-shadow:0 7px 18px #071a351b}
+main{padding:clamp(15px,2.5vw,28px)}
+.welcome{position:relative;overflow:hidden;border:1px solid #24476f;border-bottom:4px solid var(--yellow);border-radius:22px;padding:clamp(21px,3vw,32px);background:radial-gradient(circle at 90% 10%,#f5c32b25,transparent 27%),linear-gradient(120deg,#071a35,#102849 68%,#174574);box-shadow:0 18px 38px #071a3524}
+.welcome:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #ffffff20;border-radius:50%;left:-75px;bottom:-135px;box-shadow:0 0 0 22px #ffffff08,0 0 0 45px #ffffff05;pointer-events:none}
+.welcome h1{font-size:clamp(21px,3vw,28px)}
+.stats{gap:12px}
+.stat{border:1px solid #dce5ef;border-radius:16px;box-shadow:0 10px 24px #1028490b;transition:transform .16s,box-shadow .16s}
+.stat:hover{transform:translateY(-2px);box-shadow:0 14px 28px #10284912}
+.stat h2{color:var(--navy);font-variant-numeric:tabular-nums}
+.panel{border:1px solid #dce5ef;border-radius:17px;box-shadow:0 10px 26px #1028490a;padding:clamp(14px,2vw,20px)}
+.section-title{font-size:20px;color:var(--navy);letter-spacing:-.2px}
+.toolbar input,.workflow-controls select{border:1px solid #d3deea;border-radius:11px;min-height:42px;background:#fbfcfe}
+.workflow-card{border:1px solid #dce5ef;border-radius:15px;padding:16px;box-shadow:0 7px 18px #10284908}
+.workflow-controls button,.primary{border-radius:11px;min-height:40px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #f5c32b;outline-offset:3px}
+#login-panel{border:1px solid #dce5ef;border-top:4px solid var(--yellow);border-radius:20px;box-shadow:0 18px 42px #10284912}
+@media(max-width:800px){.layout{grid-template-columns:minmax(0,1fr)}aside{position:sticky;top:0;z-index:50;box-shadow:0 6px 18px #10284910}.nav-button{flex:0 0 auto}.stats{gap:9px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
+
 </style>
 </head>
 
