@@ -96,5 +96,18 @@ footer a{color:#dce5f0;text-decoration:none;margin:0 8px}
  }
 })();
 </script>
+<script id="ahmedko-installed-app-entrypoint">
+/* Older home-screen installs may still launch the download portal URL.
+   Keep the portal in normal browser mode, but route installed launches into the real app. */
+(()=>{
+  const isInstalled = window.matchMedia?.("(display-mode: standalone)").matches
+    || window.matchMedia?.("(display-mode: fullscreen)").matches
+    || window.navigator.standalone === true;
+  const isPortal = location.pathname === "/ahmedko-delivery/" || location.pathname === "/ahmedko-delivery/index.html";
+  if (isInstalled && isPortal) {
+    location.replace(new URL("/ahmedko-delivery/app/", location.origin).href);
+  }
+})();
+</script>
 </body>
 </html>
