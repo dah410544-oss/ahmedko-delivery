@@ -1093,16 +1093,18 @@ body.ak-native-app button,body.ak-native-app a{-webkit-tap-highlight-color:trans
   <span class="ak-app-kicker">✦ أهلاً بك في أحمدكو</span>
   <h1>شو حابب نوصّلك اليوم؟</h1>
   <p>طلبك بخطوات بسيطة، وتفاصيل واضحة قبل اعتماد الخدمة.</p>
-  <form id="akHomeSearch" class="ak-home-search" role="search" aria-label="البحث في مطاعم ومتاجر أحمدكو">
+  <form id="akHomeSearch" class="ak-home-search" role="search" aria-label="البحث في خدمات ومتاجر أحمدكو">
    <span aria-hidden="true">⌕</span>
-   <input id="akHomeSearchInput" type="search" placeholder="شو بدك؟ مطعم، وجبة، متجر…" autocomplete="off">
+   <input id="akHomeSearchInput" type="search" placeholder="ابحث عن مطعم، خضار، توابل، ملابس…" autocomplete="off">
    <button type="submit" aria-label="ابحث">ابحث</button>
   </form>
   <div class="ak-home-categories" aria-label="أقسام التسوق السريع">
    <button type="button" data-home-filter="restaurant">🍽️ مطاعم</button>
    <button type="button" data-home-filter="supermarket">🛒 سوبر ماركت</button>
-   <button type="button" data-home-filter="store">🏬 متاجر</button>
-   <button type="button" data-home-filter="menu">📋 منيو</button>
+   <button type="button" data-home-filter="produce">🥬 خضار وفواكه</button>
+   <button type="button" data-home-filter="spices">🌶️ توابل وعطارة</button>
+   <button type="button" data-home-filter="clothing">👕 ملابس</button>
+   <button type="button" data-home-filter="shoes">👟 أحذية</button>
   </div>
   <a class="ak-app-primary" href="customer.html#orderForm">＋ اطلب توصيلاً الآن <span aria-hidden="true">←</span></a>
  </div>
@@ -1205,7 +1207,7 @@ body.ak-native-app button,body.ak-native-app a{-webkit-tap-highlight-color:trans
 <!-- Official social channels are surfaced near the top so customers can find them easily. -->
 <section id="market">
  <div class="heading"><h2>المطاعم والمتاجر والمنيو</h2><p>بيانات من قاعدة أحمدكو وأماكن تم التحقق من معلوماتها قبل عرضها.</p></div>
- <form id="storeSearchForm" class="toolbar restaurant-search-toolbar" role="search"><input id="storeSearch" class="search" type="search" placeholder="🔎 اكتب اسم المطعم أو المتجر…" aria-label="ابحث باسم المطعم أو المتجر أو الوجبة" autocomplete="off" enterkeyhint="search"><button id="submitStoreSearch" class="small yellow" type="submit" aria-label="تنفيذ البحث">بحث</button></form>
+ <form id="storeSearchForm" class="toolbar restaurant-search-toolbar" role="search"><input id="storeSearch" class="search" type="search" placeholder="🔎 ابحث عن مطعم أو سوبر ماركت أو منتج…" aria-label="ابحث باسم المتجر أو المنتج أو الخدمة" autocomplete="off" enterkeyhint="search"><button id="submitStoreSearch" class="small yellow" type="submit" aria-label="تنفيذ البحث">بحث</button></form>
  <p class="search-hint">ابحث باسم المكان أو الوجبة، أو اختر التصنيف المناسب. المتاجر ذات المنيو تظهر أولاً.</p>
  <div id="ahmedko-store-filters" class="ak-store-filters" role="group" aria-label="تصفية المتاجر">
  <button type="button" data-filter="all" aria-pressed="true">الكل ✦</button>
@@ -1215,7 +1217,12 @@ body.ak-native-app button,body.ak-native-app a{-webkit-tap-highlight-color:trans
  <button type="button" data-filter="produce" aria-pressed="false">🥬 خضار وفواكه</button>
  <button type="button" data-filter="bakery" aria-pressed="false">🥐 مخابز وحلويات</button>
  <button type="button" data-filter="seafood" aria-pressed="false">🐟 الأسماك والمسمكات</button>
- <button type="button" data-filter="store" aria-pressed="false">🏬 المتاجر</button>
+ <button type="button" data-filter="spices" aria-pressed="false">🌶️ التوابل والعطارة</button>
+ <button type="button" data-filter="clothing" aria-pressed="false">👕 الملابس</button>
+ <button type="button" data-filter="shoes" aria-pressed="false">👟 الأحذية</button>
+ <button type="button" data-filter="electronics" aria-pressed="false">📱 الإلكترونيات</button>
+ <button type="button" data-filter="home" aria-pressed="false">🏠 المنزل والأدوات</button>
+ <button type="button" data-filter="store" aria-pressed="false">🏬 متاجر متنوعة</button>
  <button type="button" data-filter="menu" aria-pressed="false">📋 لديها منيو</button>
 </div>
  <div id="storeStatus" class="notice" role="status">جارٍ تحميل بيانات المطاعم والمتاجر…</div>
@@ -1227,7 +1234,7 @@ body.ak-native-app button,body.ak-native-app a{-webkit-tap-highlight-color:trans
   <h2 id="ak-merchant-title">متجرك يستحق أن يصل إلى عملاء أكثر 💛</h2>
   <p>انضم إلى شبكة أحمدكو، واعرض منتجاتك وخدماتك لعملاء مناطق متعددة. نبدأ بالتواصل معك، ونتفق على تفاصيل التعاون، ثم نراجع بيانات متجرك قبل نشره.</p>
   <div class="ak-merchant-tags" aria-label="أنواع الأنشطة التي نرحب بها">
-   <span>🍽️ مطاعم</span><span>☕ مقاهي</span><span>🛒 سوبرماركت</span><span>🥬 خضار وفواكه</span><span>🥐 مخابز وحلويات</span><span>🏬 متاجر</span>
+   <span>🍽️ مطاعم</span><span>☕ مقاهي</span><span>🛒 سوبرماركت</span><span>🥬 خضار وفواكه</span><span>🌶️ توابل وعطارة</span><span>👕 ملابس وأحذية</span><span>🥐 مخابز وحلويات</span><span>📱 إلكترونيات</span><span>🏠 مستلزمات منزلية</span>
   </div>
   <a class="ak-merchant-cta" href="https://wa.me/972598407547?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D8%A3%D8%AD%D9%85%D8%AF%D9%83%D9%88%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%86%D8%B6%D9%85%D8%A7%D9%85%20%D9%85%D8%AA%D8%AC%D8%B1%D9%8A%20%D8%A5%D9%84%D9%89%20%D8%B4%D8%A8%D9%83%D8%A9%20%D8%A3%D8%AD%D9%85%D8%AF%D9%83%D9%88.%20%D8%A7%D8%B1%D8%AC%D9%88%20%D8%A5%D8%B1%D8%B3%D8%A7%D9%84%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A7%D9%84%D8%A7%D9%86%D8%B6%D9%85%D8%A7%D9%85." target="_blank" rel="noopener">🤝 أريد الانضمام كتاجر</a>
   <small>التواصل الأولي عبر واتساب، وقبول المتاجر ونشرها بعد مراجعة المكتب.</small>
@@ -2485,10 +2492,15 @@ document.addEventListener("DOMContentLoaded",function(){
    const name=(card.querySelector(".store-title-button")?.textContent||"").toLowerCase();
    const value=type+" "+name;
    if(/سمك|مسمكه|بحري/.test(value))return "seafood";
+   if(/spice|herb|عطار|توابل|بهار|بهارات|أعشاب|اعشاب|مكسرات/.test(value))return "spices";
+   if(/clothing|fashion|ملابس|أزياء|ازياء|ألبسة|البسة|بوتيك/.test(value))return "clothing";
+   if(/shoe|footwear|أحذية|احذية|حذاء|جزمة|جزم/.test(value))return "shoes";
+   if(/electronic|mobile|phone|إلكترون|الكترون|هواتف|موبايل|جوال|كمبيوتر/.test(value))return "electronics";
+   if(/home goods|household|منزلي|أدوات منزل|ادوات منزل|مفروشات|أثاث|اثاث/.test(value))return "home";
    if(/restaurant|مطعم|مطبخ/.test(value))return "restaurant";
    if(/cafe|coffee|كافيه|مقهى|قهوة/.test(value))return "cafe";
    if(/supermarket|grocery|market|سوبر|بقال|تموين|مواد غذائية/.test(value))return "supermarket";
-   if(/produce|fruit|vegetable|خضار|فواكه|فواكه|خضروات/.test(value))return "produce";
+   if(/produce|fruit|vegetable|خضار|فواكه|خضروات/.test(value))return "produce";
    if(/bakery|pastry|حلويات|مخبز|مخبوزات|كيك|معجنات/.test(value))return "bakery";
    return "store";
   };
