@@ -1138,8 +1138,9 @@ body.ak-native-app .ak-app-support{border:1px solid #dce6f1;background:linear-gr
 .ak-trust-note>span:first-child{color:#f5c32b;font-size:20px}.ak-trust-note b{color:#f5c32b}.ak-trust-note a{margin-inline-start:auto;color:#f5c32b;text-decoration:none;font-weight:900;white-space:nowrap}
 @media(max-width:720px){.ak-trust-standard{margin:8px 12px 22px;padding:22px 16px;border-radius:22px}.ak-trust-grid{grid-template-columns:1fr}.ak-trust-step{padding:17px}.ak-trust-note{align-items:flex-start}.ak-trust-note a{margin-inline-start:0;width:100%}}
 </style>
-<section id="why-ahmedko" aria-labelledby="whyAhmedkoTitle" style="padding:34px clamp(14px,4vw,42px);background:linear-gradient(145deg,#071a35,#102849);color:#fff;border-top:3px solid #f5c32b;border-bottom:3px solid #f5c32b">
+<section id="why-ahmedko" hidden aria-labelledby="whyAhmedkoTitle" style="padding:34px clamp(14px,4vw,42px);background:linear-gradient(145deg,#071a35,#102849);color:#fff;border-top:3px solid #f5c32b;border-bottom:3px solid #f5c32b">
  <div style="max-width:1200px;margin:auto">
+  <button type="button" id="whyAhmedkoBack" style="display:inline-flex;align-items:center;gap:8px;margin-bottom:16px;padding:10px 15px;border:1px solid #f5c32b88;border-radius:11px;background:#ffffff12;color:#fff;font-weight:800;cursor:pointer">← العودة إلى الرئيسية</button>
   <div style="color:#f5c32b;font-weight:900;font-size:12px;letter-spacing:.5px">AHMEDKO DELIVERY · كل الخدمات في مكان واحد</div>
   <h2 id="whyAhmedkoTitle" style="margin:8px 0;color:#fff;font-size:clamp(23px,4vw,32px)">لماذا أحمدكو؟</h2>
   <p style="margin:0 0 18px;color:#e3edf8;line-height:2">لأن أحمدكو ليس مجرد خدمة توصيل؛ بل مكتب خدمات وتوصيل ونقل وشحن يسهّل عليك إنجاز مشاويرك وطلباتك من مكان واحد، مع متابعة مباشرة وتنسيق مع المكتب لتأكيد السعر والتوفر قبل التنفيذ.</p>
@@ -2505,6 +2506,28 @@ toggle.addEventListener("click",()=>{const opening=menu.hidden;menu.hidden=!open
 menu.addEventListener("click",event=>{if(event.target.closest("a"))close();});
 document.addEventListener("click",event=>{if(!menu.hidden&&!event.target.closest("#ahmedkoMenu")&&!event.target.closest("#ahmedkoMenuToggle"))close();});
 document.addEventListener("keydown",event=>{if(event.key==="Escape")close();});
+})();
+</script>
+<script id="ahmedko-why-section-navigation">
+(()=>{
+ const section=document.getElementById("why-ahmedko");
+ const back=document.getElementById("whyAhmedkoBack");
+ const link=document.querySelector('#ahmedkoMenu a[href="#why-ahmedko"]');
+ if(!section||!link||!back)return;
+ link.addEventListener("click",event=>{
+  event.preventDefault();
+  section.hidden=false;
+  history.replaceState(null,"",location.pathname+location.search+"#why-ahmedko");
+  requestAnimationFrame(()=>section.scrollIntoView({behavior:"smooth",block:"start"}));
+ });
+ back.addEventListener("click",()=>{
+  section.hidden=true;
+  history.replaceState(null,"",location.pathname+location.search);
+  window.scrollTo({top:0,behavior:"smooth"});
+ });
+ window.addEventListener("hashchange",()=>{
+  if(location.hash!=="#why-ahmedko")section.hidden=true;
+ });
 })();
 </script>
 <script id="ahmedko-display-settings-behavior">
