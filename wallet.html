@@ -264,7 +264,7 @@ const safeText=v=>String(v??"").replaceAll("&","&amp;").replaceAll("<","&lt;").r
 const money=v=>new Intl.NumberFormat("ar-PS",{minimumFractionDigits:2,maximumFractionDigits:2}).format(Number(v||0));
 const when=v=>{const d=new Date(v);return Number.isNaN(d.getTime())?"التاريخ غير متاح":new Intl.DateTimeFormat("ar-PS",{dateStyle:"medium",timeStyle:"short"}).format(d);};
 const bankAccountNumber="0598407547";
-const officeWhatsApp="972598463438";
+const officeWhatsApp="972598407547";
 let previousWalletBalance=null;
 let previousTopupStatuses=null;
 async function showWalletNotice(title,body,tag){
@@ -397,7 +397,7 @@ document.getElementById("notifyOffice").addEventListener("click",async()=>{
    walletAccountState.textContent="تم تسجيل طلبك، لكن تعذر تحديث عرض الرصيد الآن. اضغط «تحديث الرصيد» لاحقاً.";
    statusEl.textContent="تم تسجيل الطلب بنجاح. تعذر تحديث السجل مؤقتاً، ولم يُلغَ الطلب.";
   }
-  const msg="مرحباً أحمدكو، تم تسجيل طلب شحن محفظتي في التطبيق.\nرقم الطلب: "+requestId+"\nوسيلة الدفع: "+config[selected].title+"\nرقم التواصل مع المكتب: 0598463438\nالمبلغ: "+amount+" ₪\nمرجع العملية: "+(ref||"لم يُدخل")+"\nيرجى مطابقة الدفعة وإشعاري بعد المراجعة.";
+  const msg="مرحباً أحمدكو، تم تسجيل طلب شحن محفظتي في التطبيق.\nرقم الطلب: "+requestId+"\nوسيلة الدفع: "+config[selected].title+"\nأرقام خدمة العملاء: 0598407547 و0598463438\nالمبلغ: "+amount+" ₪\nمرجع العملية: "+(ref||"لم يُدخل")+"\nيرجى مطابقة الدفعة وإشعاري بعد المراجعة.";
   window.location.href="https://wa.me/972598463438?text="+encodeURIComponent(msg);
  }catch(e){
   statusEl.textContent=requestId
