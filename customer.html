@@ -34,6 +34,7 @@ footer{text-align:center;color:#64748b;font-size:11px;padding:24px}
 <section class="panel">
 <h2>أرسل طلبك إلى أحمدكو</h2>
 <p class="muted">املأ بياناتك وموقعي الاستلام والتسليم. لا يلزم إنشاء حساب لإرسال الطلب.</p>
+<div class="message" style="background:#fff8df;color:#665319;border:1px solid #f0dfa6">💳 <b>تريد دفع أجرة التوصيل من محفظة أحمدكو؟</b> سجّل الدخول من <a href="./account.html" style="color:#071A35;font-weight:900">حسابي</a> قبل إرسال الطلب. عند تسجيل الدخول سيرتبط الطلب بحسابك، وبعد اعتماد الأجرة سيظهر لك زر الدفع من رصيدك. يمكنك أيضاً إرسال الطلب كضيف، لكن لن يظهر في محفظتك تلقائياً.</div>
 <form id="orderForm">
 <label for="customerName">الاسم الكامل</label><input id="customerName" maxlength="100" required autocomplete="name" placeholder="اسمك">
 <label for="customerPhone">رقم الهاتف</label><input id="customerPhone" maxlength="20" required inputmode="tel" autocomplete="tel" placeholder="059xxxxxxx">
@@ -124,6 +125,12 @@ $("orderForm").addEventListener("submit",async event=>{
  const customerNotes=$("orderNotes").value.trim();if(customerNotes)noteParts.push(customerNotes);
  const button=$("submitOrder");
  const whatsappLink=$("sendOrderWhatsapp");
+ const {data:{session:preOrderSession},error:preOrderSessionError}=await db.auth.getSession();
+ if(preOrderSessionError){setMessage("orderMessage","تعذر التحقق من حسابك. حدّث الصفحة وحاول مجدداً.","error");return;}
+ if(!preOrderSession?.user&&!confirm("أنت غير مسجل الدخول. إذا تابعت كضيف فسيُحفظ الطلب، لكنه لن يرتبط بمحفظتك ولن يظهر زر الدفع من الرصيد تلقائياً. هل تريد المتابعة كضيف؟")){
+  setMessage("orderMessage","سجّل الدخول من صفحة «حسابي» أولاً، ثم ارجع لإرسال طلبك والدفع من محفظة أحمدكو.","error");
+  return;
+ }
  // Open a window during the user's click so the browser does not block WhatsApp after the save finishes.
  let whatsappWindow=null;
  try{whatsappWindow=window.open("about:blank","_blank");}catch(_){}
