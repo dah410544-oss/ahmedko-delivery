@@ -65,6 +65,9 @@ jobs:
           set -euo pipefail
           npx cap add android
           npx cap sync android
+          sudo apt-get update
+          sudo apt-get install -y librsvg2-bin
+          bash scripts/prepare-android-icons.sh
           cd android
           chmod +x gradlew
           ./gradlew --no-daemon clean assembleDebug
