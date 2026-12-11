@@ -126,18 +126,23 @@ if (customer.includes("window.location.assign(whatsappUrl)") ||
   throw new Error("Customer delivery orders must complete in-app, with WhatsApp only as an optional fallback.");
 }
 if (!customer.includes("restoreEmailAccountTracking") ||
-    !(customer.includes("customerSession?.user") || customer.includes("if(!session?.user)")) ||
+    !customer.includes("if(!session?.user)") ||
     !customer.includes("emailTrackingState") ||
     !customer.includes("enable-order-notifications") ||
-    customer.indexOf("enable-order-notifications") < customer.indexOf("emailTrackingState") ||
-    customer.indexOf("enable-order-notifications") > customer.indexOf('<form id="otpForm" hidden>')) {
-  throw new Error("Email-authenticated customer order tracking is incomplete.");
+    customer.includes('id="otpForm"') ||
+    customer.includes('channel:"whatsapp"') ||
+    !customer.includes('rpc("create_customer_order"') ||
+    !customer.includes('rpc("get_my_customer_orders"')) {
+  throw new Error("Email-authenticated customer order creation and tracking are incomplete or inactive phone OTP remains.");
 }
 
-if (!customer.includes('rpc("create_customer_order"') ||
-    !customer.includes("signInWithOtp") ||
-    !customer.includes('rpc("get_my_customer_orders"')) {
-  throw new Error("Customer order creation or verified-phone tracking flow is incomplete.");
+const customerOrderRpc = await readFile("supabase/create_customer_order.sql", "utf8");
+const customerOrderMigration = await readFile("supabase/migrations/20261212_link_customer_orders_to_auth.sql", "utf8");
+if (!customerOrderRpc.includes("customer_user_id") ||
+    !customerOrderRpc.includes("auth.uid()") ||
+    !customerOrderMigration.includes("customer_user_id") ||
+    !customerOrderMigration.includes("auth.uid()")) {
+  throw new Error("Authenticated customer orders must be linked server-side to auth.uid() in the RPC and production migration.");
 }
 
 const account = await readFile("www/account.html", "utf8");
