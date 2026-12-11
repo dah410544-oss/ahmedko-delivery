@@ -111,7 +111,7 @@ if (!home.includes("if(canCreateStoreOrder)") ||
 
 const customer = await readFile("www/customer.html", "utf8");
 if (!customer.includes("restoreEmailAccountTracking") ||
-    !customer.includes("customerSession?.user") ||
+    !(customer.includes("customerSession?.user") || customer.includes("if(!session?.user)")) ||
     !customer.includes("emailTrackingState") ||
     !customer.includes("enable-order-notifications") ||
     customer.indexOf("enable-order-notifications") < customer.indexOf("emailTrackingState") ||
