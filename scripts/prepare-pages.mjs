@@ -95,7 +95,7 @@ const bootstrap = `
 
   if ('serviceWorker' in navigator && location.protocol === 'https:') {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./service-worker.js', { scope: './' })
+      navigator.serviceWorker.register('./service-worker.js', { scope: './', updateViaCache: 'none' })
         .then(registration => registration.update().catch(() => {}))
         .catch(error => console.warn('AHMEDKO offline/PWA registration failed:', error));
     }, { once: true });
