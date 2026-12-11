@@ -23,15 +23,7 @@ button,.button{border:0;border-radius:12px;background:var(--navy);color:#fff;pad
 .order-progress{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:13px 0 10px}.progress-step{min-width:0;text-align:center;font-size:10px;color:#94a3b8;position:relative}.progress-step:before{content:"";display:block;height:5px;border-radius:9px;background:#e2e8f0;margin:0 2px 6px}.progress-step.done{color:#137a4a;font-weight:bold}.progress-step.done:before{background:#16a36a}.progress-step.current{color:#071A35;font-weight:900}.progress-step.current:before{background:#F5C32B}.cancelled-note{background:#fff0ef;color:#a93232;padding:9px;border-radius:9px;font-size:12px;margin:10px 0}
 footer{text-align:center;color:#64748b;font-size:11px;padding:24px}
 @media(max-width:760px){.grid{grid-template-columns:1fr}main{margin:14px auto}.intro{padding:22px 19px;border-radius:19px}.row{grid-template-columns:1fr}.otp-row{grid-template-columns:1fr}.otp-row button{width:100%}}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 7px 22px #10294d0b}.panel h2{font-size:18px;margin:0 0 7px;color:var(--navy)}.muted{color:var(--muted);font-size:12px;margin:0 0 13px}
-label{display:block;font-weight:bold;font-size:13px;margin:11px 0 5px}input,select,textarea{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#17243a;font:inherit;font-size:14px}input:focus,select:focus,textarea:focus{outline:2px solid #f5c32b}textarea{min-height:75px;resize:vertical}
-button,.button{border:0;border-radius:10px;background:var(--navy);color:#fff;padding:12px 16px;font:inherit;font-weight:bold;cursor:pointer;text-decoration:none;display:inline-block;margin-top:12px}button.yellow,.button.yellow{background:var(--yellow);color:var(--navy)}button:disabled{opacity:.55;cursor:wait}.full{width:100%}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.message{padding:11px;border-radius:10px;background:#edf2f8;color:#334155;font-size:13px;margin-top:12px;white-space:pre-wrap}.message.error{background:#fff0ef;color:#a93232}.message.success{background:#eaf8f1;color:#137a4a}
-.otp-row{display:grid;grid-template-columns:1fr auto;gap:9px;align-items:end}.otp-row button{white-space:nowrap}
-.orders{display:grid;gap:10px;margin-top:14px}.order{border:1px solid var(--line);border-radius:12px;padding:13px}.order h3{font-size:14px;margin:0 0 7px}.order p{font-size:12px;color:#526176;margin:3px 0;overflow-wrap:anywhere}.tag{display:inline-block;border-radius:30px;padding:2px 9px;background:#fff4cc;color:#725400;font-size:11px;font-weight:bold}.order-id{font-size:11px;color:#64748b;direction:ltr;display:inline-block;overflow-wrap:anywhere}
-.order-progress{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:13px 0 10px}.progress-step{min-width:0;text-align:center;font-size:10px;color:#94a3b8;position:relative}.progress-step:before{content:"";display:block;height:5px;border-radius:9px;background:#e2e8f0;margin:0 2px 6px}.progress-step.done{color:#137a4a;font-weight:bold}.progress-step.done:before{background:#16a36a}.progress-step.current{color:#071A35;font-weight:900}.progress-step.current:before{background:#F5C32B}.cancelled-note{background:#fff0ef;color:#a93232;padding:9px;border-radius:9px;font-size:12px;margin:10px 0}
-footer{text-align:center;color:#64748b;font-size:11px;padding:24px}
-@media(max-width:720px){.grid{grid-template-columns:1fr}main{margin:14px auto}.intro{padding:19px}.row{grid-template-columns:1fr}.otp-row{grid-template-columns:1fr}.otp-row button{width:100%}}
+
 </style>
 </head>
 <body>
@@ -46,7 +38,10 @@ footer{text-align:center;color:#64748b;font-size:11px;padding:24px}
 <label for="customerName">الاسم الكامل</label><input id="customerName" maxlength="100" required autocomplete="name" placeholder="اسمك">
 <label for="customerPhone">رقم الهاتف</label><input id="customerPhone" maxlength="20" required inputmode="tel" autocomplete="tel" placeholder="059xxxxxxx">
 <label for="pickupAddress">عنوان الاستلام بالتفصيل</label><input id="pickupAddress" maxlength="250" required placeholder="الشارع، المعلم القريب، التفاصيل">
-<label for="deliveryRegion">منطقة التسليم (اختياري)</label><select id="deliveryRegion"><option value="">بدون تحديد منطقة</option></select><input id="deliveryRegionText" maxlength="120" placeholder="يمكنك كتابة المنطقة إن لم تجدها في القائمة" style="margin-top:8px">
+<div class="row">
+<div><label for="pickupRegion">منطقة الاستلام</label><select id="pickupRegion"><option value="">بدون تحديد منطقة</option></select><input id="pickupRegionText" maxlength="120" placeholder="اكتب منطقة الاستلام إذا لم تجدها" style="margin-top:8px"></div>
+<div><label for="deliveryRegion">منطقة التسليم</label><select id="deliveryRegion"><option value="">بدون تحديد منطقة</option></select><input id="deliveryRegionText" maxlength="120" placeholder="اكتب منطقة التسليم إذا لم تجدها" style="margin-top:8px"></div>
+</div>
 <label for="deliveryAddress">عنوان التسليم بالتفصيل</label><input id="deliveryAddress" maxlength="250" required placeholder="الشارع، المعلم القريب، التفاصيل">
 <label for="vehicleType">وسيلة النقل</label>
 <select id="vehicleType" required>
@@ -105,22 +100,26 @@ function normalizePhone(value){
  return "+"+digits;
 }
 async function loadRegions(){
- const select=$("deliveryRegion");
+ const selects=[$("pickupRegion"),$("deliveryRegion")];
  try{
   const response=await fetch(SUPABASE_URL+"/rest/v1/regions?select=id,name&is_active=eq.true&order=name.asc",{headers:{apikey:SUPABASE_KEY,Accept:"application/json"}});
   if(!response.ok)throw new Error("تعذر تحميل قائمة المناطق.");
   const rows=await response.json();
-  rows.forEach(region=>{const option=document.createElement("option");option.value=region.id;option.textContent=region.name;select.appendChild(option);});
+  selects.forEach(select=>rows.forEach(region=>{const option=document.createElement("option");option.value=region.id;option.textContent=region.name;select.appendChild(option);}));
  }catch(_){
-  select.innerHTML='<option value="">يمكنك تركها فارغة أو كتابة المنطقة</option>';
+  selects.forEach(select=>select.innerHTML='<option value="">يمكنك تركها فارغة أو كتابة المنطقة</option>');
  }
 }
 $("orderForm").addEventListener("submit",async event=>{
  event.preventDefault();
+ const pickupRegionId=$("pickupRegion").value||null;
  const deliveryRegionId=$("deliveryRegion").value||null;
+ const pickupRegionText=$("pickupRegionText").value.trim();
  const deliveryRegionText=$("deliveryRegionText").value.trim();
+ const pickupRegionLabel=pickupRegionId?$("pickupRegion").selectedOptions[0].textContent:pickupRegionText;
  const deliveryRegionLabel=deliveryRegionId?$("deliveryRegion").selectedOptions[0].textContent:deliveryRegionText;
  const noteParts=[];
+ if(pickupRegionText)noteParts.push("منطقة الاستلام المكتوبة: "+pickupRegionText);
  if(deliveryRegionText)noteParts.push("منطقة التسليم المكتوبة: "+deliveryRegionText);
  const customerNotes=$("orderNotes").value.trim();if(customerNotes)noteParts.push(customerNotes);
  const button=$("submitOrder");
@@ -135,7 +134,7 @@ $("orderForm").addEventListener("submit",async event=>{
   p_customer_phone:$("customerPhone").value.trim(),
   p_pickup_address:$("pickupAddress").value.trim(),
   p_delivery_address:$("deliveryAddress").value.trim(),
-  p_pickup_region_id:null,
+  p_pickup_region_id:pickupRegionId,
   p_delivery_region_id:deliveryRegionId,
   p_vehicle_type:$("vehicleType").value,
   p_order_type:"delivery",
@@ -150,7 +149,7 @@ $("orderForm").addEventListener("submit",async event=>{
   const feeText=feeIsSet?("أجرة التوصيل المعتمدة: "+Number(saved.delivery_price).toLocaleString("ar-PS")+" ₪"):"أجرة التوصيل: قيد الاتفاق مع مكتب أحمدكو";
   setMessage("orderMessage","تم حفظ طلبك بنجاح لدى أحمدكو ✓\nرقم الطلب: "+saved.order_id+"\n"+feeText+"\nافتح واتساب واضغط إرسال لإيصال التفاصيل إلى المكتب.","success");
   const vehicleLabel=$("vehicleType").selectedOptions[0].textContent;
-  const whatsappText="مرحباً أحمدكو ديلفري، أرسل لكم طلب التوصيل التالي:\n\nرقم الطلب: "+saved.order_id+"\nالاسم: "+payload.p_customer_name+"\nرقم الهاتف: "+payload.p_customer_phone+"\nعنوان الاستلام: "+payload.p_pickup_address+"\nعنوان التسليم: "+payload.p_delivery_address+(deliveryRegionLabel?"\nمنطقة التسليم: "+deliveryRegionLabel:"")+"\nوسيلة النقل: "+vehicleLabel+"\nتفاصيل إضافية: "+(customerNotes||"لا يوجد") +"\n"+feeText;
+  const whatsappText="مرحباً أحمدكو ديلفري، أرسل لكم طلب التوصيل التالي:\n\nرقم الطلب: "+saved.order_id+"\nالاسم: "+payload.p_customer_name+"\nرقم الهاتف: "+payload.p_customer_phone+"\nعنوان الاستلام: "+payload.p_pickup_address+(pickupRegionLabel?"\nمنطقة الاستلام: "+pickupRegionLabel:"")+"\nعنوان التسليم: "+payload.p_delivery_address+(deliveryRegionLabel?"\nمنطقة التسليم: "+deliveryRegionLabel:"")+"\nوسيلة النقل: "+vehicleLabel+"\nتفاصيل إضافية: "+(customerNotes||"لا يوجد") +"\n"+feeText;
   const whatsappUrl="https://wa.me/972598463438?text="+encodeURIComponent(whatsappText);
   if(whatsappWindow&&!whatsappWindow.closed){whatsappWindow.location.href=whatsappUrl;}
   else{whatsappLink.href=whatsappUrl;whatsappLink.hidden=false;}
