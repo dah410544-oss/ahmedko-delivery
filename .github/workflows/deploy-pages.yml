@@ -32,25 +32,33 @@ jobs:
       - name: Build standalone native app bundle
         run: npm run build:web
 
-      - name: Validate app bundle and download-only website
+      - name: Validate app bundle and installable website
         run: |
           npm run validate:release
           npm run check:javascript
 
-      - name: Assemble download-only website
+      - name: Assemble website and installable app
         run: |
           set -euo pipefail
-          mkdir -p site
+          mkdir -p site/app
           cp index.html site/index.html
           cp download.html site/download.html
           cp privacy.html site/privacy.html
           cp icon.svg site/icon.svg
+          cp -R www/. site/app/
+          npm install --no-save --no-package-lock --no-audit --no-fund sharp
+          node --input-type=module <<'NODE'
+          import sharp from 'sharp';
+          await sharp('icon.svg').resize(192, 192).png().toFile('site/app/icon-192.png');
+          await sharp('icon.svg').resize(512, 512).png().toFile('site/app/icon-512.png');
+          NODE
+          node scripts/prepare-pages.mjs
           touch site/.nojekyll
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v6
 
-      - name: Upload download-only website
+      - name: Upload website and installable app
         uses: actions/upload-pages-artifact@v5
         with:
           path: site
