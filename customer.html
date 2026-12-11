@@ -67,7 +67,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 <label for="customerName">الاسم الكامل</label><input id="customerName" maxlength="100" required autocomplete="name" placeholder="اسمك">
 <label for="customerPhone">رقم الهاتف</label><input id="customerPhone" maxlength="20" required inputmode="tel" autocomplete="tel" placeholder="059xxxxxxx">
 <label for="pickupAddress">موقع الاستلام</label><input id="pickupAddress" maxlength="350" required placeholder="المنطقة، الشارع، أقرب معلم أو اسم المحل">
-<label for="deliveryAddress">موقع التسليم وتفاصيله</label><textarea id="deliveryAddress" maxlength="500" required placeholder="المنطقة والشارع، بالقرب من مطعم أو معلم معروف، رقم هاتف المستلم وأي تفاصيل تساعد السائق على الوصول"></textarea>
+<label for="deliveryAddress">موقع التسليم وتفاصيله</label><textarea id="deliveryAddress" maxlength="500" required placeholder="المنطقة والشارع، وأقرب معلم معروف لتسهيل وصول السائق"></textarea>
 <label for="vehicleType">وسيلة النقل</label>
 <select id="vehicleType" required>
 <option value="">اختر وسيلة النقل</option>
@@ -78,7 +78,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 <option value="bicycle">دراجة عادية</option>
 <option value="motorcycle">دراجة نارية</option>
 </select>
-<label for="orderNotes">تفاصيل إضافية (اختياري)</label><textarea id="orderNotes" maxlength="1000" placeholder="مثلاً: نوع الطلب، وقت مناسب، أو تعليمات خاصة للسائق"></textarea>
+<label for="orderNotes">تفاصيل إضافية (اختياري)</label><textarea id="orderNotes" maxlength="1000" placeholder="مثلاً: رقم هاتف المستلم، نوع الطلب، وقت مناسب، أو تعليمات خاصة للسائق"></textarea>
 <button id="submitOrder" class="yellow full order-submit" type="submit">تأكيد الطلب وحفظه لدى أحمدكو</button>
 <p class="form-hint">سيُحفظ طلبك أولاً لدى أحمدكو، ثم اضغط زر واتساب لإرسال تفاصيل الطلب إلى المكتب.</p>
 <div id="orderMessage" class="message" role="status" aria-live="polite">أجرة التوصيل تُحدد بالاتفاق مع مكتب أحمدكو بعد مراجعة الطلب.</div>
