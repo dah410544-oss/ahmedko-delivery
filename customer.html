@@ -80,7 +80,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 </select>
 <label for="orderNotes">تفاصيل إضافية (اختياري)</label><textarea id="orderNotes" maxlength="1000" placeholder="مثلاً: رقم هاتف المستلم، نوع الطلب (طعام، طرد، مشتريات)، وقت مناسب للاستلام، أو تعليمات خاصة للسائق"></textarea>
 <button id="submitOrder" class="yellow full order-submit" type="submit">تأكيد وإرسال الطلب إلى أحمدكو</button>
-<p class="form-hint">سيُسجّل طلبك داخل نظام أحمدكو مباشرة. يمكنك متابعة حالته من حسابك، وواتساب وسيلة مساعدة اختيارية فقط.</p>
+<p class="form-hint">سيُسجّل طلبك مباشرة في نظام أحمدكو. إذا كنت مسجلاً بالبريد الإلكتروني فسيُربط الطلب بحسابك؛ وواتساب وسيلة مساعدة اختيارية فقط.</p>
 <div id="orderMessage" class="message" role="status" aria-live="polite">أجرة التوصيل تُحدد بالاتفاق مع مكتب أحمدكو بعد مراجعة الطلب.</div>
 
 <a id="returnHomeLink" class="button full" hidden style="text-align:center" href="./index.html#home">العودة إلى الصفحة الرئيسية</a>
@@ -89,17 +89,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 <details class="panel tracking-panel">
 <summary><span>متابعة طلباتي</span><span style="font-size:11px;color:#64748b;font-weight:400">عرض الحالة والطلبات</span></summary>
 <div class="tracking-content">
-<p class="muted">سجّل الدخول بالبريد الإلكتروني لعرض الطلبات المرتبطة بحسابك ومتابعة تحديثاتها.</p>
+<p class="muted">سجّل الدخول ببريدك الإلكتروني قبل إرسال الطلب ليُربط تلقائياً بحسابك وتتابع حالته من هنا. يمكن للزائر إرسال طلب أيضاً، لكن متابعة طلبه تتطلب مراجعة المكتب.</p>
 <a class="account-link" href="./account.html">الدخول إلى حسابي بالبريد الإلكتروني</a>
 <div id="emailTrackingState" class="message" role="status" aria-live="polite">سجّل الدخول ثم ارجع إلى هنا لعرض طلباتك المرتبطة بحسابك.</div>
 <div class="tracking-tools"><button id="enable-order-notifications" class="text-action" type="button">🔔 تفعيل تنبيهات الطلب</button><span id="order-notification-state" class="muted" aria-live="polite" style="margin:0">تعمل أثناء متابعة الصفحة فقط.</span></div>
 <p class="muted" style="margin-top:8px">الهاتف وسيلة تواصل فقط؛ ولا يثبت ملكية الطلبات القديمة.</p>
-<form id="otpForm" hidden>
-<label for="trackingPhone">رقم الهاتف</label><div class="otp-row"><input id="trackingPhone" maxlength="20" required inputmode="tel" autocomplete="tel" placeholder="059xxxxxxx"><button id="sendOtp" type="submit" class="yellow">إرسال رمز التحقق</button></div>
-<label for="otpCode">رمز التحقق</label><input id="otpCode" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="أدخل الرمز الذي وصلك">
-<button id="verifyOtp" class="full" type="button">تحقق واعرض طلباتي</button>
-<div id="trackingMessage" class="message" role="status" aria-live="polite">لن تظهر الطلبات إلا بعد نجاح التحقق من ملكية رقم الهاتف.</div>
-</form>
 <div id="ordersList" class="orders" aria-live="polite"></div>
 </div>
 </details>
@@ -257,38 +251,6 @@ async function loadCustomerOrders(silent=true){
 window.setInterval(()=>loadCustomerOrders(true),20000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)loadCustomerOrders(true);});
 
-$("otpForm").addEventListener("submit",async event=>{
- event.preventDefault();
- const phone=normalizePhone($("trackingPhone").value);
- if(phone.length<10){setMessage("trackingMessage","أدخل رقم هاتف صحيحاً مع مفتاح الدولة أو بصيغته المحلية.","error");return;}
- const button=$("sendOtp");button.disabled=true;
- setMessage("trackingMessage","جارٍ طلب إرسال رمز التحقق...");
- try{
-  const result=await db.auth.signInWithOtp({phone,options:{shouldCreateUser:true,channel:"whatsapp"}});
-  if(result.error)throw result.error;
-  setMessage("trackingMessage","إذا كان مزود WhatsApp مفعّلاً، سيصلك رمز التحقق على "+phone+". أدخل الرمز ثم اضغط تحقق.","success");
- }catch(error){
-  setMessage("trackingMessage","تعذر إرسال الرمز: "+(error.message||"خطأ في خدمة الرسائل.")+". قد يحتاج المشروع إلى إعداد مزود SMS في Supabase Auth.","error");
- }finally{button.disabled=false;}
-});
-$("verifyOtp").addEventListener("click",async()=>{
- const phone=normalizePhone($("trackingPhone").value);
- const token=$("otpCode").value.trim();
- if(!token){setMessage("trackingMessage","أدخل رمز التحقق الذي وصلك عبر WhatsApp.","error");return;}
- const button=$("verifyOtp");button.disabled=true;
- setMessage("trackingMessage","جارٍ التحقق من الرمز...");
- try{
-  const verified=await db.auth.verifyOtp({phone,token,type:"sms"});
-  if(verified.error)throw verified.error;
-  customerTrackingVerified=true;
-  const claimed=await db.rpc("wallet_claim_orders_by_phone");
-  if(claimed.error)throw claimed.error;
-  await loadCustomerOrders(false);
-  setMessage("trackingMessage","تم التحقق من رقم الهاتف وربط طلباتك السابقة بحسابك. يمكنك الآن استخدام رصيد المحفظة للطلبات المؤهلة.","success");
- }catch(error){
-  setMessage("trackingMessage","تعذر التحقق أو تحميل الطلبات: "+(error.message||"خطأ غير معروف."),"error");
- }finally{button.disabled=false;}
-});
 // Android back from the order page returns to Ahmedko home.
 history.pushState({ahmedkoCustomerPage:true}, "", location.href);
 window.addEventListener("popstate", () => { window.location.replace("./index.html#home"); });
