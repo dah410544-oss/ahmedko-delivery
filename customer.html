@@ -24,6 +24,35 @@ button,.button{border:0;border-radius:12px;background:var(--navy);color:#fff;pad
 footer{text-align:center;color:#64748b;font-size:11px;padding:24px}
 @media(max-width:760px){.grid{grid-template-columns:1fr}main{margin:14px auto}.intro{padding:22px 19px;border-radius:19px}.row{grid-template-columns:1fr}.otp-row{grid-template-columns:1fr}.otp-row button{width:100%}}
 
+
+/* AHMEDKO premium customer experience refresh */
+:root{--navy:#071a35;--blue:#102849;--yellow:#f5c32b;--muted:#64748b}
+body{background:radial-gradient(ellipse at 85% 0%,#dce8f5 0,transparent 34%),linear-gradient(180deg,#edf2f8,#f7f9fc 48%,#edf2f8);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
+header{position:relative;background:linear-gradient(110deg,#06152d,#102849 65%,#173c68);box-shadow:0 8px 26px #071a3520;padding:15px max(5%,calc((100% - 1120px)/2));}
+.brand{letter-spacing:.7px;font-size:21px}
+main{width:min(940px,94%);margin:28px auto}
+.intro{border-radius:26px;padding:clamp(25px,5vw,46px);box-shadow:0 22px 48px #071a3525}
+.intro h1{font-size:clamp(27px,4.8vw,40px);line-height:1.25}
+.intro p{font-size:15px;line-height:1.9;color:#e2ebf6}
+.panel{border:1px solid #dfe7f1;border-radius:22px;box-shadow:0 15px 38px #1028490d;padding:clamp(19px,3.5vw,30px)}
+.panel:first-child{border-top:4px solid var(--yellow)}
+.panel h2{font-size:21px;letter-spacing:-.2px}
+label{font-size:13px;color:#1d3049;margin-top:16px}
+input,select,textarea{border:1px solid #d5dfeb;background:#fbfcfe;border-radius:13px;min-height:48px;padding:13px 15px}
+input:hover,select:hover,textarea:hover{border-color:#9fb3ca}
+input:focus,select:focus,textarea:focus{border-color:#d9a900;box-shadow:0 0 0 4px #f5c32b26}
+button,.button{border-radius:13px;min-height:46px}
+.order-submit{min-height:58px;border:1px solid #e4b51e;background:linear-gradient(115deg,#ffe27a,#f5c32b);box-shadow:0 12px 25px #f5c32b35;font-size:16px}
+.order-submit:hover{box-shadow:0 15px 30px #f5c32b45}
+.message{border:1px solid #e2e9f1;border-radius:13px;line-height:1.85}
+.order{border-radius:16px;padding:16px;background:linear-gradient(145deg,#fff,#fbfcfe);box-shadow:0 6px 18px #10284908}
+.order-progress{gap:5px}
+.progress-step:before{height:6px}
+footer{padding:28px 14px;color:#64748b}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #f5c32b;outline-offset:3px}
+@media(max-width:760px){main{margin:17px auto}.intro{border-radius:21px}.panel{border-radius:18px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
 </style>
 </head>
 <body>
