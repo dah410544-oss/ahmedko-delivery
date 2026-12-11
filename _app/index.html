@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<base href="../">
 <meta name="theme-color" content="#071A35">
 <link rel="manifest" href="manifest.webmanifest">
 
@@ -2526,7 +2527,12 @@ html,body{overscroll-behavior-y:contain}
  if(native||standalone){button.hidden=true;button.style.display="none";}
 })();
 </script>
-<!-- Native app uses bundled local files; service-worker registration is not needed in Capacitor. -->
+<!-- AHMEDKO web install support -->
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("../service-worker.js", { scope: "../" }).catch(error => console.warn("AHMEDKO service worker:", error)));
+}
+</script>
 
 <script src="live-app.js?v=57" defer></script>
 <script id="ahmedko-menu-behavior">
