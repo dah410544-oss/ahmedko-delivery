@@ -1249,6 +1249,27 @@ body.ak-native-app .ak-app-support{border:1px solid #dce6f1;background:linear-gr
 </section>
 </main>
 
+<script id="ahmedko-bottom-home-no-reload">
+(()=>{
+ const activate=()=>{
+  const nav=document.querySelector(".mobile-bottom-nav");
+  if(!nav||nav.dataset.homeNoReload==="1")return;
+  nav.dataset.homeNoReload="1";
+  nav.addEventListener("click",event=>{
+   const link=event.target.closest('a[href="#home"]');
+   if(!link)return;
+   event.preventDefault();
+   const nativeApp=document.body.classList.contains("ak-native-app")||
+    !!(window.Capacitor&&typeof window.Capacitor.isNativePlatform==="function"&&window.Capacitor.isNativePlatform());
+   const target=document.getElementById(nativeApp?"akAppHome":"home");
+   if(target)target.scrollIntoView({behavior:"smooth",block:"start"});
+   else window.scrollTo({top:0,behavior:"smooth"});
+  });
+ };
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",activate,{once:true});
+ else activate();
+})();
+</script>
 <nav class="mobile-bottom-nav" aria-label="التنقل السريع">
  <a href="#home"><span>⌂</span><small>الرئيسية</small></a>
  <a href="#market"><span>🍽️</span><small>المطاعم</small></a>
