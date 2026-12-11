@@ -980,6 +980,39 @@ body.ak-native-app .contact{margin:18px 16px 28px;width:auto}
 @media(max-width:360px){.ak-app-actions{grid-template-columns:1fr}.ak-app-action{min-height:74px}}
 @media(prefers-reduced-motion:reduce){.ak-app-action{transition:none}}
 </style>
+<style id="ahmedko-premium-home-v2">
+/* A more useful, premium native-app home: search and one-tap marketplace discovery. */
+body.ak-native-app .ak-app-home{max-width:1120px;padding:clamp(18px,3vw,32px) clamp(14px,3vw,28px) 30px}
+body.ak-native-app .ak-app-welcome{position:relative;isolation:isolate;overflow:hidden;padding:clamp(24px,4vw,42px);border:1px solid #31577e;border-bottom:4px solid #f5c32b;border-radius:26px;background:radial-gradient(ellipse at 90% 5%,rgba(245,195,43,.22),transparent 28%),radial-gradient(ellipse at 6% 100%,rgba(50,116,177,.38),transparent 38%),linear-gradient(125deg,#06152d 0%,#0c2749 56%,#174574 100%);box-shadow:0 22px 50px rgba(7,26,53,.22)}
+body.ak-native-app .ak-app-welcome:after{content:"";position:absolute;z-index:-1;width:210px;height:210px;left:-95px;bottom:-145px;border:1px solid rgba(255,255,255,.18);border-radius:50%;box-shadow:0 0 0 22px rgba(255,255,255,.035),0 0 0 48px rgba(255,255,255,.025),0 0 0 76px rgba(255,255,255,.018)}
+body.ak-native-app .ak-app-kicker{padding:6px 11px;border:1px solid rgba(245,195,43,.35);border-radius:99px;background:rgba(245,195,43,.09);letter-spacing:.2px}
+body.ak-native-app .ak-app-welcome h1{max-width:650px;font-size:clamp(28px,5vw,40px);letter-spacing:-.5px;margin:13px 0 7px}
+body.ak-native-app .ak-app-welcome p{max-width:650px;font-size:14px;color:#dce8f6}
+.ak-home-search{display:flex;align-items:center;gap:9px;max-width:720px;min-height:58px;margin-top:20px;padding:6px 7px 6px 14px;border:1px solid #ffffff36;border-radius:16px;background:#fff;box-shadow:0 12px 28px #020d1e35}
+.ak-home-search>span{font-size:25px;color:#536782}
+.ak-home-search input{flex:1;min-width:0;min-height:44px;border:0!important;outline:0!important;background:transparent!important;color:#102849!important;padding:8px!important;font-size:14px}
+.ak-home-search input::placeholder{color:#8795a8}
+.ak-home-search button{min-width:76px;min-height:44px;border:0;border-radius:12px;background:linear-gradient(120deg,#ffe27a,#f5c32b);color:#071a35;font-weight:950;cursor:pointer}
+.ak-home-categories{display:flex;gap:8px;overflow-x:auto;max-width:720px;padding:12px 1px 2px;scrollbar-width:none}
+.ak-home-categories::-webkit-scrollbar{display:none}
+.ak-home-categories button{flex:0 0 auto;min-height:37px;padding:7px 12px;border:1px solid #ffffff35;border-radius:99px;background:#ffffff12;color:#f4f7fc;font-size:12px;font-weight:800;cursor:pointer}
+.ak-home-categories button:hover,.ak-home-categories button:focus-visible{border-color:#f5c32b;background:#f5c32b;color:#071a35}
+body.ak-native-app .ak-app-primary{max-width:330px;min-height:54px;margin-top:15px;border:1px solid #ffe27a;background:linear-gradient(115deg,#ffe27a,#f5c32b);box-shadow:0 10px 25px #f5c32b30;font-size:15px}
+body.ak-native-app .ak-app-section-title{margin:25px 2px 13px}
+body.ak-native-app .ak-app-section-title h2{font-size:20px;font-weight:950;letter-spacing:-.2px}
+body.ak-native-app .ak-app-section-title p{font-size:12px}
+body.ak-native-app .ak-app-actions{gap:12px}
+body.ak-native-app .ak-app-action{position:relative;overflow:hidden;min-height:94px;padding:15px;border:1px solid #e0e7f0;border-radius:19px;background:linear-gradient(150deg,#fff,#f9fbfe);box-shadow:0 9px 24px #1028490c}
+body.ak-native-app .ak-app-action:after{content:"";position:absolute;inset:auto -25px -38px auto;width:95px;height:95px;border-radius:50%;background:radial-gradient(circle,#f5c32b1c,transparent 70%);pointer-events:none}
+body.ak-native-app .ak-app-action-icon{flex-basis:49px;width:49px;height:49px;border:1px solid #f1dfa4;background:linear-gradient(145deg,#fff8df,#ffefb7);font-size:24px}
+body.ak-native-app .ak-app-action strong{font-size:14px;font-weight:900}
+body.ak-native-app .ak-app-action small{font-size:11px}
+body.ak-native-app .ak-app-trust{border-color:#e3eaf2;background:linear-gradient(110deg,#fff,#f7f9fc);box-shadow:0 7px 20px #10284908}
+body.ak-native-app .ak-app-support{border:1px solid #dce6f1;background:linear-gradient(110deg,#eef4fb,#e7eef7)}
+@media(min-width:700px){body.ak-native-app .ak-app-welcome{padding:42px}.ak-home-categories{padding-top:14px}}
+@media(max-width:420px){.ak-home-search{gap:5px;padding-inline:8px}.ak-home-search button{min-width:62px}.ak-home-categories button{font-size:11px;padding-inline:10px}}
+@media(prefers-reduced-motion:reduce){body.ak-native-app .ak-app-action{transition:none!important}}
+</style>
 </head>
 <body>
 <script id="ahmedko-native-app-mode">
@@ -1023,6 +1056,17 @@ body.ak-native-app .contact{margin:18px 16px 28px;width:auto}
   <span class="ak-app-kicker">✦ أهلاً بك في أحمدكو</span>
   <h1>شو حابب نوصّلك اليوم؟</h1>
   <p>طلبك بخطوات بسيطة، وتفاصيل واضحة قبل اعتماد الخدمة.</p>
+  <form id="akHomeSearch" class="ak-home-search" role="search" aria-label="البحث في مطاعم ومتاجر أحمدكو">
+   <span aria-hidden="true">⌕</span>
+   <input id="akHomeSearchInput" type="search" placeholder="شو بدك؟ مطعم، وجبة، متجر…" autocomplete="off">
+   <button type="submit" aria-label="ابحث">ابحث</button>
+  </form>
+  <div class="ak-home-categories" aria-label="أقسام التسوق السريع">
+   <button type="button" data-home-filter="restaurant">🍽️ مطاعم</button>
+   <button type="button" data-home-filter="supermarket">🛒 سوبر ماركت</button>
+   <button type="button" data-home-filter="store">🏬 متاجر</button>
+   <button type="button" data-home-filter="menu">📋 منيو</button>
+  </div>
   <a class="ak-app-primary" href="customer.html#orderForm">＋ اطلب توصيلاً الآن <span aria-hidden="true">←</span></a>
  </div>
  <div class="ak-app-section-title"><h2>خدماتك السريعة</h2><p>اختار الخدمة وابدأ مباشرة</p></div>
@@ -2538,5 +2582,29 @@ document.addEventListener("DOMContentLoaded",function(){
 })();
 </script>
 
+<script id="ahmedko-native-home-discovery">
+document.addEventListener("DOMContentLoaded",()=>{
+ const form=document.getElementById("akHomeSearch");
+ const input=document.getElementById("akHomeSearchInput");
+ const target=document.getElementById("storeSearch");
+ const searchForm=document.getElementById("storeSearchForm");
+ const market=document.getElementById("market");
+ if(form&&input){
+  form.addEventListener("submit",event=>{
+   event.preventDefault();
+   const query=input.value.trim();
+   if(!query){market?.scrollIntoView({behavior:"smooth"});target?.focus();return;}
+   if(target){target.value=query;market?.scrollIntoView({behavior:"smooth"});if(searchForm)searchForm.requestSubmit();}
+  });
+ }
+ document.querySelectorAll("[data-home-filter]").forEach(button=>{
+  button.addEventListener("click",()=>{
+   const filter=document.querySelector('#ahmedko-store-filters [data-filter="'+button.dataset.homeFilter+'"]');
+   market?.scrollIntoView({behavior:"smooth"});
+   if(filter)filter.click();
+  });
+ });
+});
+</script>
 </body>
 </html>
