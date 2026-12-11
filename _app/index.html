@@ -2139,7 +2139,7 @@ async function init(){
  categories=readCatalogCache("categories");
  products=readCatalogCache("products");
  render(stores);
- setStatus("تظهر المطاعم الآن؛ جارٍ تحديث الأسماء والمنيو من قاعدة بيانات أحمدكو…");
+ setStatus("تظهر المطاعم الآن؛ جارٍ مزامنة بيانات أحمدكو…");
  const cachedMuhannad=stores.find(s=>normalize(s.store_name).includes(normalize("مهند")));
  const cachedBaba=stores.find(s=>normalize(s.store_name).includes(normalize("البابا")));
  mergeLocalMenu(cachedMuhannad?cachedMuhannad.id:muhandStoreId,muhandMenuData);
@@ -2214,7 +2214,7 @@ async function init(){
  if(autoMenuStore&&Array.isArray(window.AUTO_O2_MENU))mergeLocalMenu(autoMenuStore.id,window.AUTO_O2_MENU);
  if(searchBox.value.trim())filterRestaurants();else render(stores);
  if(results.some(r=>r.status==="rejected")&&stores.length)setStatus("تظهر المطاعم المتاحة. تعذر تحديث بعض البيانات من الخادم الآن؛ يمكنك البحث واستخدام البيانات المحفوظة.",true);
- else{setStatus("تم تحديث المطاعم والمنيو من قاعدة بيانات أحمدكو.");setTimeout(()=>{if(statusBox.textContent==="تم تحديث المطاعم والمنيو من قاعدة بيانات أحمدكو.")statusBox.hidden=true;},3500);}
+ else{setStatus("تم تحديث بيانات أحمدكو.");setTimeout(()=>{if(statusBox.textContent==="تم تحديث بيانات أحمدكو.")statusBox.hidden=true;},3500);}
  }finally{
   catalogLoading=false;
   if(catalogRefreshQueued){catalogRefreshQueued=false;setTimeout(()=>init(),250);}
@@ -2478,7 +2478,7 @@ async function refreshAhmedkoNow(){
 </script>
 <!-- Native app uses bundled local files; service-worker registration is not needed in Capacitor. -->
 
-<script src="live-app.js?v=56" defer></script>
+<script src="live-app.js?v=57" defer></script>
 <script id="ahmedko-menu-behavior">
 (()=>{const toggle=document.getElementById("ahmedkoMenuToggle");const menu=document.getElementById("ahmedkoMenu");if(!toggle||!menu)return;
 const close=()=>{menu.hidden=true;toggle.setAttribute("aria-expanded","false");};
