@@ -28,44 +28,32 @@
   };
   window.addEventListener("offline",()=>showNetworkState(false));
   window.addEventListener("online",()=>showNetworkState(true));
-  let startY=0,pulling=false,refreshing=false;
-  const threshold=75;
-  const hide=()=>{indicator.classList.remove("show");indicator.style.transform="translate(-50%,-150%)";};
-  async function refresh(){
-    if(refreshing)return;
-    refreshing=true;indicator.classList.add("show","busy");
-    indicator.querySelector("span:last-child").textContent="جارٍ تحميل أحدث نسخة…";
-    indicator.querySelector(".spin").textContent="↻";
-    try{
-      if("serviceWorker" in navigator){
-        const reg=await navigator.serviceWorker.getRegistration();
-        if(reg){
-          await reg.update().catch(()=>{});
-          if(reg.waiting)reg.waiting.postMessage({type:"SKIP_WAITING"});
-        }
-      }
-    }catch(e){console.warn("AHMEDKO update check:",e);}
-    setTimeout(()=>location.reload(),450);
+  // One quiet, unified refresh control; remove the competing pull-to-refresh prompt.
+  indicator.remove();
+  const header=document.querySelector(".ahmedko-header");
+  if(header&&!document.getElementById("akUnifiedRefresh")){
+    const button=document.createElement("button");
+    button.id="akUnifiedRefresh";button.type="button";button.textContent="↻ تحديث";
+    button.setAttribute("aria-label","تحديث تطبيق أحمدكو");
+    button.style.cssText="min-height:38px;padding:7px 12px;border:1px solid #f5c32b;border-radius:11px;background:#f5c32b;color:#071a35;font:800 12px Arial,sans-serif;cursor:pointer;white-space:nowrap;order:-1";
+    const menu=header.querySelector(".menu-trigger");
+    if(menu)menu.insertAdjacentElement("afterend",button);else header.insertBefore(button,header.firstChild);
+    let busy=false;
+    const update=async()=>{
+      if(busy)return;busy=true;button.disabled=true;button.textContent="جارٍ التحديث…";
+      try{if("serviceWorker" in navigator){const reg=await navigator.serviceWorker.getRegistration();if(reg){await reg.update().catch(()=>{});if(reg.waiting)reg.waiting.postMessage({type:"SKIP_WAITING"});}}}
+      catch(error){console.warn("AHMEDKO refresh:",error);}
+      setTimeout(()=>location.reload(),350);
+    };
+    button.addEventListener("click",update);
+    document.addEventListener("click",event=>{
+      const link=event.target instanceof Element?event.target.closest('a[href="#home"],a[href="#akAppHome"]'):null;
+      if(link){event.preventDefault();history.replaceState(null,"",location.pathname+location.search+"#home");update();}
+    },true);
+    const controlStyle=document.createElement("style");
+    controlStyle.textContent="#akUnifiedRefresh{flex:0 0 auto;box-shadow:0 4px 12px #071a3520}#akUnifiedRefresh:disabled{opacity:.75}@media(max-width:760px){#akUnifiedRefresh{min-height:34px;padding:6px 9px;font-size:11px}}#ahmedkoLiveRefresh{display:none!important}";
+    document.head.appendChild(controlStyle);
   }
-  window.addEventListener("touchstart",e=>{
-    if(refreshing||e.touches.length!==1||window.scrollY>0)return;
-    const t=e.target;
-    if(t&&t.closest&&t.closest("input,textarea,select,[contenteditable=true]"))return;
-    startY=e.touches[0].clientY;pulling=startY<180;
-  },{passive:true});
-  window.addEventListener("touchmove",e=>{
-    if(!pulling||refreshing||e.touches.length!==1||window.scrollY>0)return;
-    const d=e.touches[0].clientY-startY;
-    if(d<=0)return;
-    e.preventDefault();
-    indicator.classList.add("show");
-    indicator.style.transform="translate(-50%,"+Math.min(d,threshold+20)+"px)";
-    indicator.querySelector(".spin").textContent=d>=threshold?"↻":"↓";
-    indicator.querySelector("span:last-child").textContent=d>=threshold?"اترك الشاشة للتحديث":"اسحب للأسفل للتحديث";
-  },{passive:false});
-  const finish=()=>{if(!pulling)return;const armed=indicator.querySelector("span:last-child").textContent==="اترك الشاشة للتحديث";pulling=false;if(armed)refresh();else hide();};
-  window.addEventListener("touchend",finish,{passive:true});
-  window.addEventListener("touchcancel",finish,{passive:true});
   if("serviceWorker" in navigator&&location.protocol==="https:"){
     let reloading=false;
     navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!reloading){reloading=true;location.reload();}});
