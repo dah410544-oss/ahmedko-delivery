@@ -37,22 +37,14 @@ jobs:
           npm run validate:release
           npm run check:javascript
 
-      - name: Assemble download portal and installable web app
+      - name: Assemble download-only website
         run: |
           set -euo pipefail
-          mkdir -p site/app
+          mkdir -p site
           cp index.html site/index.html
           cp download.html site/download.html
           cp privacy.html site/privacy.html
           cp icon.svg site/icon.svg
-          cp -R www/. site/app/
-          npm install --no-save --no-package-lock sharp
-          node --input-type=module <<'NODE'
-          import sharp from 'sharp';
-          await sharp('icon.svg').resize(192, 192).png().toFile('site/app/icon-192.png');
-          await sharp('icon.svg').resize(512, 512).png().toFile('site/app/icon-512.png');
-          NODE
-          node scripts/prepare-pages.mjs
           touch site/.nojekyll
 
       - name: Configure GitHub Pages
