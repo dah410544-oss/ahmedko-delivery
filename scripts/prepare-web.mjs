@@ -6,6 +6,7 @@ const files = [
   "download.html",
   "account.html",
   "wallet.html",
+  "money-transfer.html",
   "admin.html",
   "driver.html",
   "restaurant.html",
