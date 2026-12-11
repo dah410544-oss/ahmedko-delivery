@@ -94,7 +94,7 @@
       {icon:"🧾",title:"تتبع طلباتي",detail:"راجع حالة طلباتك",href:"customer.html"},
       {icon:"💳",title:"محفظتي",detail:"طرق الدفع وحسابك",href:"wallet.html"},
       {icon:"👤",title:"حسابي",detail:"الدخول وبياناتك الشخصية",href:"account.html"},
-      {icon:"💬",title:"تواصل مع المكتب",detail:"مساعدة مباشرة عبر واتساب",href:"https://wa.me/972598407547",external:true}
+      {icon:"💬",title:"تواصل مع المكتب",detail:"مساعدة مباشرة عبر واتساب",href:"https://wa.me/972598463438",external:true}
     ];
     shortcuts.setAttribute("aria-label","الخدمات السريعة في أحمدكو");
     shortcuts.innerHTML=items.map(item=>
