@@ -263,7 +263,8 @@ const walletLoginHint=document.getElementById("walletLoginHint");
 const safeText=v=>String(v??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll(String.fromCharCode(34),"&quot;");
 const money=v=>new Intl.NumberFormat("ar-PS",{minimumFractionDigits:2,maximumFractionDigits:2}).format(Number(v||0));
 const when=v=>{const d=new Date(v);return Number.isNaN(d.getTime())?"التاريخ غير متاح":new Intl.DateTimeFormat("ar-PS",{dateStyle:"medium",timeStyle:"short"}).format(d);};
-const receiver="0598407547";
+const bankAccountNumber="0598407547";
+const officeWhatsApp="972598463438";
 let previousWalletBalance=null;
 let previousTopupStatuses=null;
 async function showWalletNotice(title,body,tag){
@@ -282,6 +283,7 @@ const statusEl=document.getElementById("status");
 const noteEl=document.getElementById("methodNote");
 const startBtn=document.getElementById("startTransfer");
 let selected="palpay";
+const bankRecipientEl=document.getElementById("bankRecipient");
 const config={
  palpay:{title:"PalPay",button:"طلب بيانات PalPay عبر واتساب",note:"اطلب من المكتب بيانات PalPay الرسمية واسم المستفيد قبل إجراء أي تحويل."},
  jawwal:{title:"جوال Pay",button:"طلب بيانات جوال Pay عبر واتساب",note:"اطلب من المكتب بيانات جوال Pay الرسمية واسم المستفيد قبل إجراء أي تحويل."},
@@ -295,15 +297,15 @@ document.querySelectorAll("[data-method]").forEach(btn=>btn.addEventListener("cl
  statusEl.textContent="";
 }));
 document.getElementById("copyNumber").addEventListener("click",async()=>{
- try{await navigator.clipboard.writeText(receiver);statusEl.textContent="تم نسخ رقم التواصل مع المكتب، وليس رقم حساب للتحويل.";}
- catch(_){statusEl.textContent="رقم التواصل مع المكتب: "+receiver+" — ليس رقم حساب للتحويل.";}
+ try{await navigator.clipboard.writeText(bankAccountNumber);statusEl.textContent="تم نسخ رقم الحساب البنكي.";}
+ catch(_){statusEl.textContent="رقم الحساب البنكي: "+bankAccountNumber;}
 });
 function validAmount(){const n=Number(amountEl.value);if(!Number.isFinite(n)||n<1||n>50000){statusEl.textContent="أدخل مبلغاً صحيحاً من 1 إلى 50000 شيكل.";amountEl.focus();return null;}return String(n);}
 startBtn.addEventListener("click",()=>{
  const amount=validAmount();if(!amount)return;
  const msg="مرحباً أحمدكو، أريد شحن محفظتي بمبلغ "+amount+" شيكل عبر "+config[selected].title+". يرجى إرسال بيانات الاستلام الرسمية المعتمدة واسم المستفيد قبل أن أنفذ أي تحويل.";
- statusEl.textContent="رقم 0598407547 للتواصل مع المكتب فقط، وليس رقم حساب بنكي. اطلب بيانات الدفع المعتمدة أولاً.";
- window.location.href="https://wa.me/972598407547?text="+encodeURIComponent(msg);
+ statusEl.textContent="تحقق من بيانات المستفيد وطريقة الدفع قبل التحويل. رقم الحساب البنكي يظهر عند اختيار التحويل البنكي.";
+ window.location.href="https://wa.me/"+officeWhatsApp+"?text="+encodeURIComponent(msg);
 });
 async function loadWallet(){
  const {data:{session},error:sessionError}=await db.auth.getSession();
