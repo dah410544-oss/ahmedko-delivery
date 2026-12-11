@@ -226,9 +226,9 @@ footer{padding-bottom:calc(22px + env(safe-area-inset-bottom))}
  <label for="amount">2. مبلغ التحويل (شيكل)</label>
  <input id="amount" type="number" inputmode="decimal" min="1" max="50000" step="0.01" placeholder="مثال: 50">
  <div class="quick-amounts" aria-label="مبالغ شحن سريعة"><button type="button" data-amount="20">20 ₪</button><button type="button" data-amount="50">50 ₪</button><button type="button" data-amount="100">100 ₪</button><button type="button" data-amount="200">200 ₪</button></div>
- <div class="recipient">
-  <div><small id="recipientLabel">رقم التواصل مع مكتب أحمدكو (ليس رقم حساب بنكي)</small><strong>0598407547</strong></div>
-  <button class="copy" id="copyNumber" type="button">نسخ رقم المكتب</button>
+ <div class="recipient" id="bankRecipient" hidden>
+  <div><small id="recipientLabel">رقم الحساب البنكي</small><strong>0598407547</strong></div>
+  <button class="copy" id="copyNumber" type="button">نسخ رقم الحساب البنكي</button>
  </div>
  <div class="note" id="methodNote">بعد فتح التحويل، تأكد من ظهور اسم المستفيد الصحيح قبل التأكيد.</div>
  <button class="primary" id="startTransfer" type="button">طلب بيانات الدفع عبر واتساب</button>
@@ -263,7 +263,8 @@ const walletLoginHint=document.getElementById("walletLoginHint");
 const safeText=v=>String(v??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll(String.fromCharCode(34),"&quot;");
 const money=v=>new Intl.NumberFormat("ar-PS",{minimumFractionDigits:2,maximumFractionDigits:2}).format(Number(v||0));
 const when=v=>{const d=new Date(v);return Number.isNaN(d.getTime())?"التاريخ غير متاح":new Intl.DateTimeFormat("ar-PS",{dateStyle:"medium",timeStyle:"short"}).format(d);};
-const receiver="0598407547";
+const bankAccountNumber="0598407547";
+const officeWhatsApp="972598463438";
 let previousWalletBalance=null;
 let previousTopupStatuses=null;
 async function showWalletNotice(title,body,tag){
@@ -282,28 +283,30 @@ const statusEl=document.getElementById("status");
 const noteEl=document.getElementById("methodNote");
 const startBtn=document.getElementById("startTransfer");
 let selected="palpay";
+const bankRecipientEl=document.getElementById("bankRecipient");
 const config={
  palpay:{title:"PalPay",button:"طلب بيانات PalPay عبر واتساب",note:"اطلب من المكتب بيانات PalPay الرسمية واسم المستفيد قبل إجراء أي تحويل."},
  jawwal:{title:"جوال Pay",button:"طلب بيانات جوال Pay عبر واتساب",note:"اطلب من المكتب بيانات جوال Pay الرسمية واسم المستفيد قبل إجراء أي تحويل."},
- bank:{title:"بنك فلسطين",button:"طلب بيانات التحويل عبر واتساب",note:"رقم التواصل ليس رقم حساب بنكي. اطلب رقم الحساب أو IBAN واسم المستفيد المعتمد من المكتب."}
+ bank:{title:"بنك فلسطين",button:"طلب بيانات التحويل عبر واتساب",note:"رقم الحساب البنكي المعروض هنا مخصص للتحويل البنكي فقط. تأكد من اسم المستفيد والمبلغ قبل التحويل."}
 };
 document.querySelectorAll("[data-method]").forEach(btn=>btn.addEventListener("click",()=>{
  selected=btn.dataset.method;
  document.querySelectorAll("[data-method]").forEach(b=>b.setAttribute("aria-pressed",String(b===btn)));
+ bankRecipientEl.hidden=selected!=="bank";
  startBtn.textContent=config[selected].button;
  noteEl.textContent=config[selected].note;
  statusEl.textContent="";
 }));
 document.getElementById("copyNumber").addEventListener("click",async()=>{
- try{await navigator.clipboard.writeText(receiver);statusEl.textContent="تم نسخ رقم التواصل مع المكتب، وليس رقم حساب للتحويل.";}
- catch(_){statusEl.textContent="رقم التواصل مع المكتب: "+receiver+" — ليس رقم حساب للتحويل.";}
+ try{await navigator.clipboard.writeText(bankAccountNumber);statusEl.textContent="تم نسخ رقم الحساب البنكي.";}
+ catch(_){statusEl.textContent="رقم الحساب البنكي: "+bankAccountNumber;}
 });
 function validAmount(){const n=Number(amountEl.value);if(!Number.isFinite(n)||n<1||n>50000){statusEl.textContent="أدخل مبلغاً صحيحاً من 1 إلى 50000 شيكل.";amountEl.focus();return null;}return String(n);}
 startBtn.addEventListener("click",()=>{
  const amount=validAmount();if(!amount)return;
  const msg="مرحباً أحمدكو، أريد شحن محفظتي بمبلغ "+amount+" شيكل عبر "+config[selected].title+". يرجى إرسال بيانات الاستلام الرسمية المعتمدة واسم المستفيد قبل أن أنفذ أي تحويل.";
- statusEl.textContent="رقم 0598407547 للتواصل مع المكتب فقط، وليس رقم حساب بنكي. اطلب بيانات الدفع المعتمدة أولاً.";
- window.location.href="https://wa.me/972598407547?text="+encodeURIComponent(msg);
+ statusEl.textContent="تحقق من بيانات المستفيد وطريقة الدفع قبل التحويل. رقم الحساب البنكي يظهر عند اختيار التحويل البنكي.";
+ window.location.href="https://wa.me/"+officeWhatsApp+"?text="+encodeURIComponent(msg);
 });
 async function loadWallet(){
  const {data:{session},error:sessionError}=await db.auth.getSession();
@@ -394,8 +397,8 @@ document.getElementById("notifyOffice").addEventListener("click",async()=>{
    walletAccountState.textContent="تم تسجيل طلبك، لكن تعذر تحديث عرض الرصيد الآن. اضغط «تحديث الرصيد» لاحقاً.";
    statusEl.textContent="تم تسجيل الطلب بنجاح. تعذر تحديث السجل مؤقتاً، ولم يُلغَ الطلب.";
   }
-  const msg="مرحباً أحمدكو، تم تسجيل طلب شحن محفظتي في التطبيق.\nرقم الطلب: "+requestId+"\nوسيلة الدفع: "+config[selected].title+"\nرقم التواصل مع المكتب: "+receiver+" (ليس رقم حساب التحويل)\nالمبلغ: "+amount+" ₪\nمرجع العملية: "+(ref||"لم يُدخل")+"\nيرجى مطابقة الدفعة وإشعاري بعد المراجعة.";
-  window.location.href="https://wa.me/972598407547?text="+encodeURIComponent(msg);
+  const msg="مرحباً أحمدكو، تم تسجيل طلب شحن محفظتي في التطبيق.\nرقم الطلب: "+requestId+"\nوسيلة الدفع: "+config[selected].title+"\nرقم التواصل مع المكتب: 0598463438\nالمبلغ: "+amount+" ₪\nمرجع العملية: "+(ref||"لم يُدخل")+"\nيرجى مطابقة الدفعة وإشعاري بعد المراجعة.";
+  window.location.href="https://wa.me/972598463438?text="+encodeURIComponent(msg);
  }catch(e){
   statusEl.textContent=requestId
    ?"تم تسجيل طلبك بنجاح، لكن حدث خطأ بعد التسجيل. لا تعِد الطلب؛ تواصل مع المكتب برقم الطلب "+requestId+"."
