@@ -54,6 +54,15 @@ if (!appSource.includes('id="akAppHome"') ||
   throw new Error("The native app source/bundle is missing its customer home or still registers a website service worker.");
 }
 
+if (!appSource.includes('id="akHomeSearch"') ||
+    !appSource.includes('id="akHomeSearchInput"') ||
+    !appSource.includes('data-home-filter="restaurant"') ||
+    !appSource.includes('ahmedko-native-home-discovery') ||
+    !bundledApp.includes('id="akHomeSearch"') ||
+    !bundledApp.includes('ahmedko-premium-home-v2')) {
+  throw new Error("The native app premium home search and marketplace discovery controls are missing.");
+}
+
 for (const file of [
   "www/index.html", "www/account.html", "www/wallet.html",
   "www/customer.html", "www/driver.html", "www/restaurant.html", "www/admin.html"
