@@ -120,6 +120,11 @@ if (!home.includes("if(canCreateStoreOrder)") ||
 }
 
 const customer = await readFile("www/customer.html", "utf8");
+if (customer.includes("window.location.assign(whatsappUrl)") ||
+    !customer.includes("تأكيد وإرسال الطلب إلى أحمدكو") ||
+    !customer.includes("إرسال نسخة للمكتب عبر واتساب (اختياري)")) {
+  throw new Error("Customer delivery orders must complete in-app, with WhatsApp only as an optional fallback.");
+}
 if (!customer.includes("restoreEmailAccountTracking") ||
     !(customer.includes("customerSession?.user") || customer.includes("if(!session?.user)")) ||
     !customer.includes("emailTrackingState") ||
