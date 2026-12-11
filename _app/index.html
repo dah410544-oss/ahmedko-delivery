@@ -1012,6 +1012,43 @@ body.ak-native-app .ak-app-support{border:1px solid #dce6f1;background:linear-gr
 @media(max-width:420px){.ak-home-search{gap:5px;padding-inline:8px}.ak-home-search button{min-width:62px}.ak-home-categories button{font-size:11px;padding-inline:10px}}
 @media(prefers-reduced-motion:reduce){body.ak-native-app .ak-app-action{transition:none!important}}
 </style>
+
+<style id="ahmedko-native-stable-frame">
+/* Final native Android layout pass: predictable scrolling, safe areas and balanced phone grids. */
+html{min-height:100%;width:100%;max-width:100%;overflow-x:clip;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body.ak-native-app{width:100%;min-width:320px;min-height:100dvh;margin:0;overflow-x:clip;overscroll-behavior-x:none;padding-bottom:calc(76px + env(safe-area-inset-bottom));}
+body.ak-native-app .top{position:sticky;top:0;z-index:50;min-height:60px;padding-top:max(9px,env(safe-area-inset-top));padding-bottom:9px;box-shadow:0 4px 16px rgba(7,26,53,.08)}
+body.ak-native-app main{width:100%;max-width:1120px;min-width:0;margin-inline:auto}
+body.ak-native-app .ak-app-home{width:100%;min-width:0;padding-bottom:18px}
+body.ak-native-app .ak-app-welcome,body.ak-native-app .ak-app-action,body.ak-native-app .store,body.ak-native-app .card{min-width:0;overflow-wrap:anywhere}
+body.ak-native-app section{scroll-margin-top:76px}
+body.ak-native-app .mobile-bottom-nav{position:fixed;inset:auto 0 0;z-index:60;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:6px 8px calc(6px + env(safe-area-inset-bottom));min-height:calc(66px + env(safe-area-inset-bottom));background:rgba(255,255,255,.98);border-top:1px solid #e3eaf2;box-shadow:0 -6px 22px rgba(16,40,73,.10);backdrop-filter:blur(14px)}
+body.ak-native-app .mobile-bottom-nav a{min-width:0;min-height:52px;gap:2px;font-size:19px}
+body.ak-native-app .mobile-bottom-nav a small{font-size:10px;white-space:nowrap}
+body.ak-native-app .cart-fab{bottom:calc(78px + env(safe-area-inset-bottom));}
+body.ak-native-app .assistant-toggle{bottom:calc(78px + env(safe-area-inset-bottom));}
+body.ak-native-app .assistant-panel{bottom:calc(138px + env(safe-area-inset-bottom));max-height:calc(72dvh - env(safe-area-inset-bottom))}
+body.ak-native-app .cart-panel{padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+body.ak-native-app .cart-box{max-height:calc(90dvh - env(safe-area-inset-bottom));overscroll-behavior:contain}
+body.ak-native-app input,body.ak-native-app select,body.ak-native-app textarea{font-size:16px}
+body.ak-native-app button,body.ak-native-app a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+@media(max-width:699px){
+ body.ak-native-app .store-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ body.ak-native-app .store{padding:11px;min-height:180px}
+ body.ak-native-app .ak-app-actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ body.ak-native-app .ak-app-action{min-height:82px;padding:11px 9px;gap:9px}
+ body.ak-native-app .ak-app-action-icon{flex-basis:40px;width:40px;height:40px;font-size:21px}
+ body.ak-native-app .ak-app-action strong{font-size:13px}
+ body.ak-native-app .ak-app-action small{font-size:10px}
+ body.ak-native-app .hero,body.ak-native-app section{max-width:100%}
+}
+@media(max-width:360px){
+ body.ak-native-app .store-grid,body.ak-native-app .ak-app-actions{grid-template-columns:minmax(0,1fr)}
+ body.ak-native-app .store{min-height:unset}
+}
+@media(prefers-reduced-motion:reduce){body.ak-native-app *,body.ak-native-app *:before,body.ak-native-app *:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+
 </head>
 <body>
 <script id="ahmedko-native-app-mode">
