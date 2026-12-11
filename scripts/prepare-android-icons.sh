@@ -25,7 +25,7 @@ for entry in "mdpi:48" "hdpi:72" "xhdpi:96" "xxhdpi:144" "xxxhdpi:192"; do
   rsvg-convert -w "$pixels" -h "$pixels" icon.svg -o "$dir/ic_launcher.png"
   cp "$dir/ic_launcher.png" "$dir/ic_launcher_round.png"
   # Adaptive-icon foreground uses the same approved brand artwork.
-  rsvg-convert -w "$((pixels * 4))" -h "$((pixels * 4))" icon.svg -o "$dir/ic_launcher_foreground.png"
+  rsvg-convert -w "$((pixels * 9 / 4))" -h "$((pixels * 4))" icon.svg -o "$dir/ic_launcher_foreground.png"
 done
 
 for name in ic_launcher ic_launcher_round; do
