@@ -84,10 +84,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 <option value="motorcycle">دراجة نارية</option>
 </select>
 <label for="orderNotes">تفاصيل إضافية (اختياري)</label><textarea id="orderNotes" maxlength="1000" placeholder="نوع الطلب أو أي تعليمات للسائق"></textarea>
-<button id="submitOrder" class="yellow full order-submit" type="submit">تأكيد الطلب وحفظه وفتح واتساب</button>
-<p class="form-hint">سيُحفظ طلبك أولاً، ثم تُفتح رسالة جاهزة في واتساب لتضغط إرسال.</p>
+<button id="submitOrder" class="yellow full order-submit" type="submit">تأكيد الطلب وحفظه لدى أحمدكو</button>
+<p class="form-hint">سيُحفظ طلبك أولاً لدى أحمدكو، ثم اضغط زر واتساب لإرسال تفاصيل الطلب إلى المكتب.</p>
 <div id="orderMessage" class="message" role="status" aria-live="polite">أجرة التوصيل تُحدد بالاتفاق مع مكتب أحمدكو بعد مراجعة الطلب.</div>
-<a id="sendOrderWhatsapp" class="button yellow full" hidden target="_blank" rel="noopener noreferrer" style="text-align:center" href="#">فتح رسالة الطلب في واتساب</a>
+<a id="sendOrderWhatsapp" class="button yellow full" hidden target="_blank" rel="noopener noreferrer" style="text-align:center" href="#">افتح واتساب وأرسل طلبك إلى أحمدكو</a>
 <a id="returnHomeLink" class="button full" hidden style="text-align:center" href="./index.html#home">العودة إلى الصفحة الرئيسية</a>
 </form>
 </section>
@@ -160,9 +160,6 @@ $("orderForm").addEventListener("submit",async event=>{
   setMessage("orderMessage","سجّل الدخول من صفحة «حسابي» أولاً، ثم ارجع لإرسال طلبك والدفع من محفظة أحمدكو.","error");
   return;
  }
- // Open a window during the user's click so the browser does not block WhatsApp after the save finishes.
- let whatsappWindow=null;
- try{whatsappWindow=window.open("about:blank","_blank");}catch(_){}
  button.disabled=true;whatsappLink.hidden=true;
  setMessage("orderMessage","جارٍ حفظ طلبك لدى أحمدكو أولاً...");
  const payload={
@@ -183,17 +180,15 @@ $("orderForm").addEventListener("submit",async event=>{
   if(!saved||!saved.order_id)throw new Error("لم يرجع النظام رقم الطلب؛ لم نعرض تأكيداً غير موثوق.");
   const feeIsSet=saved.delivery_price!==null&&saved.delivery_price!==undefined&&Number(saved.delivery_price)>0;
   const feeText=feeIsSet?("أجرة التوصيل المعتمدة: "+Number(saved.delivery_price).toLocaleString("ar-PS")+" ₪"):"أجرة التوصيل: قيد الاتفاق مع مكتب أحمدكو";
-  setMessage("orderMessage","تم حفظ طلبك بنجاح لدى أحمدكو ✓\nرقم الطلب: "+saved.order_id+"\n"+feeText+"\nافتح واتساب واضغط إرسال لإيصال التفاصيل إلى المكتب.","success");
+  setMessage("orderMessage","تم حفظ طلبك بنجاح لدى أحمدكو ✓\nرقم الطلب: "+saved.order_id+"\n"+feeText+"\nاضغط زر واتساب أدناه لإرسال تفاصيل طلبك إلى مكتب أحمدكو.","success");
   const vehicleLabel=$("vehicleType").selectedOptions[0].textContent;
   const whatsappText="مرحباً أحمدكو ديلفري، أرسل لكم طلب التوصيل التالي:\n\nرقم الطلب: "+saved.order_id+"\nالاسم: "+payload.p_customer_name+"\nرقم الهاتف: "+payload.p_customer_phone+"\nعنوان الاستلام: "+payload.p_pickup_address+(pickupRegionLabel?"\nمنطقة الاستلام: "+pickupRegionLabel:"")+"\nعنوان التسليم: "+payload.p_delivery_address+(deliveryRegionLabel?"\nمنطقة التسليم: "+deliveryRegionLabel:"")+"\nوسيلة النقل: "+vehicleLabel+"\nتفاصيل إضافية: "+(customerNotes||"لا يوجد") +"\n"+feeText;
-  const whatsappUrl="https://wa.me/972598463438?text="+encodeURIComponent(whatsappText);
-  if(whatsappWindow&&!whatsappWindow.closed){whatsappWindow.location.href=whatsappUrl;}
-  else{whatsappLink.href=whatsappUrl;whatsappLink.hidden=false;}
+  const whatsappUrl="https://wa.me/972598407547?text="+encodeURIComponent(whatsappText);
+  whatsappLink.href=whatsappUrl;whatsappLink.hidden=false;
   const {data:{session:customerSession}}=await db.auth.getSession();
   if(customerSession?.user){customerTrackingVerified=true;await loadCustomerOrders(false);}
   $("orderForm").reset();
  }catch(error){
-  if(whatsappWindow&&!whatsappWindow.closed)whatsappWindow.close();
   setMessage("orderMessage","لم يتم تأكيد الطلب: "+(error.message||"حدث خطأ غير معروف.") ,"error");
  }finally{button.disabled=false;}
 });
