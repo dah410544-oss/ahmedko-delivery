@@ -5,7 +5,7 @@
   "description": "التطبيق الموحد لأحمدكو ديلفري للطلبات والتوصيل والمطاعم والنقل والخدمات اللوجستية في غزة والجنوب.",
   "lang": "ar",
   "dir": "rtl",
-  "start_url": "/ahmedko-delivery/",
+  "start_url": "/ahmedko-delivery/_app/",
   "scope": "/ahmedko-delivery/",
   "display": "standalone",
   "display_override": [
