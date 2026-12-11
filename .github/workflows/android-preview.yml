@@ -1,0 +1,75 @@
+name: Build AHMEDKO Android preview APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "package.json"
+      - "capacitor.config.json"
+      - "index.html"
+      - "src/**"
+      - "assets/**"
+      - "scripts/**"
+      - ".github/workflows/android-preview.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ahmedko-android-preview
+  cancel-in-progress: true
+
+jobs:
+  preview-apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v5
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Install dependencies and audit
+        run: |
+          set -euo pipefail
+          npm install --no-audit --no-fund
+          npm audit --audit-level=high
+
+      - name: Prepare and validate app
+        run: |
+          set -euo pipefail
+          npm run build:web
+          npm run validate:release
+          npm run check:javascript
+
+      - name: Generate Android debug APK
+        run: |
+          set -euo pipefail
+          npx cap add android
+          npx cap sync android
+          cd android
+          chmod +x gradlew
+          ./gradlew --no-daemon clean assembleDebug
+          APK="app/build/outputs/apk/debug/app-debug.apk"
+          test -s "$APK"
+          APKSIGNER="$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -n 1)"
+          test -n "$APKSIGNER"
+          "$APKSIGNER" verify --verbose "$APK"
+
+      - name: Upload installable preview APK
+        uses: actions/upload-artifact@v7
+        with:
+          name: AHMEDKO-DELIVERY-preview-debug
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
