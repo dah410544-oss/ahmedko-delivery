@@ -109,6 +109,31 @@ footer{text-align:center;background:#041124;color:#cbd5e1;padding:25px 6%;font-s
 @media(max-width:520px){.cart-form{grid-template-columns:1fr}.cart-form textarea{grid-column:auto}.cart-box{padding:16px}}
 
 @media (display-mode: standalone){.app-download-link{display:none!important}}
+
+/* Compact restaurant catalogue with progressive disclosure */
+#market{scroll-margin-top:18px}
+#market .heading{margin-bottom:15px}
+#market .heading p{max-width:720px}
+.ak-store-filters{display:flex;gap:8px;overflow-x:auto;overscroll-behavior-inline:contain;padding:3px 1px 10px;scrollbar-width:thin;flex-wrap:nowrap}
+.ak-store-filters button{flex:0 0 auto;border:1px solid #294466;background:#102849;color:#dce7f5;border-radius:999px;padding:9px 13px;font-size:12px;font-weight:800;white-space:nowrap}
+.ak-store-filters button[aria-pressed="true"]{background:#f5c32b;color:#071a35;border-color:#f5c32b}
+.ak-filter-count{display:inline-flex;align-items:center;margin-inline-start:auto;padding:7px 10px;border-radius:999px;background:#f5c32b18;border:1px solid #f5c32b55;color:#ffe18a;font-size:11px;font-weight:900;white-space:nowrap}
+.store-grid{align-items:stretch;gap:11px}
+.store{padding:13px;border-radius:16px;display:flex;flex-direction:column;gap:5px;min-height:190px}
+.store .ico{font-size:25px;margin:0 0 1px}
+.store .store-title-button{border:0;background:none;color:#fff;text-align:right;padding:0;font:inherit;font-size:14px;font-weight:900;line-height:1.5;cursor:pointer}
+.store .meta{font-size:11px;line-height:1.75;margin:2px 0;overflow-wrap:anywhere}
+.store .menu-tag{font-size:10px;width:max-content;margin:0}
+.store .actions{margin-top:auto;padding-top:7px;gap:6px}
+.store .actions .small{font-size:10px;padding:8px 9px}
+.ak-store-pagination{display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 8px 4px}
+.ak-store-pagination .ak-show-more{display:inline-flex;align-items:center;gap:12px;justify-content:center;min-width:190px;min-height:45px;border:1px solid #f5c32b;border-radius:13px;background:linear-gradient(135deg,#f9d75e,#f5c32b);color:#071a35;font-weight:950;font-size:13px;box-shadow:0 7px 20px #f5c32b22;cursor:pointer}
+.ak-store-pagination .ak-show-more span{display:grid;place-items:center;min-width:24px;height:24px;border-radius:50%;background:#071a35;color:#f5c32b;font-size:11px}
+.ak-store-pagination small{color:#aebed2;font-size:10px;text-align:center}
+@media(min-width:760px){.store-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.store{min-height:205px;padding:15px}}
+@media(max-width:520px){#market{padding-inline:4%}.store-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.store{padding:11px;min-height:198px}.store .actions .small{flex:1 1 auto;text-align:center}.ak-store-filters{margin-inline:-2px}}
+@media(max-width:360px){.store-grid{grid-template-columns:1fr}.store{min-height:unset}}
+
 </style>
 
 <style id="ahmedko-responsive-layout">
@@ -2432,20 +2457,53 @@ document.addEventListener("DOMContentLoaded",function(){
    if(/bakery|pastry|حلويات|مخبز|مخبوزات|كيك|معجنات/.test(value))return "bakery";
    return "store";
   };
-  const apply=()=>{
-   const cards=[...grid.querySelectorAll(".store")];let visible=0;
+  let pageLimit=9;
+  let pagination=null;
+  const ensurePagination=()=>{
+   if(pagination&&pagination.isConnected)return pagination;
+   pagination=document.getElementById("ak-store-pagination");
+   if(!pagination){
+    pagination=document.createElement("div");pagination.id="ak-store-pagination";pagination.className="ak-store-pagination";
+    grid.insertAdjacentElement("afterend",pagination);
+   }
+   return pagination;
+  };
+  const apply=(reset=false)=>{
+   if(reset)pageLimit=9;
+   const cards=[...grid.querySelectorAll(".store")];let matching=0,shown=0;
    cards.forEach(card=>{
     const category=classify(card);
     const hasMenu=card.dataset.hasMenu==="true"||!!card.querySelector(".menu-tag:not(.no-menu)");
-    const show=active==="all"||(active==="menu"?hasMenu:category===active);
-    card.hidden=!show;if(show)visible++;
+    const matches=active==="all"||(active==="menu"?hasMenu:category===active);
+    card.dataset.filterHidden=String(!matches);
+    if(matches)matching++;
+   });
+   let position=0;
+   cards.forEach(card=>{
+    const matches=card.dataset.filterHidden!=="true";
+    const withinPage=matches&&position<pageLimit;
+    if(matches)position++;
+    card.hidden=!withinPage;
+    if(withinPage)shown++;
    });
    filters.querySelectorAll("button").forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.filter===active)));
    filters.querySelector(".ak-filter-count")?.remove();
-   if(cards.length){const count=document.createElement("span");count.className="ak-filter-count";count.textContent="المعروض: "+visible;filters.appendChild(count);}
+   if(cards.length){const count=document.createElement("span");count.className="ak-filter-count";count.textContent="المعروض: "+shown+" من "+matching;filters.appendChild(count);}
+   const pager=ensurePagination();
+   pager.replaceChildren();
+   if(matching>shown){
+    const button=document.createElement("button");button.type="button";button.className="ak-show-more";
+    button.innerHTML='عرض المزيد <span>+'+Math.min(9,matching-shown)+'</span>';
+    button.addEventListener("click",()=>{pageLimit+=9;apply(false);});
+    const note=document.createElement("small");note.textContent="نعرض الأماكن على دفعات حتى تبقى القائمة خفيفة وسريعة.";
+    pager.append(button,note);
+   }else if(matching>9){
+    const note=document.createElement("small");note.textContent="عرضت جميع النتائج المطابقة.";
+    pager.append(note);
+   }
   };
-  filters.addEventListener("click",event=>{const button=event.target.closest("button[data-filter]");if(!button)return;active=button.dataset.filter;apply();});
-  const schedule=()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(apply);};
+  filters.addEventListener("click",event=>{const button=event.target.closest("button[data-filter]");if(!button)return;active=button.dataset.filter;apply(true);});
+  const schedule=()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>apply(true));};
   new MutationObserver(schedule).observe(grid,{childList:true});
   if(search&&form)search.addEventListener("input",()=>{clearTimeout(timer);timer=setTimeout(()=>form.requestSubmit(),320);});
   apply();
