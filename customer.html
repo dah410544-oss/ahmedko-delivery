@@ -257,7 +257,7 @@ async function loadCustomerOrders(silent=true){
      article.appendChild(pay);
     }
     const supportLink=document.createElement("a");
-    supportLink.href="https://wa.me/972598463438?text="+encodeURIComponent("مرحباً أحمدكو، أستفسر عن حالة طلبي رقم: "+String(order.order_id));
+    supportLink.href="https://wa.me/972598407547?text="+encodeURIComponent("مرحباً أحمدكو، أستفسر عن حالة طلبي رقم: "+String(order.order_id));
     supportLink.target="_blank";supportLink.rel="noopener noreferrer";supportLink.className="account-link";supportLink.style.display="inline-block";supportLink.style.marginTop="8px";supportLink.textContent="استفسار عن الطلب عبر واتساب";
     article.appendChild(supportLink);
     $("ordersList").appendChild(article);
