@@ -48,11 +48,11 @@ if (config.appId !== "com.ahmedko.delivery" || config.webDir !== "www" || config
 const publicSite = await readFile("index.html", "utf8");
 if (!publicSite.includes('id="apkDownload"') ||
     !publicSite.includes("الموقع الرسمي لتحميل التطبيق") ||
-    publicSite.includes('href="app/"') ||
-    publicSite.includes("ahmedko-installed-app-entrypoint") ||
+    !publicSite.includes('id="webAppInstall"') ||
+    !publicSite.includes('href="app/"') ||
     publicSite.includes('id="akAppHome"') ||
     publicSite.includes('id="storeGrid"')) {
-  throw new Error("The public website must be a download-only portal, not the customer browsing app.");
+  throw new Error("The public website must link to the separate installable app route without embedding the customer app in the portal.");
 }
 const appSource = await readFile("_app/index.html", "utf8");
 const bundledApp = await readFile("www/index.html", "utf8");
