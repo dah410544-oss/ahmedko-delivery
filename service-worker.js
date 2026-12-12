@@ -1,4 +1,4 @@
-const CACHE_NAME = "ahmedko-live-v78";
+const CACHE_NAME = "ahmedko-live-v79";
 const appUrl = path => new URL(path, self.registration.scope).toString();
 const APP_SHELL = [appUrl("index.html"), appUrl("account.html"), appUrl("wallet.html"), appUrl("money-transfer.html"), appUrl("customer.html"), appUrl("admin.html"), appUrl("driver.html"), appUrl("restaurant.html"), appUrl("privacy.html"), appUrl("taj-menu.html"), appUrl("auto-o2-menu.js"), appUrl("manifest.webmanifest"), appUrl("icon.svg"), appUrl("live-app.js")];
 const NAVIGATION_TIMEOUT_MS = 1400;
@@ -72,8 +72,14 @@ self.addEventListener("fetch", event => {
       try { const lateResponse = await networkTask; if (lateResponse) return lateResponse; } catch {}
       return (await cache.match(appUrl("index.html"))) || Response.error();
     }
-    if (cached) { event.waitUntil(refreshInBackground(request)); return cached; }
-    try { return await cacheResponse(request, await fetch(request)); }
-    catch { return Response.error(); }
+    // Network-first for every same-origin asset: a manual refresh must load
+    // the newest HTML/CSS/JS immediately, while retaining offline fallback.
+    try {
+      const fresh = await fetch(request, { cache: "no-cache" });
+      return await cacheResponse(request, fresh);
+    } catch {
+      if (cached) return cached;
+      return Response.error();
+    }
   })());
 });
