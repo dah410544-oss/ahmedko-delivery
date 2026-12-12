@@ -43,13 +43,13 @@ footer a{color:#dce5f0;text-decoration:none;margin:0 8px}
  <div class="brand"><img src="icon.svg" alt="شعار أحمدكو"><span>AHMEDKO <b>DELIVERY</b></span></div>
  <span class="eyebrow">الموقع الرسمي لتحميل التطبيق</span>
  <h1>كل خدمات أحمدكو،<br><span style="color:#F5C32B">في تطبيق واحد.</span></h1>
- <p class="lead">يمكنك الآن فتح نسخة أحمدكو القابلة للتثبيت من الزر أدناه، ثم تثبيتها لتظهر كأيقونة مستقلة على هاتفك. وسيظهر زر APK الرسمي أيضاً فور اعتماد ملف Android الموقّع.</p>
+ <p class="lead">اختر طريقة الاستخدام بوضوح: نسخة الويب تفتح داخل المتصفح، أما ملف APK فيُنزّل على الهاتف ويُثبّت كتطبيق Android مستقل بعد اعتماد الإصدار الرسمي الموقّع.</p>
  <section class="panel" aria-live="polite">
   <h2>حمّل تطبيق أحمدكو</h2>
   <p>اختر نظام هاتفك للحصول على النسخة الرسمية عند توفرها.</p>
-  <a id="webAppInstall" class="download" href="app/" style="display:flex;margin-bottom:12px;background:linear-gradient(135deg,#fff,#dce8f6);color:#071A35;box-shadow:0 10px 28px #ffffff20">📲 افتح تطبيق أحمدكو الآن</a>
-  <a id="apkDownload" class="download" href="#" rel="noopener">⬇ تحميل تطبيق أحمدكو للأندرويد</a>
-  <p style="margin:10px 0 0;color:#c5d2e2;font-size:11px;line-height:1.8">نسخة التثبيت الفوري متاحة الآن عبر الزر العلوي. ملف APK مستقل سيظهر هنا بعد بنائه وتوقيعه والتحقق منه.</p>
+  <a id="webAppInstall" class="download" href="app/" style="display:flex;margin-bottom:12px;background:linear-gradient(135deg,#fff,#dce8f6);color:#071A35;box-shadow:0 10px 28px #ffffff20">🌐 استخدام نسخة الويب</a>
+  <a id="apkDownload" class="download" href="#" rel="noopener" aria-disabled="true" style="display:flex;opacity:.62;pointer-events:none;background:#dce8f6">⏳ ملف APK الرسمي قيد الاعتماد</a>
+  <p style="margin:10px 0 0;color:#c5d2e2;font-size:11px;line-height:1.8">زر APK سيصبح رابط تنزيل مباشر فور نشر ملف Android الموقّع. زر نسخة الويب منفصل ولا يقوم بتنزيل APK.</p>
   <div id="downloadStatus" class="status" role="status">جارٍ التحقق من أحدث إصدار رسمي…</div>
   <div class="platforms">
    <div class="platform"><strong>Android</strong><span id="androidState">جارٍ التحقق من الإصدار</span></div>
@@ -80,12 +80,16 @@ footer a{color:#dce5f0;text-decoration:none;margin:0 8px}
   const releases=await response.json();
   const release=releases.find(item=>/^android-v\d+$/i.test(item.tag_name||"")&&!item.draft&&!item.prerelease&&Array.isArray(item.assets)&&item.assets.some(asset=>asset.name==="app-release.apk"&&asset.size>0));
   if(!release){
-   status.textContent="نسخة APK الرسمية لم تُنشر بعد. نجهّز إصداراً موقعاً، وسيظهر زر التحميل هنا فور اعتماده.";
-   androidState.textContent="الإصدار الرسمي قيد التجهيز";
+   status.textContent="لم يُنشر ملف APK الرسمي بعد؛ الموجود حالياً نسخة تجريبية فقط. لن نعرض رابط تثبيت غير معتمد.";
+   androidState.textContent="بانتظار ملف APK الموقّع";
    return;
   }
   const asset=release.assets.find(item=>item.name==="app-release.apk"&&item.size>0);
   button.href=asset.browser_download_url;
+  button.removeAttribute("aria-disabled");
+  button.style.pointerEvents="auto";
+  button.style.opacity="1";
+  button.style.background="var(--yellow)";
   button.style.display="flex";
   status.textContent="الإصدار المتاح: "+release.tag_name.replace("android-","")+" · حجم الملف: "+(asset.size/1048576).toFixed(1)+" ميغابايت";
   androidState.textContent="متاح للتحميل الآن";
