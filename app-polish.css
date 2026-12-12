@@ -1,0 +1,51 @@
+/* AHMEDKO permanent native-app polish — v1 */
+:root{--ak-ink:#102849;--ak-navy:#071a35;--ak-gold:#f5c32b;--ak-paper:#f5f7fb}
+body.ak-native-app{background:var(--ak-paper)!important;color:#17243a!important;font-family:Tahoma,Arial,sans-serif}
+body.ak-native-app .top{position:sticky;top:0;z-index:80;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;min-height:72px!important;padding:9px 14px!important;background:rgba(255,255,255,.97)!important;border-bottom:1px solid #e5eaf1!important;box-shadow:0 5px 18px #1028490c!important;backdrop-filter:blur(16px)}
+body.ak-native-app .top .brand{order:0!important;min-width:0!important;margin:0!important;color:var(--ak-navy)!important;font-size:0!important;line-height:1.15!important}
+body.ak-native-app .top .brand:before{content:"أحمدكو";display:block;color:var(--ak-navy);font-size:23px;font-weight:950}
+body.ak-native-app .top .brand:after{content:"AHMEDKO DELIVERY";display:block;margin-top:3px;color:#778397;font-size:9px;font-weight:900;letter-spacing:1.25px}
+body.ak-native-app .top .menu-trigger{order:2!important;position:static!important;flex:0 0 44px!important;width:44px!important;height:44px!important;margin:0!important;translate:none!important;transform:none!important;border:1px solid #f3d46c!important;border-radius:14px!important;background:linear-gradient(145deg,#ffe27a,#f5c32b)!important;box-shadow:0 5px 13px #f5c32b35!important}
+body.ak-native-app .top .menu-trigger span{background:#071a35!important}
+body.ak-native-app #ahmedkoDownloadBtn{display:none!important}
+body.ak-native-app .quick-menu{top:calc(100% + 8px)!important;left:10px!important;right:auto!important;border:1px solid #e1e8f0!important;border-radius:17px!important;box-shadow:0 18px 42px #071a3530!important}
+body.ak-native-app .date-strip{min-height:46px!important;padding:8px 17px!important;background:#fff!important;border-bottom:1px solid #edf0f5!important}
+body.ak-native-app .date-strip .today{color:#9a7200!important;font-size:13px!important;font-weight:900}
+body.ak-native-app .date-strip .date-label{color:#8390a2!important;font-size:11px!important}
+body.ak-native-app main{max-width:980px!important;margin-inline:auto!important}
+body.ak-native-app .ak-app-home{max-width:980px!important;padding:18px 15px 190px!important}
+body.ak-native-app .ak-app-welcome{position:relative!important;overflow:hidden!important;padding:25px 20px 22px!important;border:1px solid #31577e!important;border-bottom:4px solid var(--ak-gold)!important;border-radius:25px!important;background:radial-gradient(ellipse at 88% 8%,#f5c32b27,transparent 27%),linear-gradient(125deg,#06152d 0%,#0b2a50 58%,#174574 100%)!important;box-shadow:0 16px 34px #071a3524!important}
+body.ak-native-app .ak-app-kicker{padding:6px 11px!important;border:1px solid #f5c32b66!important;border-radius:99px!important;background:#f5c32b18!important;color:#ffdc66!important;font-size:12px!important}
+body.ak-native-app .ak-app-welcome h1{margin:13px 0 7px!important;color:#fff!important;font-size:clamp(29px,7vw,38px)!important;line-height:1.4!important;font-weight:950!important}
+body.ak-native-app .ak-app-welcome p{color:#e0eaf7!important;font-size:14px!important;line-height:1.9!important}
+body.ak-native-app .ak-home-search{min-height:60px!important;margin-top:20px!important;padding:6px 7px 6px 12px!important;border:1px solid #e5ebf3!important;border-radius:17px!important;background:#fff!important;box-shadow:0 8px 22px #020d1e30!important}
+body.ak-native-app .ak-home-search input{font-size:14px!important;color:#102849!important}
+body.ak-native-app .ak-home-search button{min-width:76px!important;min-height:46px!important;border-radius:13px!important;background:linear-gradient(120deg,#ffe27a,#f5c32b)!important;color:#071a35!important;font-weight:950!important}
+body.ak-native-app .ak-home-categories{gap:8px!important;padding:12px 1px 1px!important}
+body.ak-native-app .ak-home-categories button{min-height:39px!important;padding:8px 13px!important;border:1px solid #ffffff38!important;border-radius:12px!important;background:#ffffff12!important;color:#f6f8fc!important;font-size:12px!important}
+body.ak-native-app .ak-app-primary{width:100%!important;max-width:100%!important;min-height:54px!important;margin-top:16px!important;border:1px solid #ffe58b!important;border-radius:15px!important;background:linear-gradient(115deg,#ffdf69,#f5c32b)!important;color:#071a35!important;font-size:15px!important;font-weight:950!important;box-shadow:0 8px 20px #f5c32b2b!important}
+body.ak-native-app .ak-app-section-title{align-items:center!important;margin:25px 2px 13px!important}
+body.ak-native-app .ak-app-section-title h2{color:#102849!important;font-size:21px!important;font-weight:950!important}
+body.ak-native-app .ak-app-section-title p{color:#8490a0!important;font-size:11px!important}
+body.ak-native-app .ak-app-actions{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:11px!important}
+body.ak-native-app .ak-app-action{position:relative!important;display:flex!important;align-items:center!important;gap:10px!important;min-width:0!important;min-height:94px!important;padding:12px 10px!important;border:1px solid #e4eaf2!important;border-radius:19px!important;background:linear-gradient(150deg,#fff,#fbfcfe)!important;color:#102849!important;box-shadow:0 7px 20px #1028490b!important}
+body.ak-native-app .ak-app-action:active{transform:scale(.985)!important;border-color:#f5c32b!important}
+body.ak-native-app .ak-app-action-icon{flex:0 0 44px!important;width:44px!important;height:44px!important;border:1px solid #f0dfa6!important;border-radius:14px!important;background:linear-gradient(145deg,#fff8df,#ffefb7)!important;font-size:22px!important}
+body.ak-native-app .ak-app-action strong{color:#102849!important;font-size:13px!important;font-weight:950!important;line-height:1.5!important}
+body.ak-native-app .ak-app-action small{color:#7a8799!important;font-size:10px!important;line-height:1.55!important}
+body.ak-native-app .ak-app-trust{margin-top:15px!important;padding:13px!important;border:1px solid #e3eaf2!important;border-radius:16px!important;background:#fff!important;color:#627187!important;box-shadow:0 5px 16px #10284908!important}
+body.ak-native-app .ak-app-support{margin-top:11px!important;padding:13px!important;border:1px solid #dfe7f0!important;border-radius:16px!important;background:#edf3fa!important}
+body.ak-native-app .mobile-bottom-nav{position:fixed!important;inset:auto 0 0!important;z-index:90!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:2px!important;min-height:calc(70px + env(safe-area-inset-bottom))!important;padding:7px 6px calc(7px + env(safe-area-inset-bottom))!important;border-top:1px solid #e2e8f0!important;background:rgba(255,255,255,.97)!important;box-shadow:0 -7px 24px #10284912!important;backdrop-filter:blur(18px)!important}
+body.ak-native-app .mobile-bottom-nav a{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;min-width:0!important;min-height:52px!important;border-radius:13px!important;color:#7a8798!important;text-decoration:none!important;font-size:21px!important}
+body.ak-native-app .mobile-bottom-nav a small{font-size:10px!important;font-weight:800!important;white-space:nowrap!important}
+body.ak-native-app .mobile-bottom-nav a[href="#home"]{color:#102849!important}
+body.ak-native-app .mobile-bottom-nav a[href="#home"] span{display:grid!important;place-items:center!important;min-width:36px!important;height:30px!important;border-radius:11px!important;background:#fff2c2!important}
+body.ak-native-app .cart-fab{position:fixed!important;left:12px!important;right:auto!important;bottom:calc(86px + env(safe-area-inset-bottom))!important;z-index:70!important;min-height:43px!important;padding:9px 13px!important;border:1px solid #f1d36b!important;border-radius:14px!important;background:linear-gradient(120deg,#ffe071,#f5c32b)!important;color:#071a35!important;font-size:12px!important;box-shadow:0 7px 19px #071a3525!important}
+body.ak-native-app .assistant-toggle{position:fixed!important;right:12px!important;left:auto!important;bottom:calc(86px + env(safe-area-inset-bottom))!important;z-index:70!important;min-height:43px!important;padding:9px 12px!important;border:1px solid #d6e0ec!important;border-radius:14px!important;background:linear-gradient(130deg,#173f69,#071a35)!important;color:#fff!important;font-size:12px!important;box-shadow:0 7px 19px #071a3525!important}
+body.ak-native-app .assistant-panel{bottom:calc(140px + env(safe-area-inset-bottom))!important;z-index:85!important}
+body.ak-native-app .cart-panel{z-index:100!important}
+body.ak-native-app button,body.ak-native-app a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+body.ak-native-app :focus-visible{outline:3px solid #f5c32b!important;outline-offset:3px}
+@media(min-width:700px){body.ak-native-app .ak-app-home{padding:28px 24px 150px!important}body.ak-native-app .ak-app-actions{grid-template-columns:repeat(3,minmax(0,1fr))!important}body.ak-native-app .ak-app-action{min-height:112px!important;padding:16px!important}body.ak-native-app .mobile-bottom-nav{max-width:760px!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;border:1px solid #e2e8f0!important;border-bottom:0!important;border-radius:18px 18px 0 0!important}}
+@media(max-width:380px){body.ak-native-app .ak-app-home{padding-inline:11px!important}body.ak-native-app .ak-app-welcome{padding:21px 15px 18px!important}body.ak-native-app .ak-app-actions{gap:8px!important}body.ak-native-app .ak-app-action{min-height:88px!important;padding:9px 7px!important;gap:7px!important}body.ak-native-app .ak-app-action-icon{flex-basis:38px!important;width:38px!important;height:38px!important;font-size:20px!important}body.ak-native-app .ak-app-action strong{font-size:12px!important}body.ak-native-app .cart-fab,body.ak-native-app .assistant-toggle{padding-inline:9px!important;font-size:11px!important}}
+@media(prefers-reduced-motion:reduce){body.ak-native-app *,body.ak-native-app *:before,body.ak-native-app *:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
