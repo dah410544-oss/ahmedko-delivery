@@ -45,13 +45,6 @@
         if("serviceWorker" in navigator){
           const reg=await navigator.serviceWorker.getRegistration();
           if(reg){
-            const hadController=Boolean(navigator.serviceWorker.controller);
-            const changed=new Promise(resolve=>{
-              if(!hadController){resolve();return;}
-              const done=()=>{navigator.serviceWorker.removeEventListener("controllerchange",done);resolve();};
-              navigator.serviceWorker.addEventListener("controllerchange",done);
-              setTimeout(()=>{navigator.serviceWorker.removeEventListener("controllerchange",done);resolve();},2200);
-            });
             await reg.update().catch(()=>{});
             if(reg.installing){
               await new Promise(resolve=>{
@@ -62,14 +55,20 @@
                 setTimeout(resolve,5000);
               });
             }
-            if(reg.waiting)reg.waiting.postMessage({type:"SKIP_WAITING"});
-            await changed;
+            if(reg.waiting){
+              const changed=new Promise(resolve=>{
+                const done=()=>{navigator.serviceWorker.removeEventListener("controllerchange",done);resolve();};
+                navigator.serviceWorker.addEventListener("controllerchange",done);
+                setTimeout(()=>{navigator.serviceWorker.removeEventListener("controllerchange",done);resolve();},2200);
+              });
+              reg.waiting.postMessage({type:"SKIP_WAITING"});
+              await changed;
+            }
           }
         }
       }catch(error){console.warn("AHMEDKO refresh:",error);}
       location.reload();
-    };
-    button.addEventListener("click",update);
+    };    button.addEventListener("click",update);
     document.addEventListener("click",event=>{
       const link=event.target instanceof Element?event.target.closest('a[href="#home"],a[href="#akAppHome"]'):null;
       if(link){event.preventDefault();history.replaceState(null,"",location.pathname+location.search+"#home");update();}
