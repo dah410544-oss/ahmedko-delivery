@@ -41,9 +41,33 @@
     let busy=false;
     const update=async()=>{
       if(busy)return;busy=true;button.disabled=true;button.textContent="جارٍ التحديث…";
-      try{if("serviceWorker" in navigator){const reg=await navigator.serviceWorker.getRegistration();if(reg){await reg.update().catch(()=>{});if(reg.waiting)reg.waiting.postMessage({type:"SKIP_WAITING"});}}}
-      catch(error){console.warn("AHMEDKO refresh:",error);}
-      setTimeout(()=>location.reload(),350);
+      try{
+        if("serviceWorker" in navigator){
+          const reg=await navigator.serviceWorker.getRegistration();
+          if(reg){
+            const hadController=Boolean(navigator.serviceWorker.controller);
+            const changed=new Promise(resolve=>{
+              if(!hadController){resolve();return;}
+              const done=()=>{navigator.serviceWorker.removeEventListener("controllerchange",done);resolve();};
+              navigator.serviceWorker.addEventListener("controllerchange",done);
+              setTimeout(()=>{navigator.serviceWorker.removeEventListener("controllerchange",done);resolve();},2200);
+            });
+            await reg.update().catch(()=>{});
+            if(reg.installing){
+              await new Promise(resolve=>{
+                const worker=reg.installing;
+                if(!worker){resolve();return;}
+                const finish=()=>{if(worker.state==="installed"||worker.state==="redundant"||worker.state==="activated"){worker.removeEventListener("statechange",finish);resolve();}};
+                worker.addEventListener("statechange",finish);finish();
+                setTimeout(resolve,5000);
+              });
+            }
+            if(reg.waiting)reg.waiting.postMessage({type:"SKIP_WAITING"});
+            await changed;
+          }
+        }
+      }catch(error){console.warn("AHMEDKO refresh:",error);}
+      location.reload();
     };
     button.addEventListener("click",update);
     document.addEventListener("click",event=>{
