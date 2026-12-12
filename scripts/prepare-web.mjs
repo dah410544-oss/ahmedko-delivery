@@ -1,4 +1,4 @@
-import { mkdir, copyFile, rm } from "node:fs/promises";
+import { mkdir, copyFile, rm, readFile, writeFile } from "node:fs/promises";
 
 // Build the native app from its private source folder. The public root index.html
 // is deliberately a download-only website and must never be packaged as the app.
@@ -22,7 +22,10 @@ const files = [
 
 await rm("www", { recursive: true, force: true });
 await mkdir("www", { recursive: true });
-await copyFile("_app/index.html", "www/index.html");
+const appHtml = await readFile("_app/index.html", "utf8");
+const polishedHtml = appHtml.replace("</head>", '<link rel="stylesheet" href="app-polish.css?v=1">\\n</head>');
+await writeFile("www/index.html", polishedHtml, "utf8");
+await copyFile("app-polish.css", "www/app-polish.css");
 for (const file of files) {
   await copyFile(file, `www/${file}`);
 }
