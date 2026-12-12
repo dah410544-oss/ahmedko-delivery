@@ -23,7 +23,7 @@ const files = [
 await rm("www", { recursive: true, force: true });
 await mkdir("www", { recursive: true });
 const appHtml = await readFile("_app/index.html", "utf8");
-const polishedHtml = appHtml.replace("</head>", '<link rel="stylesheet" href="app-polish.css?v=1"></head>');
+const polishedHtml = appHtml.replace("</head>", '<link rel="stylesheet" href="app-polish.css?v=2"></head>');
 await writeFile("www/index.html", polishedHtml, "utf8");
 await copyFile("app-polish.css", "www/app-polish.css");
 for (const file of files) {
