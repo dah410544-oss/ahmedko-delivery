@@ -49,3 +49,41 @@ body.ak-native-app :focus-visible{outline:3px solid #f5c32b!important;outline-of
 @media(min-width:700px){body.ak-native-app .ak-app-home{padding:28px 24px 150px!important}body.ak-native-app .ak-app-actions{grid-template-columns:repeat(3,minmax(0,1fr))!important}body.ak-native-app .ak-app-action{min-height:112px!important;padding:16px!important}body.ak-native-app .mobile-bottom-nav{max-width:760px!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;border:1px solid #e2e8f0!important;border-bottom:0!important;border-radius:18px 18px 0 0!important}}
 @media(max-width:380px){body.ak-native-app .ak-app-home{padding-inline:11px!important}body.ak-native-app .ak-app-welcome{padding:21px 15px 18px!important}body.ak-native-app .ak-app-actions{gap:8px!important}body.ak-native-app .ak-app-action{min-height:88px!important;padding:9px 7px!important;gap:7px!important}body.ak-native-app .ak-app-action-icon{flex-basis:38px!important;width:38px!important;height:38px!important;font-size:20px!important}body.ak-native-app .ak-app-action strong{font-size:12px!important}body.ak-native-app .cart-fab,body.ak-native-app .assistant-toggle{padding-inline:9px!important;font-size:11px!important}}
 @media(prefers-reduced-motion:reduce){body.ak-native-app *,body.ak-native-app *:before,body.ak-native-app *:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+
+/* AHMEDKO native layout v2 — final overrides loaded after the base polish layer. */
+body.ak-native-app .top.ahmedko-header{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:9px!important;min-height:64px!important;padding:8px 12px!important;background:rgba(255,255,255,.98)!important;border-bottom:1px solid #e6ebf2!important;box-shadow:0 4px 16px rgba(7,26,53,.08)!important}
+body.ak-native-app .top .menu-trigger{order:-2!important;flex:0 0 42px!important;width:42px!important;height:42px!important;margin:0!important;border-radius:13px!important}
+body.ak-native-app .top .brand{order:-1!important;flex:1 1 auto!important;min-width:0!important;text-align:center!important;align-items:center!important}
+body.ak-native-app .top #akUnifiedRefresh{order:2!important;flex:0 0 auto!important;margin:0!important;min-height:37px!important;padding:6px 10px!important;border-radius:12px!important;font-size:11px!important}
+body.ak-native-app .quick-menu{position:fixed!important;top:72px!important;right:10px!important;left:auto!important;width:min(330px,calc(100vw - 20px))!important;max-height:calc(100dvh - 92px)!important;overflow:auto!important;z-index:200!important}
+body.ak-native-app .date-strip{min-height:40px!important;padding:7px 15px!important}
+body.ak-native-app .ak-app-home{padding:13px 12px calc(178px + env(safe-area-inset-bottom))!important}
+body.ak-native-app .ak-app-welcome{padding:20px 16px 17px!important;border-radius:22px!important}
+body.ak-native-app .ak-app-welcome h1{font-size:clamp(25px,6.5vw,33px)!important;line-height:1.32!important;margin:11px 0 6px!important}
+body.ak-native-app .ak-app-welcome p{font-size:13px!important;line-height:1.75!important}
+body.ak-native-app .ak-home-search{display:flex!important;gap:7px!important;min-width:0!important;min-height:56px!important;margin-top:15px!important;padding:5px!important}
+body.ak-native-app .ak-home-search input{min-width:0!important;width:100%!important}
+body.ak-native-app .ak-home-search button{flex:0 0 auto!important;min-width:66px!important;padding-inline:11px!important}
+body.ak-native-app .ak-home-categories{display:flex!important;flex-wrap:nowrap!important;gap:7px!important;width:100%!important;max-width:100%!important;overflow-x:auto!important;overflow-y:hidden!important;padding:11px 1px 5px!important;scroll-snap-type:x proximity!important;overscroll-behavior-inline:contain!important;scrollbar-width:none!important;-webkit-overflow-scrolling:touch!important}
+body.ak-native-app .ak-home-categories::-webkit-scrollbar{display:none!important}
+body.ak-native-app .ak-home-categories button{flex:0 0 auto!important;min-height:38px!important;white-space:nowrap!important;padding:7px 12px!important;scroll-snap-align:start!important}
+body.ak-native-app .ak-app-primary{min-height:51px!important;margin-top:13px!important}
+body.ak-native-app .ak-app-section-title{margin:20px 2px 11px!important}
+body.ak-native-app .ak-app-section-title h2{font-size:19px!important}
+body.ak-native-app .ak-app-section-title p{font-size:10px!important}
+body.ak-native-app .ak-app-actions{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+body.ak-native-app .ak-app-action{min-height:86px!important;padding:10px 9px!important;gap:8px!important;border-radius:17px!important}
+body.ak-native-app .ak-app-action-icon{flex-basis:40px!important;width:40px!important;height:40px!important;font-size:21px!important}
+body.ak-native-app .ak-app-action strong{font-size:12px!important}
+body.ak-native-app .ak-app-action small{font-size:10px!important;line-height:1.45!important}
+body.ak-native-app .mobile-bottom-nav{grid-template-columns:repeat(5,minmax(0,1fr))!important;min-height:calc(68px + env(safe-area-inset-bottom))!important;padding:6px 5px calc(6px + env(safe-area-inset-bottom))!important}
+body.ak-native-app .mobile-bottom-nav a{min-height:50px!important;gap:2px!important;font-size:20px!important}
+body.ak-native-app .mobile-bottom-nav a small{font-size:9px!important}
+body.ak-native-app .cart-fab{bottom:calc(76px + env(safe-area-inset-bottom))!important;left:10px!important;right:auto!important}
+body.ak-native-app .assistant-toggle{bottom:calc(76px + env(safe-area-inset-bottom))!important;right:10px!important;left:auto!important}
+body.ak-native-app .assistant-panel{bottom:calc(132px + env(safe-area-inset-bottom))!important}
+body.ak-native-app #market{padding:20px 12px 100px!important}
+body.ak-native-app #market .heading{margin-bottom:12px!important}
+@media(max-width:380px){body.ak-native-app .top.ahmedko-header{padding-inline:9px!important;gap:6px!important}body.ak-native-app .top .brand:before{font-size:20px!important}body.ak-native-app .top #akUnifiedRefresh{padding-inline:8px!important}body.ak-native-app .ak-app-home{padding-inline:9px!important}body.ak-native-app .ak-app-action{gap:6px!important;padding-inline:7px!important}body.ak-native-app .ak-app-action-icon{flex-basis:36px!important;width:36px!important;height:36px!important}}
+@media(prefers-reduced-motion:reduce){body.ak-native-app .ak-home-categories{scroll-behavior:auto!important}}
