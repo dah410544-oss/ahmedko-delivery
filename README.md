@@ -16,6 +16,9 @@
 - `supabase/`: ملفات SQL التهيئة والمخطط.
 - `capacitor.config.json`: إعداد غلاف Android الحالي بمعرّف `com.ahmedko.delivery`.
 
+## حالة الجاهزية للإنتاج
+- راجع [قائمة الجاهزية والفجوات وخطوات الاختبار](PRODUCTION_READINESS.md) قبل اعتبار النظام جاهزاً للتشغيل التجاري.
+
 ## التطوير والتحقق
 ```bash
 npm install
