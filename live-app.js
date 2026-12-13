@@ -28,8 +28,60 @@
   };
   window.addEventListener("offline",()=>showNetworkState(false));
   window.addEventListener("online",()=>showNetworkState(true));
-  // One quiet, unified refresh control; remove the competing pull-to-refresh prompt.
-  indicator.remove();
+  // Unified full-app refresh: pull down at the top, header button, or home navigation.
+  let refreshBusy=false;
+  const refreshApp=async()=>{
+    if(refreshBusy)return;
+    if(!navigator.onLine){
+      showNetworkState(false);
+      indicator.innerHTML='<span class="spin">!</span><span>لا يوجد اتصال — حاول عند عودة الإنترنت</span>';
+      indicator.classList.add("show");
+      setTimeout(()=>indicator.classList.remove("show"),2600);
+      return;
+    }
+    refreshBusy=true;
+    indicator.classList.add("show","busy");
+    indicator.innerHTML='<span class="spin">↻</span><span>جارٍ تحديث أحمدكو…</span>';
+    try{
+      if("serviceWorker" in navigator){
+        const reg=await navigator.serviceWorker.getRegistration();
+        if(reg){
+          await reg.update().catch(()=>{});
+          if(reg.installing){
+            await new Promise(resolve=>{
+              const worker=reg.installing;
+              if(!worker){resolve();return;}
+              const finish=()=>{
+                if(worker.state==="installed"||worker.state==="redundant"||worker.state==="activated"){
+                  worker.removeEventListener("statechange",finish);resolve();
+                }
+              };
+              worker.addEventListener("statechange",finish);finish();
+              setTimeout(resolve,5000);
+            });
+          }
+          if(reg.waiting){
+            const changed=new Promise(resolve=>{
+              const done=()=>{navigator.serviceWorker.removeEventListener("controllerchange",done);resolve();};
+              navigator.serviceWorker.addEventListener("controllerchange",done);
+              setTimeout(()=>{navigator.serviceWorker.removeEventListener("controllerchange",done);resolve();},2200);
+            });
+            reg.waiting.postMessage({type:"SKIP_WAITING"});
+            await changed;
+          }
+        }
+      }
+      // Reload the current app section so its live data and page scripts are fetched again.
+      location.reload();
+    }catch(error){
+      console.warn("AHMEDKO refresh:",error);
+      refreshBusy=false;
+      indicator.classList.remove("busy");
+      indicator.innerHTML='<span class="spin">!</span><span>تعذّر التحديث، حاول مجدداً</span>';
+      setTimeout(()=>indicator.classList.remove("show"),2800);
+    }
+  };
+
   const header=document.querySelector(".ahmedko-header");
   if(header&&!document.getElementById("akUnifiedRefresh")){
     const button=document.createElement("button");
@@ -38,45 +90,78 @@
     button.style.cssText="min-height:38px;padding:7px 12px;border:1px solid #f5c32b;border-radius:11px;background:#f5c32b;color:#071a35;font:800 12px Arial,sans-serif;cursor:pointer;white-space:nowrap;order:-1";
     const menu=header.querySelector(".menu-trigger");
     if(menu)menu.insertAdjacentElement("afterend",button);else header.insertBefore(button,header.firstChild);
-    let busy=false;
-    const update=async()=>{
-      if(busy)return;busy=true;button.disabled=true;button.textContent="جارٍ التحديث…";
-      try{
-        if("serviceWorker" in navigator){
-          const reg=await navigator.serviceWorker.getRegistration();
-          if(reg){
-            await reg.update().catch(()=>{});
-            if(reg.installing){
-              await new Promise(resolve=>{
-                const worker=reg.installing;
-                if(!worker){resolve();return;}
-                const finish=()=>{if(worker.state==="installed"||worker.state==="redundant"||worker.state==="activated"){worker.removeEventListener("statechange",finish);resolve();}};
-                worker.addEventListener("statechange",finish);finish();
-                setTimeout(resolve,5000);
-              });
-            }
-            if(reg.waiting){
-              const changed=new Promise(resolve=>{
-                const done=()=>{navigator.serviceWorker.removeEventListener("controllerchange",done);resolve();};
-                navigator.serviceWorker.addEventListener("controllerchange",done);
-                setTimeout(()=>{navigator.serviceWorker.removeEventListener("controllerchange",done);resolve();},2200);
-              });
-              reg.waiting.postMessage({type:"SKIP_WAITING"});
-              await changed;
-            }
-          }
-        }
-      }catch(error){console.warn("AHMEDKO refresh:",error);}
-      location.reload();
-    };    button.addEventListener("click",update);
-    document.addEventListener("click",event=>{
-      const link=event.target instanceof Element?event.target.closest('a[href="#home"],a[href="#akAppHome"]'):null;
-      if(link){event.preventDefault();history.replaceState(null,"",location.pathname+location.search+"#home");update();}
-    },true);
+    button.addEventListener("click",refreshApp);
     const controlStyle=document.createElement("style");
-    controlStyle.textContent="#akUnifiedRefresh{flex:0 0 auto;box-shadow:0 4px 12px #071a3520}#akUnifiedRefresh:disabled{opacity:.75}@media(max-width:760px){#akUnifiedRefresh{min-height:34px;padding:6px 9px;font-size:11px}}#ahmedkoLiveRefresh{display:none!important}";
+    controlStyle.textContent="#akUnifiedRefresh{flex:0 0 auto;box-shadow:0 4px 12px #071a3520}#akUnifiedRefresh:disabled{opacity:.75}@media(max-width:760px){#akUnifiedRefresh{min-height:34px;padding:6px 9px;font-size:11px}}";
     document.head.appendChild(controlStyle);
   }
+
+  document.addEventListener("click",event=>{
+    const link=event.target instanceof Element?event.target.closest('a[href="#home"],a[href="#akAppHome"]'):null;
+    if(link){
+      event.preventDefault();
+      history.replaceState(null,"",location.pathname+location.search+"#home");
+      refreshApp();
+    }
+  },true);
+
+  // Native-feeling pull-to-refresh on every app page; only activates at the top edge.
+  let touchStartY=0,touchStartX=0,pullDistance=0,pullTracking=false;
+  const pullThreshold=86;
+  const setPullVisual=distance=>{
+    const shown=Math.min(68,Math.max(0,distance*.55));
+    indicator.style.transform="translate(-50%,"+(shown-100)+"%)";
+    indicator.style.opacity=shown>0?"1":"0";
+  };
+  document.addEventListener("touchstart",event=>{
+    if(event.touches.length!==1||refreshBusy)return;
+    const target=event.target instanceof Element?event.target:null;
+    if(target&&target.closest("input,textarea,select,[contenteditable='true'],.modal,[role='dialog']"))return;
+    const top=window.scrollY||(document.scrollingElement&&document.scrollingElement.scrollTop)||0;
+    if(top>1)return;
+    touchStartY=event.touches[0].clientY;
+    touchStartX=event.touches[0].clientX;
+    pullDistance=0;pullTracking=true;
+    indicator.classList.remove("busy");
+    indicator.innerHTML='<span class="spin">↓</span><span>اسحب للأسفل للتحديث</span>';
+  },{passive:true});
+  document.addEventListener("touchmove",event=>{
+    if(!pullTracking||event.touches.length!==1||refreshBusy)return;
+    const dx=event.touches[0].clientX-touchStartX;
+    const dy=event.touches[0].clientY-touchStartY;
+    if(Math.abs(dx)>Math.abs(dy)*.8){pullTracking=false;return;}
+    if(dy<=0){pullDistance=0;setPullVisual(0);return;}
+    const top=window.scrollY||(document.scrollingElement&&document.scrollingElement.scrollTop)||0;
+    if(top>1){pullTracking=false;setPullVisual(0);return;}
+    pullDistance=dy;
+    if(dy>8){
+      if(event.cancelable)event.preventDefault();
+      indicator.classList.add("show");
+      indicator.innerHTML=dy>=pullThreshold
+        ?'<span class="spin">↻</span><span>اترك الشاشة لتحديث أحمدكو</span>'
+        :'<span class="spin">↓</span><span>اسحب أكثر للتحديث</span>';
+      setPullVisual(dy);
+    }
+  },{passive:false});
+  const finishPull=()=>{
+    if(!pullTracking)return;
+    pullTracking=false;
+    const shouldRefresh=pullDistance>=pullThreshold;
+    pullDistance=0;
+    if(shouldRefresh){
+      setPullVisual(68);
+      if(navigator.vibrate)navigator.vibrate(18);
+      refreshApp();
+    }else{
+      indicator.classList.remove("show");
+      setPullVisual(0);
+    }
+  };
+  document.addEventListener("touchend",finishPull,{passive:true});
+  document.addEventListener("touchcancel",finishPull,{passive:true});
+  const pullStyle=document.createElement("style");
+  pullStyle.textContent="#ahmedkoLiveRefresh{top:0;left:50%;transform:translate(-50%,-100%);opacity:0;transition:transform .16s ease,opacity .16s ease;pointer-events:none}#ahmedkoLiveRefresh.show{opacity:1}#ahmedkoLiveRefresh.busy .spin{animation:ahmedkoLiveSpin .8s linear infinite}html,body{overscroll-behavior-y:contain}";
+  document.head.appendChild(pullStyle);
   if("serviceWorker" in navigator&&location.protocol==="https:"){
     let reloading=false;
     navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!reloading){reloading=true;location.reload();}});
