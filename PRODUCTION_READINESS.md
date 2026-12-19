@@ -1,6 +1,6 @@
 # AHMEDKO DELIVERY — Production Readiness
 
-Last repository audit: 2026-12-13  
+Last repository audit: 2026-12-19  
 Repository: `dah410544-oss/ahmedko-delivery`  
 Production commission: **16% office / 84% driver**  
 Currency: **ILS (₪)**  
@@ -21,15 +21,15 @@ This checklist records what is present in the repository and what still requires
 
 ## Build evidence
 
-The latest successful Actions run audited on 2026-12-13 was created on 2026-12-12:
+The latest successful Actions runs verified for commit `ec7b2032d20fe060d35e9d15fcfc6198982e594a` (2026-12-13) are:
 
-- Web validation: run `48906880443` — success.
-- GitHub Pages deployment: run `48906880480` — success.
-- Android preview APK: run `48906880462` — success; generated a **debug preview artifact**, not an official signed release.
+- Web validation: run `49164742679` — success.
+- GitHub Pages deployment: run `49164742665` — success.
+- Android preview APK: run `49164742733` — success; generated a **debug preview artifact**, not an official signed release. Artifact `AHMEDKO-DELIVERY-preview-debug`, 4,070,547 bytes, expires 2026-12-27.
 
-The preview artifact is named `AHMEDKO-DELIVERY-preview-debug` and expires on 2026-12-26. Do not describe it as the signed production APK.
+The signed Android workflow was also inspected: run `49165253680` (attempt 128) failed during persistent keystore validation. The decoded keystore could not be opened with the configured store password (`Keystore was tampered with, or password was incorrect`). The Android project preparation and dependency audit passed, but signed APK/AAB creation and upload were skipped. This is a verified release blocker, not a build-code failure. Never rotate the signing key or change the package ID to work around it.
 
-## Remaining product work
+## Newly added operating documents\n\n- `docs/OPERATIONS_RUNBOOK_AR.md` — Arabic daily operating procedure for orders, drivers, restaurants, 16%/84% settlement, wallet review, complaints and shift closing. It is an internal procedure draft and must be formally approved.\n- `terms.html` — initial Arabic terms-of-use page, linked from the public download portal. It requires local legal review before being treated as final contractual terms.\n\n## Remaining product work
 
 ### Driver experience
 - Add a real earnings statement (daily/weekly/monthly, pending vs paid) after verifying driver-level RLS on `driver_earnings`.
