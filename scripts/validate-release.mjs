@@ -66,6 +66,21 @@ if (!appSource.includes('href="money-transfer.html"') ||
   throw new Error("The native app source/bundle is missing its customer home or still registers a website service worker.");
 }
 
+const homeDesignMarkers = [
+  'class="ak-home-hero"',
+  'class="ak-home-scooter"',
+  'class="ak-home-categories"',
+  'class="ak-home-service-grid"',
+  'id="akHomeAssistantButton"',
+  'class="mobile-bottom-nav"'
+];
+if (homeDesignMarkers.some(marker => !appSource.includes(marker) || !bundledApp.includes(marker)) ||
+    !appSource.includes('كل خدمات النقل') ||
+    !appSource.includes('أسطول ووسائل توصيل متنوعة') ||
+    !appSource.includes('content:"♛"')) {
+  throw new Error("The Ahmedko reference-inspired native home design is incomplete or missing from the bundled Android app.");
+}
+
 if (!appSource.includes('id="akHomeSearch"') ||
     !appSource.includes('id="akHomeSearchInput"') ||
     !appSource.includes('data-home-filter="restaurant"') ||
