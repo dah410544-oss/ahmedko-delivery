@@ -1456,6 +1456,24 @@ body.ak-native-app .ak-app-trust{line-height:1.8!important}
  body.ak-native-app *,body.ak-native-app *:before,body.ak-native-app *:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
 </style>
+<style id="ahmedko-store-title-fixed-2026">
+/* Keep the restaurant details title pinned; scroll only the restaurant content */
+#storeDetailsModal{align-items:center!important}
+.store-modal-card{display:flex!important;flex-direction:column!important;overflow:hidden!important;min-height:0!important}
+.store-modal-top{position:relative!important;top:auto!important;left:auto!important;right:auto!important;flex:0 0 auto!important;min-height:58px!important;padding:10px 16px!important;background:linear-gradient(110deg,#06152d 0%,#102f56 62%,#071a35 100%)!important;border-bottom:3px solid #f5c32b!important;box-shadow:0 5px 16px #071a3533!important}
+.store-modal-top strong{font-size:15px!important;font-weight:900!important;color:#fff!important}
+#storeDetailsClose{flex:0 0 40px!important}
+#storeDetailsBody{flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important;overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important;scrollbar-width:thin!important}
+@media(max-width:560px){
+ #storeDetailsModal{align-items:flex-end!important}
+ .store-modal-card{height:94dvh!important;max-height:94dvh!important;width:100%!important;border-radius:22px 22px 0 0!important}
+ .store-modal-top{min-height:60px!important;padding:10px 15px!important}
+ #storeDetailsBody{padding:13px!important}
+}
+@media(min-width:561px){
+ .store-modal-card{height:min(88dvh,860px)!important;max-height:min(88dvh,860px)!important}
+}
+</style>
 </head>
 <body>
 <script id="ahmedko-native-app-mode">
