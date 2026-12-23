@@ -18,6 +18,7 @@
     "@capacitor/cli": "8.6.2"
   },
   "overrides": {
-    "tar": "8.0.2"
+    "tar": "8.0.2",
+    "plist": "5.0.1"
   }
 }
