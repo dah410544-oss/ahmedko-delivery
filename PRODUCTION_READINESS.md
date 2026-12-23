@@ -8,14 +8,14 @@ Android application ID: `com.ahmedko.delivery`
 
 ## Latest build evidence — 2026-12-23
 
-The reference-inspired native home redesign is committed in `_app/index.html` and is included in the Android local web bundle. The design includes the navy/gold crown identity, delivery scooter artwork, search, service categories, wallet and assistant shortcuts, and five-item bottom navigation.
+The premium reference-inspired native home redesign is committed in `_app/index.html` and included in the Android local web bundle. It includes the navy/gold crown identity, hero scooter artwork, search, four service categories, a live featured-store row (up to five actual active stores), wallet and assistant shortcuts, and five-item bottom navigation.
 
-All three latest workflows succeeded on commit `6519e79bbf2d96de62f775f11ccd6b7fb146d5e3`:
-- Web validation: run `51386701001` — success.
-- GitHub Pages deployment: run `51386701010` — success.
-- Android preview APK: run `51386700957` — success. Artifact `AHMEDKO-DELIVERY-preview-debug`, 4,074,567 bytes, expires 2027-01-06.
+Latest workflow evidence on commit `0d0777e84a4ac2d5e6ddd831a0dc56953ebeab05`:
+- Web validation: run `51387638930` — success.
+- GitHub Pages deployment: run `51387638783` — success.
+- Android preview APK: run `51387638950` — success. Artifact `AHMEDKO-DELIVERY-preview-debug`, 4,077,960 bytes, downloaded and extracted on 2026-12-23.
 
-The Android artifact is a **debug preview only**, not a release-signed APK/AAB and not suitable for Google Play publication. It is available for UI/device testing only.
+The Android artifact is a **debug preview only**, not a release-signed APK/AAB and not suitable for Google Play publication. It is available for UI/device testing only. Debug APK signing is not proof that it can update an already installed production-signed app; test installation separately and do not uninstall the existing app until the permanent release key is recovered.
 
 The signed Android workflow remains blocked by the persistent keystore validation failure recorded on 2026-12-13: the decoded keystore could not be opened with the configured store password (`Keystore was tampered with, or password was incorrect`). Do not create or rotate a signing key to work around this. The official signed release must use the original permanent keystore and all four correctly matched secrets.
 
