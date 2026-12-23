@@ -1302,9 +1302,9 @@ body.ak-native-app .ak-home-assistant{font-family:inherit;cursor:pointer}
   <button type="button" data-home-filter="restaurant"><span>🍽️</span><b>مطاعم ومقاهي</b></button><button type="button" data-home-filter="electronics"><span>🛒</span><b>متاجر إلكترونية</b></button><button type="button" data-home-filter="supermarket"><span>📦</span><b>طرود وبضائع</b></button><button type="button" data-home-filter="transport"><span>🚘</span><b>مواصلات ومركبات</b></button>
  </div>
  <div hidden aria-hidden="true"><button type="button" data-home-filter="produce">خضار وفواكه</button><button type="button" data-home-filter="spices">توابل</button><button type="button" data-home-filter="clothing">ملابس</button><button type="button" data-home-filter="shoes">أحذية</button></div>
- <div class="ak-home-section-head"><h2>خدمات أحمدكو</h2><a href="#services">عرض الكل ←</a></div>
+ <div class="ak-home-section-head"><h2>خدمات أحمدكو</h2><a href="#market">عرض الكل ←</a></div>
  <div class="ak-home-service-grid">
-  <a href="#market"><span>🍽️</span><b>مطاعم ومقاهي</b><small>اطلب وجبتك بسهولة</small></a><a href="#market"><span>🛍️</span><b>متاجر وتسوق</b><small>احتياجاتك من مكان واحد</small></a><a href="customer.html#orderForm"><span>📦</span><b>طرود وشحن</b><small>استلام وتسليم موثوق</small></a><a href="#transport"><span>🚗</span><b>نقل ومواصلات</b><small>وسائل نقل متنوعة</small></a>
+  <a href="#market"><span>🍽️</span><b>مطاعم ومقاهي</b><small>اطلب وجبتك بسهولة</small></a><a href="#market"><span>🛍️</span><b>متاجر وتسوق</b><small>احتياجاتك من مكان واحد</small></a><a href="customer.html#orderForm"><span>📦</span><b>طرود وشحن</b><small>استلام وتسليم موثوق</small></a><a href="customer.html#orderForm"><span>🚗</span><b>نقل ومواصلات</b><small>وسائل نقل متنوعة</small></a>
  </div>
  <div class="ak-home-feature-row"><a class="ak-home-wallet" href="wallet.html"><span class="ak-home-feature-icon">👛</span><span><b>محفظتي</b><small>الرصيد وعمليات الشحن والدفع</small></span><strong>←</strong></a><button class="ak-home-assistant" type="button" id="akHomeAssistantButton"><span class="ak-home-robot">🤖</span><span><b>مساعد أحمدكو</b><small>جاهز لمساعدتك دائماً</small></span><strong>ابدأ المحادثة</strong></button></div>
  <div class="ak-home-quickbar"><a href="customer.html#ordersList"><span>🛒</span><b>طلباتي</b></a><a href="customer.html#orderForm"><span>⚡</span><b>طلب عاجل</b></a><a href="wallet.html"><span>👛</span><b>المحفظة</b></a><a href="#contact"><span>☏</span><b>تواصل معنا</b></a></div>
@@ -2801,7 +2801,7 @@ document.addEventListener("DOMContentLoaded",()=>{
  }
  document.querySelectorAll("[data-home-filter]").forEach(button=>{
   button.addEventListener("click",()=>{
-   if(button.dataset.homeFilter==="transport"){document.getElementById("transport")?.scrollIntoView({behavior:"smooth"});return;}
+   if(button.dataset.homeFilter==="transport"){location.href="customer.html#orderForm";return;}
    const filter=document.querySelector('#ahmedko-store-filters [data-filter="'+button.dataset.homeFilter+'"]');
    market?.scrollIntoView({behavior:"smooth"});
    if(filter)filter.click();
