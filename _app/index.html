@@ -1334,10 +1334,16 @@ body.ak-native-app .ak-home-assistant{font-family:inherit;cursor:pointer}
 (function(){
   try{
     var cap=window.Capacitor;
+    var ua=navigator.userAgent||"";
     var isNative=!!(cap&&typeof cap.isNativePlatform==="function"&&cap.isNativePlatform());
-    var isStandalone=!!(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches);
-    var isCapacitorWebView=/Capacitor/i.test(navigator.userAgent||"");
-    if(isNative||isStandalone||isCapacitorWebView){document.body.classList.add("ak-native-app");}
+    var isStandalone=!!((window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true);
+    var isCapacitorWebView=/Capacitor|;\s*wv\)/i.test(ua);
+    var isMobileDevice=/Android|iPhone|iPad|iPod|Mobile/i.test(ua);
+    var isCompactPhone=!!(window.matchMedia&&window.matchMedia("(max-width: 699px)").matches);
+    /* Treat installed/mobile customer screens consistently even when the WebView omits Capacitor globals. */
+    if(isNative||isStandalone||isCapacitorWebView||(isMobileDevice&&isCompactPhone)){
+      document.body.classList.add("ak-native-app");
+    }
   }catch(e){console.warn("تعذر تحديد وضع تطبيق أحمدكو:",e);}
 })();
 </script>
