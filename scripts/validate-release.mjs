@@ -35,8 +35,11 @@ if (!moneyTransfer.includes("لم يبدأ استقبال الحوالات بع�
     !moneyTransfer.includes("لا ترسل أموالاً")) {
   throw new Error("Future money-transfer page must remain interest-only and clearly state licensed-partner and customer-safety limits.");
 }
-if (manifest.display !== "standalone" || !manifest.start_url || !manifest.scope) {
-  throw new Error("PWA manifest is missing standalone install settings.");
+if (manifest.display !== "standalone" ||
+    manifest.id !== "/ahmedko-delivery/app/" ||
+    manifest.start_url !== "/ahmedko-delivery/app/" ||
+    manifest.scope !== "/ahmedko-delivery/app/") {
+  throw new Error("PWA manifest must launch and remain scoped to the standalone /app/ route, never the public download portal.");
 }
 if (!Array.isArray(manifest.icons) || manifest.icons.length === 0) {
   throw new Error("PWA manifest has no application icon.");
