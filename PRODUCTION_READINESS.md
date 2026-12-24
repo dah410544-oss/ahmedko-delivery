@@ -1,10 +1,19 @@
 # AHMEDKO DELIVERY — Production Readiness
 
-Last repository audit: 2026-12-24
+Last repository audit: 2026-12-25
 Repository: `dah410544-oss/ahmedko-delivery`
 Production commission: **16% office / 84% driver**
 Currency: **ILS (₪)**
 Android application ID: `com.ahmedko.delivery`
+
+## Live corrections — 2026-12-25
+
+- Applied and verified `20261224_customer_email_order_access.sql` against the live AHMEDKO-DELIVERY Supabase project. Customer order history now requires a signed-in, email-confirmed account and returns only rows whose `customer_user_id = auth.uid()`; the legacy phone-confirmation requirement is removed. Existing unlinked orders are intentionally not auto-claimed.
+- Applied and verified `20261225_route_customer_orders_through_rpc.sql`. Removed the broad direct INSERT policy on `public.orders`; guest and authenticated order creation remain available through the validated SECURITY DEFINER `create_customer_order()` RPC only.
+- Rechecked the live office settings: commission remains 16% and currency remains ILS.
+- Added a team-account password-recovery flow to `account.html`. It sends a recovery link to the entered team email, then allows a new password only after Supabase returns a PASSWORD_RECOVERY session. The custom-domain and PWA account URLs still need to be added to Supabase Authentication → URL Configuration before recovery links are considered ready.
+- The intended management email `dah410544@gmail.com` is confirmed but does not yet have an `admin` role. The existing admin role remains attached to the previous account; do not remove it until the new account can sign in and its admin access is verified.
+- GitHub Actions validation/deployment for the account recovery commits has not yet been confirmed. Do not claim the updated page is live until the workflow and hosted page are checked.
 
 ## Latest build evidence — 2026-12-24 evening
 
