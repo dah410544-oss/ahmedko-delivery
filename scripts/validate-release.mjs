@@ -36,9 +36,9 @@ if (!moneyTransfer.includes("لم يبدأ استقبال الحوالات بع�
   throw new Error("Future money-transfer page must remain interest-only and clearly state licensed-partner and customer-safety limits.");
 }
 if (manifest.display !== "standalone" ||
-    manifest.id !== "/ahmedko-delivery/app/" ||
-    manifest.start_url !== "/ahmedko-delivery/app/" ||
-    manifest.scope !== "/ahmedko-delivery/app/") {
+    manifest.id !== "/app/" ||
+    manifest.start_url !== "/app/" ||
+    manifest.scope !== "/app/") {
   throw new Error("PWA manifest must launch and remain scoped to the standalone /app/ route, never the public download portal.");
 }
 if (!Array.isArray(manifest.icons) || manifest.icons.length === 0) {
@@ -52,7 +52,7 @@ const publicSite = await readFile("index.html", "utf8");
 if (!publicSite.includes('id="apkDownload"') ||
     !publicSite.includes("الموقع الرسمي لتحميل التطبيق") ||
     !publicSite.includes('id="webAppInstall"') ||
-    !publicSite.includes('href="https://dah410544-oss.github.io/ahmedko-delivery/app/"') ||
+    !publicSite.includes('href="./app/"') ||
     publicSite.includes('id="akAppHome"') ||
     publicSite.includes('id="storeGrid"')) {
   throw new Error("The public website must link to the separate installable app route without embedding the customer app in the portal.");

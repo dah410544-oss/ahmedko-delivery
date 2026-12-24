@@ -1,12 +1,12 @@
 {
-  "id": "/ahmedko-delivery/app/",
+  "id": "/app/",
   "name": "أحمدكو | AHMEDKO GO",
   "short_name": "أحمدكو",
   "description": "التطبيق الموحد لأحمدكو للنقل والتوصيل والخدمات اللوجستية.",
   "lang": "ar",
   "dir": "rtl",
-  "start_url": "/ahmedko-delivery/app/",
-  "scope": "/ahmedko-delivery/app/",
+  "start_url": "/app/",
+  "scope": "/app/",
   "display": "standalone",
   "display_override": [
     "standalone",
@@ -51,7 +51,7 @@
     {
       "name": "المطاعم والمنيو",
       "short_name": "المطاعم",
-      "url": "/ahmedko-delivery/#market",
+      "url": "./#market",
       "icons": [
         {
           "src": "icon.svg?v=23",
@@ -63,7 +63,7 @@
     {
       "name": "استفسر عن الحوالات",
       "short_name": "الحوالات",
-      "url": "/ahmedko-delivery/money-transfer.html",
+      "url": "./money-transfer.html",
       "icons": [
         {
           "src": "icon.svg?v=23",

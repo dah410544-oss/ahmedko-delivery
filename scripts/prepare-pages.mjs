@@ -15,16 +15,17 @@ if (html.includes("AHMEDKO_PWA_INSTALL_V1")) {
   throw new Error("PWA install bootstrap already exists; refusing duplicate injection.");
 }
 
-manifest.id = "/ahmedko-delivery/app/";
-manifest.start_url = "/ahmedko-delivery/app/";
-manifest.scope = "/ahmedko-delivery/app/";
+const appBasePath = (process.env.AHMEDKO_PAGES_BASE_PATH || "/app/").replace(/^\/*/, "/").replace(/\/*$/, "/");
+manifest.id = appBasePath;
+manifest.start_url = appBasePath;
+manifest.scope = appBasePath;
 manifest.icons = [
   { src: "icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
   { src: "icon-512.png", sizes: "512x512", type: "image/png", purpose: "any maskable" }
 ];
 for (const shortcut of manifest.shortcuts || []) {
   if (typeof shortcut.url === "string" && shortcut.url.startsWith("/ahmedko-delivery/")) {
-    shortcut.url = shortcut.url.replace("/ahmedko-delivery/", "/ahmedko-delivery/app/");
+    shortcut.url = shortcut.url.replace("/ahmedko-delivery/", appBasePath);
   }
 }
 
@@ -112,8 +113,8 @@ const checkHtml = await readFile(indexPath, "utf8");
 const checkManifest = JSON.parse(await readFile(manifestPath, "utf8"));
 if (!checkHtml.includes("navigator.serviceWorker.register") ||
     !checkHtml.includes("beforeinstallprompt") ||
-    checkManifest.start_url !== "/ahmedko-delivery/app/" ||
-    checkManifest.scope !== "/ahmedko-delivery/app/" ||
+    checkManifest.start_url !== appBasePath ||
+    checkManifest.scope !== appBasePath ||
     checkManifest.icons.length !== 2) {
   throw new Error("Hosted PWA install configuration failed post-write validation.");
 }
