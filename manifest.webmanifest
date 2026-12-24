@@ -1,12 +1,12 @@
 {
-  "id": "/ahmedko-delivery/",
+  "id": "/ahmedko-delivery/app/",
   "name": "أحمدكو | AHMEDKO GO",
   "short_name": "أحمدكو",
   "description": "التطبيق الموحد لأحمدكو للنقل والتوصيل والخدمات اللوجستية.",
   "lang": "ar",
   "dir": "rtl",
-  "start_url": "/ahmedko-delivery/",
-  "scope": "/ahmedko-delivery/",
+  "start_url": "/ahmedko-delivery/app/",
+  "scope": "/ahmedko-delivery/app/",
   "display": "standalone",
   "display_override": [
     "standalone",
