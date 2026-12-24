@@ -114,3 +114,21 @@ Never create a replacement signing key for an already distributed app. Never pla
 - [ ] Signed APK installed and updated over the same package on at least two Android devices.
 - [ ] Public download portal points only to the verified signed release.
 - [ ] Google Play listing, privacy declarations, screenshots and policy checks completed before store submission.
+
+## Latest independent verification — 2026-12-25 (after commit c56b4a8)
+
+- GitHub Actions for commit `c56b4a824fe84e936796770c1d34e588e7b312dd` completed successfully:
+  - Web release validation: run `51686736580`.
+  - GitHub Pages build and deployment: run `51686736536`.
+  - Android preview APK: run `51686736577`.
+- The Android run uploaded artifact `AHMEDKO-DELIVERY-preview-debug` (artifact ID `17808972091`, about 4.1 MB, retained until 2027-01-07). It is a verified **debug preview only**, not a permanent-key signed release and not for public release.
+- Earlier runs `51686724536` and `51686710256` were cancelled while newer pushes were being processed. The workflows use `concurrency.cancel-in-progress: true`; these cancellations explain the extra GitHub notifications and are not evidence that the latest build failed.
+- GitHub Pages workflow deployment steps both report success. The deployed output includes a generated `CNAME` file, but this workflow publishes through GitHub Actions. GitHub documents that a CNAME file is ignored for custom-domain configuration when using a custom Actions workflow; the repository's Settings → Pages custom-domain setting and the DNS/HTTPS certificate still need independent confirmation. The custom domain `ahmedk-dahbour.cc.cd` did not open in the external check during this audit. Keep the working `github.io` address as the fallback; do not change DNS records without a verified diagnosis.
+- Re-ran the Supabase security advisor. Findings requiring follow-up:
+  - Leaked-password protection is disabled in Supabase Auth; this is a dashboard-level setting and was not changed.
+  - `public.test_ahmedko` has RLS enabled but no policies; the table currently has zero rows. It was left untouched rather than dropped without owner confirmation.
+  - The advisor flags SECURITY DEFINER RPCs callable by authenticated users. The reviewed office/driver/customer/wallet/restaurant functions have role-specific checks in their bodies and are not executable by `anon`, except `create_customer_order()`, which intentionally supports guest orders and validates submitted fields/regions. Continue endpoint-by-endpoint review; do not broadly revoke these RPCs because that would break app workflows.
+  - Several policies are reported under the anonymous-access lint even though their role target is `authenticated`; the live `auth.users` table contained zero anonymous users at this check. Public-read policies for active catalog/regions/announcements remain intentionally available.
+  - Confirmed the retired `place_store_order()` and `get_available_drivers()` functions are executable by neither `anon` nor `authenticated`.
+- No order, wallet balance, driver assignment, pricing, or commission data was changed during this audit. Office commission remains 16% and currency remains ILS.
+- No end-to-end customer/restaurant/driver transaction was created. The production app is still not accepted for public launch; the existing signing keystore and the new management account's recovery/admin access remain outstanding.
