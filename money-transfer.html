@@ -62,8 +62,8 @@ footer{padding:22px 8px 0;text-align:center;color:#9fb1c8;font-size:11px}
 <h2>🌍 المسارات التي نخطط لخدمتها</h2>
 <p>اختر المسار الذي ترغب بمعرفة موعد توفره. هذا الاختيار لتسجيل الاهتمام فقط، ولا ينشئ حوالة أو طلباً مالياً.</p>
 <div class="route">
-<div><label for="fromRegion">منطقة الانطلاق</label><select id="fromRegion"><option value="الضفة الغربية">الضفة الغربية</option><option value="قطاع غزة">قطاع غزة</option><option value="مناطق أخرى">مناطق أخرى</option></select></div>
-<div><label for="toRegion">منطقة الوصول</label><select id="toRegion"><option value="قطاع غزة">قطاع غزة</option><option value="الضفة الغربية">الضفة الغربية</option><option value="مناطق أخرى">مناطق أخرى</option></select></div>
+<div><label for="fromRegion">منطقة الانطلاق</label><select id="fromRegion" required><option value="" selected disabled>اختر منطقة الانطلاق</option><optgroup label="قطاع غزة"><option value="غزة">غزة</option><option value="شمال غزة">شمال غزة</option><option value="دير البلح">دير البلح</option><option value="خانيونس">خانيونس</option><option value="رفح">رفح</option></optgroup><optgroup label="الداخل الفلسطيني والقدس"><option value="الداخل الفلسطيني (48)">الداخل الفلسطيني (48)</option><option value="القدس">القدس</option><option value="رهط">رهط</option></optgroup><optgroup label="الضفة الغربية"><option value="رام الله">رام الله</option><option value="نابلس">نابلس</option><option value="الخليل">الخليل</option><option value="جنين">جنين</option><option value="طولكرم">طولكرم</option><option value="بيت لحم">بيت لحم</option></optgroup></select></div>
+<div><label for="toRegion">منطقة الوصول</label><select id="toRegion" required><option value="" selected disabled>اختر منطقة الوصول</option><optgroup label="قطاع غزة"><option value="غزة">غزة</option><option value="شمال غزة">شمال غزة</option><option value="دير البلح">دير البلح</option><option value="خانيونس">خانيونس</option><option value="رفح">رفح</option></optgroup><optgroup label="الداخل الفلسطيني والقدس"><option value="الداخل الفلسطيني (48)">الداخل الفلسطيني (48)</option><option value="القدس">القدس</option><option value="رهط">رهط</option></optgroup><optgroup label="الضفة الغربية"><option value="رام الله">رام الله</option><option value="نابلس">نابلس</option><option value="الخليل">الخليل</option><option value="جنين">جنين</option><option value="طولكرم">طولكرم</option><option value="بيت لحم">بيت لحم</option></optgroup></select></div>
 </div>
 <div class="action">
 <button class="cta" id="interestButton" type="button">أبلغوني عند إطلاق الخدمة ←</button>
@@ -79,6 +79,7 @@ footer{padding:22px 8px 0;text-align:center;color:#9fb1c8;font-size:11px}
 </div>
 </section>
 </div>
+<section class="panel" style="margin-top:14px"><h2>📍 المناطق الأولية المدرجة في التصميم</h2><p>هذه قائمة تخطيطية فقط. لا تعني أن الاستقبال أو التسليم متاح حالياً في أي منطقة.</p><div class="steps"><div class="step"><strong>قطاع غزة</strong><span>غزة · شمال غزة · دير البلح · خانيونس · رفح</span></div><div class="step"><strong>الداخل والقدس</strong><span>الداخل الفلسطيني (48) · القدس · رهط</span></div><div class="step"><strong>الضفة الغربية</strong><span>رام الله · نابلس · الخليل · جنين · طولكرم · بيت لحم</span></div></div><div class="status">◷ جميع المناطق قيد التحقق والتفعيل — لا توجد تغطية تشغيلية مؤكدة حالياً</div></section>
 <div class="notice"><b>تنبيه لحمايتك:</b> هذه الصفحة لتسجيل الاهتمام بالخدمة المستقبلية فقط. لا ترسل أموالاً أو أرقام بطاقات أو حسابات أو كلمات مرور أو رموز تحقق، ولا تسلّم أي مبلغ لأي وسيط باسم أحمدكو. لن تُنفّذ أي حوالة قبل اعتماد الشريك المالي المرخّص واستكمال الموافقات والإجراءات الرسمية.</div>
 <section class="contact">
 <span>للاستفسار العام مع مكتب أحمدكو</span>
