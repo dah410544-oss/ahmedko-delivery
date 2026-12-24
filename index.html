@@ -179,19 +179,35 @@ footer a{color:#c4d0df;text-decoration:none}
  const label=document.getElementById("buttonText");
  const status=document.getElementById("downloadStatus");
  try{
-  const response=await fetch("https://api.github.com/repos/dah410544-oss/ahmedko-delivery/releases?per_page=30",{headers:{Accept:"application/vnd.github+json"}});
-  if(!response.ok)throw new Error("release lookup failed");
-  const releases=await response.json();
-  const release=releases.find(item=>/^android-v\d+$/i.test(item.tag_name||"")&&!item.draft&&!item.prerelease&&Array.isArray(item.assets)&&item.assets.some(asset=>asset.name==="app-release.apk"&&asset.size>0));
-  if(!release){label.textContent="ملف Android الرسمي قيد الاعتماد";status.textContent="سيظهر زر التحميل فور نشر ملف APK الموقّع.";return;}
+  const [buildResponse,releasesResponse]=await Promise.all([
+   fetch("./build-info.json",{cache:"no-store"}),
+   fetch("https://api.github.com/repos/dah410544-oss/ahmedko-delivery/releases?per_page=30",{headers:{Accept:"application/vnd.github+json"}})
+  ]);
+  if(!buildResponse.ok||!releasesResponse.ok)throw new Error("release lookup failed");
+  const build=await buildResponse.json();
+  if(!/^[0-9a-f]{40}$/i.test(build.commit||""))throw new Error("invalid portal build identity");
+  const releases=await releasesResponse.json();
+  const candidates=releases.filter(item=>/^android-v[0-9]+$/i.test(item.tag_name||"")&&!item.draft&&!item.prerelease&&Array.isArray(item.assets)&&item.assets.some(asset=>asset.name==="app-release.apk"&&asset.size>0));
+  let release=null;
+  for(const candidate of candidates){
+   const tagResponse=await fetch("https://api.github.com/repos/dah410544-oss/ahmedko-delivery/git/ref/tags/"+encodeURIComponent(candidate.tag_name),{headers:{Accept:"application/vnd.github+json"}});
+   if(!tagResponse.ok)continue;
+   const tag=await tagResponse.json();
+   if(tag.object?.type==="commit"&&tag.object.sha===build.commit){release=candidate;break;}
+  }
+  if(!release){
+   label.textContent="الإصدار المحدّث قيد الاعتماد";
+   status.textContent="لا يوجد APK موقّع مطابق لنسخة التطبيق الحالية؛ لن نعرض إصداراً أقدم للتنزيل.";
+   return;
+  }
   const asset=release.assets.find(item=>item.name==="app-release.apk"&&item.size>0);
   button.href=asset.browser_download_url;
   button.removeAttribute("aria-disabled");
   label.textContent="تحميل تطبيق أحمدكو";
-  status.innerHTML="<strong>"+release.tag_name.replace("android-","")+"</strong> · "+(asset.size/1048576).toFixed(1)+" ميغابايت";
+  status.textContent=release.tag_name.replace("android-","")+" · "+(asset.size/1048576).toFixed(1)+" ميغابايت";
  }catch(e){
   label.textContent="تعذّر التحقق من التحميل";
-  status.textContent="أعد تحميل الصفحة بعد قليل للتحقق من الإصدار الرسمي.";
+  status.textContent="تعذّر التحقق من تطابق الإصدار؛ أعد تحميل الصفحة لاحقاً.";
  }
 })();
 </script>
