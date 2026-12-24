@@ -13,7 +13,7 @@ Android application ID: `com.ahmedko.delivery`
 - Rechecked the live office settings: commission remains 16% and currency remains ILS.
 - Added a team-account password-recovery flow to `account.html`. It sends a recovery link to the entered team email, then allows a new password only after Supabase returns a PASSWORD_RECOVERY session. The custom-domain and PWA account URLs still need to be added to Supabase Authentication → URL Configuration before recovery links are considered ready.
 - The intended management email `dah410544@gmail.com` is confirmed but does not yet have an `admin` role. The existing admin role remains attached to the previous account; do not remove it until the new account can sign in and its admin access is verified.
-- GitHub Actions validation/deployment for the account recovery commits has not yet been confirmed. Do not claim the updated page is live until the workflow and hosted page are checked.
+- GitHub Actions web validation and GitHub Pages deployment completed successfully for commit `a8d843b04bfc5a905ebf6486c3ed9e9c8487a2c6` (runs `51686032828` and `51686032810`). The Android preview build initially hit a Gradle distribution download timeout; the wrapper timeout was raised to 120 seconds. Android preview run `51686411769` then completed successfully and uploaded `AHMEDKO-DELIVERY-preview-debug` (debug-only, not an official signed release).
 
 ## Latest build evidence — 2026-12-24 evening
 
@@ -32,6 +32,20 @@ Latest repository audit commit: `9e1412ff086ce832e6c70685616c2b23fe71fc73` on `m
 - The `main` branch is not protected. No branch-protection setting was changed because that could disrupt the current direct-push workflow without an agreed review/merge process.
 
 This evidence covers repository files and GitHub Actions only. It does not prove successful installation on the owner's phone, production database safety, real transaction acceptance, or Play Store readiness.
+
+
+## Live security and restaurant portal corrections — 2026-12-25
+
+- Pinned `public.calculate_driver_earnings()` search path to `pg_catalog, public`.
+- Retired the unused legacy `public.place_store_order()` RPC and public driver directory `public.get_available_drivers()` by revoking browser execution from `public`, `anon`, and `authenticated`; the current app uses the authenticated delivery-linked restaurant checkout instead.
+- Restricted `public.is_admin()` execution to `authenticated` users; anonymous callers cannot query the helper.
+- Applied the restaurant portal schema and RPCs that were present in the repository but missing from the live database: `store_orders.delivery_order_id`, its foreign key and unique index, guarded `create_store_order_for_delivery()`, and `restaurant_update_order_status()`.
+- Verified both restaurant RPCs are `SECURITY DEFINER`, have pinned `search_path=pg_catalog, public`, and are executable by `authenticated` but not `anon`. The create RPC checks `auth.uid()` owns the linked `orders.customer_user_id` delivery order before creating the store inbox order.
+- Verified `get_my_customer_orders()` remains authenticated-only and `create_customer_order()` remains available to `anon` and `authenticated` for the intended guest-order path.
+- Rechecked office commission **16%** and currency **ILS**; neither was changed.
+- Reproducible SQL is recorded in `supabase/migrations/20261225_live_security_and_restaurant_portal.sql`.
+
+These checks do not replace end-to-end tests with separate customer, restaurant, driver, and office accounts. Password-recovery Redirect URLs in Supabase Auth still need configuration before the new management account can be activated; the existing admin role remains in place until the replacement account is verified.
 
 ## Verified in the repository
 
