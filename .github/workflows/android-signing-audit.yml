@@ -1,0 +1,82 @@
+name: Audit AHMEDKO Android signing configuration
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/android-signing-audit.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ahmedko-android-signing-audit
+  cancel-in-progress: true
+
+jobs:
+  verify-signing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Set up Java 21
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Validate configured signing key without publishing
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          for name in KEYSTORE_B64 KEY_ALIAS KEYSTORE_PASSWORD KEY_PASSWORD; do
+            if [[ -z "${!name}" ]]; then
+              echo "::error::A required Android signing secret is missing."
+              exit 1
+            fi
+          done
+
+          KEYSTORE="$RUNNER_TEMP/ahmedko-signing-audit.jks"
+          KEYSTORE_COPY="$RUNNER_TEMP/ahmedko-signing-audit-copy.jks"
+          LISTING="$RUNNER_TEMP/ahmedko-signing-audit.txt"
+          printf '%s' "$KEYSTORE_B64" | base64 --decode > "$KEYSTORE"
+          test -s "$KEYSTORE"
+
+          if ! keytool -list -v -keystore "$KEYSTORE" -storepass "$KEYSTORE_PASSWORD" > "$LISTING" 2>/dev/null; then
+            echo "::error::Configured keystore cannot be opened. No release was created."
+            exit 1
+          fi
+
+          if ! grep -Fq "Alias name: $KEY_ALIAS" "$LISTING"; then
+            echo "::error::Configured alias was not found in the keystore. No release was created."
+            exit 1
+          fi
+
+          cp "$KEYSTORE" "$KEYSTORE_COPY"
+          if ! keytool -keypasswd -keystore "$KEYSTORE_COPY" -storepass "$KEYSTORE_PASSWORD" -alias "$KEY_ALIAS" -keypass "$KEY_PASSWORD" -new "$KEY_PASSWORD" >/dev/null 2>&1; then
+            echo "::error::Configured key password does not unlock the selected alias. No release was created."
+            exit 1
+          fi
+
+          FINGERPRINT="$(awk '/SHA256:/{print toupper($2); exit}' "$LISTING" | tr -d ':')"
+          UPLOAD_FINGERPRINT="A2B0D3E5036DDBC6A199399FC0D0F5D7CD03462FB878FFDDF913A20884B03200"
+          LEGACY_FINGERPRINT="8CF266241B2F8C9BCBD112F159AE12EB7320C14B3735317689CD91EC7ABB3928"
+
+          if [[ "$FINGERPRINT" == "$UPLOAD_FINGERPRINT" ]]; then
+            IDENTITY="matches-the-archived-upload-key"
+          elif [[ "$FINGERPRINT" == "$LEGACY_FINGERPRINT" ]]; then
+            IDENTITY="matches-the-archived-legacy-release-key"
+          else
+            IDENTITY="valid-but-not-matched-to-either-archived-key"
+          fi
+
+          echo "Signing keystore: readable"
+          echo "Configured alias: present"
+          echo "Key password: validated on a temporary copy"
+          echo "Certificate identity: $IDENTITY"
+          echo "No APK/AAB was built, uploaded, or published."
