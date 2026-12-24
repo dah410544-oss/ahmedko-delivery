@@ -64,6 +64,16 @@ jobs:
         run: |
           set -euo pipefail
           npx cap add android
+          # Avoid Gradle wrapper cold-start timeouts on slower CI downloads.
+                    python3 - <<'PY'
+                    from pathlib import Path
+                    p = Path("android/gradle/wrapper/gradle-wrapper.properties")
+                    if not p.is_file():
+                        raise SystemExit("Gradle wrapper properties were not generated.")
+                    lines = [line for line in p.read_text().splitlines() if not line.startswith("networkTimeout=")]
+                    lines.append("networkTimeout=120000")
+                    p.write_text("\n".join(lines) + "\n")
+                    PY
           # Gradle's default 10-second wrapper download timeout is too short for CI cold starts.
           python3 - <<'PY'
           from pathlib import Path
