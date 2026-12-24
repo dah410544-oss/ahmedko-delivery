@@ -44,6 +44,7 @@ jobs:
           cp index.html site/index.html
           cp download.html site/download.html
           cp privacy.html site/privacy.html
+          cp terms.html site/terms.html
           cp icon.svg site/icon.svg
           cp -R www/. site/app/
           npm install --no-save --no-package-lock --no-audit --no-fund sharp
