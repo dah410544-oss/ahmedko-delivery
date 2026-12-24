@@ -5,6 +5,12 @@ name: Build AHMEDKO signed Android release
 # Build only after the persistent signing keystore has been verified.
 on:
   workflow_dispatch:
+    inputs:
+      publish_release:
+        description: "Publish this signed build publicly after owner review"
+        required: true
+        default: false
+        type: boolean
 
 permissions:
   contents: write
@@ -183,6 +189,7 @@ jobs:
           retention-days: 30
 
       - name: Publish verified Android release
+        if: ${{ inputs.publish_release }}
         env:
           GH_TOKEN: ${{ github.token }}
           BUILD_NUMBER: ${{ github.run_number }}
