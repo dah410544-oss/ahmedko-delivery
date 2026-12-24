@@ -1,5 +1,7 @@
 # AHMEDKO DELIVERY
 
+> مرجع التنظيم الوحيد للمشروع: [docs/AHMEDKO_MASTER_CONTROL.md](docs/AHMEDKO_MASTER_CONTROL.md). راجعه قبل أي تعديل أو نشر.
+
 منصة أحمدكو ديلفري للطلبات والتوصيل والمطاعم والنقل والخدمات اللوجستية.
 
 ## الروابط
