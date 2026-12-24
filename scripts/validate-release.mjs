@@ -49,7 +49,7 @@ const publicSite = await readFile("index.html", "utf8");
 if (!publicSite.includes('id="apkDownload"') ||
     !publicSite.includes("الموقع الرسمي لتحميل التطبيق") ||
     !publicSite.includes('id="webAppInstall"') ||
-    !publicSite.includes('href="app/"') ||
+    !publicSite.includes('href="https://dah410544-oss.github.io/ahmedko-delivery/app/"') ||
     publicSite.includes('id="akAppHome"') ||
     publicSite.includes('id="storeGrid"')) {
   throw new Error("The public website must link to the separate installable app route without embedding the customer app in the portal.");
