@@ -75,16 +75,7 @@ jobs:
         run: |
           set -euo pipefail
           npx cap add android
-          # Avoid Gradle wrapper cold-start timeouts on slower CI downloads.
-                    python3 - <<'PY'
-                    from pathlib import Path
-                    p = Path("android/gradle/wrapper/gradle-wrapper.properties")
-                    if not p.is_file():
-                        raise SystemExit("Gradle wrapper properties were not generated.")
-                    lines = [line for line in p.read_text().splitlines() if not line.startswith("networkTimeout=")]
-                    lines.append("networkTimeout=120000")
-                    p.write_text("\n".join(lines) + "\n")
-                    PY
+          sed -i '/^distributionUrl=/a networkTimeout=120000' android/gradle/wrapper/gradle-wrapper.properties
           npx cap sync android
           sudo apt-get update
           sudo apt-get install -y librsvg2-bin
