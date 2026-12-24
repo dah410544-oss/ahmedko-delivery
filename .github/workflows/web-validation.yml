@@ -51,6 +51,7 @@ jobs:
           const manifest = JSON.parse(await readFile('site/app/manifest.webmanifest', 'utf8'));
           const app = await readFile('site/app/index.html', 'utf8');
           if (!portal.includes('id="webAppInstall"') || !portal.includes('href="./app/"') ||
+              !portal.includes("./build-info.json") || !portal.includes("/git/ref/tags/") ||
               manifest.start_url !== '/app/' ||
               manifest.scope !== '/app/' ||
               !app.includes('navigator.serviceWorker.register') ||
