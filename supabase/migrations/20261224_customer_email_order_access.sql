@@ -1,47 +1,56 @@
--- AHMEDKO DELIVERY: allow verified-email customers to read only their own linked orders.
--- Replaces the legacy verified-phone requirement in get_my_customer_orders().
--- Safe scope: function definition and execute grants only; no order rows, tables,
--- wallet balances, pricing, driver assignment, or existing ownership links are changed.
+-- AHMEDKO DELIVERY: email-authenticated customers can read only their own linked orders.
+-- Replaces legacy phone-confirmation-only customer tracking.
+-- Safe scope: replaces one read-only RPC and its execute grants; no order rows,
+-- wallet balances, pricing, driver assignments, or ownership links are changed.
 --
--- IMPORTANT: authenticated customer orders are linked by create_customer_order()
--- through auth.uid(). Older anonymous orders remain unlinked and must be reviewed
+-- New authenticated orders are linked server-side by create_customer_order()
+-- using auth.uid(). Older anonymous orders remain unlinked and must be reviewed
 -- by the office before any ownership transfer.
 
-create or replace function public.get_my_customer_orders()
+drop function if exists public.get_my_customer_orders();
+
+create function public.get_my_customer_orders()
 returns table (
   order_id uuid,
-  status text,
-  created_at timestamptz,
   pickup_address text,
   delivery_address text,
-  delivery_price numeric,
   order_type text,
-  vehicle_type text
+  status text,
+  delivery_price numeric,
+  created_at timestamptz
 )
 language plpgsql
 stable
 security definer
-set search_path = pg_catalog, public
+set search_path = pg_catalog, public, auth
 as $function$
 begin
   if auth.uid() is null then
     raise exception 'يجب تسجيل الدخول إلى حسابك أولاً.';
   end if;
 
+  if not exists (
+    select 1
+    from auth.users u
+    where u.id = auth.uid()
+      and u.email_confirmed_at is not null
+  ) then
+    raise exception 'يجب تأكيد البريد الإلكتروني أولاً.';
+  end if;
+
   return query
   select
     o.id,
-    o.status::text,
-    o.created_at,
     o.pickup_address,
     o.delivery_address,
+    o.order_type::text,
+    o.status::text,
     o.delivery_price,
-    o.order_type,
-    o.vehicle_type
-  from public.orders as o
+    o.created_at
+  from public.orders o
   where o.customer_user_id = auth.uid()
   order by o.created_at desc
-  limit 50;
+  limit 100;
 end;
 $function$;
 
