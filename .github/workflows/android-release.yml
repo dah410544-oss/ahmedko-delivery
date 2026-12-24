@@ -106,7 +106,7 @@ jobs:
             echo "::error::The keystore opens, but ANDROID_KEY_ALIAS is missing or ANDROID_KEY_PASSWORD/alias configuration is incorrect."
             exit 1
           fi
-          EXPECTED_CERT_SHA256="A2:B0:D3:E5:03:6D:DB:C6:A1:99:39:9F:C0:D0:F5:D7:CD:03:46:2F:B8:78:FF:DD:F9:13:A2:08:84:B0:32:00"
+          EXPECTED_CERT_SHA256="8C:F2:66:24:1B:2F:8C:9B:CB:D1:12:F1:59:AE:12:EB:73:20:C1:4B:37:35:31:76:89:CD:91:EC:7A:BB:39:28"
           ACTUAL_CERT_SHA256="$(keytool -list -v -keystore "$AHMEDKO_KEYSTORE_PATH" -storepass "$KEYSTORE_PASSWORD" -alias "$KEY_ALIAS" | awk -F': ' '/SHA256:/{print $2; exit}')"
           if [[ "$ACTUAL_CERT_SHA256" != "$EXPECTED_CERT_SHA256" ]]; then
             echo "::error::Signing certificate fingerprint does not match the approved AHMEDKO upload key. Refusing to build."
