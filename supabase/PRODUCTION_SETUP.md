@@ -58,7 +58,12 @@
 1. افتح **Authentication → Sign In / Providers → Email** وتأكد من تفعيل Email provider وEmail OTP، ومن تفعيل **Confirm email** حتى لا يُنشأ حساب موثّق دون تأكيد البريد. إذا كان خيار Confirm email معطّلاً سابقاً، أعد تفعيله قبل استقبال حسابات العملاء الحقيقية؛ وإلا فلن يكون فحص `email_confirmed_at` دليلاً على أن العميل أثبت ملكية بريده.
 2. افتح **Authentication → URL Configuration**:
    - Site URL: `https://dah410544-oss.github.io/ahmedko-delivery/`
-   - أضف Redirect URL المسموح: `https://dah410544-oss.github.io/ahmedko-delivery/account.html`
+   - أضف روابط Redirect URL المسموحة التالية حتى تعمل روابط استعادة كلمة المرور على رابط الموقع أو داخل التطبيق المثبت:
+     - `https://dah410544-oss.github.io/ahmedko-delivery/account.html`
+     - `https://dah410544-oss.github.io/ahmedko-delivery/app/account.html`
+     - `https://ahmedk-dahbour.cc.cd/account.html`
+     - `https://ahmedk-dahbour.cc.cd/app/account.html`
+   - استخدم رابط الصفحة الذي يفتح منه المستخدم عند طلب الاستعادة؛ يجب أن يكون مسموحاً حرفياً في القائمة.
 3. افتح **Authentication → Email Templates** وعدّل كلاً من:
    - **Confirm signup**
    - **Magic Link**
