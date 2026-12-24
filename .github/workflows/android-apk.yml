@@ -55,6 +55,18 @@ jobs:
 
       - name: Create Android project
         run: npx cap add android
+      - name: Increase Gradle wrapper download timeout
+        run: |
+          # Avoid Gradle wrapper cold-start timeouts on slower CI downloads.
+                    python3 - <<'PY'
+                    from pathlib import Path
+                    p = Path("android/gradle/wrapper/gradle-wrapper.properties")
+                    if not p.is_file():
+                        raise SystemExit("Gradle wrapper properties were not generated.")
+                    lines = [line for line in p.read_text().splitlines() if not line.startswith("networkTimeout=")]
+                    lines.append("networkTimeout=120000")
+                    p.write_text("\n".join(lines) + "\n")
+                    PY
 
       - name: Generate branded Android icons and splash assets
         run: npx capacitor-assets generate --android --iconBackgroundColor "#071A35" --splashBackgroundColor "#071A35"
