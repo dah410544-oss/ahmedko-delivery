@@ -50,6 +50,13 @@ footer{text-align:center;color:#c5d2e2;font-size:11px;padding:20px}
 <label for="password">كلمة المرور</label><input id="password" type="password" autocomplete="current-password" required placeholder="كلمة المرور">
 <button id="teamLogin" class="dark" type="submit">دخول آمن</button>
 </form>
+<button id="teamReset" class="switch" type="button">نسيت كلمة المرور؟</button>
+<div id="teamRecoveryArea" style="display:none">
+  <p class="hint">استخدم الرابط الذي يصلك إلى بريد الفريق لتعيين كلمة مرور جديدة.</p>
+  <label for="teamNewPassword">كلمة المرور الجديدة</label>
+  <input id="teamNewPassword" type="password" autocomplete="new-password" minlength="10" placeholder="10 أحرف على الأقل">
+  <button id="saveTeamPassword" class="primary" type="button">حفظ كلمة المرور الجديدة</button>
+</div>
 </div>
 <div id="teamMessage" class="message" hidden role="status"></div>
 </section>
@@ -164,6 +171,47 @@ $("teamToggle").addEventListener("click",()=>{
   const on=$("teamArea").style.display!=="block";
   $("teamArea").style.display=on?"block":"none";
   $("teamToggle").textContent=on?"إخفاء دخول الفريق":"دخول فريق أحمدكو";
+});
+
+$("teamReset").addEventListener("click",async()=>{
+  const email=$("email").value.trim().toLowerCase();
+  if(!email){setMsg("teamMessage","أدخل البريد الإلكتروني لحساب الفريق أولاً.","error");$("email").focus();return;}
+  const b=$("teamReset");b.disabled=true;
+  setMsg("teamMessage","جارٍ طلب رابط استعادة كلمة المرور...");
+  $("teamMessage").hidden=false;
+  try{
+    const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+window.location.pathname});
+    if(error)throw error;
+    setMsg("teamMessage","إذا كان البريد مسجلاً، فسيصلك رابط آمن لاستعادة كلمة المرور. افحص الوارد والرسائل غير المرغوب فيها.","success");
+  }catch(err){
+    setMsg("teamMessage","تعذر إرسال رابط الاستعادة: "+(err.message||"تحقق من إعدادات البريد وروابط إعادة التوجيه في Supabase."),"error");
+  }finally{b.disabled=false;}
+});
+
+$("saveTeamPassword").addEventListener("click",async()=>{
+  const password=$("teamNewPassword").value;
+  if(password.length<10){setMsg("teamMessage","اجعل كلمة المرور 10 أحرف على الأقل.","error");return;}
+  const b=$("saveTeamPassword");b.disabled=true;
+  try{
+    const {error}=await db.auth.updateUser({password});
+    if(error)throw error;
+    await db.auth.signOut();
+    $("teamRecoveryArea").style.display="none";
+    $("password").value="";
+    setMsg("teamMessage","تم تحديث كلمة المرور. يمكنك الآن تسجيل الدخول إلى حساب الفريق بكلمة المرور الجديدة.","success");
+  }catch(err){
+    setMsg("teamMessage","تعذر تحديث كلمة المرور: "+(err.message||"قد يكون رابط الاستعادة منتهي الصلاحية؛ اطلب رابطاً جديداً."),"error");
+  }finally{b.disabled=false;}
+});
+
+db.auth.onAuthStateChange((event)=>{
+  if(event==="PASSWORD_RECOVERY"){
+    $("teamArea").style.display="block";
+    $("teamRecoveryArea").style.display="block";
+    $("teamMessage").hidden=false;
+    setMsg("teamMessage","تم فتح رابط الاستعادة. أدخل كلمة مرور جديدة لحساب الفريق.");
+    $("teamNewPassword").focus();
+  }
 });
 
 $("teamForm").addEventListener("submit",async e=>{
