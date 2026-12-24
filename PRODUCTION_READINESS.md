@@ -8,17 +8,18 @@ Android application ID: `com.ahmedko.delivery`
 
 ## Latest build evidence — 2026-12-24
 
-The premium reference-inspired native home redesign is committed in `_app/index.html` and included in the Android local web bundle. It includes the navy/gold crown identity, hero scooter artwork, search, four service categories, a live featured-store row (up to five actual active stores), wallet and assistant shortcuts, and five-item bottom navigation. The money-transfer information page includes the approved preliminary region list and remains interest-only; it does not accept funds or create transfers.
+The repository was re-audited on 2026-12-24. The latest verified source commit at the time of the audit was `ec7dec26d90161b30fab74335316193048dd2188`.
 
-Latest workflow evidence:
-- Web validation on commit `d45a673407562ee870f3ca697c7d9cdcd628491e`: run `51635962871` — success. Dependency audit found 0 vulnerabilities; release validation passed; JavaScript syntax check passed for 24 scripts.
-- GitHub Pages deployment on the same commit: run `51635962765` — success.
-- Android preview APK on commit `ebcf8f999f5fc42e1c637e0c302c0aec8e71e137`: run `51635477484` — success. Artifact `AHMEDKO-DELIVERY-preview-debug`, 4,080,897 bytes; APK archive integrity and bundled app assets inspected on 2026-12-24. It is debug-signed only, not a release-signed APK/AAB.
-- The deprecated GitHub release action was replaced with the GitHub CLI in commit `d45a673407562ee870f3ca697c7d9cdcd628491e`; validation and Pages deployment both passed after that workflow change.
+- GitHub Pages deployment run `51638206395` — success.
+- Web validation run `51638206425` — success.
+- Android preview build run `51638206474` — success; artifact `AHMEDKO-DELIVERY-preview-debug`, 4,080,893 bytes, retained until 2027-01-07.
+- The preview artifact is a **debug APK only**. It is not the permanent-key release APK and is not a Play Store AAB.
+- GitHub Releases was empty at the audit time; the public download portal correctly keeps the official APK button disabled until it finds a non-draft, non-prerelease `android-vN` release containing a non-empty `app-release.apk`.
+- The signed release workflow is manual-only and requires the original permanent keystore plus four correctly matched GitHub Actions secrets. Do not generate a replacement key to bypass a password or alias error.
+- The public branding change to `أحمدكو | AHMEDKO GO` passed web validation and Pages deployment on the audited commit.
+- A subsequent maintenance commit copies `terms.html` into the Pages output because the portal links to that page. Its deployment must be verified from the workflow run associated with the newer commit before declaring the fix live.
 
-The Android artifact is a **debug preview only**, not a release-signed APK/AAB and not suitable for Google Play publication. It is available for UI/device testing only. Debug APK signing is not proof that it can update an already installed production-signed app; test installation separately and do not uninstall the existing app until the permanent release key is recovered.
-
-The signed Android workflow remains blocked by the persistent keystore validation failure recorded on 2026-12-13: the decoded keystore could not be opened with the configured store password (`Keystore was tampered with, or password was incorrect`). Do not create or rotate a signing key to work around this. The official signed release must use the original permanent keystore and all four correctly matched secrets.
+This section records build evidence only. It does not prove that the app has been installed over a prior signed build, that Supabase production migrations are applied, or that real customer/driver/restaurant transactions have passed acceptance testing.
 
 ## Verified in the repository
 
