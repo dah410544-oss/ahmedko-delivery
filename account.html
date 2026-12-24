@@ -79,7 +79,7 @@ async function sendCode(event){
     const {error}=await db.auth.signInWithOtp({email,options:{shouldCreateUser:true,emailRedirectTo:window.location.href}});
     if(error)throw error;
     pendingEmail=email; showCode(true);
-    setMsg("customerMessage","تم إرسال طلب التحقق. افتح رسالة أحمدكو في بريدك، وانسخ الرمز المكوّن من أرقام ثم أدخله هنا. إذا وصلتك رسالة برابط فقط، افتح الرابط لإكمال الدخول.", "success");
+    setMsg("customerMessage","تم إرسال الرسالة بنجاح", "success");
     $("code").focus();
   }catch(e){
     setMsg("customerMessage","تعذر إرسال رسالة التحقق: "+(e.message||"تحقق من إعداد البريد وSMTP في Supabase."),"error");
