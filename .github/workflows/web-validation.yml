@@ -43,20 +43,23 @@ jobs:
           await sharp('icon.svg').resize(192, 192).png().toFile('site/app/icon-192.png');
           await sharp('icon.svg').resize(512, 512).png().toFile('site/app/icon-512.png');
           NODE
-          node scripts/prepare-pages.mjs
+          AHMEDKO_PAGES_BASE_PATH=/app/ node scripts/prepare-pages.mjs
+          printf "ahmedk-dahbour.cc.cd\n" > site/CNAME
           node --input-type=module <<'NODE'
           import { readFile } from 'node:fs/promises';
           const portal = await readFile('index.html', 'utf8');
           const manifest = JSON.parse(await readFile('site/app/manifest.webmanifest', 'utf8'));
           const app = await readFile('site/app/index.html', 'utf8');
-          if (!portal.includes('id="webAppInstall"') || !portal.includes('href="https://dah410544-oss.github.io/ahmedko-delivery/app/"') ||
-              manifest.start_url !== '/ahmedko-delivery/app/' ||
-              manifest.scope !== '/ahmedko-delivery/app/' ||
+          if (!portal.includes('id="webAppInstall"') || !portal.includes('href="./app/"') ||
+              manifest.start_url !== '/app/' ||
+              manifest.scope !== '/app/' ||
               !app.includes('navigator.serviceWorker.register') ||
               !app.includes('beforeinstallprompt')) {
             throw new Error('Installable app route, manifest scope, service worker or install prompt is missing.');
           }
-          console.log('Installable AHMEDKO app, scoped manifest, offline service worker and portal install link passed.');
+          const cname = (await readFile('site/CNAME', 'utf8')).trim();
+          if (cname !== 'ahmedk-dahbour.cc.cd') throw new Error('Custom-domain CNAME is missing from the Pages artifact.');
+          console.log('Custom-domain portal, /app/ manifest, offline service worker, install prompt and CNAME passed.');
           NODE
 
       - name: Lint GitHub Actions workflows
