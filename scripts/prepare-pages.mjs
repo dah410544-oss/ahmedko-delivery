@@ -15,7 +15,7 @@ if (html.includes("AHMEDKO_PWA_INSTALL_V1")) {
   throw new Error("PWA install bootstrap already exists; refusing duplicate injection.");
 }
 
-const appBasePath = (process.env.AHMEDKO_PAGES_BASE_PATH || "/app/").replace(/^\/*/, "/").replace(/\/*$/, "/");
+const appBasePath = (process.env.AHMEDKO_PAGES_BASE_PATH || "./").replace(/^\/*/, "/").replace(/\/*$/, "/");
 manifest.id = appBasePath;
 manifest.start_url = appBasePath;
 manifest.scope = appBasePath;
