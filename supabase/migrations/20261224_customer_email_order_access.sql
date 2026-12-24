@@ -1,11 +1,28 @@
 -- AHMEDKO DELIVERY: email-authenticated customers can read only their own linked orders.
 -- Replaces legacy phone-confirmation-only customer tracking.
--- Safe scope: replaces one read-only RPC and its execute grants; no order rows,
--- wallet balances, pricing, driver assignments, or ownership links are changed.
+-- Replaces one read-only RPC and its execute grants; no order rows, wallet balances,
+-- pricing, driver assignments, or ownership links are changed.
 --
--- New authenticated orders are linked server-side by create_customer_order()
--- using auth.uid(). Older anonymous orders remain unlinked and must be reviewed
--- by the office before any ownership transfer.
+-- Prerequisite: wallet_checkout.sql and 20261212_link_customer_orders_to_auth.sql
+-- must already be applied so orders.customer_user_id exists and new orders are linked
+-- server-side through auth.uid(). Older anonymous orders remain unlinked and require
+-- separate office review before any ownership transfer.
+
+begin;
+
+do $preflight$
+begin
+  if not exists (
+    select 1
+    from information_schema.columns
+    where table_schema = 'public'
+      and table_name = 'orders'
+      and column_name = 'customer_user_id'
+  ) then
+    raise exception 'Run wallet_checkout.sql and 20261212_link_customer_orders_to_auth.sql before this migration.';
+  end if;
+end;
+$preflight$;
 
 drop function if exists public.get_my_customer_orders();
 
@@ -59,3 +76,5 @@ revoke all on function public.get_my_customer_orders() from anon;
 grant execute on function public.get_my_customer_orders() to authenticated;
 
 notify pgrst, 'reload schema';
+
+commit;
