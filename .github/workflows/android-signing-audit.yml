@@ -46,6 +46,17 @@ jobs:
           LISTING="$RUNNER_TEMP/ahmedko-signing-audit.txt"
           printf '%s' "$KEYSTORE_B64" | base64 --decode > "$KEYSTORE"
           test -s "$KEYSTORE"
+          KEYSTORE_SHA256="$(sha256sum "$KEYSTORE" | awk '{print tolower($1)}')"
+          case "$KEYSTORE_SHA256" in
+            8392b25411da82237723218a32f3a84f7d89882e2424430d689712f8e7d9999f)
+              echo "Decoded keystore file: matches archived upload-key file" ;;
+            5978a1052b4de7ad01788f248f4c23d430ba44a92638144fe2fee9a06adb159e)
+              echo "Decoded keystore file: matches archived legacy release-key file" ;;
+            bb249dabce8f518fcdfd18d4a519df6944c9f20436e9c54ba0454a673dbe6b9a)
+              echo "Decoded keystore file: matches archived release-new file (credentials not yet verified)" ;;
+            *)
+              echo "Decoded keystore file: does not match any archived candidate" ;;
+          esac
 
           if ! keytool -list -v -keystore "$KEYSTORE" -storepass "$KEYSTORE_PASSWORD" > "$LISTING" 2>/dev/null; then
             echo "::error::Configured keystore cannot be opened. No release was created."
