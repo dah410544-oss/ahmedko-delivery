@@ -1,19 +1,20 @@
 # AHMEDKO DELIVERY — Production Readiness
 
-Last repository audit: 2026-12-23
+Last repository audit: 2026-12-24
 Repository: `dah410544-oss/ahmedko-delivery`
 Production commission: **16% office / 84% driver**
 Currency: **ILS (₪)**
 Android application ID: `com.ahmedko.delivery`
 
-## Latest build evidence — 2026-12-23
+## Latest build evidence — 2026-12-24
 
-The premium reference-inspired native home redesign is committed in `_app/index.html` and included in the Android local web bundle. It includes the navy/gold crown identity, hero scooter artwork, search, four service categories, a live featured-store row (up to five actual active stores), wallet and assistant shortcuts, and five-item bottom navigation.
+The premium reference-inspired native home redesign is committed in `_app/index.html` and included in the Android local web bundle. It includes the navy/gold crown identity, hero scooter artwork, search, four service categories, a live featured-store row (up to five actual active stores), wallet and assistant shortcuts, and five-item bottom navigation. The money-transfer information page includes the approved preliminary region list and remains interest-only; it does not accept funds or create transfers.
 
-Latest workflow evidence on commit `0d0777e84a4ac2d5e6ddd831a0dc56953ebeab05`:
-- Web validation: run `51387638930` — success.
-- GitHub Pages deployment: run `51387638783` — success.
-- Android preview APK: run `51387638950` — success. Artifact `AHMEDKO-DELIVERY-preview-debug`, 4,077,960 bytes, downloaded and extracted on 2026-12-23.
+Latest workflow evidence:
+- Web validation on commit `d45a673407562ee870f3ca697c7d9cdcd628491e`: run `51635962871` — success. Dependency audit found 0 vulnerabilities; release validation passed; JavaScript syntax check passed for 24 scripts.
+- GitHub Pages deployment on the same commit: run `51635962765` — success.
+- Android preview APK on commit `ebcf8f999f5fc42e1c637e0c302c0aec8e71e137`: run `51635477484` — success. Artifact `AHMEDKO-DELIVERY-preview-debug`, 4,080,897 bytes; APK archive integrity and bundled app assets inspected on 2026-12-24. It is debug-signed only, not a release-signed APK/AAB.
+- The deprecated GitHub release action was replaced with the GitHub CLI in commit `d45a673407562ee870f3ca697c7d9cdcd628491e`; validation and Pages deployment both passed after that workflow change.
 
 The Android artifact is a **debug preview only**, not a release-signed APK/AAB and not suitable for Google Play publication. It is available for UI/device testing only. Debug APK signing is not proof that it can update an already installed production-signed app; test installation separately and do not uninstall the existing app until the permanent release key is recovered.
 
