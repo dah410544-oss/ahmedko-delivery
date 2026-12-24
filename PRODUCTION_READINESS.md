@@ -6,20 +6,23 @@ Production commission: **16% office / 84% driver**
 Currency: **ILS (₪)**
 Android application ID: `com.ahmedko.delivery`
 
-## Latest build evidence — 2026-12-24
+## Latest build evidence — 2026-12-24 evening
 
-The repository was re-audited on 2026-12-24. The latest verified source commit at the time of the audit was `ec7dec26d90161b30fab74335316193048dd2188`.
+Latest repository audit commit: `9e1412ff086ce832e6c70685616c2b23fe71fc73` on `main`.
 
-- GitHub Pages deployment run `51638206395` — success.
-- Web validation run `51638206425` — success.
-- Android preview build run `51638206474` — success; artifact `AHMEDKO-DELIVERY-preview-debug`, 4,080,893 bytes, retained until 2027-01-07.
-- The preview artifact is a **debug APK only**. It is not the permanent-key release APK and is not a Play Store AAB.
-- GitHub Releases was empty at the audit time; the public download portal correctly keeps the official APK button disabled until it finds a non-draft, non-prerelease `android-vN` release containing a non-empty `app-release.apk`.
-- The signed release workflow is manual-only and requires the original permanent keystore plus four correctly matched GitHub Actions secrets. Do not generate a replacement key to bypass a password or alias error.
-- The public branding change to `أحمدكو | AHMEDKO GO` passed web validation and Pages deployment on the audited commit.
-- A subsequent maintenance commit copies `terms.html` into the Pages output because the portal links to that page. Its deployment must be verified from the workflow run associated with the newer commit before declaring the fix live.
+- The preceding hosted-app validation and Pages deployment on commit `67d6fd8e88a19ba0964b032496678a88ab6c6152` both completed successfully (runs `51640357825` and `51640357894`).
+- A PWA install-routing defect was found: the manifest under `/app/` pointed its `id`, `start_url`, and `scope` at the site root. This could make an installed web app open the public download portal rather than the application.
+- Fixed `manifest.webmanifest` so all three values point to `/ahmedko-delivery/app/`, and strengthened `scripts/validate-release.mjs` to reject a root-scoped manifest.
+- The Pages deployment, web validation, and Android preview workflows for the latest fix were queued at the time of this record. Do not call this correction live until those runs succeed and the hosted manifest is checked.
+- GitHub Releases remains empty. There is no official signed APK or Play Store AAB published.
+- The last known Android preview artifact is debug-only; it cannot be represented as a permanent-key release or assumed compatible with an already installed APK.
+- `capacitor.config.json` now uses display name `أحمدكو` and retains package ID `com.ahmedko.delivery`.
+- The current `icon.svg` is a generic A/road/parcel graphic, not the owner's approved Arabic Ahmedko wordmark with its gold crown. Do not publish it as the final brand icon; obtain the official source artwork first.
+- Supabase production schema, RLS, RPC definitions, realtime publication, wallet balances, and SMTP/FCM configuration have not been inspected through a live project connection in this audit. SQL files in GitHub are not proof of deployment.
+- Android signing keystore identity and the four signing secrets have not been verified. Do not run the signed-release workflow until the original permanent keystore, alias, passwords, and any previously distributed certificate are matched.
+- The `main` branch is not protected. No branch-protection setting was changed because that could disrupt the current direct-push workflow without an agreed review/merge process.
 
-This section records build evidence only. It does not prove that the app has been installed over a prior signed build, that Supabase production migrations are applied, or that real customer/driver/restaurant transactions have passed acceptance testing.
+This evidence covers repository files and GitHub Actions only. It does not prove successful installation on the owner's phone, production database safety, real transaction acceptance, or Play Store readiness.
 
 ## Verified in the repository
 
