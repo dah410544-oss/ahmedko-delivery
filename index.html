@@ -20,10 +20,8 @@ body{margin:0;min-height:100svh;overflow-x:hidden;color:var(--white);font-family
 a{color:inherit}
 .page{width:min(100% - 34px,1120px);min-height:100svh;margin:auto;display:flex;flex-direction:column;position:relative}
 header{height:94px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:relative;z-index:2}
-.brand{display:flex;align-items:center;gap:13px;text-decoration:none}
-.logo{width:62px;height:58px;display:block;overflow:visible}
-.brand-name{font-size:24px;font-weight:950;line-height:1.05}
-.brand-name small{display:block;font-size:9px;letter-spacing:2px;color:var(--gold);margin-top:6px;direction:ltr;text-align:right}
+.brand{display:flex;align-items:center;text-decoration:none}
+.logo{width:clamp(112px,15vw,150px);height:auto;display:block;overflow:visible}
 .header-tag{border:1px solid #f5c32b55;background:#f5c32b0d;color:var(--gold2);border-radius:99px;padding:9px 14px;font-size:11px;font-weight:850}
 main{flex:1;position:relative;display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:52px;padding:48px 0 54px;isolation:isolate}
 .watermark{position:absolute;z-index:-1;width:min(75vw,690px);height:auto;left:-120px;top:50%;transform:translateY(-50%);opacity:.055;pointer-events:none;filter:drop-shadow(0 0 30px #f5c32b)}
@@ -80,7 +78,7 @@ footer{border-top:1px solid var(--line);padding:15px 0 20px;display:flex;align-i
 footer nav{display:flex;gap:14px;flex-wrap:wrap}
 footer a{color:#c4d0df;text-decoration:none}
 @media(max-width:800px){.page{width:min(100% - 26px,600px)}header{height:78px}.header-tag{font-size:9px;padding:7px 10px}main{grid-template-columns:1fr;gap:14px;padding:35px 0 30px}.copy{text-align:center}.lead{font-size:14px;margin:auto}.promise{justify-content:center}.download-card{margin:0 auto;text-align:right}.visual{min-height:410px;grid-row:2}.orbit{width:320px}.logistics-card{width:min(100%,350px);padding:19px}.route-art{height:145px}.visual-caption{bottom:0}.watermark{width:100%;left:0;top:56%}.contact{margin-top:4px}footer{flex-direction:column;text-align:center}footer nav{justify-content:center}}
-@media(max-width:390px){.brand-name{font-size:20px}.logo{width:51px}.header-tag{max-width:125px;text-align:center}.fleet span{font-size:9px;padding:9px 3px}}
+@media(max-width:390px){.logo{width:104px}.header-tag{max-width:125px;text-align:center}.fleet span{font-size:9px;padding:9px 3px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
@@ -88,13 +86,21 @@ footer a{color:#c4d0df;text-decoration:none}
 <div class="page">
 <header>
  <a class="brand" href="./" aria-label="أحمدكو - الصفحة الرئيسية">
-  <svg class="logo" viewBox="0 0 100 90" role="img" aria-label="تاج أحمدكو الذهبي">
-   <defs><linearGradient id="crownGold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff1a1"/><stop offset=".5" stop-color="#f5c32b"/><stop offset="1" stop-color="#c98508"/></linearGradient></defs>
-   <path d="M12 58 20 20 39 42 50 5 62 42 81 20 89 58Z" fill="url(#crownGold)" stroke="#ffe69a" stroke-width="3" stroke-linejoin="round"/>
-   <path d="M18 69H83" stroke="#ffe69a" stroke-width="5" stroke-linecap="round"/>
-   <circle cx="20" cy="17" r="5" fill="#ffe69a"/><circle cx="50" cy="5" r="5" fill="#ffe69a"/><circle cx="81" cy="17" r="5" fill="#ffe69a"/>
+  <svg class="logo" viewBox="0 0 360 205" role="img" aria-labelledby="logoTitle">
+   <title id="logoTitle">شعار أحمدكو الأصلي مع التاج الذهبي</title>
+   <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff1a1"/><stop offset=".48" stop-color="#f5c32b"/><stop offset="1" stop-color="#c98508"/></linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+   </defs>
+   <g filter="url(#glow)" fill="url(#gold)" stroke="#ffe69a" stroke-width="2.5" stroke-linejoin="round">
+    <path d="M115 63 130 20 164 47 180 5 197 47 231 20 246 63 225 79H136Z"/>
+    <path d="M126 82H235" fill="none" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="130" cy="17" r="6" stroke="none"/><circle cx="180" cy="5" r="6" stroke="none"/><circle cx="231" cy="17" r="6" stroke="none"/>
+   </g>
+   <text x="180" y="151" text-anchor="middle" fill="#fff" font-size="66" font-weight="900" font-family="Tahoma,Arial,sans-serif">أحمدكو</text>
+   <path d="M67 171H293" stroke="url(#gold)" stroke-width="2.5" stroke-linecap="round"/>
+   <circle cx="180" cy="171" r="4" fill="#ffe69a"/>
   </svg>
-  <span class="brand-name">أحمدكو<small>AHMEDKO DELIVERY</small></span>
  </a>
  <span class="header-tag">الموقع الرسمي لتحميل التطبيق · بوابة التثبيت</span>
 </header>
