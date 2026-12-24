@@ -1,8 +1,8 @@
 {
   "id": "/ahmedko-delivery/",
-  "name": "أحمدكو ديلفري | AHMEDKO DELIVERY",
+  "name": "أحمدكو | AHMEDKO GO",
   "short_name": "أحمدكو",
-  "description": "التطبيق الموحد لأحمدكو ديلفري للطلبات والتوصيل والمطاعم والنقل والخدمات اللوجستية في غزة والجنوب.",
+  "description": "التطبيق الموحد لأحمدكو للنقل والتوصيل والخدمات اللوجستية.",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "/ahmedko-delivery/",
