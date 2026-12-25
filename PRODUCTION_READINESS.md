@@ -220,3 +220,10 @@ Never create a replacement signing key for an already distributed app. Never pla
 - Invalid or incomplete submissions no longer consume one of the three allowed order attempts in ten minutes.
 - The HMAC phone fingerprint, transaction-scoped advisory lock, per-phone limit, guest checkout behavior, and order validation remain unchanged.
 - Applied the function replacement to the live Supabase project and verified the stored definition places the rate-limit insert after route and price validation.
+
+
+## Order-table insert least privilege — 2026-12-25
+
+- Repository search found no browser-side direct inserts into `public.orders`; customer and restaurant delivery orders use validated RPC functions.
+- Revoked direct `INSERT` from `anon` and `authenticated` on `public.orders`. The `SECURITY DEFINER` guest-order RPC retains its validated insert path.
+- Applied the ACL migration to live Supabase. A transaction-scoped guest-order RPC smoke test completed and rolled back; live order count remained 6.
