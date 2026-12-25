@@ -46,7 +46,7 @@ jobs:
           await sharp('icon.svg').resize(512, 512).png().toFile('site/app/icon-512.png');
           NODE
           AHMEDKO_PAGES_BASE_PATH=/app/ node scripts/prepare-pages.mjs
-          printf "ahmedk-dahbour.cc.cd\n" > site/CNAME
+          printf "ahmedko-dahbour.cc.cd\n" > site/CNAME
           node --input-type=module <<'NODE'
           import { readFile } from 'node:fs/promises';
           const portal = await readFile('index.html', 'utf8');
@@ -72,7 +72,7 @@ jobs:
             throw new Error('Installable app route, manifest scope, service worker or install prompt is missing.');
           }
           const cname = (await readFile('site/CNAME', 'utf8')).trim();
-          if (cname !== 'ahmedk-dahbour.cc.cd') throw new Error('Custom-domain CNAME is missing from the Pages artifact.');
+          if (cname !== 'ahmedko-dahbour.cc.cd') throw new Error('Custom-domain CNAME is missing from the Pages artifact.');
           console.log('Custom-domain portal, shipping inquiry page, /app/ manifest, offline service worker, install prompt and CNAME passed.');
           NODE
 
