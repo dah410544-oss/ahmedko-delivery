@@ -59,12 +59,24 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 @media(max-width:760px){main{margin:17px auto}.intro{border-radius:21px}.panel{border-radius:18px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
+
+.order-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:0 0 16px;padding:12px;background:#f7f9fc;border:1px solid #e6ebf2;border-radius:16px}
+.order-step{display:flex;align-items:flex-start;gap:8px;min-width:0}
+.order-step>span{display:grid;place-items:center;flex:0 0 25px;height:25px;border-radius:50%;background:#f5c32b;color:#071a35;font-weight:900;font-size:12px}
+.order-step strong{display:block;color:#102849;font-size:12px;line-height:1.6}
+.order-step small{display:block;color:#64748b;font-size:10px;line-height:1.7;margin-top:2px}
+@media(max-width:560px){.order-steps{grid-template-columns:1fr;gap:10px;padding:12px}.order-step{align-items:center}.order-step small{font-size:11px}}
 </style>
 </head>
 <body>
 <header><div class="brand">AHMEDKO <span>DELIVERY</span></div><nav aria-label="التنقل الرئيسي" style="display:flex;gap:16px;align-items:center"><a href="./wallet.html">محفظتي 💳</a><a class="home-link" href="./index.html#home">الرئيسية ←</a></nav></header>
 <main>
 <section class="intro"><h1>كل مشوارك يبدأ من هنا 🚚</h1><p>أدخل تفاصيل الاستلام والتسليم، وسيراجع مكتب أحمدكو طلبك ويتواصل معك لتأكيد أجرة التوصيل.</p></section>
+<section class="order-steps" aria-label="خطوات طلب التوصيل">
+ <div class="order-step"><span>١</span><div><strong>أرسل طلبك</strong><small>اكتب بيانات التواصل وموقعي الاستلام والتسليم.</small></div></div>
+ <div class="order-step"><span>٢</span><div><strong>نراجع التفاصيل</strong><small>يتحقق المكتب من المسار ووسيلة النقل ويؤكد أجرة التوصيل.</small></div></div>
+ <div class="order-step"><span>٣</span><div><strong>تأكيدك أولاً</strong><small>لا تبدأ الخدمة ولا تُطلب منك موافقة على أجرة غير معلنة؛ نسّق مع المكتب قبل التنفيذ.</small></div></div>
+</section>
 <div class="grid">
 <section class="panel">
 <h2>أرسل طلبك إلى أحمدكو</h2>
