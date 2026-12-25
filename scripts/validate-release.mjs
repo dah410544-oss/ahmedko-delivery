@@ -184,6 +184,17 @@ if (!customerOrderRpc.includes("customer_user_id") ||
   throw new Error("Authenticated customer orders must be linked server-side to auth.uid() in the RPC and production migration.");
 }
 
+const customerTrackingSql = await readFile("supabase/customer_phone_tracking.sql", "utf8");
+const walletOrderPaymentSql = await readFile("supabase/wallet_order_payment.sql", "utf8");
+if (!customerTrackingSql.includes("o.customer_user_id = auth.uid()") ||
+    !customerTrackingSql.includes("o.customer_user_id is null") ||
+    !customerTrackingSql.includes("v_phone_digits is not null") ||
+    !walletOrderPaymentSql.includes("v_order.customer_user_id is distinct from auth.uid()") ||
+    !walletOrderPaymentSql.includes("v_order.customer_user_id is not null") ||
+    !walletOrderPaymentSql.includes("v_phone_digits is null")) {
+  throw new Error("Email-authenticated customers must track and pay their own linked orders; verified phone matching is only a fallback for legacy guest orders.");
+}
+
 const driverLifecycleSql = await readFile("supabase/driver_order_lifecycle.sql", "utf8");
 const productionReadinessSql = await readFile("supabase/production_readiness.sql", "utf8");
 for (const [name, sql] of [
