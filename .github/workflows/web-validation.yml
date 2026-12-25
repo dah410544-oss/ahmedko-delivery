@@ -57,6 +57,9 @@ jobs:
           if (!shippingPage.includes('id="shippingInquiry"') ||
               !shippingPage.includes('wa.me/972598407547') ||
               !shippingPage.includes('يسعدنا خدمتك') ||
+              !shippingPage.includes('ابدأ طلب التحويل الآن') ||
+              shippingPage.includes('استفسار أولي') ||
+              shippingPage.includes('ليس تأكيداً') ||
               !shippingPage.includes('id="amount"') ||
               !shippingPage.includes('id="currency"') ||
               shippingPage.includes('الوزن التقريبي') ||
