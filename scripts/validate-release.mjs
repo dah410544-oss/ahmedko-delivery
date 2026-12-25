@@ -78,7 +78,7 @@ if (whatsappShortcut?.url !== "https://wa.me/972598407547") {
   throw new Error("The installed app WhatsApp shortcut must use the official AHMEDKO number.");
 }
 const moneyTransfer = await readFile("www/money-transfer.html", "utf8");
-if (!moneyTransfer.includes("استفسارات ومعلومات أولية عبر واتساب") ||
+if (!moneyTransfer.includes("سيتواصل معك فريق أحمدكو لمتابعة الطلب واستكمال الترتيبات") ||
     !moneyTransfer.includes('id="amount"') ||
     !moneyTransfer.includes('id="currency"') ||
     !moneyTransfer.includes('id="method"') ||
