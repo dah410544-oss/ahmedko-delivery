@@ -56,7 +56,7 @@ jobs:
           await sharp('icon.svg').resize(512, 512).png().toFile('site/app/icon-512.png');
           NODE
           AHMEDKO_PAGES_BASE_PATH=/app/ node scripts/prepare-pages.mjs
-          printf "ahmedk-dahbour.cc.cd\n" > site/CNAME
+          printf "ahmedko-dahbour.cc.cd\n" > site/CNAME
           printf '{"commit":"%s"}\n' "$GITHUB_SHA" > site/build-info.json
           touch site/.nojekyll
 
