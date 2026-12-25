@@ -130,9 +130,6 @@ declare
   v_order_driver_id uuid;
   v_current_status text;
   v_delivery_price numeric;
-  v_commission_rate numeric;
-  v_office_commission numeric;
-  v_driver_amount numeric;
 begin
   if auth.uid() is null then
     raise exception 'يجب تسجيل الدخول أولاً.';
@@ -168,36 +165,18 @@ begin
     raise exception 'هذا الطلب غير مسند إلى حسابك.';
   end if;
 
-  if p_new_status = 'delivered' then
-    if v_delivery_price is null or v_delivery_price <= 0 then
-      raise exception 'أجرة التوصيل غير محددة؛ تواصل مع الإدارة.';
-    end if;
-
-    select bs.office_commission_percent
-      into v_commission_rate
-    from public.business_settings as bs
-    limit 1;
-
-    if v_commission_rate is null then
-      raise exception 'نسبة عمولة المكتب غير مضبوطة؛ لا يمكن إنشاء مستحقات السائق.';
-    end if;
-    if v_commission_rate < 0 or v_commission_rate > 100 then
-      raise exception 'إعدادات توزيع أجرة التوصيل غير صحيحة.';
-    end if;
-
-    v_office_commission := round(v_delivery_price * v_commission_rate / 100, 2);
-    v_driver_amount := round(v_delivery_price - v_office_commission, 2);
+  if p_new_status = 'delivered' and (v_delivery_price is null or v_delivery_price <= 0) then
+    raise exception 'أجرة السائق غير معتمدة؛ يجب الاتفاق عليها مع الزبون عبر واتساب أولاً.';
   end if;
 
   if v_current_status = p_new_status then
     if p_new_status = 'delivered' then
       insert into public.driver_earnings (
-        driver_id, order_id, delivery_amount, office_commission,
-        driver_amount, payment_status, notes
+        driver_id, order_id, delivery_amount, payment_status, notes
       )
       values (
-        v_driver_id, p_order_id, v_delivery_price, v_office_commission,
-        v_driver_amount, 'pending', 'تم تسجيل مستحقات الطلب عند تأكيد التسليم'
+        v_driver_id, p_order_id, v_delivery_price, 'pending',
+        'أجرة السائق كاملة حسب الاتفاق؛ لا توجد عمولة لأحمدكو.'
       )
       on conflict (order_id) where order_id is not null do nothing;
     end if;
@@ -219,14 +198,13 @@ begin
 
   if p_new_status = 'delivered' then
     insert into public.driver_earnings (
-      driver_id, order_id, delivery_amount, office_commission,
-      driver_amount, payment_status, notes
-    )
-    values (
-      v_driver_id, p_order_id, v_delivery_price, v_office_commission,
-      v_driver_amount, 'pending', 'تم تسجيل مستحقات الطلب عند تأكيد التسليم'
-    )
-    on conflict (order_id) where order_id is not null do nothing;
+        driver_id, order_id, delivery_amount, payment_status, notes
+      )
+      values (
+        v_driver_id, p_order_id, v_delivery_price, 'pending',
+        'أجرة السائق كاملة حسب الاتفاق؛ لا توجد عمولة لأحمدكو.'
+      )
+      on conflict (order_id) where order_id is not null do nothing;
   end if;
 
   return jsonb_build_object('success', true, 'status', p_new_status, 'unchanged', false);
