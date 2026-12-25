@@ -45,44 +45,6 @@ begin
     raise exception 'يرجى إدخال رقم هاتف صحيح.';
   end if;
 
-  -- Per-phone rolling limit: three successfully submitted orders in any ten-minute window.
-  -- Only an HMAC fingerprint is stored; the raw phone number is not copied into the limiter.
-  select secret_hex into v_rate_limit_secret
-  from private.order_rate_limit_secret
-  where singleton is true;
-  if v_rate_limit_secret is null then
-    raise exception 'تعذر التحقق من حد الطلبات حالياً. يرجى المحاولة لاحقاً.';
-  end if;
-  v_phone_fingerprint := encode(
-    extensions.hmac(convert_to(v_phone_digits, 'UTF8'), decode(v_rate_limit_secret, 'hex'), 'sha256'),
-    'hex'
-  );
-  perform pg_advisory_xact_lock(hashtextextended(v_phone_fingerprint, 0));
-
-  select recent_requests into v_recent_requests
-  from private.order_request_rate_limits
-  where phone_fingerprint = v_phone_fingerprint
-  for update;
-
-  if not found then
-    v_recent_requests := array[]::timestamptz[];
-  else
-    select coalesce(array_agg(recent.requested_at order by recent.requested_at), array[]::timestamptz[])
-      into v_recent_requests
-    from unnest(v_recent_requests) as recent(requested_at)
-    where recent.requested_at >= clock_timestamp() - interval '10 minutes';
-  end if;
-
-  if cardinality(v_recent_requests) >= 3 then
-    raise exception 'وصلت إلى الحد المؤقت: يمكنك إرسال 3 طلبات فقط خلال 10 دقائق لهذا الرقم. يرجى الانتظار قليلاً.';
-  end if;
-
-  v_recent_requests := array_append(v_recent_requests, clock_timestamp());
-  insert into private.order_request_rate_limits(phone_fingerprint, recent_requests, updated_at)
-  values (v_phone_fingerprint, v_recent_requests, clock_timestamp())
-  on conflict (phone_fingerprint) do update
-    set recent_requests = excluded.recent_requests,
-        updated_at = excluded.updated_at;
 
   if length(trim(coalesce(p_pickup_address, ''))) not between 3 and 300
      or length(trim(coalesce(p_delivery_address, ''))) not between 3 and 300 then
@@ -141,6 +103,45 @@ begin
     end if;
   end if;
 
+  -- Count only fully validated requests, immediately before the order insert.
+  -- Per-phone rolling limit: three successfully submitted orders in any ten-minute window.
+  -- Only an HMAC fingerprint is stored; the raw phone number is not copied into the limiter.
+  select secret_hex into v_rate_limit_secret
+  from private.order_rate_limit_secret
+  where singleton is true;
+  if v_rate_limit_secret is null then
+    raise exception 'تعذر التحقق من حد الطلبات حالياً. يرجى المحاولة لاحقاً.';
+  end if;
+  v_phone_fingerprint := encode(
+    extensions.hmac(convert_to(v_phone_digits, 'UTF8'), decode(v_rate_limit_secret, 'hex'), 'sha256'),
+    'hex'
+  );
+  perform pg_advisory_xact_lock(hashtextextended(v_phone_fingerprint, 0));
+
+  select recent_requests into v_recent_requests
+  from private.order_request_rate_limits
+  where phone_fingerprint = v_phone_fingerprint
+  for update;
+
+  if not found then
+    v_recent_requests := array[]::timestamptz[];
+  else
+    select coalesce(array_agg(recent.requested_at order by recent.requested_at), array[]::timestamptz[])
+      into v_recent_requests
+    from unnest(v_recent_requests) as recent(requested_at)
+    where recent.requested_at >= clock_timestamp() - interval '10 minutes';
+  end if;
+
+  if cardinality(v_recent_requests) >= 3 then
+    raise exception 'وصلت إلى الحد المؤقت: يمكنك إرسال 3 طلبات فقط خلال 10 دقائق لهذا الرقم. يرجى الانتظار قليلاً.';
+  end if;
+
+  v_recent_requests := array_append(v_recent_requests, clock_timestamp());
+  insert into private.order_request_rate_limits(phone_fingerprint, recent_requests, updated_at)
+  values (v_phone_fingerprint, v_recent_requests, clock_timestamp())
+  on conflict (phone_fingerprint) do update
+    set recent_requests = excluded.recent_requests,
+        updated_at = excluded.updated_at;
   insert into public.orders (
     customer_name, customer_phone, pickup_address, delivery_address,
     order_type, notes, status, delivery_price,
