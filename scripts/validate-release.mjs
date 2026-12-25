@@ -275,4 +275,10 @@ if (!liveApp.includes('href.startsWith("customer.html")') ||
   throw new Error("Customer bottom navigation must highlight the active orders, wallet or account page.");
 }
 
+const appPolish = await readFile("www/app-polish.css", "utf8");
+if (!appPolish.includes('.mobile-bottom-nav a[aria-current="page"]') ||
+    !appPolish.includes('.mobile-bottom-nav a[href="#home"]')) {
+  throw new Error("Customer bottom navigation must visibly highlight the active destination.");
+}
+
 console.log("AHMEDKO release validation passed: app pages, offline shell, email OTP with backup phone contact, WhatsApp fallback, wallet ledger, private receipt storage, manual pricing, wallet checkout, Snowinu catalog seed and protected partner flows.");
