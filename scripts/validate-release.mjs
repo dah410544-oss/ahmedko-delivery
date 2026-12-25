@@ -374,6 +374,12 @@ if (!liveApp.includes('href.startsWith("customer.html")') ||
   throw new Error("Customer bottom navigation must highlight the active orders, wallet or account page.");
 }
 
+if (!liveApp.includes("if(dy>=pullThreshold&&event.cancelable)event.preventDefault();") ||
+    liveApp.includes("if(event.cancelable)event.preventDefault();") ||
+    !liveApp.includes('html,body{overscroll-behavior-y:auto}')) {
+  throw new Error("Native pull-to-refresh must not cancel ordinary touch scrolling; only a deliberate pull past its threshold may be intercepted.");
+}
+
 const appPolish = await readFile("www/app-polish.css", "utf8");
 if (!appPolish.includes('.mobile-bottom-nav a[aria-current="page"]') ||
     !appPolish.includes('.mobile-bottom-nav a[href="#home"]')) {
