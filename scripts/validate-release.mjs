@@ -81,6 +81,17 @@ if (!publicSite.includes('releases?per_page=30') ||
 }
 const appSource = await readFile("_app/index.html", "utf8");
 const bundledApp = await readFile("www/index.html", "utf8");
+const partnerSource = await readFile("_app/partners.html", "utf8");
+const bundledPartner = await readFile("www/partners.html", "utf8");
+if (!partnerSource.includes("AHMEDKO PARTNERS") ||
+    !partnerSource.includes("0598407547") ||
+    !partnerSource.includes("لا يتم استقبال أموال أو تنفيذ حوالات حالياً") ||
+    !bundledPartner.includes("AHMEDKO PARTNERS") ||
+    !appSource.includes('href="partners.html"') ||
+    !appSource.includes('id="ahmedko-business-partners"')) {
+  throw new Error("The corporate partner profile must be present in the native app bundle and use the official contact number.");
+}
+
 if (!appSource.includes('href="money-transfer.html"') ||
     !appSource.includes("مسارات أحمدكو للتحويل والاستلام") ||
     !appSource.includes('id="akAppHome"') ||
@@ -128,7 +139,7 @@ if (!appSource.includes('id="akHomeSearch"') ||
 
 for (const file of [
   "www/index.html", "www/account.html", "www/wallet.html", "www/money-transfer.html",
-  "www/customer.html", "www/driver.html", "www/restaurant.html", "www/admin.html"
+  "www/customer.html", "www/driver.html", "www/restaurant.html", "www/admin.html", "www/partners.html"
 ]) {
   const source = await readFile(file, "utf8");
   if (/service_role|SUPABASE_SERVICE_ROLE|-----BEGIN (RSA|EC|OPENSSH) PRIVATE KEY-----/i.test(source)) {
