@@ -220,6 +220,7 @@ if (!customerOrderRpc.includes("vehicle_type, customer_user_id") ||
   throw new Error("Authenticated customer orders must be linked server-side to auth.uid() in the RPC and production migration.");
 }
 
+const customerWalletSql = await readFile("supabase/customer_wallet.sql", "utf8");
 const customerTrackingSql = await readFile("supabase/customer_phone_tracking.sql", "utf8");
 const walletOrderPaymentSql = await readFile("supabase/wallet_order_payment.sql", "utf8");
 const customerTrackingMigration = await readFile("supabase/migrations/20261224_customer_email_order_access.sql", "utf8");
@@ -326,7 +327,6 @@ if (!walletReceipts.includes("wallet-receipts") ||
 }
 
 const walletCheckout = await readFile("supabase/wallet_checkout.sql", "utf8");
-const customerWalletSql = await readFile("supabase/customer_wallet.sql", "utf8");
 if (!walletCheckout.includes("wallet_claim_orders_by_phone") ||
     !walletCheckout.includes("wallet_pay_delivery_order") ||
     !walletCheckout.includes("customer_user_id") ||
