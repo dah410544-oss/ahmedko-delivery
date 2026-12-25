@@ -1,9 +1,13 @@
 name: Build AHMEDKO signed Android release
 
-# Manual-only signed release. The native app is packaged from the local www bundle;
-# the public website is a separate download-only portal and is never loaded by the app.
-# Build only after the persistent signing keystore has been verified.
+# Signed release. The native app is packaged from the local www bundle; the public
+# website is a separate download-only portal and is never loaded by the app.
+# A version tag builds and publishes the APK from the exact commit deployed to Pages.
+# Manual builds remain private unless explicitly approved by the owner.
 on:
+  push:
+    tags:
+      - "android-v*"
   workflow_dispatch:
     inputs:
       publish_release:
@@ -197,14 +201,15 @@ jobs:
           retention-days: 30
 
       - name: Publish verified Android release
-        if: ${{ inputs.publish_release }}
+        if: ${{ github.event_name == 'push' || inputs.publish_release }}
         env:
           GH_TOKEN: ${{ github.token }}
           BUILD_NUMBER: ${{ github.run_number }}
+          RELEASE_TAG: ${{ github.event_name == 'push' && github.ref_name || format('android-v{0}', github.run_number) }}
         shell: bash
         run: |
           set -euo pipefail
-          gh release create "android-v${BUILD_NUMBER}" \
+          gh release create "$RELEASE_TAG" \
             android/app/build/outputs/apk/release/app-release.apk \
             android/app/build/outputs/bundle/release/app-release.aab \
             --target "$GITHUB_SHA" \
