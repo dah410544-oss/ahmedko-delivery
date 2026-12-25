@@ -34,22 +34,23 @@ const moneyTransfer = await readFile("www/money-transfer.html", "utf8");
 if (!moneyTransfer.includes("لم يبدأ استقبال الحوالات بعد") ||
     !moneyTransfer.includes("جهة مالية مرخّصة") ||
     !moneyTransfer.includes("هذا استفسار اهتمام فقط") ||
-    !moneyTransfer.includes("لا ترسل أموالاً")) {
-  throw new Error("Future money-transfer page must remain interest-only and clearly state licensed-partner and customer-safety limits.");
+    !moneyTransfer.includes("لا ترسل أموالاً") ||
+    !moneyTransfer.includes("قيد التجهيز")) {
+  throw new Error("Future money-transfer page must remain clearly marked as pre-launch and retain licensed-partner and customer-safety limits.");
 }
-if (!moneyTransfer.includes('function detectDial(value)') ||
-    !moneyTransfer.includes('d.startsWith("059")') ||
-    !moneyTransfer.includes('d.startsWith("056")') ||
-    !moneyTransfer.includes('["050","052","053","054","055","058"].some(p=>d.startsWith(p))') ||
-    !moneyTransfer.includes('id="interestPhone"') ||
-    !moneyTransfer.includes('id="interestDirection"') ||
+if (!moneyTransfer.includes("لا نعرض سعراً موحداً أو أجرة توصيل ثابتة") ||
+    !moneyTransfer.includes("وفق المبلغ والعملة") ||
+    !moneyTransfer.includes("منطقة الاستلام") ||
+    !moneyTransfer.includes("منطقة التسليم") ||
+    !moneyTransfer.includes("wa.me/972598407547") ||
+    !moneyTransfer.includes("[اكتب المبلغ والعملة]") ||
     !moneyTransfer.includes('href="tel:+970598407547">0598407547</a>') ||
-    !moneyTransfer.includes('href="https://wa.me/972598407547?text=') ||
-    moneyTransfer.includes("0598463438") ||
+    moneyTransfer.includes("transferInquiryForm") ||
+    moneyTransfer.includes("interestPhone") ||
     moneyTransfer.includes('id="recipientPhone"') ||
     moneyTransfer.includes('id="transferAmount"') ||
-    !moneyTransfer.includes('window.open(url,"_blank","noopener,noreferrer")')) {
-  throw new Error("Masarat must use a minimal interest-only form, validate +970/+972 contact prefixes, and exclude recipient and amount data.");
+    moneyTransfer.includes("detectDial(")) {
+  throw new Error("Masarat must provide WhatsApp-only quote inquiries based on amount/currency and pickup/delivery regions, without collecting customer or recipient data in a website form.");
 }
 if (manifest.display !== "standalone" ||
     manifest.id !== "/app/" ||
