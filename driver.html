@@ -114,9 +114,16 @@ function normalizeWhatsAppPhone(value){
  let digits=String(value||"").replace(/\D/g,"");
  if(digits.startsWith("00"))digits=digits.slice(2);
  if(digits.startsWith("970")||digits.startsWith("972"))return digits;
- if(digits.startsWith("0"))return "970"+digits.slice(1);
- if(digits.length===9&&digits.startsWith("5"))return "970"+digits;
- return digits;
+ const prefix10=digits.slice(0,3),prefix9=digits.slice(0,2);
+ if(digits.length===10&&digits.startsWith("05")){
+  if(prefix10==="059"||prefix10==="056")return "970"+digits.slice(1);
+  if(["050","052","053","054","055","058"].includes(prefix10))return "972"+digits.slice(1);
+ }
+ if(digits.length===9&&digits.startsWith("5")){
+  if(prefix9==="59"||prefix9==="56")return "970"+digits;
+  if(["50","52","53","54","55","58"].includes(prefix9))return "972"+digits;
+ }
+ return "";
 }
 function msg(id,text,type){const el=$(id);el.textContent=text;el.className="message"+(type?" "+type:"");}
 function show(id,on){$(id).classList.toggle("hidden",!on);}
