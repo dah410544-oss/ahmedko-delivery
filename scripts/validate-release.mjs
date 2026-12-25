@@ -66,24 +66,19 @@ if (!moneyTransfer.includes("لم يبدأ استقبال الحوالات بع�
     !moneyTransfer.includes("جهة مالية مرخّصة") ||
     !moneyTransfer.includes("هذا استفسار اهتمام فقط") ||
     !moneyTransfer.includes("لا ترسل أموالاً") ||
-    !moneyTransfer.includes("قيد التجهيز")) {
-  throw new Error("Future money-transfer page must remain clearly marked as pre-launch and retain licensed-partner and customer-safety limits.");
-}
-if (!moneyTransfer.includes("لا نعرض سعراً موحداً أو أجرة توصيل ثابتة") ||
-    !moneyTransfer.includes("وفق المبلغ والعملة") ||
-    !moneyTransfer.includes("منطقة الاستلام") ||
-    !moneyTransfer.includes("منطقة التسليم") ||
-    !moneyTransfer.includes("wa.me/972598407547") ||
-    !moneyTransfer.includes("%D8%A7%D9%84%D9%85%D8%A8%D9%84%D8%BA%20%D9%88%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A9") ||
-    !moneyTransfer.includes("%D9%85%D9%86%D8%B7%D9%82%D8%A9%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%84%D8%A7%D9%85") ||
-    !moneyTransfer.includes("%D9%85%D9%86%D8%B7%D9%82%D8%A9%20%D8%A7%D9%84%D8%AA%D8%B3%D9%84%D9%8A%D9%85") ||
-    !moneyTransfer.includes('href="tel:+970598407547">0598407547</a>') ||
-    moneyTransfer.includes("transferInquiryForm") ||
-    moneyTransfer.includes("interestPhone") ||
+    !moneyTransfer.includes("قيد التجهيز") ||
+    !moneyTransfer.includes('id="amount"') ||
+    !moneyTransfer.includes('id="currency"') ||
+    !moneyTransfer.includes('id="pickup"') ||
+    !moneyTransfer.includes('id="delivery"') ||
+    moneyTransfer.includes('id="customer"') ||
+    moneyTransfer.includes('id="phone"') ||
     moneyTransfer.includes('id="recipientPhone"') ||
     moneyTransfer.includes('id="transferAmount"') ||
-    moneyTransfer.includes("detectDial(")) {
-  throw new Error("Masarat must provide WhatsApp-only quote inquiries based on amount/currency and pickup/delivery regions, without collecting customer or recipient data in a website form.");
+    !moneyTransfer.includes("wa.me/970598407547") ||
+    !moneyTransfer.includes("encodeURIComponent(lines.join") ||
+    !moneyTransfer.includes('href="tel:+970598407547">0598407547</a>')) {
+  throw new Error("Masarat must remain a privacy-minimized WhatsApp-only interest page, with free-text pickup/delivery locations and clear pre-launch, licensed-provider and customer-safety limits.");
 }
 if (manifest.display !== "standalone" ||
     manifest.id !== "/app/" ||
