@@ -12,6 +12,7 @@ const files = [
   "restaurant.html",
   "customer.html",
   "privacy.html",
+  "partners.html",
   "taj-menu.html",
   "auto-o2-menu.js",
   "manifest.webmanifest",
