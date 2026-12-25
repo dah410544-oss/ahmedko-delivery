@@ -194,6 +194,8 @@ if (!customerTrackingSql.includes("o.customer_user_id = auth.uid()") ||
     !walletOrderPaymentSql.includes("v_order.customer_user_id is distinct from auth.uid()") ||
     !walletOrderPaymentSql.includes("v_order.customer_user_id is not null") ||
     !walletOrderPaymentSql.includes("v_phone_digits is null") ||
+    !walletOrderPaymentSql.includes("email_confirmed_at is not null") ||
+    !walletOrderPaymentSql.includes("set search_path = ''") ||
     !customerTrackingMigration.includes("o.customer_user_id=auth.uid()") ||
     !customerTrackingMigration.includes("o.customer_user_id is null") ||
     !customerTrackingMigration.includes("o.vehicle_type::text") ||
