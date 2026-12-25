@@ -152,7 +152,7 @@ $("orderForm").addEventListener("submit",async event=>{
   const feeText=feeIsSet?("أجرة التوصيل المعتمدة: "+Number(saved.delivery_price).toLocaleString("ar-PS")+" ₪"):"أجرة التوصيل: قيد الاتفاق مع مكتب أحمدكو";
   const vehicleLabel=$("vehicleType").selectedOptions[0].textContent;
   const whatsappText="مرحباً أحمدكو ديلفري، أرسل لكم طلب التوصيل التالي:\n\nرقم الطلب: "+saved.order_id+"\nالاسم: "+payload.p_customer_name+"\nرقم الهاتف: "+payload.p_customer_phone+"\nعنوان الاستلام: "+payload.p_pickup_address+(pickupRegionLabel?"\nمنطقة الاستلام: "+pickupRegionLabel:"")+"\nعنوان التسليم: "+payload.p_delivery_address+(deliveryRegionLabel?"\nمنطقة التسليم: "+deliveryRegionLabel:"")+"\nوسيلة النقل: "+vehicleLabel+"\nتفاصيل إضافية: "+(customerNotes||"لا يوجد")+"\n"+feeText;
-  const whatsappUrl="https://wa.me/972598407547?text="+encodeURIComponent(whatsappText);
+  const whatsappUrl="https://wa.me/970598407547?text="+encodeURIComponent(whatsappText);
   setMessage("orderMessage","تم استلام طلبك داخل نظام أحمدكو بنجاح ✓\nرقم الطلب: "+saved.order_id+"\n"+feeText+"\nسيظهر الطلب في لوحة المكتب لمراجعته. يمكنك متابعة حالته من حسابك.","success");
   button.disabled=true;
   button.textContent="تم استلام الطلب ✓";
@@ -237,7 +237,7 @@ async function loadCustomerOrders(silent=true){
      article.appendChild(pay);
     }
     const supportLink=document.createElement("a");
-    supportLink.href="https://wa.me/972598407547?text="+encodeURIComponent("مرحباً أحمدكو، أستفسر عن حالة طلبي رقم: "+String(order.order_id));
+    supportLink.href="https://wa.me/970598407547?text="+encodeURIComponent("مرحباً أحمدكو، أستفسر عن حالة طلبي رقم: "+String(order.order_id));
     supportLink.target="_blank";supportLink.rel="noopener noreferrer";supportLink.className="account-link";supportLink.style.display="inline-block";supportLink.style.marginTop="8px";supportLink.textContent="استفسار عن الطلب عبر واتساب";
     article.appendChild(supportLink);
     $("ordersList").appendChild(article);
