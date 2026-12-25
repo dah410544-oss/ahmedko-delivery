@@ -212,3 +212,11 @@ Never create a replacement signing key for an already distributed app. Never pla
 - Revoked all direct privileges from `anon` and `authenticated` on both tables, then restored only `SELECT` for `authenticated`.
 - Verified live ACLs after the change: anonymous SELECT/INSERT/TRUNCATE are false; authenticated SELECT is true while INSERT/UPDATE/DELETE/TRUNCATE are false. The trusted RPCs remain the intended write path.
 - No orders, wallet balances, commission settings, or customer records were changed.
+
+
+## Guest order rate-limit accuracy correction — 2026-12-25
+
+- Moved the per-phone rolling-window counter update to after all customer input, active-region, and delivery-rate validation, immediately before the order insert.
+- Invalid or incomplete submissions no longer consume one of the three allowed order attempts in ten minutes.
+- The HMAC phone fingerprint, transaction-scoped advisory lock, per-phone limit, guest checkout behavior, and order validation remain unchanged.
+- Applied the function replacement to the live Supabase project and verified the stored definition places the rate-limit insert after route and price validation.
