@@ -68,7 +68,7 @@ if (!publicSite.includes('releases?per_page=30') ||
 const appSource = await readFile("_app/index.html", "utf8");
 const bundledApp = await readFile("www/index.html", "utf8");
 if (!appSource.includes('href="money-transfer.html"') ||
-    !appSource.includes("خدمات الحوالات") ||
+    !appSource.includes("مسارات أحمدكو للتحويل والاستلام") ||
     !appSource.includes('id="akAppHome"') ||
     !appSource.includes('customer.html#orderForm') ||
     !bundledApp.includes('id="akAppHome"') ||
