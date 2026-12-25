@@ -58,6 +58,11 @@ if (!publicSite.includes('id="apkDownload"') ||
   throw new Error("The public website must link to the separate installable app route without embedding the customer app in the portal.");
 }
 const appSource = await readFile("_app/index.html", "utf8");
+if (!appSource.includes("overflow-x:clip;overflow-y:visible") ||
+    appSource.includes("body.ak-native-app{box-sizing:border-box;width:100%;max-width:100%;overflow-x:hidden")) {
+  throw new Error("The Android app root must preserve vertical document scrolling and avoid hidden overflow on the body.");
+}
+
 const bundledApp = await readFile("www/index.html", "utf8");
 if (!appSource.includes('href="money-transfer.html"') ||
     !appSource.includes("خدمات الحوالات") ||
