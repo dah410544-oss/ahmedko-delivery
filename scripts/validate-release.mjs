@@ -242,6 +242,13 @@ if (!customerTrackingSql.includes("o.customer_user_id = auth.uid()") ||
     !walletPaymentMigration.includes("v_order.customer_user_id is distinct from auth.uid()") ||
     !walletPaymentMigration.includes("email_confirmed_at is not null") ||
     !walletPaymentMigration.includes("wallet_transactions_one_delivery_debit_per_order") ||
+    !customerWalletSql.includes("p_payment_method is null") ||
+    !customerWalletSql.includes("u.email_confirmed_at is not null") ||
+    !customerWalletSql.includes("set search_path = ''") ||
+    !walletPaymentMigration.includes("create or replace function public.wallet_request_topup") ||
+    !walletPaymentMigration.includes("p_payment_method is null") ||
+    !walletPaymentMigration.includes("u.email_confirmed_at is not null") ||
+    !walletPaymentMigration.includes("revoke all on function public.wallet_request_topup") ||
     walletPaymentMigration.includes("create unique index if not exists wallet_transactions_one_delivery_payment_per_order")) {
   throw new Error("Email-authenticated customers must track and pay their own linked orders; migrations must retain legacy ownership checks and one-time wallet debits.");
 }
@@ -319,6 +326,7 @@ if (!walletReceipts.includes("wallet-receipts") ||
 }
 
 const walletCheckout = await readFile("supabase/wallet_checkout.sql", "utf8");
+const customerWalletSql = await readFile("supabase/customer_wallet.sql", "utf8");
 if (!walletCheckout.includes("wallet_claim_orders_by_phone") ||
     !walletCheckout.includes("wallet_pay_delivery_order") ||
     !walletCheckout.includes("customer_user_id") ||
