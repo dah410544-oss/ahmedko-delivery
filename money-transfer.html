@@ -55,7 +55,7 @@ footer{padding:22px 8px 0;text-align:center;color:#9fb1c8;font-size:11px}
 <span class="kicker">✦ توسّع خدمات أحمدكو اللوجستية</span>
 <h1>حوالاتي من الداخل إلى غزة</h1>
 <p>واجهة أحمدكو للاستفسار عن خدمة تحويل الأموال من مناطق الداخل الفلسطيني إلى أهلنا في قطاع غزة. اختر منطقة الإرسال والمدينة التي تريد وصول الحوالة إليها، وسنوضح لك عند توفر الخدمة القنوات المعتمدة والإجراءات المطلوبة.</p>
-<div class="status">◷ خدمة حوالاتي قيد التجهيز — لا نستقبل أموالاً أو ننفّذ حوالات حالياً</div>
+<div class="status">◷ خدمة حوالاتي قيد التجهيز — لم يبدأ استقبال الحوالات بعد</div>
 </section>
 <div class="grid">
 <section class="panel">
@@ -93,7 +93,7 @@ const from=document.getElementById("fromRegion");
 const to=document.getElementById("toRegion");
 document.getElementById("interestButton").addEventListener("click",()=>{
  if(from.value===to.value){alert("يرجى اختيار منطقتين مختلفتين للمسار.");return;}
- const message="مرحباً أحمدكو، أريد الاستفسار عن خدمة حوالاتي من الداخل إلى غزة.\nمنطقة الإرسال: "+from.value+"\nمنطقة الاستلام: "+to.value+"\nهذا استفسار فقط وليس طلب تحويل أو إيداع أموال.";
+ const message="مرحباً أحمدكو، أريد الاستفسار عن خدمة حوالاتي من الداخل إلى غزة.\nمنطقة الإرسال: "+from.value+"\nمنطقة الاستلام: "+to.value+"\nهذا استفسار اهتمام فقط وليس طلب تحويل أو إيداع أموال.";
  window.open("https://wa.me/972598407547?text="+encodeURIComponent(message),"_blank","noopener,noreferrer");
 });
 </script>
