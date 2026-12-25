@@ -256,4 +256,16 @@ if (!manualPricing.includes("v_price_count = 0") ||
   throw new Error("Manual office-agreed delivery pricing migration is incomplete.");
 }
 
+const appNav = appSource.match(/<nav class="mobile-bottom-nav"[\\s\\S]*?<\\/nav>/)?.[0] || "";
+const navTargets = [...appNav.matchAll(/<a\\s+href="([^"]+)"/g)].map(match => match[1]);
+if (navTargets.length !== 5 ||
+    !navTargets.includes("#home") ||
+    !navTargets.includes("#market") ||
+    !navTargets.includes("customer.html#ordersList") ||
+    !navTargets.includes("wallet.html") ||
+    !navTargets.includes("account.html") ||
+    !customer.includes('id="ordersList"')) {
+  throw new Error("Customer bottom navigation must expose home, categories, orders, wallet and account, with a real orders destination.");
+}
+
 console.log("AHMEDKO release validation passed: app pages, offline shell, email OTP with backup phone contact, WhatsApp fallback, wallet ledger, private receipt storage, manual pricing, wallet checkout, Snowinu catalog seed and protected partner flows.");
