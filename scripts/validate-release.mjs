@@ -60,7 +60,7 @@ if (!publicSite.includes('id="apkDownload"') ||
 if (!publicSite.includes('releases?per_page=30') ||
     !publicSite.includes('sha256:[0-9a-f]{64}') ||
     !publicSite.includes('application/vnd.android.package-archive') ||
-    !publicSite.includes('releases/download/') ||
+    !publicSite.includes('browser_download_url') ||
     publicSite.includes('git/ref/tags/') ||
     publicSite.includes('build-info.json')) {
   throw new Error("The download portal must select a published official APK by release asset integrity metadata, independently of the website build commit.");
