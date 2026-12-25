@@ -1,9 +1,29 @@
 name: Build AHMEDKO signed Android release
 
-# Manual-only signed release. The native app is packaged from the local www bundle;
-# the public website is a separate download-only portal and is never loaded by the app.
-# Build only after the persistent signing keystore has been verified.
+# Signed release builds for the trusted development branch are private artifacts.
+# Tags and an explicitly approved manual dispatch are the only public-release paths.
 on:
+  push:
+    branches:
+      - redesign/phase-1-ux
+    tags:
+      - "android-v*"
+    paths:
+      - "package.json"
+      - "capacitor.config.json"
+      - "index.html"
+      - "_app/**"
+      - "*.html"
+      - "live-app.js"
+      - "manifest.webmanifest"
+      - "service-worker.js"
+      - "icon.svg"
+      - "auto-o2-menu.js"
+      - "src/**"
+      - "assets/**"
+      - "scripts/**"
+      - "supabase/**"
+      - ".github/workflows/android-release.yml"
   workflow_dispatch:
     inputs:
       publish_release:
@@ -197,7 +217,7 @@ jobs:
           retention-days: 30
 
       - name: Publish verified Android release
-        if: ${{ inputs.publish_release }}
+        if: ${{ startsWith(github.ref, 'refs/tags/android-v') || (github.event_name == 'workflow_dispatch' && inputs.publish_release) }}
         env:
           GH_TOKEN: ${{ github.token }}
           BUILD_NUMBER: ${{ github.run_number }}
