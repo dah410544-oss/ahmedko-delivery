@@ -186,13 +186,21 @@ if (!customerOrderRpc.includes("customer_user_id") ||
 
 const customerTrackingSql = await readFile("supabase/customer_phone_tracking.sql", "utf8");
 const walletOrderPaymentSql = await readFile("supabase/wallet_order_payment.sql", "utf8");
+const customerTrackingMigration = await readFile("supabase/migrations/20261224_customer_email_order_access.sql", "utf8");
+const walletPaymentMigration = await readFile("supabase/migrations/20261225_email_wallet_order_payment.sql", "utf8");
 if (!customerTrackingSql.includes("o.customer_user_id = auth.uid()") ||
     !customerTrackingSql.includes("o.customer_user_id is null") ||
     !customerTrackingSql.includes("v_phone_digits is not null") ||
     !walletOrderPaymentSql.includes("v_order.customer_user_id is distinct from auth.uid()") ||
     !walletOrderPaymentSql.includes("v_order.customer_user_id is not null") ||
-    !walletOrderPaymentSql.includes("v_phone_digits is null")) {
-  throw new Error("Email-authenticated customers must track and pay their own linked orders; verified phone matching is only a fallback for legacy guest orders.");
+    !walletOrderPaymentSql.includes("v_phone_digits is null") ||
+    !customerTrackingMigration.includes("o.customer_user_id=auth.uid()") ||
+    !customerTrackingMigration.includes("o.customer_user_id is null") ||
+    !customerTrackingMigration.includes("o.vehicle_type::text") ||
+    !walletPaymentMigration.includes("v_order.customer_user_id is distinct from auth.uid()") ||
+    !walletPaymentMigration.includes("email_confirmed_at is not null") ||
+    !walletPaymentMigration.includes("wallet_transactions_one_delivery_payment_per_order")) {
+  throw new Error("Email-authenticated customers must track and pay their own linked orders; migrations must retain legacy ownership checks and one-time wallet debits.");
 }
 
 const driverLifecycleSql = await readFile("supabase/driver_order_lifecycle.sql", "utf8");
