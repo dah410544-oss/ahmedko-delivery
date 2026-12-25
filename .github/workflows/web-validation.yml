@@ -56,7 +56,10 @@ jobs:
           const app = await readFile('site/app/index.html', 'utf8');
           if (!shippingPage.includes('id="shippingInquiry"') ||
               !shippingPage.includes('wa.me/972598407547') ||
-              !shippingPage.includes('لا يُعد حجزاً أو تأكيداً لقبول الشحنة') ||
+              !shippingPage.includes('يسعدنا خدمتك') ||
+              !shippingPage.includes('id="amount"') ||
+              !shippingPage.includes('id="currency"') ||
+              shippingPage.includes('الوزن التقريبي') ||
               !portal.includes('href="./shipping.html"') ||
               !partnerPage.includes('AHMEDKO PARTNERS') || !partnerPage.includes('0598407547') ||
               !partnerPage.includes('wa.me/972598407547') ||
