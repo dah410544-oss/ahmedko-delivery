@@ -37,7 +37,7 @@ if (!moneyTransfer.includes("لم يبدأ استقبال الحوالات بع�
 }
 if (!moneyTransfer.includes('function detectSenderDial(value)') ||
     !moneyTransfer.includes('digits.startsWith("059")') ||
-    !moneyTransfer.includes('digits.startsWith("054")') ||
+    !moneyTransfer.includes('["050","052","053","054","055","058"].some(prefix=>digits.startsWith(prefix))') ||
     !moneyTransfer.includes('digits.startsWith("056")') ||
     !moneyTransfer.includes('id="senderPhoneHint"') ||
     !moneyTransfer.includes('id="recipientPhoneHint"')) {
