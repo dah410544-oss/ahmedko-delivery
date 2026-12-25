@@ -200,3 +200,7 @@ Never create a replacement signing key for an already distributed app. Never pla
 - Ran a rollback-only database test: three requests with a test phone were accepted and the fourth was rejected with the intended limit message. The test transaction was rolled back, so no test orders or limiter timestamps were retained.
 - This limit is keyed by phone number; customers sharing one phone may share the same temporary limit. No existing orders, wallet balances, transactions, or the 16% office commission were changed.
 - Leaked-password protection remains disabled and must still be enabled in Supabase Auth settings. Physical Android testing and role-based end-to-end testing remain open.
+
+
+- Follow-up hardening: local Palestinian mobile formats (05x), international `+970`/`+972`, and `00970`/`00972` variants are normalized to the same national phone digits before HMAC fingerprinting. A rollback-only test under the actual `anon` database role alternated these formats; the fourth submission was rejected by the same rolling limit.
+- Non-admin guard tests under the `authenticated` role confirmed that wallet top-up review, order-price approval, and driver-application review reject an ordinary signed-in user. Tests used a synthetic UUID and were rolled back; no production records were changed.
