@@ -269,10 +269,12 @@ if (!walletReceipts.includes("wallet-receipts") ||
 
 const walletCheckout = await readFile("supabase/wallet_checkout.sql", "utf8");
 if (!walletCheckout.includes("wallet_claim_orders_by_phone") ||
+    !walletCheckout.includes("revoke all on function public.wallet_claim_orders_by_phone() from public, anon, authenticated;") ||
+    walletCheckout.includes("grant execute on function public.wallet_claim_orders_by_phone() to authenticated;") ||
     !walletCheckout.includes("wallet_pay_delivery_order") ||
     !walletCheckout.includes("customer_user_id") ||
     !walletCheckout.includes("create_customer_order")) {
-  throw new Error("Wallet checkout migration is missing verified customer-order ownership or wallet RPCs.");
+  throw new Error("Wallet checkout migration must preserve wallet RPCs and keep legacy guest-order claiming disabled.");
 }
 const setupGuide = await readFile("supabase/PRODUCTION_SETUP.md", "utf8");
 if (!setupGuide.includes("supabase/wallet_checkout.sql") ||
