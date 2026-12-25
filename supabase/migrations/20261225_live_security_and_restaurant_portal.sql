@@ -37,9 +37,10 @@ create unique index if not exists store_orders_delivery_order_id_uidx
 create index if not exists store_orders_store_created_idx
   on public.store_orders(store_id, created_at desc);
 
--- Never allow browser clients to edit totals, ownership, items, or status directly.
-revoke insert, update, delete on public.store_orders from anon, authenticated;
-revoke insert, update, delete on public.store_order_items from anon, authenticated;
+-- Browser clients may read only the store orders they are allowed to see through RLS.
+-- Remove every other table privilege, including TRUNCATE, REFERENCES and TRIGGER.
+-- SECURITY DEFINER checkout/status RPCs perform writes as their trusted owner.
+revoke all privileges on public.store_orders, public.store_order_items from anon, authenticated;
 grant select on public.store_orders, public.store_order_items to authenticated;
 
 create or replace function public.create_store_order_for_delivery(
