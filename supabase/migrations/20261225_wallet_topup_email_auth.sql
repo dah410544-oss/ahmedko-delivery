@@ -25,7 +25,8 @@ begin
     raise exception 'مبلغ الشحن يجب أن يكون بين 1 و50000 شيكل.';
   end if;
 
-  if p_payment_method not in ('palpay','jawwal_pay','bank_transfer','cash') then
+  if p_payment_method is null
+     or p_payment_method not in ('palpay','jawwal_pay','bank_transfer','cash') then
     raise exception 'وسيلة الدفع غير معتمدة.';
   end if;
 
