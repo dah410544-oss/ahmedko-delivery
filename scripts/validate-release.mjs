@@ -57,6 +57,14 @@ if (!publicSite.includes('id="apkDownload"') ||
     publicSite.includes('id="storeGrid"')) {
   throw new Error("The public website must link to the separate installable app route without embedding the customer app in the portal.");
 }
+if (!publicSite.includes('releases?per_page=30') ||
+    !publicSite.includes('sha256:[0-9a-f]{64}') ||
+    !publicSite.includes('application/vnd.android.package-archive') ||
+    !publicSite.includes('releases/download/') ||
+    publicSite.includes('git/ref/tags/') ||
+    publicSite.includes('build-info.json')) {
+  throw new Error("The download portal must select a published official APK by release asset integrity metadata, independently of the website build commit.");
+}
 const appSource = await readFile("_app/index.html", "utf8");
 const bundledApp = await readFile("www/index.html", "utf8");
 if (!appSource.includes('href="money-transfer.html"') ||
