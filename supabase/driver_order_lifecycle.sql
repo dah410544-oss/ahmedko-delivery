@@ -144,7 +144,7 @@ $$;
 revoke all on function public.get_available_drivers() from public;
 grant execute on function public.get_available_drivers() to anon, authenticated;
 
--- Preserve the office commission configured in business_settings; do not overwrite it in this migration.
+-- No percentage commission is charged by Ahmedko; the driver receives the full agreed fare.
 
 
 do $$
