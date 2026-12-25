@@ -135,7 +135,8 @@
     if(top>1){pullTracking=false;setPullVisual(0);return;}
     pullDistance=dy;
     if(dy>8){
-      if(event.cancelable)event.preventDefault();
+      /* Do not cancel ordinary finger movement: reserve preventDefault for a deliberate pull-to-refresh. */
+      if(dy>=pullThreshold&&event.cancelable)event.preventDefault();
       indicator.classList.add("show");
       indicator.innerHTML=dy>=pullThreshold
         ?'<span class="spin">↻</span><span>اترك الشاشة لتحديث أحمدكو</span>'
@@ -160,7 +161,7 @@
   document.addEventListener("touchend",finishPull,{passive:true});
   document.addEventListener("touchcancel",finishPull,{passive:true});
   const pullStyle=document.createElement("style");
-  pullStyle.textContent="#ahmedkoLiveRefresh{top:0;left:50%;transform:translate(-50%,-100%);opacity:0;transition:transform .16s ease,opacity .16s ease;pointer-events:none}#ahmedkoLiveRefresh.show{opacity:1}#ahmedkoLiveRefresh.busy .spin{animation:ahmedkoLiveSpin .8s linear infinite}html,body{overscroll-behavior-y:contain}";
+  pullStyle.textContent="#ahmedkoLiveRefresh{top:0;left:50%;transform:translate(-50%,-100%);opacity:0;transition:transform .16s ease,opacity .16s ease;pointer-events:none}#ahmedkoLiveRefresh.show{opacity:1}#ahmedkoLiveRefresh.busy .spin{animation:ahmedkoLiveSpin .8s linear infinite}html,body{overscroll-behavior-y:auto}";
   document.head.appendChild(pullStyle);
   if("serviceWorker" in navigator&&location.protocol==="https:"){
     let reloading=false;
