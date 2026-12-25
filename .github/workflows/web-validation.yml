@@ -55,11 +55,11 @@ jobs:
           const manifest = JSON.parse(await readFile('site/app/manifest.webmanifest', 'utf8'));
           const app = await readFile('site/app/index.html', 'utf8');
           if (!shippingPage.includes('id="shippingInquiry"') ||
-              !shippingPage.includes('wa.me/970598407547') ||
+              !shippingPage.includes('wa.me/972598407547') ||
               !shippingPage.includes('لا يُعد حجزاً أو تأكيداً لقبول الشحنة') ||
               !portal.includes('href="./shipping.html"') ||
               !partnerPage.includes('AHMEDKO PARTNERS') || !partnerPage.includes('0598407547') ||
-              !partnerPage.includes('wa.me/970598407547') ||
+              !partnerPage.includes('wa.me/972598407547') ||
               !portal.includes('href="./partners.html"') ||
               !portal.includes('id="webAppInstall"') || !portal.includes('href="./app/"') ||
               !portal.includes('releases?per_page=30') || !portal.includes('sha256:[0-9a-f]{64}') ||
