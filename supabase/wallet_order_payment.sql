@@ -13,7 +13,7 @@ create or replace function public.wallet_pay_delivery_order(p_order_id uuid)
 returns jsonb
 language plpgsql
 security definer
-set search_path = pg_catalog, public
+set search_path = ''
 as $function$
 declare
   v_phone text;
@@ -25,6 +25,14 @@ declare
 begin
   if auth.uid() is null then
     raise exception 'يرجى تسجيل الدخول أولاً.';
+  end if;
+
+  if not exists (
+    select 1 from auth.users u
+    where u.id = auth.uid()
+      and u.email_confirmed_at is not null
+  ) then
+    raise exception 'يرجى تأكيد بريدك الإلكتروني أولاً.';
   end if;
 
   -- Email-authenticated customers own new orders through customer_user_id.
