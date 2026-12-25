@@ -42,7 +42,7 @@ select:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(
 .contact{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-top:18px;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:#071a3577;color:#d7e2ef;font-size:12px}
 .contact a{color:var(--gold);font-weight:900;text-decoration:none;direction:ltr;display:inline-block}
 footer{padding:22px 8px 0;text-align:center;color:#9fb1c8;font-size:11px}
-@media(max-width:680px){.grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.route{grid-template-columns:1fr}.panel{padding:18px}.top{align-items:flex-start}}
+@media(max-width:680px){.grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.route{grid-template-columns:1fr}.panel{padding:18px}.top{align-items:flex-start}}.transfer-form{display:grid;gap:18px;margin-top:18px}.form-block{padding:17px;border:1px solid #ffffff20;border-radius:16px;background:#071a3555}.form-block h3{margin:0 0 12px;color:var(--gold);font-size:15px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.form-grid>div{min-width:0}input,textarea{width:100%;min-height:48px;padding:11px 12px;border:1px solid #ffffff30;border-radius:12px;background:#071a35;color:#fff;font:inherit;font-size:14px}textarea{resize:vertical;min-height:88px}input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}.wide{grid-column:1/-1}.consent{display:flex;align-items:flex-start;gap:10px;margin:0;padding:13px;border:1px solid #f5c32b55;border-radius:13px;background:#f5c32b10;color:#f3e6b7;font-size:12px;line-height:1.8}.consent input{width:19px;min-width:19px;height:19px;min-height:19px;margin:3px 0 0;accent-color:var(--gold)}.form-footnote{font-size:11px!important;color:#b9c7d9!important}@media(max-width:680px){.form-grid{grid-template-columns:1fr}.wide{grid-column:auto}}
 </style>
 </head>
 <body>
@@ -59,17 +59,30 @@ footer{padding:22px 8px 0;text-align:center;color:#9fb1c8;font-size:11px}
 </section>
 <div class="grid">
 <section class="panel">
-<h2>📍 حدّد مسار الحوالة</h2>
-<p>ابدأ من منطقة المرسل في الداخل، ثم اختر منطقة المستلم في غزة. اختيارك يرسل استفساراً للمكتب فقط ولا ينشئ حوالة مالية.</p>
-<div class="route">
-<div><label for="fromRegion">منطقة الإرسال</label><select id="fromRegion" required><option value="" selected disabled>اختر منطقة الإرسال</option><option value="الداخل الفلسطيني (48)" selected>الداخل الفلسطيني (48)</option><option value="القدس">القدس</option><option value="رهط">رهط</option></select></div>
-<div><label for="toRegion">منطقة الاستلام</label><select id="toRegion" required><option value="" selected disabled>اختر منطقة الاستلام</option><option value="غزة" selected>غزة</option><option value="شمال غزة">شمال غزة</option><option value="دير البلح">دير البلح</option><option value="خانيونس">خانيونس</option><option value="رفح">رفح</option></select></div>
-</div>
-<div class="action">
-<button class="cta" id="interestButton" type="button">استفسر عن حوالة من الداخل إلى غزة ←</button>
-<a class="secondary" href="https://wa.me/972598407547" target="_blank" rel="noopener noreferrer">تواصل مع المكتب</a>
-</div>
-</section>
+<h2>📋 بيانات استفسار الحوالة</h2>
+<p>أدخل بيانات المرسل والمستلم والعنوانين والمبلغ المطلوب. ستُرسل البيانات إلى مكتب أحمدكو عبر واتساب بعد موافقتك، للاستفسار الأولي فقط.</p>
+<form id="transferInquiryForm" class="transfer-form">
+<div class="form-block"><h3>١. بيانات المرسل</h3><div class="form-grid">
+<div><label for="senderName">اسم المرسل الكامل</label><input id="senderName" name="senderName" autocomplete="name" required maxlength="90" placeholder="الاسم كما في الهوية"></div>
+<div><label for="senderPhone">رقم هاتف المرسل</label><input id="senderPhone" name="senderPhone" type="tel" inputmode="tel" autocomplete="tel" required minlength="8" maxlength="20" pattern="[0-9+()\\s-]{8,20}" placeholder="مثال: 05XXXXXXXX"></div>
+<div><label for="fromRegion">منطقة الإرسال</label><select id="fromRegion" name="fromRegion" required><option value="" disabled>اختر منطقة الإرسال</option><option value="الداخل الفلسطيني (48)" selected>الداخل الفلسطيني (48)</option><option value="القدس">القدس</option><option value="رهط">رهط</option></select></div>
+<div class="wide"><label for="senderAddress">عنوان المرسل بالتفصيل</label><input id="senderAddress" name="senderAddress" autocomplete="street-address" required maxlength="180" placeholder="المدينة، الحي، الشارع، أقرب علامة مميزة"></div>
+</div></div>
+<div class="form-block"><h3>٢. بيانات المستلم</h3><div class="form-grid">
+<div><label for="recipientName">اسم المستلم الكامل</label><input id="recipientName" name="recipientName" required maxlength="90" placeholder="اسم الشخص الذي سيستلم"></div>
+<div><label for="recipientPhone">رقم هاتف المستلم</label><input id="recipientPhone" name="recipientPhone" type="tel" inputmode="tel" required minlength="8" maxlength="20" pattern="[0-9+()\\s-]{8,20}" placeholder="رقم يمكن التواصل معه"></div>
+<div><label for="toRegion">منطقة الاستلام</label><select id="toRegion" name="toRegion" required><option value="" disabled>اختر منطقة الاستلام</option><option value="غزة" selected>غزة</option><option value="شمال غزة">شمال غزة</option><option value="دير البلح">دير البلح</option><option value="خانيونس">خانيونس</option><option value="رفح">رفح</option></select></div>
+<div class="wide"><label for="recipientAddress">عنوان الاستلام بالتفصيل</label><input id="recipientAddress" name="recipientAddress" autocomplete="street-address" required maxlength="180" placeholder="المدينة، الحي، الشارع، أقرب علامة مميزة"></div>
+</div></div>
+<div class="form-block"><h3>٣. مبلغ الحوالة</h3><div class="form-grid">
+<div><label for="transferAmount">المبلغ المطلوب</label><input id="transferAmount" name="transferAmount" type="number" inputmode="decimal" min="1" max="1000000" step="0.01" required placeholder="أدخل المبلغ"></div>
+<div><label for="transferCurrency">العملة</label><select id="transferCurrency" name="transferCurrency" required><option value="شيكل (ILS)" selected>شيكل (₪)</option><option value="دولار أمريكي (USD)">دولار أمريكي ($)</option></select></div>
+<div class="wide"><label for="transferNotes">ملاحظات إضافية (اختياري)</label><textarea id="transferNotes" name="transferNotes" rows="3" maxlength="500" placeholder="أي تفاصيل تساعدنا على فهم الاستفسار"></textarea></div>
+</div></div>
+<label class="consent"><input id="transferConsent" type="checkbox" required><span>أوافق على إرسال البيانات أعلاه إلى مكتب أحمدكو عبر واتساب لغرض دراسة الاستفسار والتواصل معي. أفهم أن هذه الخطوة لا تنشئ حوالة ولا تعني قبولها أو استلام أي أموال.</span></label>
+<div class="action"><button class="cta" type="submit">مراجعة وإرسال الاستفسار عبر واتساب ←</button><a class="secondary" href="https://wa.me/972598407547" target="_blank" rel="noopener noreferrer">تواصل دون تعبئة النموذج</a></div>
+<p class="form-footnote">لن تحفظ هذه الصفحة البيانات في قاعدة بيانات؛ عند الإرسال ستفتح واتساب برسالة تحتوي على المعلومات التي أدخلتها، ويمكنك مراجعتها قبل الضغط على إرسال.</p>
+</form></section>
 <section class="panel">
 <h2>🤝 خطوات الخدمة عند اعتمادها</h2>
 <div class="steps">
@@ -89,12 +102,18 @@ footer{padding:22px 8px 0;text-align:center;color:#9fb1c8;font-size:11px}
 </main>
 <script>
 "use strict";
-const from=document.getElementById("fromRegion");
-const to=document.getElementById("toRegion");
-document.getElementById("interestButton").addEventListener("click",()=>{
- if(from.value===to.value){alert("يرجى اختيار منطقتين مختلفتين للمسار.");return;}
- const message="مرحباً أحمدكو، أريد الاستفسار عن خدمة حوالاتي من الداخل إلى غزة.\nمنطقة الإرسال: "+from.value+"\nمنطقة الاستلام: "+to.value+"\nهذا استفسار اهتمام فقط وليس طلب تحويل أو إيداع أموال.";
- window.open("https://wa.me/972598407547?text="+encodeURIComponent(message),"_blank","noopener,noreferrer");
+const inquiryForm=document.getElementById("transferInquiryForm");
+inquiryForm.addEventListener("submit",event=>{
+ event.preventDefault();
+ if(!inquiryForm.reportValidity())return;
+ if(!document.getElementById("transferConsent").checked){alert("يرجى الموافقة على إرسال البيانات لغرض الاستفسار أولاً.");return;}
+ const data=new FormData(inquiryForm),from=data.get("fromRegion"),to=data.get("toRegion");
+ if(from===to){alert("يرجى اختيار منطقتين مختلفتين للإرسال والاستلام.");return;}
+ const amount=Number(data.get("transferAmount"));
+ if(!Number.isFinite(amount)||amount<=0){alert("يرجى إدخال مبلغ صحيح أكبر من صفر.");return;}
+ const lines=["مرحباً أحمدكو، أريد تقديم استفسار أولي عن خدمة حوالاتي — وليس طلب تحويل أو إيداع.","بيانات المرسل:","الاسم: "+data.get("senderName"),"الهاتف: "+data.get("senderPhone"),"منطقة الإرسال: "+from,"عنوان المرسل: "+data.get("senderAddress"),"بيانات المستلم:","الاسم: "+data.get("recipientName"),"الهاتف: "+data.get("recipientPhone"),"منطقة الاستلام: "+to,"عنوان الاستلام: "+data.get("recipientAddress"),"المبلغ المطلوب: "+amount.toLocaleString("en-US")+" "+data.get("transferCurrency"),"ملاحظات: "+(data.get("transferNotes")||"لا يوجد"),"أوافق على مشاركة هذه البيانات مع مكتب أحمدكو لغرض دراسة الاستفسار والتواصل معي."];
+ const url="https://wa.me/972598407547?text="+encodeURIComponent(lines.join("\n"));
+ window.open(url,"_blank","noopener,noreferrer");
 });
 </script>
 <script src="live-app.js?v=53" defer></script>
