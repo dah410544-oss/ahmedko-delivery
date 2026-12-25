@@ -97,7 +97,7 @@ footer{padding-top:20px;text-align:center;color:#aabbd0;font-size:11px}
 </section>
 
 <section class="section" id="shippingForm">
-<div class="section-head"><span class="section-number">02</span><div><h2>بيانات الشحنة</h2><p class="sub">أدخل بيانات الشحنة للتواصل معك.</p></div></div>
+<div class="section-head"><span class="section-number">02</span><div><h2>بيانات التحويل</h2><p class="sub">أدخل بيانات التحويل للتواصل معك.</p></div></div>
 <form id="shippingInquiry">
 <div class="grid">
 <div class="field"><label for="sender">اسم المرسل</label><input id="sender" name="sender" autocomplete="name" required maxlength="70" placeholder="الاسم الكامل"></div>
@@ -138,9 +138,8 @@ footer{padding-top:20px;text-align:center;color:#aabbd0;font-size:11px}
    "منطقة التسليم في غزة: "+value("destination"),
    "اسم المستلم: "+value("recipient"),
    "هاتف المستلم: "+value("recipientPhone"),
-   "بيانات التحويل: "+value("kind"),
-   "عدد الطرود: "+value("quantity"),
-   "الوزن التقريبي: "+(value("weight")||"غير محدد")+" كغم",
+   "مبلغ التحويل: "+value("amount"),
+   "العملة: "+value("currency"),
    "ملاحظات: "+(value("details")||"لا توجد"),
    "أفهم أن هذا استفسار أولي وليس تأكيداً لتنفيذ التحويل أو عبورها."
   ];
