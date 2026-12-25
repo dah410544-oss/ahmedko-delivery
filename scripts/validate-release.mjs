@@ -62,23 +62,19 @@ for (const file of contactFiles) {
 
 const manifest = JSON.parse(await readFile("www/manifest.webmanifest", "utf8"));
 const moneyTransfer = await readFile("www/money-transfer.html", "utf8");
-if (!moneyTransfer.includes("لم يبدأ استقبال الحوالات بعد") ||
-    !moneyTransfer.includes("جهة مالية مرخّصة") ||
-    !moneyTransfer.includes("هذا استفسار اهتمام فقط") ||
-    !moneyTransfer.includes("لا ترسل أموالاً") ||
-    !moneyTransfer.includes("قيد التجهيز") ||
+if (!moneyTransfer.includes("استفسارات ومعلومات أولية عبر واتساب") ||
     !moneyTransfer.includes('id="amount"') ||
     !moneyTransfer.includes('id="currency"') ||
-    !moneyTransfer.includes('id="pickup"') ||
-    !moneyTransfer.includes('id="delivery"') ||
-    moneyTransfer.includes('id="customer"') ||
-    moneyTransfer.includes('id="phone"') ||
-    moneyTransfer.includes('id="recipientPhone"') ||
-    moneyTransfer.includes('id="transferAmount"') ||
-    !moneyTransfer.includes("wa.me/970598407547") ||
+    !moneyTransfer.includes('id="method"') ||
+    !moneyTransfer.includes('id="fromArea"') ||
+    !moneyTransfer.includes('id="toArea"') ||
+    moneyTransfer.includes("لم يبدأ استقبال الحوالات بعد") ||
+    moneyTransfer.includes("قيد التجهيز") ||
+    !moneyTransfer.includes("wa.me/972598407547") ||
+    moneyTransfer.includes("wa.me/970598407547") ||
     !moneyTransfer.includes("encodeURIComponent(lines.join") ||
     !moneyTransfer.includes('href="tel:+970598407547">0598407547</a>')) {
-  throw new Error("Masarat must remain a privacy-minimized WhatsApp-only interest page, with free-text pickup/delivery locations and clear pre-launch, licensed-provider and customer-safety limits.");
+  throw new Error("Masarat must remain a concise WhatsApp inquiry page with amount, currency, method and free-text transfer areas.");
 }
 if (manifest.display !== "standalone" ||
     manifest.id !== "/app/" ||
