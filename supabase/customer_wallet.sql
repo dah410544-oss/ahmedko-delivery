@@ -88,7 +88,7 @@ declare
   v_request_id uuid;
 begin
   if auth.uid() is null then
-    raise exception 'يجب تسجيل الدخول برقم الهاتف أولاً.';
+    raise exception 'يرجى تسجيل الدخول أولاً.';
   end if;
   if p_amount is null or p_amount < 1 or p_amount > 50000 then
     raise exception 'مبلغ الشحن يجب أن يكون بين 1 و50000 شيكل.';
