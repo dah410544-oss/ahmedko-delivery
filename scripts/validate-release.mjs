@@ -151,6 +151,14 @@ if (!appSource.includes('href="money-transfer.html"') ||
   throw new Error("The native app source/bundle is missing its customer home or still registers a website service worker.");
 }
 
+const masaratHome = await readFile("_app/index.html", "utf8");
+if (masaratHome.includes("قيد التجهيز") ||
+    masaratHome.includes("الشحن من الضفة والداخل إلى غزة") ||
+    !masaratHome.includes("تحويل الأموال من الضفة والداخل إلى غزة") ||
+    !masaratHome.includes("مسارات أحمدكو للتحويل والاستلام")) {
+  throw new Error("The native app must describe the current Masarat transfer paths consistently and must not show obsolete under-preparation or parcel-shipping labels.");
+}
+
 const homeDesignMarkers = [
   'class="ak-home-hero"',
   'class="ak-home-scooter"',
