@@ -80,6 +80,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
  <div class="actions" style="justify-content:space-between;align-items:center"><h2>طلباتي المسندة</h2><button id="refresh" class="yellow">تحديث</button></div>
  <button id="enable-driver-notifications" type="button" class="yellow">🔔 تفعيل إشعارات السائق</button><p id="driver-notification-state" class="muted" aria-live="polite">فعّل التنبيهات ليصلك إسناد الطلب وتحديث حالته على هذا الجهاز.</p><div id="orders-list"><p class="muted">جارٍ تحميل الطلبات...</p></div>
 </section>
+<section class="panel hidden" id="earnings-panel">
+ <div class="actions" style="justify-content:space-between;align-items:center"><h2>مستحقاتي لدى أحمدكو</h2><button id="refresh-earnings" class="yellow" type="button">تحديث الكشف</button></div>
+ <p class="muted">يعرض هذا الكشف أجور الطلبات المسلّمة المسجلة باسمك وحالة تسويتها. لا يمكنك تعديل المبالغ أو حالة الدفع من هذه الصفحة.</p>
+ <div id="driver-earnings-list"><p class="muted">جارٍ تحميل المستحقات...</p></div>
+</section>
 </main>
 <footer>AHMEDKO DELIVERY © 2026 · معسكر الشاطئ – شارع حميد</footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -150,7 +155,7 @@ async function signUp(){
  }catch(error){msg("auth-message","تعذر إنشاء الحساب: "+(error.message||"تحقق من الاتصال وحاول مجدداً."),"error");}
  finally{b.disabled=false;}
 }
-async function loadProfile(){show("auth-panel",false);const r=await db.from("drivers").select("id,full_name,phone,vehicle_type,is_active,application_status").eq("user_id",user.id).maybeSingle();if(r.error){show("auth-panel",true);msg("auth-message","تعذر قراءة ملف السائق: "+r.error.message,"error");return;}if(!r.data){show("application-panel",true);show("profile-panel",false);show("orders-panel",false);return;}driver=r.data;show("application-panel",false);show("profile-panel",true);$("profile-title").textContent="مرحباً "+driver.full_name;$("profile-details").textContent="رقم الهاتف: "+driver.phone+" · وسيلة النقل: "+(vehicleNames[driver.vehicle_type]||driver.vehicle_type);if(driver.application_status==="pending"){msg("profile-state","طلبك قيد المراجعة لدى إدارة أحمدكو. سنفعّل حسابك بعد الموافقة.","");show("orders-panel",false);}else if(driver.application_status==="rejected"){msg("profile-state","لم تتم الموافقة على طلب الانضمام. تواصل مع الإدارة للاستفسار.","error");show("orders-panel",false);}else if(driver.application_status==="approved"&&driver.is_active){msg("profile-state","حسابك معتمد ونشط. يمكنك متابعة الطلبات المسندة إليك أدناه.","success");show("orders-panel",true);startDriverRealtime();await loadOrders();}else{msg("profile-state","حسابك مسجل، لكنه غير نشط حالياً. تواصل مع الإدارة.","");show("orders-panel",false);}}
+async function loadProfile(){show("auth-panel",false);const r=await db.from("drivers").select("id,full_name,phone,vehicle_type,is_active,application_status").eq("user_id",user.id).maybeSingle();if(r.error){show("auth-panel",true);msg("auth-message","تعذر قراءة ملف السائق: "+r.error.message,"error");return;}if(!r.data){show("application-panel",true);show("profile-panel",false);show("orders-panel",false);return;}driver=r.data;show("application-panel",false);show("profile-panel",true);$("profile-title").textContent="مرحباً "+driver.full_name;$("profile-details").textContent="رقم الهاتف: "+driver.phone+" · وسيلة النقل: "+(vehicleNames[driver.vehicle_type]||driver.vehicle_type);if(driver.application_status==="pending"){msg("profile-state","طلبك قيد المراجعة لدى إدارة أحمدكو. سنفعّل حسابك بعد الموافقة.","");show("orders-panel",false);show("earnings-panel",false);}else if(driver.application_status==="rejected"){msg("profile-state","لم تتم الموافقة على طلب الانضمام. تواصل مع الإدارة للاستفسار.","error");show("orders-panel",false);show("earnings-panel",false);}else if(driver.application_status==="approved"&&driver.is_active){msg("profile-state","حسابك معتمد ونشط. يمكنك متابعة الطلبات ومستحقاتك أدناه.","success");show("orders-panel",true);show("earnings-panel",true);startDriverRealtime();await loadOrders();await loadDriverEarnings();}else{msg("profile-state","حسابك مسجل، لكنه غير نشط حالياً. تواصل مع الإدارة.","");show("orders-panel",false);}}
 async function submitApplication(){
  if(!user){msg("application-message","سجّل الدخول أولاً.","error");return;}
  const full_name=$("full-name").value.trim(),phone=$("phone").value.trim(),vehicle_type=$("vehicle").value;
@@ -163,6 +168,29 @@ async function submitApplication(){
   await loadProfile();
  }catch(error){msg("application-message","تعذر إرسال طلب الانضمام: "+(error.message||"تحقق من الاتصال وحاول مجدداً."),"error");}
  finally{b.disabled=false;}
+}
+async function loadDriverEarnings(){
+ const box=$("driver-earnings-list");
+ if(!box||!driver||driver.application_status!=="approved"||!driver.is_active)return;
+ box.textContent="جارٍ تحميل كشف المستحقات...";
+ try{
+  const r=await db.from("driver_earnings")
+   .select("id,order_id,delivery_amount,driver_amount,payment_status,created_at")
+   .eq("driver_id",driver.id)
+   .order("created_at",{ascending:false})
+   .limit(100);
+  if(r.error)throw r.error;
+  if(!r.data.length){box.innerHTML='<p class="muted">لا توجد مستحقات مسجلة لك حتى الآن. تظهر الأجرة هنا بعد تأكيد تسليم الطلب.</p>';return;}
+  const rows=r.data.map(item=>{
+   const paid=item.payment_status==="paid";
+   const status=paid?"مدفوع":"بانتظار مراجعة المكتب";
+   const date=item.created_at?new Date(item.created_at).toLocaleString("ar-PS"):"—";
+   return '<article class="order"><h3>طلب '+esc(item.order_id?String(item.order_id).slice(0,8):"—")+'</h3><p>الأجرة المعتمدة: '+esc(item.delivery_amount)+' ₪</p><p>مستحقك: '+esc(item.driver_amount)+' ₪</p><p>حالة التسوية: <span class="tag">'+status+'</span></p><p>تاريخ التسجيل: '+esc(date)+'</p></article>';
+  }).join("");
+  box.innerHTML=rows;
+ }catch(error){
+  box.textContent="تعذر تحميل كشف المستحقات: "+(error.message||"تحقق من الاتصال ثم حاول مجدداً.");
+ }
 }
 async function updateOrderStatus(orderId,nextStatus,button,statusBox){
  button.disabled=true;statusBox.textContent="جارٍ تحديث حالة الطلب بشكل آمن...";
@@ -215,7 +243,7 @@ async function loadOrders(silent=false){
 }
 window.setInterval(()=>{if(driver?.application_status==="approved"&&driver.is_active)loadOrders(true);},20000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&driver?.application_status==="approved"&&driver.is_active)loadOrders(true);});
-$("login").addEventListener("click",signIn);$("signup").addEventListener("click",signUp);$("submit-application").addEventListener("click",submitApplication);$("refresh").addEventListener("click",loadOrders);$("logout").addEventListener("click",async()=>{await db.auth.signOut();user=null;driver=null;if(driverLiveChannel){db.removeChannel(driverLiveChannel);driverLiveChannel=null;}show("profile-panel",false);show("orders-panel",false);show("application-panel",false);show("auth-panel",true);msg("auth-message","تم تسجيل الخروج.");});
+$("login").addEventListener("click",signIn);$("signup").addEventListener("click",signUp);$("submit-application").addEventListener("click",submitApplication);$("refresh").addEventListener("click",loadOrders);$("refresh-earnings")?.addEventListener("click",loadDriverEarnings);$("logout").addEventListener("click",async()=>{await db.auth.signOut();user=null;driver=null;if(driverLiveChannel){db.removeChannel(driverLiveChannel);driverLiveChannel=null;}show("profile-panel",false);show("orders-panel",false);show("earnings-panel",false);show("application-panel",false);show("auth-panel",true);msg("auth-message","تم تسجيل الخروج.");});
 (async()=>{
  try{
   const r=await db.auth.getSession();
