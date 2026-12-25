@@ -52,25 +52,22 @@ footer{text-align:center;padding:17px 5px 0;color:#aebed2;font-size:10px}
 <div class="kicker">AHMEDKO LOGISTICS · خدمات الاستلام والتسليم</div>
 <h1>مسارات أحمدكو<br>للاستلام والتسليم</h1>
 <p>أرسل تفاصيل طلبك ومناطق الاستلام والتسليم، وتواصل مباشرة مع فريق أحمدكو عبر واتساب.</p>
-<div class="status">الخدمة قيد التجهيز والتحقق قبل بدء استقبال الأموال</div>
+<div class="status">قيد التجهيز · لم يبدأ استقبال الحوالات بعد</div>
 </section>
 <section class="panel">
 <h2>بيانات الاستفسار</h2>
-<p class="sub">املأ البيانات الأساسية فقط، وسيفتح واتساب برسالة جاهزة لمراجعتها وإرسالها.</p>
+<p class="sub">حدّد المبلغ والعملة وموقعي الاستلام والتسليم، ثم أرسل الاستفسار عبر واتساب.</p>
 <form id="transferForm">
 <div class="grid">
-<div class="field"><label for="customer">الاسم</label><input id="customer" name="customer" autocomplete="name" required maxlength="70" placeholder="اسمك"></div>
-<div class="field"><label for="phone">رقم التواصل</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="24" placeholder="رقم هاتفك"></div>
 <div class="field"><label for="amount">المبلغ</label><input id="amount" name="amount" type="number" min="1" step="any" required placeholder="أدخل المبلغ"></div>
 <div class="field"><label for="currency">العملة</label><select id="currency" name="currency" required><option value="">اختر العملة</option><option>شيكل (ILS)</option><option>دولار (USD)</option><option>دينار أردني (JOD)</option></select></div>
 <div class="field wide"><label for="pickup">منطقة / موقع الاستلام</label><input id="pickup" name="pickup" required maxlength="120" placeholder="اكتب المدينة والمنطقة ومكان الاستلام"></div>
 <div class="field wide"><label for="delivery">منطقة / موقع التسليم</label><input id="delivery" name="delivery" required maxlength="120" placeholder="اكتب المدينة والمنطقة ومكان التسليم"></div>
-<div class="field wide"><label for="details">ملاحظات (اختياري)</label><textarea id="details" name="details" maxlength="350" placeholder="أي تفاصيل تساعدنا في فهم طلبك"></textarea></div>
 </div>
 <button type="submit">إرسال الاستفسار عبر واتساب ←</button>
-<p class="privacy">لن تُحفظ البيانات في الصفحة. راجع الرسالة داخل واتساب وأرسلها بنفسك.</p>
+<p class="privacy">لا تُحفظ بيانات الطلب في الموقع. هذا استفسار اهتمام فقط.</p>
 </form>
-<div class="notice">تنويه: الخدمة قيد التجهيز والتحقق، ولا تُستقبل الأموال أو تُنفّذ التحويلات حالياً. لا ترسل أموالاً أو وثائق أو بيانات بطاقات أو حسابات أو رموز تحقق. لا يتم أي تنفيذ قبل الإعلان الرسمي عن التفعيل واستكمال المتطلبات والموافقات اللازمة.</div>
+<div class="notice">الخدمة قيد التجهيز، ولم يبدأ استقبال الحوالات بعد. هذا استفسار اهتمام فقط، وليس طلب تحويل مؤكدًا. لا ترسل أموالاً أو وثائق أو بيانات بطاقات أو حسابات أو رموز تحقق. أي خدمة مستقبلية لن تُنفّذ إلا عبر جهة مالية مرخّصة وبعد استكمال الموافقات والمتطلبات اللازمة.</div>
 </section>
 <div class="contact">خدمة العملاء: <a href="tel:+970598407547">0598407547</a> · <a href="tel:+970598463438">0598463438</a></div>
 <footer>© 2026 أحمدكو للنقل والتوصيل والخدمات اللوجستية · المؤسس: أحمد سمير سعيد الدحبور · تأسست عام 2023</footer>
@@ -83,14 +80,11 @@ document.getElementById("transferForm").addEventListener("submit",function(e){
  if(!form.reportValidity())return;
  const v=id=>document.getElementById(id).value.trim();
  const lines=[
- "مرحباً أحمدكو، أود الاستفسار عن خدمة الاستلام والتسليم.",
- "الاسم: "+v("customer"),
- "رقم التواصل: "+v("phone"),
- "المبلغ: "+v("amount")+" "+v("currency"),
- "موقع الاستلام: "+v("pickup"),
- "موقع التسليم: "+v("delivery"),
- "ملاحظات: "+(v("details")||"لا يوجد"),
- "أفهم أن الخدمة قيد التجهيز ولا أرسل أموالاً قبل إعلان التفعيل الرسمي."
+ "مرحباً أحمدكو، هذا استفسار اهتمام عن مسارات أحمدكو.",
+ "المبلغ والعملة: "+v("amount")+" "+v("currency"),
+ "منطقة الاستلام: "+v("pickup"),
+ "منطقة التسليم: "+v("delivery"),
+ "هذا استفسار اهتمام فقط، وأفهم أن استقبال الحوالات لم يبدأ بعد."
  ];
  window.location.href="https://wa.me/970598407547?text="+encodeURIComponent(lines.join("\n"));
 });
