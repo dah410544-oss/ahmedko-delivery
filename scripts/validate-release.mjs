@@ -35,13 +35,16 @@ if (!moneyTransfer.includes("لم يبدأ استقبال الحوالات بع�
     !moneyTransfer.includes("لا ترسل أموالاً")) {
   throw new Error("Future money-transfer page must remain interest-only and clearly state licensed-partner and customer-safety limits.");
 }
-if (!moneyTransfer.includes('function detectSenderDial(value)') ||
-    !moneyTransfer.includes('digits.startsWith("059")') ||
-    !moneyTransfer.includes('["050","052","053","054","055","058"].some(prefix=>digits.startsWith(prefix))') ||
-    !moneyTransfer.includes('digits.startsWith("056")') ||
-    !moneyTransfer.includes('id="senderPhoneHint"') ||
-    !moneyTransfer.includes('id="recipientPhoneHint"')) {
-  throw new Error("Masarat phone numbers must detect Palestinian +970 and Israeli +972 prefixes and validate Gaza recipient numbers.");
+if (!moneyTransfer.includes('function detectDial(value)') ||
+    !moneyTransfer.includes('d.startsWith("059")') ||
+    !moneyTransfer.includes('d.startsWith("056")') ||
+    !moneyTransfer.includes('["050","052","053","054","055","058"].some(p=>d.startsWith(p))') ||
+    !moneyTransfer.includes('id="interestPhone"') ||
+    !moneyTransfer.includes('id="interestDirection"') ||
+    moneyTransfer.includes('id="recipientPhone"') ||
+    moneyTransfer.includes('id="transferAmount"') ||
+    !moneyTransfer.includes('window.open(url,"_blank","noopener,noreferrer")')) {
+  throw new Error("Masarat must use a minimal interest-only form, validate +970/+972 contact prefixes, and exclude recipient and amount data.");
 }
 if (manifest.display !== "standalone" ||
     manifest.id !== "/app/" ||
@@ -272,4 +275,4 @@ if (!manualPricing.includes("v_price_count = 0") ||
   throw new Error("Manual office-agreed delivery pricing migration is incomplete.");
 }
 
-console.log("AHMEDKO release validation passed: app pages, offline shell, email OTP with backup phone contact, WhatsApp fallback, wallet ledger, private receipt storage, manual pricing, wallet checkout, Snowinu catalog seed and protected partner flows.");
+console.log("AHMEDKO release validation passed: app pages, offline shell, email OTP with backup phone contact, WhatsApp fallback, privacy-minimized Masarat interest page, wallet ledger, private receipt storage, manual pricing, wallet checkout, Snowinu catalog seed and protected partner flows.");
