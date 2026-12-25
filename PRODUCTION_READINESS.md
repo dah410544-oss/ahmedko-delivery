@@ -2,7 +2,7 @@
 
 Last repository audit: 2026-12-25
 Repository: `dah410544-oss/ahmedko-delivery`
-Production commission: **22% office / 78% driver**
+Delivery fare policy: **no Ahmedko percentage commission; WhatsApp-agreed fare per order**
 Currency: **ILS (₪)**
 Android application ID: `com.ahmedko.delivery`
 
@@ -10,7 +10,7 @@ Android application ID: `com.ahmedko.delivery`
 
 - Applied and verified `20261224_customer_email_order_access.sql` against the live AHMEDKO-DELIVERY Supabase project. Customer order history now requires a signed-in, email-confirmed account and returns only rows whose `customer_user_id = auth.uid()`; the legacy phone-confirmation requirement is removed. Existing unlinked orders are intentionally not auto-claimed.
 - Applied and verified `20261225_route_customer_orders_through_rpc.sql`. Removed the broad direct INSERT policy on `public.orders`; guest and authenticated order creation remain available through the validated SECURITY DEFINER `create_customer_order()` RPC only.
-- Historical audit note (superseded by the 2026-12-25 commission update below): at that earlier checkpoint the office setting was 16% and currency was ILS. The latest live verification is 22% / ILS.
+- Historical audit note: the office setting was 16% / ILS at that checkpoint. It was later changed to 22%, then retired on 2026-12-25; the current live setting is 0% (compatibility value only), ILS.
 - Added a team-account password-recovery flow to `account.html`. It sends a recovery link to the entered team email, then allows a new password only after Supabase returns a PASSWORD_RECOVERY session. The custom-domain and PWA account URLs still need to be added to Supabase Authentication → URL Configuration before recovery links are considered ready.
 - The intended management email `dah410544@gmail.com` is confirmed but does not yet have an `admin` role. The existing admin role remains attached to the previous account; do not remove it until the new account can sign in and its admin access is verified.
 - GitHub Actions web validation and GitHub Pages deployment completed successfully for commit `a8d843b04bfc5a905ebf6486c3ed9e9c8487a2c6` (runs `51686032828` and `51686032810`). The Android preview build initially hit a Gradle distribution download timeout; the wrapper timeout was raised to 120 seconds. Android preview run `51686411769` then completed successfully and uploaded `AHMEDKO-DELIVERY-preview-debug` (debug-only, not an official signed release).
@@ -42,7 +42,7 @@ This evidence covers repository files and GitHub Actions only. It does not prove
 - Applied the restaurant portal schema and RPCs that were present in the repository but missing from the live database: `store_orders.delivery_order_id`, its foreign key and unique index, guarded `create_store_order_for_delivery()`, and `restaurant_update_order_status()`.
 - Verified both restaurant RPCs are `SECURITY DEFINER`, have pinned `search_path=pg_catalog, public`, and are executable by `authenticated` but not `anon`. The create RPC checks `auth.uid()` owns the linked `orders.customer_user_id` delivery order before creating the store inbox order.
 - Verified `get_my_customer_orders()` remains authenticated-only and `create_customer_order()` remains available to `anon` and `authenticated` for the intended guest-order path.
-- Historical audit note: office commission was **16%** and currency **ILS** at that checkpoint. This was superseded by the owner-approved 22% update documented below.
+- Historical audit note: office commission was **16%** / ILS at that checkpoint; the temporary 22% policy was later retired. Current policy is no percentage commission.
 - Reproducible SQL is recorded in `supabase/migrations/20261225_live_security_and_restaurant_portal.sql`.
 
 These checks do not replace end-to-end tests with separate customer, restaurant, driver, and office accounts. Password-recovery Redirect URLs in Supabase Auth still need configuration before the new management account can be activated; the existing admin role remains in place until the replacement account is verified.
@@ -83,7 +83,7 @@ These checks do not replace end-to-end tests with separate customer, restaurant,
 2. Verify the actual columns, constraints, RLS policies and function definitions before applying migrations. In particular, re-check the previously identified customer-order insert-policy risk: customers must not be able to choose order status, driver assignment, or delivery price.
 3. Compare the live schema with `supabase/PRODUCTION_SETUP.md`. Apply only missing, reviewed migrations in its documented order, after a backup.
 4. Verify driver self-read access and office finance access for `driver_earnings` before adding an earnings screen.
-5. Confirm the owner-approved **22%** office commission and **ILS** currency in the single live `business_settings` row; do not create a duplicate settings row.
+5. Confirm the single live `business_settings` row has the compatibility value `office_commission_percent = 0` and currency `ILS`; the app and earnings lifecycle must not calculate a percentage commission.
 6. Verify Realtime publication membership for `orders`, `drivers`, `store_orders` and catalogue tables. Realtime respects RLS.
 
 No production SQL migration should be assumed applied merely because its file is committed.
@@ -107,7 +107,7 @@ Never create a replacement signing key for an already distributed app. Never pla
 - [ ] Customer order, manual pricing and customer tracking tested on real accounts.
 - [ ] Restaurant order tested end-to-end.
 - [ ] Driver approval, assignment, pickup and delivery tested.
-- [ ] 22% office / 78% driver earnings reconciled against a delivered order.
+- [ ] A delivered order records the full WhatsApp-agreed fare as the driver's amount and zero Ahmedko commission.
 - [ ] Wallet top-up receipt reviewed and approved by office; wallet checkout tested.
 - [ ] Office notifications and customer/driver notifications tested on real Android devices.
 - [ ] Android signed APK and AAB built with the existing permanent keystore.
@@ -117,11 +117,11 @@ Never create a replacement signing key for an already distributed app. Never pla
 
 ## Latest pricing and transfer-scope verification — 2026-12-25
 
-- Live Supabase verification confirms the single office setting is **22%** and currency is **ILS**.
+- Live Supabase verification confirms one office settings row with `office_commission_percent = 0` and `currency = ILS`.
 - Live Supabase currently has **zero active delivery-rate rows**. Do not enable automatic delivery-price calculation until approved route/vehicle rates are imported and checked.
 - The live public schema currently has **no transfer-related tables**. The “مسارات” page is an interest-only WhatsApp inquiry form; it does not create transfer requests, store beneficiary details, accept funds, or execute remittances.
 - WhatsApp price messages are not accessible to this system directly. Price entries must be extracted from user-provided screenshots/export, reviewed route-by-route and amount-band-by-amount-band, and explicitly approved before any database import.
-- The pricing design must keep delivery tariffs separate from financial-transfer pricing. Do not apply the 22% delivery commission to remittance amounts or transfer fees without an explicit commercial agreement.
+- No fixed delivery tariffs or automatic price lookup are used. Each driver fare is agreed with the customer over WhatsApp and entered manually by the office. This policy is separate from any future financial-transfer pricing.
 - Before implementing amount bands, confirm whether “amount” means the **value of a financial transfer** or the **declared value of goods/parcels**. These are different pricing models and must not be conflated.
 
 ## Latest independent verification — 2026-12-25 (after commit c56b4a8)
@@ -238,14 +238,15 @@ Never create a replacement signing key for an already distributed app. Never pla
 - Applied the ACL migration to live Supabase. A transaction-scoped guest-order RPC smoke test completed and rolled back; live order count remained 6.
 
 
-## Current commission confirmation — 2026-12-25
+## Current delivery fare policy — 2026-12-25
 
-- Owner-approved office commission is now **22%** and driver share is **78%** of the delivery fee; currency remains ILS.
-- Applied the change directly to the existing single `public.business_settings` row. Live verification returned exactly one settings row with `office_commission_percent = 22` and `currency = ILS`; no duplicate settings row was created.
-- Live `public.calculate_driver_earnings()` reads the commission from `business_settings` at the time an earnings row is inserted and raises an exception if the setting is missing. Existing earnings snapshots are not recalculated.
-- Updated `admin.html` so manual earnings creation no longer silently falls back to the obsolete 16% value when the setting is missing; it stops and reports a configuration error instead.
-- Updated `supabase/driver_order_lifecycle.sql` and `supabase/production_readiness.sql` to fail closed if no commission is configured rather than silently using a hard-coded 16% fallback.
-- Updated the Arabic operations runbook and master control document to 22% / 78%. The 16% statements in older dated audit entries above describe the historical state at those audit times and are superseded by this section.
-- Current live check also returned **0 active delivery rates**. Do not enable automatic delivery pricing or invent route prices until the owner supplies and approves the WhatsApp price list.
-- The web-release validation passed for commit `75f6bea727b324c1437b4850927324b30046271b`. The latest Pages deployment for that commit was still running at the last check; a subsequent set of commits has triggered new validation/deployment runs.
-- No new APK was built or published. Do not publish an APK until the existing signed-release and real-device acceptance gates are completed.
+- The owner cancelled the 22% office commission. Current live `public.business_settings` has exactly one row with `office_commission_percent = 0` (compatibility value only) and `currency = ILS`.
+- Each order is saved with `delivery_price = NULL`. The office contacts the customer over WhatsApp, agrees the driver's fare for the specific pickup/delivery areas and service, then enters that exact amount manually before confirming or assigning the order.
+- There is no fixed tariff table, no automatic lookup from `delivery_rates`, and no percentage deduction for Ahmedko. The full agreed fare is recorded as the driver's amount; `calculate_driver_earnings()` forces `office_commission = 0` and `driver_amount = delivery_amount`.
+- Live verification: 6 orders exist (4 awaiting WhatsApp fare agreement, 2 with a fare already entered); `driver_earnings` has 0 rows; `delivery_rates` has 0 rows and 0 active rates. No existing orders or balances were modified by the policy change.
+- Applied migration `20261225_retire_office_commission_and_manual_whatsapp_fares` to live Supabase. It set the compatibility commission field to 0, replaced the guest order RPC while preserving its phone rate limiter, and replaced the earnings trigger. The migration is also recorded in `supabase/migrations/20261225_retire_office_commission_and_manual_whatsapp_fares.sql`.
+- Updated `admin.html` to remove percentage commission and fixed rate management, show WhatsApp fare instructions, allow manual fare entry before confirmation, and display the driver's full fare in finance records.
+- The customer app explains that the fare is agreed with the office over WhatsApp; no price is calculated at order submission. Customer wallet payment remains available only after the office approves an agreed fare.
+- The 16% and 22% entries in older audit sections describe historical states only. Both commission update scripts are retired and must not be run.
+- The latest web validation and Pages deployment on commit `aa8d3584d9b392e57f0230bb9786e339fb8243c8` failed because the release validator still expected the old `v_price_count = 0` implementation. The validator has now been updated to check for the explicit no-tariff implementation; rerun validation before considering the website published.
+- No new APK was built or published. Do not publish an APK until signed-release and real-device acceptance gates are completed.
