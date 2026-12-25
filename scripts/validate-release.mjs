@@ -11,6 +11,8 @@ const requiredFiles = [
   "www/restaurant.html",
   "www/admin.html",
   "www/privacy.html",
+  "www/terms.html",
+  "www/partners.html",
   "www/taj-menu.html",
   "www/auto-o2-menu.js",
   "www/manifest.webmanifest",
@@ -87,6 +89,9 @@ if (!partnerSource.includes("AHMEDKO PARTNERS") ||
     !partnerSource.includes("0598407547") ||
     !partnerSource.includes("لا يتم استقبال أموال أو تنفيذ حوالات حالياً") ||
     !bundledPartner.includes("AHMEDKO PARTNERS") ||
+    !bundledPartner.includes('href="index.html"') ||
+    bundledPartner.includes('href="./app/"') ||
+    !bundledPartner.includes('href="./terms.html"') ||
     !appSource.includes('href="partners.html"') ||
     !appSource.includes('id="ahmedko-business-partners"')) {
   throw new Error("The corporate partner profile must be present in the native app bundle and use the official contact number.");
@@ -248,7 +253,7 @@ const serviceWorker = await readFile("www/service-worker.js", "utf8");
 if (!serviceWorker.includes('appUrl("money-transfer.html")')) {
   throw new Error("Offline app shell is missing the future money-transfer information page.");
 }
-for (const asset of ['privacy.html','taj-menu.html','auto-o2-menu.js','manifest.webmanifest','icon.svg']) {
+for (const asset of ['privacy.html','terms.html','partners.html','taj-menu.html','auto-o2-menu.js','manifest.webmanifest','icon.svg']) {
   if (!serviceWorker.includes('appUrl("' + asset + '")')) {
     throw new Error("Offline app shell is missing " + asset);
   }
