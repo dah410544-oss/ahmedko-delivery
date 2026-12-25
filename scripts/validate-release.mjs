@@ -184,6 +184,21 @@ if (!customerOrderRpc.includes("customer_user_id") ||
   throw new Error("Authenticated customer orders must be linked server-side to auth.uid() in the RPC and production migration.");
 }
 
+const driverLifecycleSql = await readFile("supabase/driver_order_lifecycle.sql", "utf8");
+const productionReadinessSql = await readFile("supabase/production_readiness.sql", "utf8");
+for (const [name, sql] of [
+  ["customer order RPC", customerOrderRpc],
+  ["driver lifecycle migration", driverLifecycleSql],
+  ["production readiness migration", productionReadinessSql]
+]) {
+  if (sql.includes("if p_pickup_region_id is null or p_delivery_region_id is null") ||
+      !sql.includes("if p_pickup_region_id is not null") ||
+      !sql.includes("if p_delivery_region_id is not null") ||
+      !sql.includes("if p_pickup_region_id is not null and p_delivery_region_id is not null")) {
+    throw new Error(name + " must support manual addresses when region IDs are omitted, while validating supplied regions and pricing known routes.");
+  }
+}
+
 const account = await readFile("www/account.html", "utf8");
 if (!account.includes('signInWithOtp({email') ||
     !account.includes('type:"email"') ||
