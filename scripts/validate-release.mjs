@@ -199,8 +199,8 @@ if (!customer.includes("restoreEmailAccountTracking") ||
 
 const customerOrderRpc = await readFile("supabase/create_customer_order.sql", "utf8");
 const customerOrderMigration = await readFile("supabase/migrations/20261212_link_customer_orders_to_auth.sql", "utf8");
-if (!customerOrderRpc.includes("customer_user_id") ||
-    !customerOrderRpc.includes("auth.uid()") ||
+if (!customerOrderRpc.includes("vehicle_type, customer_user_id") ||
+    !customerOrderRpc.includes("p_vehicle_type, auth.uid()") ||
     !customerOrderMigration.includes("customer_user_id") ||
     !customerOrderMigration.includes("auth.uid()")) {
   throw new Error("Authenticated customer orders must be linked server-side to auth.uid() in the RPC and production migration.");
@@ -239,6 +239,10 @@ for (const [name, sql] of [
   ["driver lifecycle migration", driverLifecycleSql],
   ["production readiness migration", productionReadinessSql]
 ]) {
+  if (!sql.includes("vehicle_type, customer_user_id") ||
+      !sql.includes("p_vehicle_type, auth.uid()")) {
+    throw new Error(name + " must link signed-in customer orders to auth.uid() while leaving guest orders unlinked.");
+  }
   if (sql.includes("if p_pickup_region_id is null or p_delivery_region_id is null") ||
       !sql.includes("if p_pickup_region_id is not null") ||
       !sql.includes("if p_delivery_region_id is not null") ||
