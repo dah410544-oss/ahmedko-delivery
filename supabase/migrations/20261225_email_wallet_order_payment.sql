@@ -12,12 +12,19 @@ begin
   ) then
     raise exception 'The orders.customer_user_id column is required before this migration.';
   end if;
+
+  -- Production already has this unique partial index; verify it rather than
+  -- creating a duplicate index with the same predicate.
+  if not exists (
+    select 1 from pg_indexes
+    where schemaname='public'
+      and tablename='wallet_transactions'
+      and indexname='wallet_transactions_one_delivery_debit_per_order'
+  ) then
+    raise exception 'The existing one-delivery-debit-per-order unique index is required.';
+  end if;
 end;
 $preflight$;
-
-create unique index if not exists wallet_transactions_one_delivery_payment_per_order
-  on public.wallet_transactions(order_id)
-  where order_id is not null and transaction_type='delivery_debit';
 
 create or replace function public.wallet_pay_delivery_order(p_order_id uuid)
 returns jsonb
