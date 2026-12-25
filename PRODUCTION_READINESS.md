@@ -123,7 +123,7 @@ Never create a replacement signing key for an already distributed app. Never pla
   - Android preview APK: run `51686736577`.
 - The Android run uploaded artifact `AHMEDKO-DELIVERY-preview-debug` (artifact ID `17808972091`, about 4.1 MB, retained until 2027-01-07). It is a verified **debug preview only**, not a permanent-key signed release and not for public release.
 - Earlier runs `51686724536` and `51686710256` were cancelled while newer pushes were being processed. The workflows use `concurrency.cancel-in-progress: true`; these cancellations explain the extra GitHub notifications and are not evidence that the latest build failed.
-- GitHub Pages workflow deployment steps both report success. The deployed output includes a generated `CNAME` file, but this workflow publishes through GitHub Actions. GitHub documents that a CNAME file is ignored for custom-domain configuration when using a custom Actions workflow; the repository's Settings → Pages custom-domain setting and the DNS/HTTPS certificate still need independent confirmation. The custom domain `ahmedk-dahbour.cc.cd` did not open in the external check during this audit. Keep the working `github.io` address as the fallback; do not change DNS records without a verified diagnosis.
+- At that historical check, the misspelled domain `ahmedk-dahbour.cc.cd` was tested and did not open. The canonical registered domain is `ahmedko-dahbour.cc.cd`; its DNS and site access were subsequently confirmed by the owner. The app canonical URL, robots.txt and sitemap are now aligned to the correct spelling.
 - Re-ran the Supabase security advisor. Findings requiring follow-up:
   - Leaked-password protection is disabled in Supabase Auth; this is a dashboard-level setting and was not changed.
   - `public.test_ahmedko` has RLS enabled but no policies; the table currently has zero rows. It was left untouched rather than dropped without owner confirmation.
@@ -132,3 +132,15 @@ Never create a replacement signing key for an already distributed app. Never pla
   - Confirmed the retired `place_store_order()` and `get_available_drivers()` functions are executable by neither `anon` nor `authenticated`.
 - No order, wallet balance, driver assignment, pricing, or commission data was changed during this audit. Office commission remains 16% and currency remains ILS.
 - No end-to-end customer/restaurant/driver transaction was created. The production app is still not accepted for public launch; the existing signing keystore and the new management account's recovery/admin access remain outstanding.
+
+## Latest production follow-up — 2026-12-25
+
+- Corrected the app canonical/Open Graph URL, robots.txt sitemap URL and sitemap entry to `https://ahmedko-dahbour.cc.cd/` (the registered `ahmedko` spelling).
+- Applied and recorded `20261225_email_wallet_compatibility.sql`: email-authenticated customers can request wallet top-ups and pay orders linked to their own Auth ID; legacy guest orders still require a verified phone match; payments require office confirmation and are idempotent.
+- Created private internal rollback snapshots of customer wallets, wallet transactions, top-up requests, orders, business settings and the prior payment function before changing wallet RPCs.
+- Executed rollback-only SQL acceptance tests: a linked customer payment debited once, a retry did not debit twice, and a pending top-up request could be created from an authenticated session. Test rows were rolled back; no test order, test transaction or test top-up was retained.
+- Added missing foreign-key indexes and removed the duplicate equivalent partial wallet-payment index. Verified all 12 added indexes and the single retained unique payment index.
+- Office commission remains 16%; currency remains ILS.
+- Latest source validation completed successfully before the final documentation-only updates. The newest website and web-release workflows were queued/in progress at the time of this note and must finish successfully before relying on the deployed output.
+- Remaining launch gates: build the permanent-key signed APK/AAB using the existing keystore; install and update-test that signed APK on a real Android device; test customer, office, driver and restaurant workflows with their separate real accounts; enable leaked-password protection in Supabase Auth; and verify admin account recovery. Do not publish a promotional launch post until these gates are complete.
+- The generic Supabase SECURITY DEFINER lint remains visible. The reviewed customer, wallet, office, driver and restaurant RPCs enforce identity/role/ownership checks; guest order creation intentionally remains available to `anon` through its validated RPC only. The advisor's anonymous-access and policy-performance warnings still require dashboard-level review; do not mass-revoke client RPC grants or public catalog read policies.
