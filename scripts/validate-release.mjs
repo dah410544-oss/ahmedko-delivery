@@ -68,7 +68,7 @@ const whatsappAuditFiles = [
 ];
 for (const file of whatsappAuditFiles) {
   const source = await readFile(file, "utf8");
-  const explicitWhatsAppNumbers = [...source.matchAll(/wa\\.me\\/(\\d+)/g)].map(match => match[1]);
+  const explicitWhatsAppNumbers = [...source.matchAll(/wa\.me\/(\d+)/g)].map(match => match[1]);
   if (explicitWhatsAppNumbers.some(number => number !== "972598407547")) {
     throw new Error("A public AHMEDKO WhatsApp link uses a non-official number in " + file);
   }
