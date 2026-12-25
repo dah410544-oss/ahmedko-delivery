@@ -6,8 +6,24 @@ name: Build AHMEDKO signed Android release
 # Manual builds remain private unless explicitly approved by the owner.
 on:
   push:
+    branches:
+      - main
     tags:
       - "android-v*"
+    paths:
+      - "_app/**"
+      - "*.html"
+      - "*.js"
+      - "*.css"
+      - "*.json"
+      - "*.webmanifest"
+      - "manifest.webmanifest"
+      - "service-worker.js"
+      - "live-app.js"
+      - "icon.svg"
+      - "scripts/**"
+      - "package-lock.json"
+      - ".github/workflows/android-release.yml"
   workflow_dispatch:
     inputs:
       publish_release:
@@ -201,7 +217,7 @@ jobs:
           retention-days: 30
 
       - name: Publish verified Android release
-        if: ${{ github.event_name == 'push' || inputs.publish_release }}
+        if: ${{ inputs.publish_release == true }}
         env:
           GH_TOKEN: ${{ github.token }}
           BUILD_NUMBER: ${{ github.run_number }}
