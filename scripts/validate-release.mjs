@@ -322,4 +322,16 @@ if (!orderRateLimitSource.includes("left(v_phone_digits, 2) = '00'") ||
   throw new Error("Customer order throttling must normalize local and international phone formats.");
 }
 
+const adminPage = await readFile("www/admin.html", "utf8");
+const storeLinkMigration = await readFile("supabase/migrations/20261225_admin_link_store_user.sql", "utf8");
+if (!adminPage.includes('id="store-link-form"') ||
+    !adminPage.includes('rpc("admin_link_store_user"') ||
+    !adminPage.includes("loadStoreLinkOptions") ||
+    !storeLinkMigration.includes("auth.uid() is null or not public.is_admin()") ||
+    !storeLinkMigration.includes("on conflict (store_id, user_id) do nothing") ||
+    !storeLinkMigration.includes("grant execute on function public.admin_link_store_user") ||
+    !storeLinkMigration.includes("to authenticated")) {
+  throw new Error("Admin-only restaurant account linking must be present in the portal and protected by an admin-checked RPC.");
+}
+
 console.log("AHMEDKO release validation passed: app pages, offline shell, email OTP with backup phone contact, WhatsApp fallback, privacy-minimized Masarat interest page, wallet ledger, private receipt storage, manual pricing, wallet checkout, Snowinu catalog seed and protected partner flows.");
