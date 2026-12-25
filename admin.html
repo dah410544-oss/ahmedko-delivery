@@ -405,6 +405,16 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
   <p id="store-form-message" class="workflow-status" aria-live="polite"></p>
  </div>
  <div class="panel">
+  <h3>ربط حساب دخول لشريك مسجل</h3>
+  <p class="muted">أدخل البريد الإلكتروني لحساب الشريك الموجود مسبقاً. لا تنشئ هذه الخطوة حساباً جديداً ولا تطلب كلمة مروره؛ تمنح الحساب حق الوصول إلى المتجر المحدد فقط.</p>
+  <form id="store-link-form" class="workflow-controls">
+   <select id="store-link-id" required aria-label="اختر المتجر"><option value="">اختر المتجر</option></select>
+   <input id="store-link-email" type="email" required maxlength="254" autocomplete="off" placeholder="البريد الإلكتروني لحساب الشريك">
+   <button type="submit" class="primary">ربط الحساب بالمتجر</button>
+  </form>
+  <p id="store-link-message" class="workflow-status" aria-live="polite"></p>
+ </div>
+ <div class="panel">
   <div class="toolbar">
    <h3>المتاجر والشركاء المسجلون</h3>
    <input class="search" data-table="stores" placeholder="بحث عن شريك">
@@ -683,6 +693,7 @@ window.addEventListener("popstate",()=>{
  const page=allowed.includes(requested)?requested:"home";
  showPage(page,true);
  if(page==="menus")loadMenuManager();
+ if(page==="stores")loadStoreLinkOptions();
  if(page==="wallet")loadWalletTopups();
 });
 
@@ -690,6 +701,7 @@ document.querySelectorAll(".nav-button").forEach(button=>{
  button.addEventListener("click",()=>{
   showPage(button.dataset.page);
   if(button.dataset.page==="menus")loadMenuManager();
+  if(button.dataset.page==="stores")loadStoreLinkOptions();
   if(button.dataset.page==="wallet")loadWalletTopups();
  });
 });
@@ -889,6 +901,39 @@ $("store-form").addEventListener("submit",async event=>{
   await loadTable("stores");await loadMenuManager();
  }catch(error){message.textContent="تعذر تسجيل الشريك: "+error.message;}
  finally{button.disabled=false;}
+});
+
+async function loadStoreLinkOptions(){
+ const select=$("store-link-id");
+ if(!select)return;
+ select.innerHTML='<option value="">جارٍ تحميل المتاجر...</option>';
+ const result=await db.from("stores").select("id,store_name").eq("is_active",true).order("store_name");
+ if(result.error){select.innerHTML='<option value="">تعذر تحميل المتاجر</option>';$("store-link-message").textContent="تعذر تحميل المتاجر: "+result.error.message;return;}
+ select.innerHTML='<option value="">اختر المتجر</option>'+(result.data||[]).map(store=>'<option value="'+escapeHTML(store.id)+'">'+escapeHTML(store.store_name)+'</option>').join("");
+}
+
+$("store-link-form").addEventListener("submit",async event=>{
+ event.preventDefault();
+ const form=event.currentTarget;
+ const button=form.querySelector('[type="submit"]');
+ const message=$("store-link-message");
+ const storeId=$("store-link-id").value;
+ const email=$("store-link-email").value.trim();
+ if(!storeId||!email){message.textContent="اختر المتجر وأدخل بريد الحساب.";return;}
+ button.disabled=true;
+ message.textContent="جارٍ التحقق من الحساب وربطه...";
+ try{
+  const result=await db.rpc("admin_link_store_user",{p_store_id:storeId,p_email:email});
+  if(result.error)throw result.error;
+  const row=Array.isArray(result.data)?result.data[0]:result.data;
+  if(!row)throw new Error("لم تُرجع قاعدة البيانات نتيجة الربط.");
+  message.textContent=row.already_linked
+   ? "هذا الحساب مرتبط مسبقاً بمتجر "+row.store_name+"؛ لم يتم إنشاء ربط مكرر."
+   : "تم ربط حساب "+row.linked_email+" بمتجر "+row.store_name+" بنجاح. يمكنه الآن تسجيل الدخول من بوابة المطاعم.";
+  form.reset();
+ }catch(error){
+  message.textContent="تعذر ربط الحساب: "+error.message;
+ }finally{button.disabled=false;}
 });
 
 async function loadStatistics(){
