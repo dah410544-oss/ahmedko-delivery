@@ -214,9 +214,14 @@
     if(nav){
       const sync=()=>{
         const hash=location.hash||"#home";
+        const path=location.pathname.split("/").pop()||"index.html";
         nav.querySelectorAll("a").forEach(link=>{
-          const active=link.getAttribute("href")===hash ||
-            (hash==="#home"&&link.getAttribute("href")==="#home");
+          const href=link.getAttribute("href")||"";
+          const active=href===hash ||
+            (href==="#home"&&(path==="index.html"||path==="")) ||
+            (href.startsWith("customer.html")&&path==="customer.html") ||
+            (href==="wallet.html"&&path==="wallet.html") ||
+            (href==="account.html"&&path==="account.html");
           if(active)link.setAttribute("aria-current","page");
           else link.removeAttribute("aria-current");
         });
