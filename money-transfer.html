@@ -12,7 +12,7 @@
 html{scroll-behavior:smooth}
 body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 85% 0%,#1b4774 0,transparent 36%),linear-gradient(145deg,#071A35,#102849 65%,#071A35);color:var(--white);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.8}
 a{color:inherit}
-.wrap{width:min(100% - 28px,980px);margin:auto;padding:18px 0 34px}
+.wrap{width:min(100% - 28px,900px);margin:auto;padding:18px 0 34px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 2px 18px}
 .brand{font-weight:950;letter-spacing:.4px;font-size:17px;text-decoration:none}
 .brand b{color:var(--gold)}
@@ -22,8 +22,8 @@ a{color:inherit}
 h1{max-width:760px;margin:14px 0 8px;font-size:clamp(29px,6vw,48px);line-height:1.35}
 .hero p{max-width:700px;margin:0;color:#d8e4f2;font-size:15px}
 .status{display:inline-flex;align-items:center;gap:8px;margin-top:20px;padding:8px 12px;border:1px solid #f5c32b55;border-radius:12px;background:#071a3577;color:#ffe28a;font-size:12px;font-weight:800}
-.grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:18px}
-.panel{min-width:0;padding:22px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#17365aee,#0a1d37f5);box-shadow:0 12px 32px #0002}
+.grid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:18px}
+.panel{min-width:0;padding:clamp(18px,3vw,26px);border:1px solid #ffffff24;border-radius:22px;background:linear-gradient(145deg,#18395fee,#0a1d37f8);box-shadow:0 14px 34px #0003}
 .panel h2{margin:0 0 8px;font-size:19px}
 .panel p{margin:0;color:var(--muted);font-size:13px}
 .route{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
@@ -42,7 +42,7 @@ select:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(
 .contact{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-top:18px;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:#071a3577;color:#d7e2ef;font-size:12px}
 .contact a{color:var(--gold);font-weight:900;text-decoration:none;direction:ltr;display:inline-block}
 footer{padding:22px 8px 0;text-align:center;color:#9fb1c8;font-size:11px}
-@media(max-width:680px){.grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.route{grid-template-columns:1fr}.panel{padding:18px}.top{align-items:flex-start}}.transfer-form{display:grid;gap:16px;margin-top:18px}.phone-row{display:grid;grid-template-columns:minmax(105px,.38fr) minmax(0,1fr);gap:8px}.phone-row select,.phone-row input{min-width:0}.form-block{box-shadow:inset 0 1px #ffffff08}.form-block h3{display:flex;align-items:center;gap:8px}.form-block h3:before{content:"";width:5px;height:18px;border-radius:8px;background:var(--gold)}.form-block{padding:17px;border:1px solid #ffffff20;border-radius:16px;background:#071a3555}.form-block h3{margin:0 0 12px;color:var(--gold);font-size:15px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.form-grid>div{min-width:0}input,textarea{width:100%;min-height:48px;padding:11px 12px;border:1px solid #ffffff30;border-radius:12px;background:#071a35;color:#fff;font:inherit;font-size:14px}textarea{resize:vertical;min-height:88px}input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}.wide{grid-column:1/-1}.consent{display:flex;align-items:flex-start;gap:10px;margin:0;padding:13px;border:1px solid #f5c32b55;border-radius:13px;background:#f5c32b10;color:#f3e6b7;font-size:12px;line-height:1.8}.consent input{width:19px;min-width:19px;height:19px;min-height:19px;margin:3px 0 0;accent-color:var(--gold)}.form-footnote{font-size:11px!important;color:#b9c7d9!important}.phone-hint{display:block;margin-top:5px;color:#d7e3f1;font-size:10px;line-height:1.7}@media(max-width:680px){.form-grid{grid-template-columns:1fr}.wide{grid-column:auto}}
+@media(max-width:680px){.grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.route{grid-template-columns:1fr}.panel{padding:18px}.top{align-items:flex-start}}.transfer-form{display:grid;gap:16px;margin-top:18px}.phone-row{display:grid;grid-template-columns:minmax(105px,.38fr) minmax(0,1fr);gap:8px}.phone-row select,.phone-row input{min-width:0}.form-block{box-shadow:inset 0 1px #ffffff08}.form-block h3{display:flex;align-items:center;gap:8px}.form-block h3:before{content:"";width:5px;height:18px;border-radius:8px;background:var(--gold)}.form-block{padding:clamp(15px,2.5vw,20px);border:1px solid #ffffff24;border-radius:17px;background:linear-gradient(145deg,#0b2343,#102d50)}.form-block h3{margin:0 0 12px;color:var(--gold);font-size:15px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.form-grid>div{min-width:0}input,textarea{width:100%;min-height:48px;padding:11px 12px;border:1px solid #ffffff30;border-radius:12px;background:#071a35;color:#fff;font:inherit;font-size:14px}textarea{resize:vertical;min-height:88px}input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}.wide{grid-column:1/-1}.consent{display:flex;align-items:flex-start;gap:10px;margin:0;padding:13px;border:1px solid #f5c32b55;border-radius:13px;background:#f5c32b10;color:#f3e6b7;font-size:12px;line-height:1.8}.consent input{width:19px;min-width:19px;height:19px;min-height:19px;margin:3px 0 0;accent-color:var(--gold)}.form-footnote{font-size:11px!important;color:#b9c7d9!important}.phone-hint{display:block;margin-top:5px;color:#d7e3f1;font-size:10px;line-height:1.7}@media(max-width:680px){.form-grid{grid-template-columns:1fr}.wide{grid-column:auto}}
 
 /* Readability guard: keep every text layer fully opaque and high-contrast. */
 html,body{opacity:1!important;filter:none!important}
@@ -70,40 +70,40 @@ a,button{opacity:1!important}
 <body>
 <main class="wrap">
 <header class="top">
-<a class="brand" href="index.html" aria-label="الرئيسية">أحمدكو <b>AHMEDKO DELIVERY</b></a>
+<a class="brand" href="index.html" aria-label="الرئيسية">♛ أحمدكو <b>AHMEDKO DELIVERY</b></a>
 <a class="back" href="index.html">← العودة للتطبيق</a>
 </header>
 <section class="hero">
-<span class="kicker">✦ مسارات أحمدكو — استفسارات وشراكات</span>
-<h1>مسارات أحمدكو للتحويل والاستلام</h1>
+<span class="kicker">♛ مسارات أحمدكو · الاستفسارات والشراكات</span>
+<h1>مسارات أحمدكو<br>للتحويل والاستلام</h1>
 <p>واجهة أولية للتعريف بمشروع مسارات واستقبال الاستفسارات المبدئية من الأفراد والشركات، ودراسة التعاون مع شركاء مختصين. نعمل على دراسة شراكات مع جهات مختصة ومرخّصة لتطوير مسارات آمنة وواضحة عند استكمال الموافقات اللازمة.</p>
 <div class="status">◷ خدمة مسارات قيد التجهيز — لم يبدأ استقبال الحوالات بعد</div>
 </section>
 <div class="grid">
 <section class="panel">
 <h2>📋 استفسار مبدئي عن مسار الخدمة</h2>
-<p>أدخل المعلومات المطلوبة لتوضيح المسار المقترح. ستُفتح رسالة واتساب لمراجعتها وإرسالها بنفسك إلى مكتب أحمدكو؛ لا يتم إنشاء حوالة أو حفظ البيانات على الموقع.</p>
+<p>أدخل الحد الأدنى من المعلومات اللازمة لفهم طلبك المبدئي. ستُجهّز رسالة واتساب لتراجعها بنفسك قبل إرسالها إلى مكتب أحمدكو. لا تُنشأ حوالة ولا تُحفظ البيانات في الموقع.</p>
 <form id="transferInquiryForm" class="transfer-form">
 <div class="form-block"><h3>١. بيانات المرسل</h3><div class="form-grid">
 <div><label for="senderName">اسم المرسل الكامل</label><input id="senderName" name="senderName" autocomplete="name" required maxlength="90" placeholder="الاسم كما في الهوية"></div>
 <div><label for="senderPhone">رقم جوال المرسل</label><div class="phone-row"><select id="senderDial" name="senderDial" aria-label="مفتاح دولة المرسل"><option value="+970">+970 فلسطين</option><option value="+972" selected>+972 إسرائيل</option></select><input id="senderPhone" name="senderPhone" type="tel" inputmode="numeric" autocomplete="tel-national" required minlength="10" maxlength="10" pattern="0(59|56|50|52|53|54|55|58)[0-9]{7}" placeholder="059 أو 056 أو 054 ثم بقية الرقم" aria-describedby="senderPhoneHint"><small class="phone-hint" id="senderPhoneHint">اكتب الرقم المحلي مع الصفر الأول؛ سيتحدد المفتاح تلقائياً حسب بداية الرقم.</small></div></div>
 <div><label for="fromRegion">منطقة الإرسال</label><select id="fromRegion" name="fromRegion" required><option value="" disabled>اختر منطقة الإرسال</option><optgroup label="الداخل والقدس"><option value="الداخل الفلسطيني (48)" selected>الداخل الفلسطيني (48)</option><option value="القدس">القدس</option><option value="رهط">رهط</option></optgroup><optgroup label="الضفة الغربية"><option value="رام الله">رام الله</option><option value="نابلس">نابلس</option><option value="الخليل">الخليل</option><option value="جنين">جنين</option><option value="طولكرم">طولكرم</option><option value="بيت لحم">بيت لحم</option></optgroup></select></div>
-<div class="wide"><label for="senderAddress">عنوان المرسل بالتفصيل</label><input id="senderAddress" name="senderAddress" autocomplete="street-address" required maxlength="180" placeholder="المدينة، الحي، الشارع، أقرب علامة مميزة"></div>
+<div class="wide"><label for="senderAddress">المنطقة التقريبية للمرسل</label><input id="senderAddress" name="senderAddress" required maxlength="100" placeholder="المدينة والحي فقط — دون عنوان منزل أو تفاصيل دقيقة"></div>
 </div></div>
 <div class="form-block"><h3>٢. بيانات المستلم</h3><div class="form-grid">
 <div><label for="recipientName">اسم المستلم الكامل</label><input id="recipientName" name="recipientName" required maxlength="90" placeholder="اسم الشخص الذي سيستلم"></div>
 <div><label for="recipientPhone">رقم جوال المستلم</label><div class="phone-row"><select id="recipientDial" name="recipientDial" aria-label="مفتاح دولة المستلم"><option value="+970" selected>+970 فلسطين</option></select><input id="recipientPhone" name="recipientPhone" type="tel" inputmode="numeric" autocomplete="tel-national" required minlength="10" maxlength="10" pattern="0(59|56)[0-9]{7}" placeholder="059 أو 056 ثم بقية الرقم" aria-describedby="recipientPhoneHint"><small class="phone-hint" id="recipientPhoneHint">أرقام غزة: اكتب الرقم المحلي كاملاً ويبدأ بـ 059 أو 056.</small></div></div>
 <div><label for="toRegion">منطقة الاستلام</label><select id="toRegion" name="toRegion" required><option value="" disabled>اختر منطقة الاستلام</option><option value="غزة" selected>غزة</option><option value="شمال غزة">شمال غزة</option><option value="دير البلح">دير البلح</option><option value="خانيونس">خانيونس</option><option value="رفح">رفح</option></select></div>
-<div class="wide"><label for="recipientAddress">عنوان الاستلام بالتفصيل</label><input id="recipientAddress" name="recipientAddress" autocomplete="street-address" required maxlength="180" placeholder="المدينة، الحي، الشارع، أقرب علامة مميزة"></div>
+<div class="wide"><label for="recipientAddress">المنطقة التقريبية للمستلم</label><input id="recipientAddress" name="recipientAddress" required maxlength="100" placeholder="المدينة والحي فقط — دون عنوان منزل أو تفاصيل دقيقة"></div>
 </div></div>
 <div class="form-block"><h3>٣. المبلغ والعملة</h3><div class="form-grid">
 <div><label for="transferAmount">المبلغ المطلوب</label><input id="transferAmount" name="transferAmount" type="number" inputmode="decimal" min="1" max="1000000" step="0.01" required placeholder="أدخل المبلغ"></div>
 <div><label for="transferCurrency">العملة</label><select id="transferCurrency" name="transferCurrency" required><option value="شيكل (ILS)" selected>شيكل (₪)</option><option value="دولار أمريكي (USD)">دولار أمريكي ($)</option></select></div>
 <div class="wide"><label for="transferNotes">ملاحظات إضافية (اختياري)</label><textarea id="transferNotes" name="transferNotes" rows="3" maxlength="500" placeholder="أي تفاصيل تساعدنا على فهم الاستفسار"></textarea></div>
 </div></div>
-<label class="consent"><input id="transferConsent" type="checkbox" required><span>أوافق على إرسال البيانات أعلاه إلى مكتب أحمدكو عبر واتساب لغرض دراسة الاستفسار والتواصل معي. أفهم أن هذه الخطوة لا تنشئ حوالة ولا تعني قبولها أو استلام أي أموال.</span></label>
+<label class="consent"><input id="transferConsent" type="checkbox" required><span>أوافق على فتح واتساب مع بيانات الاستفسار التي أدخلتها لمراجعتها وإرسالها إلى مكتب أحمدكو. أفهم أن واتساب سيستلم الرسالة عند إرسالها، وأن هذه الخطوة لا تنشئ حوالة ولا تعني قبولها أو استلام أموال.</span></label>
 <div class="action"><button class="cta" type="submit">مراجعة وإرسال الاستفسار عبر واتساب ←</button><a class="secondary" href="https://wa.me/970598407547" target="_blank" rel="noopener noreferrer">تواصل دون تعبئة النموذج</a></div>
-<p class="form-footnote">لن تحفظ هذه الصفحة البيانات في قاعدة بيانات؛ عند الإرسال ستفتح واتساب برسالة تحتوي على المعلومات التي أدخلتها، ويمكنك مراجعتها قبل الضغط على إرسال.</p>
+<p class="form-footnote">الخصوصية: لا نطلب رقم هوية أو بيانات بطاقة أو حساب بنكي أو كلمة مرور أو رمز تحقق. لا تكتب عنوان منزل دقيقاً. لا تحفظ الصفحة البيانات محلياً أو في قاعدة بيانات؛ ستظهر المعلومات المختارة في رسالة واتساب قبل إرسالها.</p>
 </form></section>
 <section class="panel">
 <h2>🤝 كيف نعمل مع الشركاء؟</h2>
@@ -117,7 +117,7 @@ a,button{opacity:1!important}
 <section class="panel" style="margin-top:14px"><h2>📍 نطاق المناطق المقترح للدراسة</h2><p>هذه قائمة تخطيطية فقط. لا تعني أن الاستقبال أو التسليم متاح حالياً في أي منطقة.</p><div class="steps"><div class="step"><strong>قطاع غزة</strong><span>غزة · شمال غزة · دير البلح · خانيونس · رفح</span></div><div class="step"><strong>الداخل والقدس</strong><span>الداخل الفلسطيني (48) · القدس · رهط</span></div><div class="step"><strong>الضفة الغربية</strong><span>رام الله · نابلس · الخليل · جنين · طولكرم · بيت لحم</span></div></div><div class="status">◷ جميع المناطق قيد التحقق والتفعيل — لا توجد تغطية تشغيلية مؤكدة حالياً</div></section>
 <section class="panel" style="margin-top:14px"><h2>🌐 دعوة للشركات ومزودي الخدمات</h2><p>إذا كانت شركتكم تعمل في النقل أو التوصيل أو الخدمات المالية المرخّصة أو حلول الدفع والاستلام، يسعدنا فتح حوار مهني لدراسة تعاون واضح يخدم العملاء ويراعي الأنظمة المعمول بها.</p><div class="action"><a class="cta" href="https://wa.me/970598463438?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D9%83%D9%88%D8%8C%20%D9%86%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A8%D8%AD%D8%AB%20%D9%81%D8%B1%D8%B5%D8%A9%20%D8%AA%D8%B9%D8%A7%D9%88%D9%86%20%D9%85%D8%B9%D9%83%D9%85." target="_blank" rel="noopener noreferrer">التواصل بخصوص الشراكة ←</a></div></section>
 <p style="text-align:center;margin:12px 0;font-size:13px"><a href="privacy.html" style="color:#F5C32B;text-decoration:underline">اقرأ سياسة الخصوصية الخاصة بأحمدكو ومسارات</a></p>
-<div class="notice"><b>تنبيه مهم:</b> هذا استفسار اهتمام فقط، وليس طلب حوالة أو تعهداً بتنفيذها. لا تستقبل أحمدكو الأموال ولا تنفّذ التحويلات حالياً. لا ترسل أموالاً ولا تسلّم أي مبلغ لأي وسيط باسم أحمدكو. لا يبدأ أي نشاط مالي إلا عبر جهة مالية مرخّصة وبعد استكمال الموافقات والعقود والإجراءات الرسمية. لا ترسل أرقام بطاقات أو حسابات أو كلمات مرور أو رموز تحقق.</div>
+<div class="notice"><b>تنبيه أمني وتنظيمي:</b> لا تشارك أرقام الهوية أو صور الوثائق أو بيانات البطاقات والحسابات أو كلمات المرور أو رموز OTP مع أي شخص. استخدم هذه الصفحة للاستفسار فقط. هذا استفسار اهتمام فقط، وليس طلب حوالة أو تعهداً بتنفيذها. لا تستقبل أحمدكو الأموال ولا تنفّذ التحويلات حالياً. لا ترسل أموالاً ولا تسلّم أي مبلغ لأي وسيط باسم أحمدكو. لا يبدأ أي نشاط مالي إلا عبر جهة مالية مرخّصة وبعد استكمال الموافقات والعقود والإجراءات الرسمية. لا ترسل أرقام بطاقات أو حسابات أو كلمات مرور أو رموز تحقق.</div>
 <section class="contact">
 <span>للاستفسار العام مع مكتب أحمدكو</span>
 <span><a href="tel:+970598463438">0598463438</a> · <a href="tel:+970598407547">0598407547</a></span>
@@ -169,6 +169,7 @@ inquiryForm.addEventListener("submit",event=>{
  if(!Number.isFinite(amount)||amount<=0){alert("يرجى إدخال مبلغ صحيح أكبر من صفر.");return;}
  const lines=["مرحباً أحمدكو، أريد تقديم استفسار أولي عن خدمة مسارات — وليس طلب تحويل أو إيداع.","بيانات المرسل:","الاسم: "+data.get("senderName"),"الهاتف: "+data.get("senderDial")+senderDigits.replace(/^0/,""),"منطقة الإرسال: "+from,"عنوان المرسل: "+data.get("senderAddress"),"بيانات المستلم:","الاسم: "+data.get("recipientName"),"الهاتف: "+data.get("recipientDial")+recipientDigits.replace(/^0/,""),"منطقة الاستلام: "+to,"عنوان الاستلام: "+data.get("recipientAddress"),"المبلغ المطلوب: "+amount.toLocaleString("en-US")+" "+data.get("transferCurrency"),"ملاحظات: "+(data.get("transferNotes")||"لا يوجد"),"أوافق على مشاركة هذه البيانات مع مكتب أحمدكو لغرض دراسة الاستفسار والتواصل معي."];
  const url="https://wa.me/970598407547?text="+encodeURIComponent(lines.join("\n"));
+ if(!confirm("سيتم فتح واتساب برسالة تتضمن بيانات الاستفسار. راجعها قبل الإرسال، ولا ترسلها إذا احتوت على معلومات لا ترغب بمشاركتها. هل تريد المتابعة؟"))return;
  window.open(url,"_blank","noopener,noreferrer");
 });
 </script>
