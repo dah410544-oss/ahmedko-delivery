@@ -45,7 +45,7 @@ jobs:
           await sharp('icon.svg').resize(192, 192).png().toFile('site/app/icon-192.png');
           await sharp('icon.svg').resize(512, 512).png().toFile('site/app/icon-512.png');
           NODE
-          AHMEDKO_PAGES_BASE_PATH=/app/ node scripts/prepare-pages.mjs
+          AHMEDKO_PAGES_BASE_PATH=./ node scripts/prepare-pages.mjs
           printf "ahmedk-dahbour.cc.cd\n" > site/CNAME
           node --input-type=module <<'NODE'
           import { readFile } from 'node:fs/promises';
@@ -64,8 +64,8 @@ jobs:
               !portal.includes('id="webAppInstall"') || !portal.includes('href="./app/"') ||
               !portal.includes('releases?per_page=30') || !portal.includes('sha256:[0-9a-f]{64}') ||
               !portal.includes('application/vnd.android.package-archive') || !portal.includes('browser_download_url') ||
-              manifest.start_url !== '/app/' ||
-              manifest.scope !== '/app/' ||
+              manifest.start_url !== './' ||
+              manifest.scope !== './' ||
               !app.includes('shipping.html') ||
               !app.includes('navigator.serviceWorker.register') ||
               !app.includes('beforeinstallprompt')) {
@@ -73,7 +73,7 @@ jobs:
           }
           const cname = (await readFile('site/CNAME', 'utf8')).trim();
           if (cname !== 'ahmedk-dahbour.cc.cd') throw new Error('Custom-domain CNAME is missing from the Pages artifact.');
-          console.log('Custom-domain portal, shipping inquiry page, /app/ manifest, offline service worker, install prompt and CNAME passed.');
+          console.log('Custom-domain portal, shipping inquiry page, relative app-root manifest, offline service worker, install prompt and CNAME passed.');
           NODE
 
       - name: Lint GitHub Actions workflows
