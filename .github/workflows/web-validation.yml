@@ -66,6 +66,7 @@ jobs:
               !portal.includes('application/vnd.android.package-archive') || !portal.includes('browser_download_url') ||
               manifest.start_url !== '/app/' ||
               manifest.scope !== '/app/' ||
+              !app.includes('shipping.html') ||
               !app.includes('navigator.serviceWorker.register') ||
               !app.includes('beforeinstallprompt')) {
             throw new Error('Installable app route, manifest scope, service worker or install prompt is missing.');
