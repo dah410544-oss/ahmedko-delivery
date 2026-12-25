@@ -1331,7 +1331,7 @@ body.ak-native-app .ak-home-assistant{font-family:inherit;cursor:pointer}
 <style id="ahmedko-home-premium-polish-2026">
 /* Phase 1: polished, adaptive Ahmedko home for phones, tablets and desktop web */
 :root{--ak-navy:#071a35;--ak-navy-2:#102849;--ak-gold:#f5c32b;--ak-gold-soft:#ffe27a}
-body.ak-native-app{box-sizing:border-box;width:100%;max-width:100%;overflow-x:hidden;background:linear-gradient(180deg,#071a35 0%,#0b2342 54%,#071a35 100%)!important}
+body.ak-native-app{box-sizing:border-box;width:100%;max-width:100%;overflow-x:clip;overflow-y:visible;background:linear-gradient(180deg,#071a35 0%,#0b2342 54%,#071a35 100%)!important}
 body.ak-native-app *,body.ak-native-app *:before,body.ak-native-app *:after{box-sizing:border-box}
 body.ak-native-app .ak-app-home{width:min(100%,760px)!important;max-width:760px!important;margin:0 auto!important;padding:clamp(10px,2.5vw,20px) clamp(10px,3vw,18px) 26px!important}
 body.ak-native-app .ak-home-hero{grid-template-columns:minmax(0,1.15fr) minmax(112px,.85fr)!important;align-items:center!important;min-width:0!important}
@@ -2880,7 +2880,7 @@ assistantPanel.querySelectorAll("[data-assistant-query]").forEach(button=>button
 init();
 </script>
 <style>
-html,body{overscroll-behavior-y:contain}
+html,body{overscroll-behavior-y:auto}
 #ahmedkoPullRefresh{position:fixed;top:0;left:50%;z-index:9999;transform:translate(-50%,-110%);opacity:0;pointer-events:none;display:flex;align-items:center;gap:9px;padding:9px 17px;border:1px solid #f5c32b88;border-radius:0 0 16px 16px;background:#102849;color:#fff;font: bold 13px Arial,Tahoma,sans-serif;box-shadow:0 8px 22px #0005;transition:transform .16s ease,opacity .16s ease}
 #ahmedkoPullRefresh.visible{opacity:1}
 #ahmedkoPullRefresh .pullIcon{display:inline-block;color:#f5c32b;font-size:20px;line-height:1}
