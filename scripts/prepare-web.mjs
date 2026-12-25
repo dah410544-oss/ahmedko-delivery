@@ -14,6 +14,7 @@ const files = [
   "privacy.html",
   "terms.html",
   "partners.html",
+  "shipping.html",
   "taj-menu.html",
   "auto-o2-menu.js",
   "manifest.webmanifest",
