@@ -1,7 +1,7 @@
--- AHMEDKO: allow orders with no configured delivery rate.
--- Run once in Supabase SQL Editor AFTER the baseline files in PRODUCTION_SETUP.md.
--- Missing rate => order is saved with NULL delivery_price for office pricing.
--- Duplicate active rates or invalid configured prices still reject the request.
+-- AHMEDKO: historical compatibility migration for manual WhatsApp-agreed fares.
+-- The office agrees the driver's fare with the customer and enters it manually.
+-- No delivery_rates lookup or automatic price is used; new orders keep delivery_price NULL.
+-- Do not run this alternative after wallet_checkout.sql; the live RPC already includes wallet ownership linking and rate limiting.
 begin;
 create or replace function public.create_customer_order(
   p_customer_name text,
