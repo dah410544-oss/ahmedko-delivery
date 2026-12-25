@@ -56,7 +56,10 @@ jobs:
           const app = await readFile('site/app/index.html', 'utf8');
           if (!shippingPage.includes('id="shippingInquiry"') ||
               !shippingPage.includes('wa.me/972598407547') ||
-              !shippingPage.includes('يسعدنا خدمتك') ||
+              !shippingPage.includes('من الضفة والداخل إلى غزة. أرسل تفاصيل التحويل وسنتواصل معك عبر واتساب.') ||
+              shippingPage.includes('<p>من الضفة والداخل إلى غزة. أرسل تفاصيل التحويل وسنتواصل معك عبر واتساب.</p>') ||
+              shippingPage.includes('لن أرسل أي مبلغ') ||
+              shippingPage.includes('قبل استلام بيانات المستفيد الرسمية') ||
               !shippingPage.includes('ابدأ طلب التحويل الآن') ||
               shippingPage.includes('استفسار أولي') ||
               shippingPage.includes('ليس تأكيداً') ||
