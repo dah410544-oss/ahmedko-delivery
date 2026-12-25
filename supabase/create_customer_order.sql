@@ -34,6 +34,13 @@ begin
   end if;
 
   v_phone_digits := regexp_replace(coalesce(p_customer_phone, ''), '[^0-9]', '', 'g');
+  if left(v_phone_digits, 2) = '00' then
+    v_phone_digits := substring(v_phone_digits from 3);
+  end if;
+  -- Treat local 05x numbers and their +970/+972 international forms as the same phone.
+  if length(v_phone_digits) = 12 and left(v_phone_digits, 3) in ('970', '972') then
+    v_phone_digits := '0' || substring(v_phone_digits from 4);
+  end if;
   if length(v_phone_digits) not between 7 and 15 then
     raise exception 'يرجى إدخال رقم هاتف صحيح.';
   end if;
