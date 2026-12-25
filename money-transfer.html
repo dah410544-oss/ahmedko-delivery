@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#071A35">
-<meta name="description" content="أحمدكو — استفسارات مسارات الاستلام والتسليم بين المناطق. أرسل تفاصيل طلبك عبر واتساب.">
+<meta name="description" content="مسارات أحمدكو لتحويل الأموال بين غزة والداخل. أرسل المبلغ والعملة وطريقة التحويل ومناطق التحويل عبر واتساب.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="مسارات الاستلام والتسليم | أحمدكو">
+<meta property="og:title" content="تحويل الأموال | مسارات أحمدكو">
 <meta property="og:description" content="أرسل استفسارك إلى أحمدكو عبر واتساب.">
 <meta property="og:url" content="https://ahmedko-dahbour.cc.cd/money-transfer.html">
 <link rel="canonical" href="https://ahmedko-dahbour.cc.cd/money-transfer.html">
-<title>مسارات الاستلام والتسليم | أحمدكو</title>
+<title>تحويل الأموال | مسارات أحمدكو</title>
 <style>
 :root{color-scheme:dark;--navy:#071A35;--blue:#102849;--gold:#F5C32B;--line:#ffffff24;--muted:#c8d5e5}
 *{box-sizing:border-box}
@@ -49,20 +49,22 @@ footer{text-align:center;padding:17px 5px 0;color:#aebed2;font-size:10px}
 <a class="back" href="./">العودة للموقع ←</a>
 </header>
 <section class="hero">
-<div class="kicker">AHMEDKO LOGISTICS · خدمات الاستلام والتسليم</div>
-<h1>مسارات أحمدكو<br>للاستلام والتسليم</h1>
-<p>أرسل تفاصيل طلبك ومناطق الاستلام والتسليم، وتواصل مباشرة مع فريق أحمدكو عبر واتساب.</p>
+<div class="kicker">AHMEDKO LOGISTICS · خدمة الاستفسار عن تحويل الأموال</div>
+<h1>مسارات أحمدكو<br>لتحويل الأموال</h1>
+<p>استفسر عن تحويل الأموال بين غزة والداخل، وحدد المبلغ والعملة وطريقة التحويل والمنطقة.</p>
 <div class="status">قيد التجهيز · لم يبدأ استقبال الحوالات بعد</div>
 </section>
 <section class="panel">
 <h2>بيانات الاستفسار</h2>
-<p class="sub">حدّد المبلغ والعملة وموقعي الاستلام والتسليم، ثم أرسل الاستفسار عبر واتساب.</p>
+<p class="sub">أدخل بيانات التحويل الأساسية، وسنتابع استفسارك عبر واتساب.</p>
 <form id="transferForm">
 <div class="grid">
 <div class="field"><label for="amount">المبلغ</label><input id="amount" name="amount" type="number" min="1" step="any" required placeholder="أدخل المبلغ"></div>
 <div class="field"><label for="currency">العملة</label><select id="currency" name="currency" required><option value="">اختر العملة</option><option>شيكل (ILS)</option><option>دولار (USD)</option><option>دينار أردني (JOD)</option></select></div>
-<div class="field wide"><label for="pickup">منطقة / موقع الاستلام</label><input id="pickup" name="pickup" required maxlength="120" placeholder="اكتب المدينة والمنطقة ومكان الاستلام"></div>
-<div class="field wide"><label for="delivery">منطقة / موقع التسليم</label><input id="delivery" name="delivery" required maxlength="120" placeholder="اكتب المدينة والمنطقة ومكان التسليم"></div>
+<div class="field"><label for="method">طريقة التحويل المطلوبة</label><select id="method" name="method" required><option value="">اختر الطريقة</option><option>تحويل بنكي</option><option>استلام / تسليم نقدي</option><option>محفظة إلكترونية</option><option>طريقة أخرى — أذكرها بالملاحظات</option></select></div>
+<div class="field"><label for="fromArea">منطقة التحويل (من)</label><input id="fromArea" name="fromArea" required maxlength="80" placeholder="مثال: غزة أو رهط"></div>
+<div class="field"><label for="toArea">منطقة التحويل (إلى)</label><input id="toArea" name="toArea" required maxlength="80" placeholder="مثال: رام الله أو خانيونس"></div>
+<div class="field wide"><label for="details">ملاحظات إضافية (اختياري)</label><input id="details" name="details" maxlength="180" placeholder="تفاصيل مختصرة عن طريقة التحويل إن لزم"></div>
 </div>
 <button type="submit">إرسال الاستفسار عبر واتساب ←</button>
 <p class="privacy">لا تُحفظ بيانات الطلب في الموقع. هذا استفسار اهتمام فقط.</p>
@@ -80,11 +82,13 @@ document.getElementById("transferForm").addEventListener("submit",function(e){
  if(!form.reportValidity())return;
  const v=id=>document.getElementById(id).value.trim();
  const lines=[
- "مرحباً أحمدكو، هذا استفسار اهتمام عن مسارات أحمدكو.",
+ "مرحباً أحمدكو، أريد الاستفسار عن خدمة تحويل الأموال.",
  "المبلغ والعملة: "+v("amount")+" "+v("currency"),
- "منطقة الاستلام: "+v("pickup"),
- "منطقة التسليم: "+v("delivery"),
- "هذا استفسار اهتمام فقط، وأفهم أن استقبال الحوالات لم يبدأ بعد."
+ "طريقة التحويل المطلوبة: "+v("method"),
+ "منطقة التحويل (من): "+v("fromArea"),
+ "منطقة التحويل (إلى): "+v("toArea"),
+ "ملاحظات: "+(v("details")||"لا توجد"),
+ "هذا استفسار فقط، وأفهم أن استقبال الحوالات لم يبدأ بعد."
  ];
  window.location.href="https://wa.me/970598407547?text="+encodeURIComponent(lines.join("\n"));
 });
