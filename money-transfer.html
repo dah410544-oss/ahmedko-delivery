@@ -43,6 +43,28 @@ select:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(
 .contact a{color:var(--gold);font-weight:900;text-decoration:none;direction:ltr;display:inline-block}
 footer{padding:22px 8px 0;text-align:center;color:#9fb1c8;font-size:11px}
 @media(max-width:680px){.grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.route{grid-template-columns:1fr}.panel{padding:18px}.top{align-items:flex-start}}.transfer-form{display:grid;gap:16px;margin-top:18px}.phone-row{display:grid;grid-template-columns:minmax(105px,.38fr) minmax(0,1fr);gap:8px}.phone-row select,.phone-row input{min-width:0}.form-block{box-shadow:inset 0 1px #ffffff08}.form-block h3{display:flex;align-items:center;gap:8px}.form-block h3:before{content:"";width:5px;height:18px;border-radius:8px;background:var(--gold)}.form-block{padding:17px;border:1px solid #ffffff20;border-radius:16px;background:#071a3555}.form-block h3{margin:0 0 12px;color:var(--gold);font-size:15px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.form-grid>div{min-width:0}input,textarea{width:100%;min-height:48px;padding:11px 12px;border:1px solid #ffffff30;border-radius:12px;background:#071a35;color:#fff;font:inherit;font-size:14px}textarea{resize:vertical;min-height:88px}input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}.wide{grid-column:1/-1}.consent{display:flex;align-items:flex-start;gap:10px;margin:0;padding:13px;border:1px solid #f5c32b55;border-radius:13px;background:#f5c32b10;color:#f3e6b7;font-size:12px;line-height:1.8}.consent input{width:19px;min-width:19px;height:19px;min-height:19px;margin:3px 0 0;accent-color:var(--gold)}.form-footnote{font-size:11px!important;color:#b9c7d9!important}@media(max-width:680px){.form-grid{grid-template-columns:1fr}.wide{grid-column:auto}}
+
+/* Readability guard: keep every text layer fully opaque and high-contrast. */
+html,body{opacity:1!important;filter:none!important}
+body{color:#fff!important;-webkit-text-size-adjust:100%;text-rendering:optimizeLegibility}
+.hero,.panel,.form-block,.step,.notice,.contact,footer{opacity:1!important;filter:none!important}
+.hero h1,.hero p,.panel h2,.panel p,.form-block h3,label,
+.step strong,.step span,.status,.notice,.notice b,.contact,
+.contact a,footer,.form-footnote,.consent,.brand,.back{
+ opacity:1!important;-webkit-text-fill-color:currentColor
+}
+.hero p{color:#edf4fc!important}
+.panel p,.step span,.form-footnote{color:#d7e3f1!important}
+label{color:#f3f6fb!important}
+.step strong,.form-block h3,.contact a{color:#ffd84d!important}
+.status{color:#ffe28a!important}
+.notice,.consent{color:#fff0bf!important}
+.back,.contact{color:#e7eef8!important}
+footer{color:#c6d3e3!important}
+input,select,textarea{color:#fff!important;background-color:#071a35!important;opacity:1!important;-webkit-text-fill-color:#fff!important}
+input::placeholder,textarea::placeholder{color:#aebed2!important;opacity:1!important;-webkit-text-fill-color:#aebed2!important}
+a,button{opacity:1!important}
+
 </style>
 </head>
 <body>
@@ -123,6 +145,6 @@ inquiryForm.addEventListener("submit",event=>{
  window.open(url,"_blank","noopener,noreferrer");
 });
 </script>
-<script src="live-app.js?v=53" defer></script>
+<!-- Standalone page: intentionally excludes global app styling/refresh script to prevent cross-page CSS conflicts. -->
 </body>
 </html>
