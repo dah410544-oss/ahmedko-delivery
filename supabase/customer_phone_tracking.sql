@@ -27,6 +27,14 @@ begin
     raise exception 'يرجى تسجيل الدخول أولاً.';
   end if;
 
+  if not exists (
+    select 1 from auth.users u
+    where u.id = auth.uid()
+      and u.email_confirmed_at is not null
+  ) then
+    raise exception 'يرجى تأكيد بريدك الإلكتروني أولاً.';
+  end if;
+
   select u.phone
     into v_verified_phone
   from auth.users as u
@@ -59,7 +67,7 @@ begin
        and right(regexp_replace(coalesce(o.customer_phone, ''), '[^0-9]', '', 'g'), 9) = v_phone_digits
      )
   order by o.created_at desc
-  limit 50;
+  limit 100;
 end;
 $function$;
 
