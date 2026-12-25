@@ -197,9 +197,12 @@ if (!customerTrackingSql.includes("o.customer_user_id = auth.uid()") ||
     !customerTrackingMigration.includes("o.customer_user_id=auth.uid()") ||
     !customerTrackingMigration.includes("o.customer_user_id is null") ||
     !customerTrackingMigration.includes("o.vehicle_type::text") ||
+    !customerTrackingMigration.includes("email_confirmed_at is not null") ||
+    !customerTrackingSql.includes("email_confirmed_at is not null") ||
     !walletPaymentMigration.includes("v_order.customer_user_id is distinct from auth.uid()") ||
     !walletPaymentMigration.includes("email_confirmed_at is not null") ||
-    !walletPaymentMigration.includes("wallet_transactions_one_delivery_payment_per_order")) {
+    !walletPaymentMigration.includes("wallet_transactions_one_delivery_debit_per_order") ||
+    walletPaymentMigration.includes("create unique index if not exists wallet_transactions_one_delivery_payment_per_order")) {
   throw new Error("Email-authenticated customers must track and pay their own linked orders; migrations must retain legacy ownership checks and one-time wallet debits.");
 }
 
