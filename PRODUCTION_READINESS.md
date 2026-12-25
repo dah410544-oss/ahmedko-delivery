@@ -204,3 +204,11 @@ Never create a replacement signing key for an already distributed app. Never pla
 
 - Follow-up hardening: local Palestinian mobile formats (05x), international `+970`/`+972`, and `00970`/`00972` variants are normalized to the same national phone digits before HMAC fingerprinting. A rollback-only test under the actual `anon` database role alternated these formats; the fourth submission was rejected by the same rolling limit.
 - Non-admin guard tests under the `authenticated` role confirmed that wallet top-up review, order-price approval, and driver-application review reject an ordinary signed-in user. Tests used a synthetic UUID and were rolled back; no production records were changed.
+
+
+## Additional least-privilege correction — 2026-12-25
+
+- Live database ACL review found that `anon` and `authenticated` retained unnecessary `TRUNCATE`, `REFERENCES`, and `TRIGGER` privileges on `store_orders` and `store_order_items`, despite browser write operations being routed through guarded SECURITY DEFINER RPCs.
+- Revoked all direct privileges from `anon` and `authenticated` on both tables, then restored only `SELECT` for `authenticated`.
+- Verified live ACLs after the change: anonymous SELECT/INSERT/TRUNCATE are false; authenticated SELECT is true while INSERT/UPDATE/DELETE/TRUNCATE are false. The trusted RPCs remain the intended write path.
+- No orders, wallet balances, commission settings, or customer records were changed.
