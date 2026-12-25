@@ -204,6 +204,7 @@ async function updateOrderStatus(orderId,nextStatus,button,statusBox){
   }
   statusBox.textContent=nextStatus==="picked_up"?"تم تأكيد استلام الطلب.":"تم تأكيد التسليم وتسجيل مستحقاتك تلقائياً بانتظار مراجعة المكتب.";
   await loadOrders();
+  await loadDriverEarnings();
  }catch(error){statusBox.textContent="تعذر تحديث الحالة: "+(error.message||"تحقق من الاتصال وحاول مجدداً.");}
  finally{button.disabled=false;}
 }
