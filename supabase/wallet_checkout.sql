@@ -127,8 +127,8 @@ begin
   return v_count;
 end;
 $function$;
-revoke all on function public.wallet_claim_orders_by_phone() from public, anon;
-grant execute on function public.wallet_claim_orders_by_phone() to authenticated;
+-- Legacy guest-order claiming is retired: current checkout/history uses customer_user_id.
+revoke all on function public.wallet_claim_orders_by_phone() from public, anon, authenticated;
 
 -- A customer may pay only their own confirmed order, once, using a locked wallet balance.
 -- Signed-in email customers can pay orders linked to auth.uid(). Legacy guest orders
