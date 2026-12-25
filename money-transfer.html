@@ -56,21 +56,336 @@ footer{text-align:center;padding:17px 5px 0;color:#aebed2;font-size:10px}
 </section>
 <section class="panel">
 <h2>بيانات الاستفسار</h2>
-<p class="sub">اختر من الاقتراحات أو اكتب اسم أي مدينة أو قرية أو منطقة يدوياً.</p>
+<p class="sub">أدخل بيانات صاحب التحويل والمستلم والمبلغ وطريقة الاستلام أو التحويل. يمكنك كتابة أي منطقة يدوياً.</p>
 <form id="transferForm">
-<datalist id="localities">\n<option value="غزة"></option>\n<option value="شمال غزة"></option>\n<option value="جباليا"></option>\n<option value="بيت لاهيا"></option>\n<option value="بيت حانون"></option>\n<option value="مدينة غزة"></option>\n<option value="الزهراء"></option>\n<option value="المغراقة"></option>\n<option value="دير البلح"></option>\n<option value="النصيرات"></option>\n<option value="البريج"></option>\n<option value="المغازي"></option>\n<option value="خانيونس"></option>\n<option value="بني سهيلا"></option>\n<option value="عبسان الكبيرة"></option>\n<option value="عبسان الجديدة"></option>\n<option value="خزاعة"></option>\n<option value="القرارة"></option>\n<option value="رفح"></option>\n<option value="الشوكة"></option>\n<option value="الفخاري"></option>\n<option value="القدس"></option>\n<option value="رام الله"></option>\n<option value="البيرة"></option>\n<option value="بيتونيا"></option>\n<option value="بيرزيت"></option>\n<option value="روابي"></option>\n<option value="نعلين"></option>\n<option value="بلعين"></option>\n<option value="دير دبوان"></option>\n<option value="سلواد"></option>\n<option value="ترمسعيا"></option>\n<option value="سنجل"></option>\n<option value="عطارة"></option>\n<option value="الجلزون"></option>\n<option value="البيرة التحتا"></option>\n<option value="نابلس"></option>\n<option value="حوارة"></option>\n<option value="بيتا"></option>\n<option value="عقربا"></option>\n<option value="سبسطية"></option>\n<option value="برقة"></option>\n<option value="عصيرة الشمالية"></option>\n<option value="عصيرة القبلية"></option>\n<option value="جماعين"></option>\n<option value="بورين"></option>\n<option value="تل"></option>\n<option value="بيت فوريك"></option>\n<option value="بيت دجن"></option>\n<option value="قريوت"></option>\n<option value="قصرة"></option>\n<option value="قبلان"></option>\n<option value="زعترة"></option>\n<option value="طمون"></option>\n<option value="طوباس"></option>\n<option value="تياسير"></option>\n<option value="عقابا"></option>\n<option value="جنين"></option>\n<option value="قباطية"></option>\n<option value="اليامون"></option>\n<option value="عرابة"></option>\n<option value="سيلة الحارثية"></option>\n<option value="برقين"></option>\n<option value="كفر راعي"></option>\n<option value="ميثلون"></option>\n<option value="يعبد"></option>\n<option value="جلبون"></option>\n<option value="فقوعة"></option>\n<option value="الزبابدة"></option>\n<option value="سيلة الظهر"></option>\n<option value="طولكرم"></option>\n<option value="عنبتا"></option>\n<option value="بلعا"></option>\n<option value="دير الغصون"></option>\n<option value="عتيل"></option>\n<option value="قفين"></option>\n<option value="علار"></option>\n<option value="زيتا"></option>\n<option value="كفر اللبد"></option>\n<option value="شوفة"></option>\n<option value="فرعون"></option>\n<option value="باقة الشرقية"></option>\n<option value="قلقيلية"></option>\n<option value="عزون"></option>\n<option value="حبلة"></option>\n<option value="كفر ثلث"></option>\n<option value="جيوس"></option>\n<option value="الفندق"></option>\n<option value="سنيريا"></option>\n<option value="عسلة"></option>\n<option value="راس عطية"></option>\n<option value="ام القطف"></option>\n<option value="سلفيت"></option>\n<option value="بديا"></option>\n<option value="دير استيا"></option>\n<option value="كفر الديك"></option>\n<option value="بروقين"></option>\n<option value="قراوة بني حسان"></option>\n<option value="دير بلوط"></option>\n<option value="الزاوية"></option>\n<option value="مسحة"></option>\n<option value="رافات"></option>\n<option value="أريحا"></option>\n<option value="العوجا"></option>\n<option value="فصايل"></option>\n<option value="الجفتلك"></option>\n<option value="النويعمة"></option>\n<option value="مرج نعجة"></option>\n<option value="بيت لحم"></option>\n<option value="بيت جالا"></option>\n<option value="بيت ساحور"></option>\n<option value="الدوحة"></option>\n<option value="الخضر"></option>\n<option value="تقوع"></option>\n<option value="بيت فجار"></option>\n<option value="العبيدية"></option>\n<option value="نحالين"></option>\n<option value="حوسان"></option>\n<option value="بتير"></option>\n<option value="وادي فوكين"></option>\n<option value="دار صلاح"></option>\n<option value="الشواورة"></option>\n<option value="جناتا"></option>\n<option value="الخليل"></option>\n<option value="حلحول"></option>\n<option value="بيت أمر"></option>\n<option value="صوريف"></option>\n<option value="خاراس"></option>\n<option value="نوبا"></option>\n<option value="بيت أولا"></option>\n<option value="سعير"></option>\n<option value="الشيوخ"></option>\n<option value="ترقوميا"></option>\n<option value="بيت كاحل"></option>\n<option value="بيت عينون"></option>\n<option value="إذنا"></option>\n<option value="تفوح"></option>\n<option value="بني نعيم"></option>\n<option value="دورا"></option>\n<option value="يطا"></option>\n<option value="بيت عوا"></option>\n<option value="دير سامت"></option>\n<option value="خرسا"></option>\n<option value="كرمة"></option>\n<option value="الريحية"></option>\n<option value="قلقس"></option>\n<option value="الظاهرية"></option>\n<option value="السموع"></option>\n<option value="الرماضين"></option>\n<option value="الكرمل"></option>\n<option value="التواني"></option>\n<option value="مسافر يطا"></option>\n<option value="خلة المية"></option>\n<option value="خلة صالح"></option>\n<option value="خلة الدار"></option>\n<option value="البقعة"></option>\n<option value="البويرة"></option>\n<option value="عقبة إنجيله"></option>\n<option value="جالا"></option>\n<option value="حتا"></option>\n<option value="شيوخ العروب"></option>\n<option value="مخيم العروب"></option>\n<option value="مخيم الفوار"></option>\n<option value="دير العسل الفوقا"></option>\n<option value="دير العسل التحتا"></option>\n<option value="المجد"></option>\n<option value="مراح البقار"></option>\n<option value="حدب الفوار"></option>\n<option value="وادي الشاجنة"></option>\n<option value="الصرة"></option>\n<option value="دير رازح"></option>\n<option value="زيف"></option>\n<option value="إمريش"></option>\n<option value="البويب"></option>\n<option value="بيت الروش التحتا"></option>\n<option value="بيت الروش الفوقا"></option>\n<option value="حدب العلقة"></option>\n<option value="بيت مرسم"></option>\n<option value="بيت عمرة"></option>\n<option value="أم الدرج"></option>\n<option value="أم الشقحان"></option>\n<option value="أم العمد"></option>\n<option value="خشم الدرج"></option>\n<option value="كرزة"></option>\n<option value="رابود"></option>\n<option value="أم لصفا"></option>\n<option value="معين"></option>\n<option value="النجادة"></option>\n<option value="عتاب الكبير"></option>\n<option value="شعب البطم"></option>\n<option value="وادي العماير"></option>\n<option value="خربة طويل الشيخ"></option>\n<option value="خربة الفخيت"></option>\n<option value="خربة بير العد"></option>\n<option value="أم الخير"></option>\n<option value="أم البطم"></option>\n<option value="خربة زنوتة"></option>\n<option value="عرب الفريجات"></option>\n<option value="وادي الكلاب"></option>\n<option value="خربة إصفي"></option>\n<option value="مغايير العبيد"></option>\n<option value="حمروش"></option>\n<option value="خربة الدير"></option>\n<option value="خربة جمزورة"></option>\n<option value="سدة الثعلة"></option>\n<option value="قنان جابر"></option>\n<option value="سمرة"></option>\n<option value="إقطيط"></option>\n<option value="كفر جول"></option>\n<option value="أبو الحنا"></option>\n<option value="خربة دير شمس"></option>\n<option value="الركيز"></option>\n<option value="المفقرة"></option>\n<option value="خربة شويكة"></option>\n<option value="قواويس"></option>\n<option value="خربة الرظيم"></option>\n<option value="مجد الباع"></option>\n<option value="هريبة النبي"></option>\n<option value="الناصرة"></option>\n<option value="أم الفحم"></option>\n<option value="رهط"></option>\n<option value="الطيبة"></option>\n<option value="الطيرة"></option>\n<option value="باقة الغربية"></option>\n<option value="سخنين"></option>\n<option value="شفاعمرو"></option>\n<option value="طمرة"></option>\n<option value="المغار"></option>\n<option value="كفر كنا"></option>\n<option value="يافة الناصرة"></option>\n<option value="الرامة"></option>\n<option value="دير حنا"></option>\n<option value="البعنة"></option>\n<option value="مجد الكروم"></option>\n<option value="كفر مندا"></option>\n<option value="إعبلين"></option>\n<option value="جديدة المكر"></option>\n<option value="أبو سنان"></option>\n<option value="كفر ياسيف"></option>\n<option value="يركا"></option>\n<option value="جولس"></option>\n<option value="جت"></option>\n<option value="كفر قرع"></option>\n<option value="عرعرة"></option>\n<option value="جلجولية"></option>\n<option value="كفر قاسم"></option>\n<option value="قلنسوة"></option>\n<option value="زيمر"></option>\n<option value="الفريديس"></option>\n<option value="جسر الزرقاء"></option>\n<option value="بسمة طبعون"></option>\n<option value="إكسال"></option>\n<option value="الرينة"></option>\n<option value="المشهد"></option>\n<option value="عين ماهل"></option>\n<option value="عيلوط"></option>\n<option value="طرعان"></option>\n<option value="دبورية"></option>\n<option value="سولم"></option>\n<option value="نين"></option>\n<option value="صندلة"></option>\n<option value="مقيبلة"></option>\n<option value="زلفة"></option>\n<option value="مصمص"></option>\n<option value="مشيرفة"></option>\n<option value="معاوية"></option>\n<option value="عين السهلة"></option>\n<option value="سالم"></option>\n<option value="طمرة الزعبية"></option>\n<option value="شبلي أم الغنم"></option>\n<option value="الناصرة العليا"></option>\n<option value="بيت جن"></option>\n<option value="حرفيش"></option>\n<option value="فسوطة"></option>\n<option value="معليا"></option>\n<option value="ترشيحا"></option>\n<option value="البقيعة"></option>\n<option value="البعينة نجيدات"></option>\n<option value="دير الأسد"></option>\n<option value="نحف"></option>\n<option value="كابول"></option>\n<option value="كوكب أبو الهيجاء"></option>\n<option value="شعب"></option>\n<option value="ساجور"></option>\n<option value="كسرى"></option>\n<option value="كفر سميع"></option>\n<option value="وادي سلامة"></option>\n<option value="طوبا الزنغرية"></option>\n<option value="اللقية"></option>\n<option value="حورة"></option>\n<option value="كسيفة"></option>\n<option value="تل السبع"></option>\n<option value="شقيب السلام"></option>\n<option value="عرعرة النقب"></option>\n<option value="أبو غوش"></option>\n<option value="عين نقوبا"></option>\n<option value="عين رافة"></option>\n<option value="اللد"></option>\n<option value="الرملة"></option>\n<option value="يافا"></option>\n<option value="حيفا"></option>\n<option value="عكا"></option>\n<option value="القدس الشرقية"></option>\n<option value="دالية الكرمل"></option>\n<option value="عسفيا"></option>\n<option value="غجر"></option>\n<option value="بئر السبع"></option>\n<option value="أم الرشراش"></option>\n</datalist>\n<div class="grid">
+<datalist id="localities">
+<option value="غزة"></option>
+<option value="شمال غزة"></option>
+<option value="جباليا"></option>
+<option value="بيت لاهيا"></option>
+<option value="بيت حانون"></option>
+<option value="مدينة غزة"></option>
+<option value="الزهراء"></option>
+<option value="المغراقة"></option>
+<option value="دير البلح"></option>
+<option value="النصيرات"></option>
+<option value="البريج"></option>
+<option value="المغازي"></option>
+<option value="خانيونس"></option>
+<option value="بني سهيلا"></option>
+<option value="عبسان الكبيرة"></option>
+<option value="عبسان الجديدة"></option>
+<option value="خزاعة"></option>
+<option value="القرارة"></option>
+<option value="رفح"></option>
+<option value="الشوكة"></option>
+<option value="الفخاري"></option>
+<option value="القدس"></option>
+<option value="رام الله"></option>
+<option value="البيرة"></option>
+<option value="بيتونيا"></option>
+<option value="بيرزيت"></option>
+<option value="روابي"></option>
+<option value="نعلين"></option>
+<option value="بلعين"></option>
+<option value="دير دبوان"></option>
+<option value="سلواد"></option>
+<option value="ترمسعيا"></option>
+<option value="سنجل"></option>
+<option value="عطارة"></option>
+<option value="الجلزون"></option>
+<option value="البيرة التحتا"></option>
+<option value="نابلس"></option>
+<option value="حوارة"></option>
+<option value="بيتا"></option>
+<option value="عقربا"></option>
+<option value="سبسطية"></option>
+<option value="برقة"></option>
+<option value="عصيرة الشمالية"></option>
+<option value="عصيرة القبلية"></option>
+<option value="جماعين"></option>
+<option value="بورين"></option>
+<option value="تل"></option>
+<option value="بيت فوريك"></option>
+<option value="بيت دجن"></option>
+<option value="قريوت"></option>
+<option value="قصرة"></option>
+<option value="قبلان"></option>
+<option value="زعترة"></option>
+<option value="طمون"></option>
+<option value="طوباس"></option>
+<option value="تياسير"></option>
+<option value="عقابا"></option>
+<option value="جنين"></option>
+<option value="قباطية"></option>
+<option value="اليامون"></option>
+<option value="عرابة"></option>
+<option value="سيلة الحارثية"></option>
+<option value="برقين"></option>
+<option value="كفر راعي"></option>
+<option value="ميثلون"></option>
+<option value="يعبد"></option>
+<option value="جلبون"></option>
+<option value="فقوعة"></option>
+<option value="الزبابدة"></option>
+<option value="سيلة الظهر"></option>
+<option value="طولكرم"></option>
+<option value="عنبتا"></option>
+<option value="بلعا"></option>
+<option value="دير الغصون"></option>
+<option value="عتيل"></option>
+<option value="قفين"></option>
+<option value="علار"></option>
+<option value="زيتا"></option>
+<option value="كفر اللبد"></option>
+<option value="شوفة"></option>
+<option value="فرعون"></option>
+<option value="باقة الشرقية"></option>
+<option value="قلقيلية"></option>
+<option value="عزون"></option>
+<option value="حبلة"></option>
+<option value="كفر ثلث"></option>
+<option value="جيوس"></option>
+<option value="الفندق"></option>
+<option value="سنيريا"></option>
+<option value="عسلة"></option>
+<option value="راس عطية"></option>
+<option value="ام القطف"></option>
+<option value="سلفيت"></option>
+<option value="بديا"></option>
+<option value="دير استيا"></option>
+<option value="كفر الديك"></option>
+<option value="بروقين"></option>
+<option value="قراوة بني حسان"></option>
+<option value="دير بلوط"></option>
+<option value="الزاوية"></option>
+<option value="مسحة"></option>
+<option value="رافات"></option>
+<option value="أريحا"></option>
+<option value="العوجا"></option>
+<option value="فصايل"></option>
+<option value="الجفتلك"></option>
+<option value="النويعمة"></option>
+<option value="مرج نعجة"></option>
+<option value="بيت لحم"></option>
+<option value="بيت جالا"></option>
+<option value="بيت ساحور"></option>
+<option value="الدوحة"></option>
+<option value="الخضر"></option>
+<option value="تقوع"></option>
+<option value="بيت فجار"></option>
+<option value="العبيدية"></option>
+<option value="نحالين"></option>
+<option value="حوسان"></option>
+<option value="بتير"></option>
+<option value="وادي فوكين"></option>
+<option value="دار صلاح"></option>
+<option value="الشواورة"></option>
+<option value="جناتا"></option>
+<option value="الخليل"></option>
+<option value="حلحول"></option>
+<option value="بيت أمر"></option>
+<option value="صوريف"></option>
+<option value="خاراس"></option>
+<option value="نوبا"></option>
+<option value="بيت أولا"></option>
+<option value="سعير"></option>
+<option value="الشيوخ"></option>
+<option value="ترقوميا"></option>
+<option value="بيت كاحل"></option>
+<option value="بيت عينون"></option>
+<option value="إذنا"></option>
+<option value="تفوح"></option>
+<option value="بني نعيم"></option>
+<option value="دورا"></option>
+<option value="يطا"></option>
+<option value="بيت عوا"></option>
+<option value="دير سامت"></option>
+<option value="خرسا"></option>
+<option value="كرمة"></option>
+<option value="الريحية"></option>
+<option value="قلقس"></option>
+<option value="الظاهرية"></option>
+<option value="السموع"></option>
+<option value="الرماضين"></option>
+<option value="الكرمل"></option>
+<option value="التواني"></option>
+<option value="مسافر يطا"></option>
+<option value="خلة المية"></option>
+<option value="خلة صالح"></option>
+<option value="خلة الدار"></option>
+<option value="البقعة"></option>
+<option value="البويرة"></option>
+<option value="عقبة إنجيله"></option>
+<option value="جالا"></option>
+<option value="حتا"></option>
+<option value="شيوخ العروب"></option>
+<option value="مخيم العروب"></option>
+<option value="مخيم الفوار"></option>
+<option value="دير العسل الفوقا"></option>
+<option value="دير العسل التحتا"></option>
+<option value="المجد"></option>
+<option value="مراح البقار"></option>
+<option value="حدب الفوار"></option>
+<option value="وادي الشاجنة"></option>
+<option value="الصرة"></option>
+<option value="دير رازح"></option>
+<option value="زيف"></option>
+<option value="إمريش"></option>
+<option value="البويب"></option>
+<option value="بيت الروش التحتا"></option>
+<option value="بيت الروش الفوقا"></option>
+<option value="حدب العلقة"></option>
+<option value="بيت مرسم"></option>
+<option value="بيت عمرة"></option>
+<option value="أم الدرج"></option>
+<option value="أم الشقحان"></option>
+<option value="أم العمد"></option>
+<option value="خشم الدرج"></option>
+<option value="كرزة"></option>
+<option value="رابود"></option>
+<option value="أم لصفا"></option>
+<option value="معين"></option>
+<option value="النجادة"></option>
+<option value="عتاب الكبير"></option>
+<option value="شعب البطم"></option>
+<option value="وادي العماير"></option>
+<option value="خربة طويل الشيخ"></option>
+<option value="خربة الفخيت"></option>
+<option value="خربة بير العد"></option>
+<option value="أم الخير"></option>
+<option value="أم البطم"></option>
+<option value="خربة زنوتة"></option>
+<option value="عرب الفريجات"></option>
+<option value="وادي الكلاب"></option>
+<option value="خربة إصفي"></option>
+<option value="مغايير العبيد"></option>
+<option value="حمروش"></option>
+<option value="خربة الدير"></option>
+<option value="خربة جمزورة"></option>
+<option value="سدة الثعلة"></option>
+<option value="قنان جابر"></option>
+<option value="سمرة"></option>
+<option value="إقطيط"></option>
+<option value="كفر جول"></option>
+<option value="أبو الحنا"></option>
+<option value="خربة دير شمس"></option>
+<option value="الركيز"></option>
+<option value="المفقرة"></option>
+<option value="خربة شويكة"></option>
+<option value="قواويس"></option>
+<option value="خربة الرظيم"></option>
+<option value="مجد الباع"></option>
+<option value="هريبة النبي"></option>
+<option value="الناصرة"></option>
+<option value="أم الفحم"></option>
+<option value="رهط"></option>
+<option value="الطيبة"></option>
+<option value="الطيرة"></option>
+<option value="باقة الغربية"></option>
+<option value="سخنين"></option>
+<option value="شفاعمرو"></option>
+<option value="طمرة"></option>
+<option value="المغار"></option>
+<option value="كفر كنا"></option>
+<option value="يافة الناصرة"></option>
+<option value="الرامة"></option>
+<option value="دير حنا"></option>
+<option value="البعنة"></option>
+<option value="مجد الكروم"></option>
+<option value="كفر مندا"></option>
+<option value="إعبلين"></option>
+<option value="جديدة المكر"></option>
+<option value="أبو سنان"></option>
+<option value="كفر ياسيف"></option>
+<option value="يركا"></option>
+<option value="جولس"></option>
+<option value="جت"></option>
+<option value="كفر قرع"></option>
+<option value="عرعرة"></option>
+<option value="جلجولية"></option>
+<option value="كفر قاسم"></option>
+<option value="قلنسوة"></option>
+<option value="زيمر"></option>
+<option value="الفريديس"></option>
+<option value="جسر الزرقاء"></option>
+<option value="بسمة طبعون"></option>
+<option value="إكسال"></option>
+<option value="الرينة"></option>
+<option value="المشهد"></option>
+<option value="عين ماهل"></option>
+<option value="عيلوط"></option>
+<option value="طرعان"></option>
+<option value="دبورية"></option>
+<option value="سولم"></option>
+<option value="نين"></option>
+<option value="صندلة"></option>
+<option value="مقيبلة"></option>
+<option value="زلفة"></option>
+<option value="مصمص"></option>
+<option value="مشيرفة"></option>
+<option value="معاوية"></option>
+<option value="عين السهلة"></option>
+<option value="سالم"></option>
+<option value="طمرة الزعبية"></option>
+<option value="شبلي أم الغنم"></option>
+<option value="الناصرة العليا"></option>
+<option value="بيت جن"></option>
+<option value="حرفيش"></option>
+<option value="فسوطة"></option>
+<option value="معليا"></option>
+<option value="ترشيحا"></option>
+<option value="البقيعة"></option>
+<option value="البعينة نجيدات"></option>
+<option value="دير الأسد"></option>
+<option value="نحف"></option>
+<option value="كابول"></option>
+<option value="كوكب أبو الهيجاء"></option>
+<option value="شعب"></option>
+<option value="ساجور"></option>
+<option value="كسرى"></option>
+<option value="كفر سميع"></option>
+<option value="وادي سلامة"></option>
+<option value="طوبا الزنغرية"></option>
+<option value="اللقية"></option>
+<option value="حورة"></option>
+<option value="كسيفة"></option>
+<option value="تل السبع"></option>
+<option value="شقيب السلام"></option>
+<option value="عرعرة النقب"></option>
+<option value="أبو غوش"></option>
+<option value="عين نقوبا"></option>
+<option value="عين رافة"></option>
+<option value="اللد"></option>
+<option value="الرملة"></option>
+<option value="يافا"></option>
+<option value="حيفا"></option>
+<option value="عكا"></option>
+<option value="القدس الشرقية"></option>
+<option value="دالية الكرمل"></option>
+<option value="عسفيا"></option>
+<option value="غجر"></option>
+<option value="بئر السبع"></option>
+<option value="أم الرشراش"></option>
+</datalist>
+<div class="grid">
+<div class="field"><label for="senderName">اسم صاحب التحويل</label><input id="senderName" name="senderName" required maxlength="90" autocomplete="name" placeholder="الاسم الكامل"></div>
+<div class="field"><label for="senderPhone">هاتف صاحب التحويل</label><input id="senderPhone" name="senderPhone" type="tel" required maxlength="25" autocomplete="tel" placeholder="رقم للتواصل"></div>
+<div class="field"><label for="recipientName">اسم المستلم</label><input id="recipientName" name="recipientName" required maxlength="90" placeholder="اسم الشخص الذي سيستلم"></div>
+<div class="field"><label for="recipientPhone">هاتف المستلم (اختياري)</label><input id="recipientPhone" name="recipientPhone" type="tel" maxlength="25" placeholder="رقم المستلم إن توفر"></div>
 <div class="field"><label for="amount">المبلغ</label><input id="amount" name="amount" type="number" min="1" step="any" required placeholder="أدخل المبلغ"></div>
 <div class="field"><label for="currency">العملة</label><select id="currency" name="currency" required><option value="">اختر العملة</option><option>شيكل (ILS)</option><option>دولار (USD)</option><option>دينار أردني (JOD)</option></select></div>
-<div class="field"><label for="method">طريقة التحويل المطلوبة</label><select id="method" name="method" required><option value="">اختر الطريقة</option><option>تحويل بنكي</option><option>استلام / تسليم نقدي</option><option>محفظة إلكترونية</option><option>طريقة أخرى — أذكرها بالملاحظات</option></select></div>
+<div class="field"><label for="method">طريقة التحويل المطلوبة</label><select id="method" name="method" required><option value="">اختر الطريقة</option><option>تحويل بنكي</option><option>تسليم يد بيد / استلام نقدي</option><option>تحويل بنكي</option><option>محفظة إلكترونية</option><option>طريقة أخرى — أذكرها بالملاحظات</option></select></div>
 <div class="field"><label for="fromArea">منطقة التحويل (من)</label><input id="fromArea" name="fromArea" list="localities" required maxlength="100" autocomplete="off" placeholder="اكتب أو اختر المدينة / القرية"></div>
 <div class="field"><label for="toArea">منطقة التحويل (إلى)</label><input id="toArea" name="toArea" list="localities" required maxlength="100" autocomplete="off" placeholder="اكتب أو اختر المدينة / القرية"></div>
 <div class="field wide"><label for="details">ملاحظات إضافية (اختياري)</label><input id="details" name="details" maxlength="180" placeholder="تفاصيل مختصرة عن طريقة التحويل إن لزم"></div>
 </div>
 <button type="submit">إرسال الاستفسار عبر واتساب ←</button>
-<p class="privacy">يرجى عدم إرسال أي أموال أو بيانات مالية أو رموز تحقق.</p>
+<p class="privacy">لا تدفع عبر هذه الصفحة. لا ترسل كلمات مرور أو رموز تحقق أو بيانات بطاقات أو تفاصيل دخولك البنكي.</p>
 </form>
 
 </section>
+<div class="notice">حماية ووضوح: هذا نموذج استفسار أولي فقط، وليس تأكيداً لتنفيذ الحوالة. لن نطلب منك كلمة مرور أو رمز تحقق. لا ترسل أي مبلغ قبل التواصل مع أحمدكو والتحقق من التفاصيل والرسوم وطريقة التسليم بشكل مستقل.</div>
 <div class="contact">خدمة العملاء: <a href="tel:+970598407547">0598407547</a> · <a href="tel:+970598463438">0598463438</a></div>
 <footer>© 2026 أحمدكو للنقل والتوصيل والخدمات اللوجستية · المؤسس: أحمد سمير سعيد الدحبور · تأسست عام 2023</footer>
 </main>
@@ -82,15 +397,20 @@ document.getElementById("transferForm").addEventListener("submit",function(e){
  if(!form.reportValidity())return;
  const v=id=>document.getElementById(id).value.trim();
  const lines=[
- "مرحباً أحمدكو، أريد الاستفسار عن خدمة تحويل الأموال.",
+ "مرحباً أحمدكو، أريد الاستفسار عن خدمة مسارات أحمدكو لتحويل الأموال.",
+ "اسم صاحب التحويل: "+v("senderName"),
+ "هاتف صاحب التحويل: "+v("senderPhone"),
+ "اسم المستلم: "+v("recipientName"),
+ "هاتف المستلم: "+(v("recipientPhone")||"غير متوفر"),
  "المبلغ والعملة: "+v("amount")+" "+v("currency"),
- "طريقة التحويل المطلوبة: "+v("method"),
+ "طريقة التحويل / الاستلام المطلوبة: "+v("method"),
  "منطقة التحويل (من): "+v("fromArea"),
  "منطقة التحويل (إلى): "+v("toArea"),
  "ملاحظات: "+(v("details")||"لا توجد"),
- "هذا استفسار أولي للحصول على المعلومات فقط."
+ "أفهم أن هذا استفسار أولي فقط، ولن أرسل أي أموال أو رموز تحقق قبل التحقق من التفاصيل والتواصل مع أحمدكو."
  ];
- window.location.href="https://wa.me/972598407547?text="+encodeURIComponent(lines.join("\n"));
+ window.location.href="https://wa.me/972598407547?text="+encodeURIComponent(lines.join("
+"));
 });
 </script>
 </body>
