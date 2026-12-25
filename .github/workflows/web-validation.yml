@@ -37,6 +37,7 @@ jobs:
           set -euo pipefail
           mkdir -p site/app
           cp -R www/. site/app/
+          cp partners.html site/partners.html
           npm install --no-save --no-package-lock --no-audit --no-fund sharp
           node --input-type=module <<'NODE'
           import sharp from 'sharp';
@@ -48,9 +49,13 @@ jobs:
           node --input-type=module <<'NODE'
           import { readFile } from 'node:fs/promises';
           const portal = await readFile('index.html', 'utf8');
+          const partnerPage = await readFile('partners.html', 'utf8');
           const manifest = JSON.parse(await readFile('site/app/manifest.webmanifest', 'utf8'));
           const app = await readFile('site/app/index.html', 'utf8');
-          if (!portal.includes('id="webAppInstall"') || !portal.includes('href="./app/"') ||
+          if (!partnerPage.includes('AHMEDKO PARTNERS') || !partnerPage.includes('0598407547') ||
+              !partnerPage.includes('wa.me/972598407547') ||
+              !portal.includes('href="./partners.html"') ||
+              !portal.includes('id="webAppInstall"') || !portal.includes('href="./app/"') ||
               !portal.includes('releases?per_page=30') || !portal.includes('sha256:[0-9a-f]{64}') ||
               !portal.includes('application/vnd.android.package-archive') || !portal.includes('browser_download_url') ||
               manifest.start_url !== '/app/' ||
