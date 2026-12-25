@@ -166,6 +166,14 @@ if (!customer.includes('id="rememberContactDetails"') ||
   throw new Error("Optional on-device contact autofill must require customer consent, provide a clear action, and store only name and phone.");
 }
 
+if (!customer.includes('aria-label="خطوات طلب التوصيل"') ||
+    !customer.includes('strong>أرسل طلبك</strong>') ||
+    !customer.includes('strong>نراجع التفاصيل</strong>') ||
+    !customer.includes('strong>تأكيدك أولاً</strong>') ||
+    !customer.includes('لا تبدأ الخدمة')) {
+  throw new Error("Customer checkout must explain the request, office review, and customer-confirmation steps before delivery.");
+}
+
 if (!customer.includes('id="receiverPhone"') ||
     !customer.includes('noteParts.push("هاتف المستلم: "+receiverPhone)') ||
     !customer.includes('(noteParts.join("\\n")||"لا يوجد")')) {
