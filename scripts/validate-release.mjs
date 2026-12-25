@@ -213,6 +213,8 @@ const walletPaymentMigration = await readFile("supabase/migrations/20261225_emai
 if (!customerTrackingSql.includes("o.customer_user_id = auth.uid()") ||
     !customerTrackingSql.includes("o.customer_user_id is null") ||
     !customerTrackingSql.includes("v_phone_digits is not null") ||
+    !customerTrackingSql.includes("o.order_type::text") ||
+    !customerTrackingSql.includes("o.vehicle_type::text") ||
     !walletOrderPaymentSql.includes("v_order.customer_user_id is distinct from auth.uid()") ||
     !walletOrderPaymentSql.includes("v_order.customer_user_id is not null") ||
     !walletOrderPaymentSql.includes("v_phone_digits is null") ||
