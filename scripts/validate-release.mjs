@@ -61,6 +61,22 @@ for (const file of contactFiles) {
 }
 
 const manifest = JSON.parse(await readFile("www/manifest.webmanifest", "utf8"));
+const whatsappAuditFiles = [
+  "index.html", "_app/index.html", "account.html", "wallet.html",
+  "money-transfer.html", "shipping.html", "partners.html", "_app/partners.html",
+  "customer.html", "driver.html", "admin.html", "live-app.js", "manifest.webmanifest"
+];
+for (const file of whatsappAuditFiles) {
+  const source = await readFile(file, "utf8");
+  const explicitWhatsAppNumbers = [...source.matchAll(/wa\\.me\\/(\\d+)/g)].map(match => match[1]);
+  if (explicitWhatsAppNumbers.some(number => number !== "972598407547")) {
+    throw new Error("A public AHMEDKO WhatsApp link uses a non-official number in " + file);
+  }
+}
+const whatsappShortcut = manifest.shortcuts?.find(item => item.name === "اطلب عبر واتساب");
+if (whatsappShortcut?.url !== "https://wa.me/972598407547") {
+  throw new Error("The installed app WhatsApp shortcut must use the official AHMEDKO number.");
+}
 const moneyTransfer = await readFile("www/money-transfer.html", "utf8");
 if (!moneyTransfer.includes("استفسارات ومعلومات أولية عبر واتساب") ||
     !moneyTransfer.includes('id="amount"') ||
