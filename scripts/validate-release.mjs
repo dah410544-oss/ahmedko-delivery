@@ -170,7 +170,7 @@ if (!customer.includes('aria-label="خطوات طلب التوصيل"') ||
     !customer.includes('strong>أرسل طلبك</strong>') ||
     !customer.includes('strong>نراجع التفاصيل</strong>') ||
     !customer.includes('strong>تأكيدك أولاً</strong>') ||
-    !customer.includes('لا تبدأ الخدمة')) {
+    !customer.includes('موافقتك عليها')) {
   throw new Error("Customer checkout must explain the request, office review, and customer-confirmation steps before delivery.");
 }
 
