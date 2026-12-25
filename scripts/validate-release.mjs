@@ -80,6 +80,9 @@ if (whatsappShortcut?.url !== "https://wa.me/972598407547") {
 const moneyTransfer = await readFile("www/money-transfer.html", "utf8");
 if (!moneyTransfer.includes("سيتواصل معك فريق أحمدكو لمتابعة الطلب واستكمال الترتيبات") ||
     moneyTransfer.includes("استفسار أولي فقط") ||
+    moneyTransfer.includes("لن أرسل أي مبلغ") ||
+    moneyTransfer.includes("قبل استلام بيانات المستفيد الرسمية") ||
+    moneyTransfer.includes("لا ترسل أي مبلغ") ||
     !moneyTransfer.includes('id="amount"') ||
     !moneyTransfer.includes('id="currency"') ||
     !moneyTransfer.includes('id="method"') ||
