@@ -180,3 +180,12 @@ Never create a replacement signing key for an already distributed app. Never pla
 - The current `icon.svg` and the public portal's inline logo both contain the Arabic «أحمدكو» wordmark and gold crown on the navy/gold palette. This supersedes the older historical notes below that described a generic placeholder icon; only final visual acceptance on the target Android device remains.
 - The repository CNAME currently points to `ahmedko-dahbour.cc.cd`. The DNSHE domain spelling previously shown in owner screenshots was `ahmedk-dahbour.cc.cd` (without the second “o”). Keep DNS and CNAME unchanged until the owner confirms which domain is actually registered and intended.
 - Release decision: public website deployment is technically available; AHMEDKO is **not yet cleared for a commercial launch**. Remaining gates include physical Android install/update testing, role-separated customer/office/driver/restaurant order acceptance tests, admin recovery and Auth security settings, visual confirmation of the existing Arabic wordmark with gold crown on Android screens, and domain spelling confirmation. Do not enable financial transfers or publish a launch campaign before the relevant gates are closed.
+
+
+## Live security correction — 2026-12-25 (guest-order claim RPC)
+
+- Revoked EXECUTE on `public.wallet_claim_orders_by_phone()` from `PUBLIC`, `anon`, and `authenticated` after repository-wide search found no runtime call sites in the customer UI; references were limited to SQL definitions, setup documentation, and release validation.
+- Verified live privileges: `anon_can_execute=false`, `authenticated_can_execute=false`; the database owner retains access.
+- This does not delete, relink, or modify any order, wallet, balance, or transaction. New signed-in orders continue linking through `create_customer_order()`; guest order creation remains enabled.
+- Updated the canonical SQL and legacy hardening SQL so rerunning setup cannot restore customer execution of this retired RPC.
+- Remaining: implement tested guest-order anti-abuse throttling; enable leaked-password protection in Auth settings; complete customer/driver/restaurant/office end-to-end tests. No rate limit or Auth setting was changed in this correction.
