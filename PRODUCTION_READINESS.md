@@ -198,7 +198,7 @@ Never create a replacement signing key for an already distributed app. Never pla
 - Requests are serialized per phone fingerprint with a transaction advisory lock. Only an HMAC fingerprint and recent request timestamps are stored in the non-API `private` schema; raw phone numbers are not copied into the limiter.
 - Verified live: limiter and secret tables exist, secret initialized, anon and authenticated retain EXECUTE on customer order creation, and the retired phone-claim RPC remains unavailable to both roles.
 - Ran a rollback-only database test: three requests with a test phone were accepted and the fourth was rejected with the intended limit message. The test transaction was rolled back, so no test orders or limiter timestamps were retained.
-- This limit is keyed by phone number; customers sharing one phone may share the same temporary limit. No existing orders, wallet balances, transactions, or the 16% office commission were changed.
+- This limit is keyed by phone number; customers sharing one phone may share the same temporary limit. No existing orders, wallet balances, transactions, or the office commission was changed to 22%.
 - Leaked-password protection remains disabled and must still be enabled in Supabase Auth settings. Physical Android testing and role-based end-to-end testing remain open.
 
 
