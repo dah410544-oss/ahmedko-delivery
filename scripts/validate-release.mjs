@@ -84,6 +84,11 @@ if (homeDesignMarkers.some(marker => !appSource.includes(marker) || !bundledApp.
   throw new Error("The Ahmedko reference-inspired native home design is incomplete or missing from the bundled Android app.");
 }
 
+if (!appSource.includes('grid-template-columns:repeat(5,minmax(0,1fr))') ||
+    !bundledApp.includes('grid-template-columns:repeat(5,minmax(0,1fr))')) {
+  throw new Error("The mobile bottom navigation must allocate equal width to its five visible actions.");
+}
+
 if (!appSource.includes('id="akHomeSearch"') ||
     !appSource.includes('id="akHomeSearchInput"') ||
     !appSource.includes('data-home-filter="restaurant"') ||
@@ -130,6 +135,20 @@ for (const file of [
   }
 }
 
+// Palestinian WhatsApp links must use the international country code without a leading local zero.
+for (const file of ["www/account.html", "www/wallet.html", "www/customer.html", "www/driver.html", "www/restaurant.html", "www/admin.html", "www/index.html", "www/live-app.js"]) {
+  const source = await readFile(file, "utf8");
+  if (source.includes("wa.me/972")) {
+    throw new Error("WhatsApp contact link uses an incorrect country prefix in " + file);
+  }
+}
+for (const file of ["www/account.html", "www/wallet.html"]) {
+  const source = await readFile(file, "utf8");
+  if (!source.includes("https://wa.me/970598463438?text=")) {
+    throw new Error("Customer-service WhatsApp fallback must use the verified second Ahmedko contact number in " + file);
+  }
+}
+
 const home = await readFile("www/index.html", "utf8");
 if (!home.includes("async function getOrderRpcHeaders()") ||
     home.split("headers:await getOrderRpcHeaders()").length - 1 !== 2 ||
@@ -156,9 +175,34 @@ if (customer.includes("window.location.assign(whatsappUrl)") ||
     !customer.includes("إرسال نسخة للمكتب عبر واتساب (اختياري)")) {
   throw new Error("Customer delivery orders must complete in-app, with WhatsApp only as an optional fallback.");
 }
+
+if (!customer.includes('id="rememberContactDetails"') ||
+    !customer.includes('id="clearSavedContact"') ||
+    !customer.includes('const CONTACT_STORAGE_KEY="ahmedko.customer.contact.v1"') ||
+    !customer.includes('name:payload.p_customer_name') ||
+    !customer.includes('phone:payload.p_customer_phone') ||
+    !customer.includes('لا نحفظ عنوانك أو تفاصيل طلباتك هنا')) {
+  throw new Error("Optional on-device contact autofill must require customer consent, provide a clear action, and store only name and phone.");
+}
+
+if (!customer.includes('aria-label="خطوات طلب التوصيل"') ||
+    !customer.includes('strong>أرسل طلبك</strong>') ||
+    !customer.includes('strong>نراجع التفاصيل</strong>') ||
+    !customer.includes('strong>تأكيدك أولاً</strong>') ||
+    !customer.includes('موافقتك عليها')) {
+  throw new Error("Customer checkout must explain the request, office review, and customer-confirmation steps before delivery.");
+}
+
+if (!customer.includes('id="receiverPhone"') ||
+    !customer.includes('noteParts.push("هاتف المستلم: "+receiverPhone)') ||
+    !customer.includes('(noteParts.join("\\n")||"لا يوجد")')) {
+  throw new Error("The optional recipient phone must be stored with order notes and included in the WhatsApp copy.");
+}
 if (!customer.includes("restoreEmailAccountTracking") ||
     !customer.includes("if(!session?.user)") ||
     !customer.includes("emailTrackingState") ||
+    !customer.includes('id="trackingMessage"') ||
+    !customer.includes("el.hidden=false") ||
     !customer.includes("enable-order-notifications") ||
     customer.includes('id="otpForm"') ||
     customer.includes('channel:"whatsapp"') ||
@@ -169,11 +213,56 @@ if (!customer.includes("restoreEmailAccountTracking") ||
 
 const customerOrderRpc = await readFile("supabase/create_customer_order.sql", "utf8");
 const customerOrderMigration = await readFile("supabase/migrations/20261212_link_customer_orders_to_auth.sql", "utf8");
-if (!customerOrderRpc.includes("customer_user_id") ||
-    !customerOrderRpc.includes("auth.uid()") ||
+if (!customerOrderRpc.includes("vehicle_type, customer_user_id") ||
+    !customerOrderRpc.includes("p_vehicle_type, auth.uid()") ||
     !customerOrderMigration.includes("customer_user_id") ||
     !customerOrderMigration.includes("auth.uid()")) {
   throw new Error("Authenticated customer orders must be linked server-side to auth.uid() in the RPC and production migration.");
+}
+
+const customerTrackingSql = await readFile("supabase/customer_phone_tracking.sql", "utf8");
+const walletOrderPaymentSql = await readFile("supabase/wallet_order_payment.sql", "utf8");
+const customerTrackingMigration = await readFile("supabase/migrations/20261224_customer_email_order_access.sql", "utf8");
+const walletPaymentMigration = await readFile("supabase/migrations/20261225_email_wallet_order_payment.sql", "utf8");
+if (!customerTrackingSql.includes("o.customer_user_id = auth.uid()") ||
+    !customerTrackingSql.includes("o.customer_user_id is null") ||
+    !customerTrackingSql.includes("v_phone_digits is not null") ||
+    !customerTrackingSql.includes("o.order_type::text") ||
+    !customerTrackingSql.includes("o.vehicle_type::text") ||
+    !walletOrderPaymentSql.includes("v_order.customer_user_id is distinct from auth.uid()") ||
+    !walletOrderPaymentSql.includes("v_order.customer_user_id is not null") ||
+    !walletOrderPaymentSql.includes("v_phone_digits is null") ||
+    !walletOrderPaymentSql.includes("email_confirmed_at is not null") ||
+    !walletOrderPaymentSql.includes("set search_path = ''") ||
+    !customerTrackingMigration.includes("o.customer_user_id=auth.uid()") ||
+    !customerTrackingMigration.includes("o.customer_user_id is null") ||
+    !customerTrackingMigration.includes("o.vehicle_type::text") ||
+    !customerTrackingMigration.includes("email_confirmed_at is not null") ||
+    !customerTrackingSql.includes("email_confirmed_at is not null") ||
+    !walletPaymentMigration.includes("v_order.customer_user_id is distinct from auth.uid()") ||
+    !walletPaymentMigration.includes("email_confirmed_at is not null") ||
+    !walletPaymentMigration.includes("wallet_transactions_one_delivery_debit_per_order") ||
+    walletPaymentMigration.includes("create unique index if not exists wallet_transactions_one_delivery_payment_per_order")) {
+  throw new Error("Email-authenticated customers must track and pay their own linked orders; migrations must retain legacy ownership checks and one-time wallet debits.");
+}
+
+const driverLifecycleSql = await readFile("supabase/driver_order_lifecycle.sql", "utf8");
+const productionReadinessSql = await readFile("supabase/production_readiness.sql", "utf8");
+for (const [name, sql] of [
+  ["customer order RPC", customerOrderRpc],
+  ["driver lifecycle migration", driverLifecycleSql],
+  ["production readiness migration", productionReadinessSql]
+]) {
+  if (!sql.includes("vehicle_type, customer_user_id") ||
+      !sql.includes("p_vehicle_type, auth.uid()")) {
+    throw new Error(name + " must link signed-in customer orders to auth.uid() while leaving guest orders unlinked.");
+  }
+  if (sql.includes("if p_pickup_region_id is null or p_delivery_region_id is null") ||
+      !sql.includes("if p_pickup_region_id is not null") ||
+      !sql.includes("if p_delivery_region_id is not null") ||
+      !sql.includes("if p_pickup_region_id is not null and p_delivery_region_id is not null")) {
+    throw new Error(name + " must support manual addresses when region IDs are omitted, while validating supplied regions and pricing known routes.");
+  }
 }
 
 const account = await readFile("www/account.html", "utf8");
@@ -254,6 +343,34 @@ if (!manualPricing.includes("v_price_count = 0") ||
     !manualPricing.includes("v_delivery_price := null") ||
     !manualPricing.includes("notify pgrst, 'reload schema'")) {
   throw new Error("Manual office-agreed delivery pricing migration is incomplete.");
+}
+
+const appNav = appSource.match(/<nav class="mobile-bottom-nav"[\s\S]*?<\/nav>/)?.[0] || "";
+const navTargets = [...appNav.matchAll(/<a\s+href="([^"]+)"/g)].map(match => match[1]);
+if (navTargets.length !== 5 ||
+    !navTargets.includes("#home") ||
+    !navTargets.includes("#market") ||
+    !navTargets.includes("customer.html#ordersList") ||
+    !navTargets.includes("wallet.html") ||
+    !navTargets.includes("account.html") ||
+    !customer.includes('id="ordersList"')) {
+  throw new Error("Customer bottom navigation must expose home, categories, orders, wallet and account, with a real orders destination.");
+}
+
+const liveApp = await readFile("www/live-app.js", "utf8");
+if (!liveApp.includes('href.startsWith("customer.html")') ||
+    !liveApp.includes('href==="wallet.html"') ||
+    !liveApp.includes('href==="account.html"')) {
+  throw new Error("Customer bottom navigation must highlight the active orders, wallet or account page.");
+}
+
+const appPolish = await readFile("www/app-polish.css", "utf8");
+if (!appPolish.includes('.mobile-bottom-nav a[aria-current="page"]') ||
+    !appPolish.includes('.mobile-bottom-nav a[href="#home"]')) {
+  throw new Error("Customer bottom navigation must visibly highlight the active destination.");
+}
+if (!appPolish.includes("grid-template-columns:repeat(5,minmax(0,1fr))!important")) {
+  throw new Error("Customer bottom navigation must use five evenly sized destinations on mobile.");
 }
 
 console.log("AHMEDKO release validation passed: app pages, offline shell, email OTP with backup phone contact, WhatsApp fallback, wallet ledger, private receipt storage, manual pricing, wallet checkout, Snowinu catalog seed and protected partner flows.");

@@ -190,7 +190,7 @@
       {icon:"🧾",title:"تتبع طلباتي",detail:"راجع حالة طلباتك",href:"customer.html"},
       {icon:"💳",title:"محفظتي",detail:"طرق الدفع وحسابك",href:"wallet.html"},
       {icon:"👤",title:"حسابي",detail:"الدخول وبياناتك الشخصية",href:"account.html"},
-      {icon:"💬",title:"تواصل مع المكتب",detail:"مساعدة مباشرة عبر واتساب",href:"https://wa.me/972598407547",external:true}
+      {icon:"💬",title:"تواصل مع المكتب",detail:"مساعدة مباشرة عبر واتساب",href:"https://wa.me/970598407547",external:true}
     ];
     shortcuts.setAttribute("aria-label","الخدمات السريعة في أحمدكو");
     shortcuts.innerHTML=items.map(item=>
@@ -214,9 +214,14 @@
     if(nav){
       const sync=()=>{
         const hash=location.hash||"#home";
+        const path=location.pathname.split("/").pop()||"index.html";
         nav.querySelectorAll("a").forEach(link=>{
-          const active=link.getAttribute("href")===hash ||
-            (hash==="#home"&&link.getAttribute("href")==="#home");
+          const href=link.getAttribute("href")||"";
+          const active=href===hash ||
+            (href==="#home"&&(path==="index.html"||path==="")) ||
+            (href.startsWith("customer.html")&&path==="customer.html") ||
+            (href==="wallet.html"&&path==="wallet.html") ||
+            (href==="account.html"&&path==="account.html");
           if(active)link.setAttribute("aria-current","page");
           else link.removeAttribute("aria-current");
         });

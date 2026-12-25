@@ -18,6 +18,12 @@ label{display:block;font-weight:800;font-size:13px;margin:13px 0 6px;color:#2636
 button,.button{border:0;border-radius:12px;background:var(--navy);color:#fff;padding:13px 16px;font:inherit;font-weight:800;cursor:pointer;text-decoration:none;display:inline-block;margin-top:12px;transition:transform .15s,box-shadow .15s}button:hover,.button:hover{transform:translateY(-1px);box-shadow:0 7px 18px #071a3522}button.yellow,.button.yellow{background:linear-gradient(135deg,#ffdb55,#f5c32b);color:var(--navy);box-shadow:0 7px 18px #f5c32b38}button:disabled{opacity:.55;cursor:wait;transform:none}.full{width:100%}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.message{padding:12px 14px;border-radius:12px;background:#edf2f8;color:#334155;font-size:13px;margin-top:12px;white-space:pre-wrap}.message.error{background:#fff0ef;color:#a93232}.message.success{background:#eaf8f1;color:#137a4a}
 .order-submit{font-size:16px;min-height:54px;display:flex;align-items:center;justify-content:center;gap:9px}.order-submit:before{content:"✓";display:inline-grid;place-items:center;width:23px;height:23px;border-radius:50%;background:#071a3515;font-size:16px}.form-hint{font-size:11px;color:#64748b;text-align:center;margin:7px 0 0}
+.remember-contact{margin-top:12px;padding:12px 13px;border:1px solid #e2e8f0;border-radius:13px;background:#f8fafc}
+.remember-contact-choice{display:flex;align-items:center;gap:9px;margin:0!important;color:#26364c;font-size:12px!important;font-weight:800}
+.remember-contact-choice input{width:18px;height:18px;min-height:18px;flex:0 0 18px;accent-color:#b88900}
+.remember-contact>small{display:block;margin:5px 27px 0;color:#718096;font-size:11px;line-height:1.7}
+.remember-contact .text-action{margin:7px 27px 0}
+.remember-contact-status{margin:3px 27px 0;color:#137a4a;font-size:11px}
 .otp-row{display:grid;grid-template-columns:1fr auto;gap:9px;align-items:end}.otp-row button{white-space:nowrap}
 .orders{display:grid;gap:10px;margin-top:14px}.order{border:1px solid var(--line);border-radius:12px;padding:13px}.order h3{font-size:14px;margin:0 0 7px}.order p{font-size:12px;color:#526176;margin:3px 0;overflow-wrap:anywhere}.tag{display:inline-block;border-radius:30px;padding:2px 9px;background:#fff4cc;color:#725400;font-size:11px;font-weight:bold}.order-id{font-size:11px;color:#64748b;direction:ltr;display:inline-block;overflow-wrap:anywhere}
 .order-progress{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:13px 0 10px}.progress-step{min-width:0;text-align:center;font-size:10px;color:#94a3b8;position:relative}.progress-step:before{content:"";display:block;height:5px;border-radius:9px;background:#e2e8f0;margin:0 2px 6px}.progress-step.done{color:#137a4a;font-weight:bold}.progress-step.done:before{background:#16a36a}.progress-step.current{color:#071A35;font-weight:900}.progress-step.current:before{background:#F5C32B}.cancelled-note{background:#fff0ef;color:#a93232;padding:9px;border-radius:9px;font-size:12px;margin:10px 0}
@@ -53,12 +59,24 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 @media(max-width:760px){main{margin:17px auto}.intro{border-radius:21px}.panel{border-radius:18px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
+
+.order-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:0 0 16px;padding:12px;background:#f7f9fc;border:1px solid #e6ebf2;border-radius:16px}
+.order-step{display:flex;align-items:flex-start;gap:8px;min-width:0}
+.order-step>span{display:grid;place-items:center;flex:0 0 25px;height:25px;border-radius:50%;background:#f5c32b;color:#071a35;font-weight:900;font-size:12px}
+.order-step strong{display:block;color:#102849;font-size:12px;line-height:1.6}
+.order-step small{display:block;color:#64748b;font-size:10px;line-height:1.7;margin-top:2px}
+@media(max-width:560px){.order-steps{grid-template-columns:1fr;gap:10px;padding:12px}.order-step{align-items:center}.order-step small{font-size:11px}}
 </style>
 </head>
 <body>
 <header><div class="brand">AHMEDKO <span>DELIVERY</span></div><nav aria-label="التنقل الرئيسي" style="display:flex;gap:16px;align-items:center"><a href="./wallet.html">محفظتي 💳</a><a class="home-link" href="./index.html#home">الرئيسية ←</a></nav></header>
 <main>
 <section class="intro"><h1>كل مشوارك يبدأ من هنا 🚚</h1><p>أدخل تفاصيل الاستلام والتسليم، وسيراجع مكتب أحمدكو طلبك ويتواصل معك لتأكيد أجرة التوصيل.</p></section>
+<section class="order-steps" aria-label="خطوات طلب التوصيل">
+ <div class="order-step"><span>١</span><div><strong>أرسل طلبك</strong><small>اكتب بيانات التواصل وموقعي الاستلام والتسليم.</small></div></div>
+ <div class="order-step"><span>٢</span><div><strong>نراجع التفاصيل</strong><small>يتحقق المكتب من المسار ووسيلة النقل ويؤكد أجرة التوصيل.</small></div></div>
+ <div class="order-step"><span>٣</span><div><strong>تأكيدك أولاً</strong><small>يبدأ التنفيذ بعد إبلاغك بأجرة التوصيل وموافقتك عليها.</small></div></div>
+</section>
 <div class="grid">
 <section class="panel">
 <h2>أرسل طلبك إلى أحمدكو</h2>
@@ -66,6 +84,12 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 <form id="orderForm">
 <label for="customerName">الاسم الكامل</label><input id="customerName" maxlength="100" required autocomplete="name" placeholder="اسمك">
 <label for="customerPhone">رقم الهاتف</label><input id="customerPhone" maxlength="20" required inputmode="tel" autocomplete="tel" placeholder="059xxxxxxx">
+<div class="remember-contact">
+ <label class="remember-contact-choice" for="rememberContactDetails"><input id="rememberContactDetails" type="checkbox"> تذكّر اسمي ورقم هاتفي على هذا الجهاز</label>
+ <small>لتسهيل طلبك القادم. لا نحفظ عنوانك أو تفاصيل طلباتك هنا.</small>
+ <button id="clearSavedContact" class="text-action" type="button" hidden>مسح بيانات التواصل المحفوظة</button>
+ <p id="rememberContactStatus" class="remember-contact-status" role="status" aria-live="polite"></p>
+</div>
 <label for="pickupAddress">موقع الاستلام</label><input id="pickupAddress" maxlength="350" required placeholder="المنطقة، الشارع، أقرب معلم أو اسم المحل">
 <label for="deliveryAddress">موقع التسليم وتفاصيله</label><textarea id="deliveryAddress" maxlength="500" required placeholder="المنطقة والشارع، وأقرب معلم معروف لتسهيل وصول السائق"></textarea>
 <label for="vehicleType">وسيلة النقل</label>
@@ -78,7 +102,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 <option value="bicycle">دراجة عادية</option>
 <option value="motorcycle">دراجة نارية</option>
 </select>
-<label for="orderNotes">تفاصيل إضافية (اختياري)</label><textarea id="orderNotes" maxlength="1000" placeholder="مثلاً: رقم هاتف المستلم، نوع الطلب (طعام، طرد، مشتريات)، وقت مناسب للاستلام، أو تعليمات خاصة للسائق"></textarea>
+<label for="receiverPhone">رقم هاتف المستلم (اختياري)</label><input id="receiverPhone" maxlength="20" inputmode="tel" autocomplete="tel" placeholder="رقم الشخص الذي سيستلم الطلب">
+<label for="orderNotes">تفاصيل إضافية (اختياري)</label><textarea id="orderNotes" maxlength="1000" placeholder="نوع الطلب، الوقت المناسب للاستلام، أو تعليمات خاصة للسائق"></textarea>
 <button id="submitOrder" class="yellow full order-submit" type="submit">تأكيد وإرسال الطلب إلى أحمدكو</button>
 <p class="form-hint">سيُسجّل طلبك مباشرة في نظام أحمدكو. إذا كنت مسجلاً بالبريد الإلكتروني فسيُربط الطلب بحسابك؛ وواتساب وسيلة مساعدة اختيارية فقط.</p>
 <div id="orderMessage" class="message" role="status" aria-live="polite">أجرة التوصيل تُحدد بالاتفاق مع مكتب أحمدكو بعد مراجعة الطلب.</div>
@@ -92,6 +117,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 <p class="muted">سجّل الدخول ببريدك الإلكتروني قبل إرسال الطلب ليُربط تلقائياً بحسابك وتتابع حالته من هنا. يمكن للزائر إرسال طلب أيضاً، لكن متابعة طلبه تتطلب مراجعة المكتب.</p>
 <a class="account-link" href="./account.html">الدخول إلى حسابي بالبريد الإلكتروني</a>
 <div id="emailTrackingState" class="message" role="status" aria-live="polite">سجّل الدخول ثم ارجع إلى هنا لعرض طلباتك المرتبطة بحسابك.</div>
+<div id="trackingMessage" class="message" role="status" aria-live="polite" hidden></div>
 <div class="tracking-tools"><button id="enable-order-notifications" class="text-action" type="button">🔔 تفعيل تنبيهات الطلب</button><span id="order-notification-state" class="muted" aria-live="polite" style="margin:0">تعمل أثناء متابعة الصفحة فقط.</span></div>
 <p class="muted" style="margin-top:8px">الهاتف وسيلة تواصل فقط؛ ولا يثبت ملكية الطلبات القديمة.</p>
 <div id="ordersList" class="orders" aria-live="polite"></div>
@@ -109,7 +135,35 @@ const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
 const statusNames={new:"تم استلام الطلب",confirmed:"تم تأكيد الطلب",assigned:"تم تعيين السائق",picked_up:"استلم السائق الطلب — جارٍ التوصيل",in_transit:"الطلب في الطريق",delivered:"تم التسليم",cancelled:"تم إلغاء الطلب"};
 const esc=v=>String(v??"—").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#039;");
-function setMessage(id,text,type){const el=$(id);el.textContent=text;el.className="message"+(type?" "+type:"");}
+function setMessage(id,text,type){const el=$(id);el.textContent=text;el.className="message"+(type?" "+type:"");el.hidden=false;}
+const CONTACT_STORAGE_KEY="ahmedko.customer.contact.v1";
+function loadSavedContact(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(CONTACT_STORAGE_KEY)||"null");
+  if(!saved||typeof saved!=="object")return;
+  const name=typeof saved.name==="string"?saved.name.slice(0,100):"";
+  const phone=typeof saved.phone==="string"?saved.phone.slice(0,20):"";
+  if(name&&phone){
+   if(!$("customerName").value)$("customerName").value=name;
+   if(!$("customerPhone").value)$("customerPhone").value=phone;
+   $("rememberContactDetails").checked=true;
+   $("clearSavedContact").hidden=false;
+   $("rememberContactStatus").textContent="تمت تعبئة بيانات التواصل المحفوظة على هذا الجهاز.";
+  }
+ }catch(error){console.warn("تعذر قراءة بيانات التواصل المحفوظة:",error);}
+}
+function clearSavedContact(){
+ try{localStorage.removeItem(CONTACT_STORAGE_KEY);}catch(error){console.warn("تعذر مسح بيانات التواصل:",error);}
+ $("rememberContactDetails").checked=false;
+ $("clearSavedContact").hidden=true;
+ $("rememberContactStatus").textContent="تم مسح بيانات التواصل المحفوظة من هذا الجهاز.";
+}
+$("clearSavedContact").addEventListener("click",clearSavedContact);
+$("rememberContactDetails").addEventListener("change",()=>{
+ if(!$("rememberContactDetails").checked)clearSavedContact();
+ else $("rememberContactStatus").textContent="سنحفظ الاسم ورقم الهاتف فقط بعد نجاح إرسال طلبك.";
+});
+loadSavedContact();
 function normalizePhone(value){
  let digits=String(value||"").replace(/\D/g,"");
  if(digits.startsWith("00"))digits=digits.slice(2);
@@ -125,6 +179,8 @@ $("orderForm").addEventListener("submit",async event=>{
  const pickupRegionLabel="";
  const deliveryRegionLabel="";
  const noteParts=[];
+ const receiverPhone=$("receiverPhone").value.trim();
+ if(receiverPhone)noteParts.push("هاتف المستلم: "+receiverPhone);
  const customerNotes=$("orderNotes").value.trim();if(customerNotes)noteParts.push(customerNotes);
  const button=$("submitOrder");
  const {data:{session:preOrderSession},error:preOrderSessionError}=await db.auth.getSession();
@@ -151,8 +207,20 @@ $("orderForm").addEventListener("submit",async event=>{
   const feeIsSet=saved.delivery_price!==null&&saved.delivery_price!==undefined&&Number(saved.delivery_price)>0;
   const feeText=feeIsSet?("أجرة التوصيل المعتمدة: "+Number(saved.delivery_price).toLocaleString("ar-PS")+" ₪"):"أجرة التوصيل: قيد الاتفاق مع مكتب أحمدكو";
   const vehicleLabel=$("vehicleType").selectedOptions[0].textContent;
-  const whatsappText="مرحباً أحمدكو ديلفري، أرسل لكم طلب التوصيل التالي:\n\nرقم الطلب: "+saved.order_id+"\nالاسم: "+payload.p_customer_name+"\nرقم الهاتف: "+payload.p_customer_phone+"\nعنوان الاستلام: "+payload.p_pickup_address+(pickupRegionLabel?"\nمنطقة الاستلام: "+pickupRegionLabel:"")+"\nعنوان التسليم: "+payload.p_delivery_address+(deliveryRegionLabel?"\nمنطقة التسليم: "+deliveryRegionLabel:"")+"\nوسيلة النقل: "+vehicleLabel+"\nتفاصيل إضافية: "+(customerNotes||"لا يوجد")+"\n"+feeText;
-  const whatsappUrl="https://wa.me/972598407547?text="+encodeURIComponent(whatsappText);
+  const whatsappText="مرحباً أحمدكو ديلفري، أرسل لكم طلب التوصيل التالي:\n\nرقم الطلب: "+saved.order_id+"\nالاسم: "+payload.p_customer_name+"\nرقم الهاتف: "+payload.p_customer_phone+"\nعنوان الاستلام: "+payload.p_pickup_address+(pickupRegionLabel?"\nمنطقة الاستلام: "+pickupRegionLabel:"")+"\nعنوان التسليم: "+payload.p_delivery_address+(deliveryRegionLabel?"\nمنطقة التسليم: "+deliveryRegionLabel:"")+"\nوسيلة النقل: "+vehicleLabel+"\nتفاصيل إضافية: "+(noteParts.join("\n")||"لا يوجد")+"\n"+feeText;
+  const whatsappUrl="https://wa.me/970598407547?text="+encodeURIComponent(whatsappText);
+  if($("rememberContactDetails").checked){
+   try{
+    localStorage.setItem(CONTACT_STORAGE_KEY,JSON.stringify({
+     name:payload.p_customer_name,
+     phone:payload.p_customer_phone
+    }));
+    $("clearSavedContact").hidden=false;
+    $("rememberContactStatus").textContent="تم حفظ الاسم ورقم الهاتف على هذا الجهاز فقط.";
+   }catch(storageError){
+    $("rememberContactStatus").textContent="تعذر الحفظ على هذا الجهاز؛ يمكنك متابعة الطلب بشكل طبيعي.";
+   }
+  }
   setMessage("orderMessage","تم استلام طلبك داخل نظام أحمدكو بنجاح ✓\nرقم الطلب: "+saved.order_id+"\n"+feeText+"\nسيظهر الطلب في لوحة المكتب لمراجعته. يمكنك متابعة حالته من حسابك.","success");
   button.disabled=true;
   button.textContent="تم استلام الطلب ✓";
@@ -237,7 +305,7 @@ async function loadCustomerOrders(silent=true){
      article.appendChild(pay);
     }
     const supportLink=document.createElement("a");
-    supportLink.href="https://wa.me/972598407547?text="+encodeURIComponent("مرحباً أحمدكو، أستفسر عن حالة طلبي رقم: "+String(order.order_id));
+    supportLink.href="https://wa.me/970598407547?text="+encodeURIComponent("مرحباً أحمدكو، أستفسر عن حالة طلبي رقم: "+String(order.order_id));
     supportLink.target="_blank";supportLink.rel="noopener noreferrer";supportLink.className="account-link";supportLink.style.display="inline-block";supportLink.style.marginTop="8px";supportLink.textContent="استفسار عن الطلب عبر واتساب";
     article.appendChild(supportLink);
     $("ordersList").appendChild(article);

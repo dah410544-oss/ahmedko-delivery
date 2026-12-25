@@ -1,6 +1,6 @@
--- AHMEDKO DELIVERY: verified-phone customer order tracking
+-- AHMEDKO DELIVERY: email-account order tracking with verified-phone legacy fallback
 -- Run once in Supabase SQL Editor as project owner.
--- Customers do not create a profile/password. They verify phone ownership with Supabase SMS OTP.
+-- New authenticated orders are scoped by customer_user_id; legacy guest orders require a verified matching phone.
 -- This function returns only the caller's own limited order details.
 
 create or replace function public.get_my_customer_orders()
@@ -17,14 +17,22 @@ returns table (
 language plpgsql
 stable
 security definer
-set search_path = pg_catalog, public
+set search_path = ''
 as $function$
 declare
   v_verified_phone text;
   v_phone_digits text;
 begin
   if auth.uid() is null then
-    raise exception 'يجب التحقق من رقم الهاتف أولاً.';
+    raise exception 'يرجى تسجيل الدخول أولاً.';
+  end if;
+
+  if not exists (
+    select 1 from auth.users u
+    where u.id = auth.uid()
+      and u.email_confirmed_at is not null
+  ) then
+    raise exception 'يرجى تأكيد بريدك الإلكتروني أولاً.';
   end if;
 
   select u.phone
@@ -33,14 +41,12 @@ begin
   where u.id = auth.uid()
     and u.phone_confirmed_at is not null;
 
-  if v_verified_phone is null then
-    raise exception 'رقم الهاتف غير موثق. اطلب رمز تحقق جديداً.';
-  end if;
-
-  v_phone_digits := right(regexp_replace(v_verified_phone, '[^0-9]', '', 'g'), 9);
-
-  if length(v_phone_digits) <> 9 then
-    raise exception 'صيغة رقم الهاتف غير مدعومة. تواصل مع أحمدكو.';
+  v_phone_digits := null;
+  if v_verified_phone is not null then
+    v_phone_digits := right(regexp_replace(v_verified_phone, '[^0-9]', '', 'g'), 9);
+    if length(v_phone_digits) <> 9 then
+      v_phone_digits := null;
+    end if;
   end if;
 
   return query
@@ -51,12 +57,17 @@ begin
     o.pickup_address,
     o.delivery_address,
     o.delivery_price,
-    o.order_type,
-    o.vehicle_type
+    o.order_type::text,
+    o.vehicle_type::text
   from public.orders as o
-  where right(regexp_replace(coalesce(o.customer_phone, ''), '[^0-9]', '', 'g'), 9) = v_phone_digits
+  where o.customer_user_id = auth.uid()
+     or (
+       o.customer_user_id is null
+       and v_phone_digits is not null
+       and right(regexp_replace(coalesce(o.customer_phone, ''), '[^0-9]', '', 'g'), 9) = v_phone_digits
+     )
   order by o.created_at desc
-  limit 50;
+  limit 100;
 end;
 $function$;
 
