@@ -409,8 +409,7 @@ document.getElementById("transferForm").addEventListener("submit",function(e){
  "ملاحظات: "+(v("details")||"لا توجد"),
  "أفهم أن هذا استفسار أولي فقط، ولن أرسل أي أموال أو رموز تحقق قبل التحقق من التفاصيل والتواصل مع أحمدكو."
  ];
- window.location.href="https://wa.me/972598407547?text="+encodeURIComponent(lines.join("
-"));
+ window.location.href="https://wa.me/972598407547?text="+encodeURIComponent(lines.join("\n"));
 });
 </script>
 </body>
