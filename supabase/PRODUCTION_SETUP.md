@@ -61,8 +61,8 @@
    - أضف روابط Redirect URL المسموحة التالية حتى تعمل روابط استعادة كلمة المرور على رابط الموقع أو داخل التطبيق المثبت:
      - `https://dah410544-oss.github.io/ahmedko-delivery/account.html`
      - `https://dah410544-oss.github.io/ahmedko-delivery/app/account.html`
-     - `https://ahmedk-dahbour.cc.cd/account.html`
-     - `https://ahmedk-dahbour.cc.cd/app/account.html`
+     - `https://ahmedko-dahbour.cc.cd/account.html`
+     - `https://ahmedko-dahbour.cc.cd/app/account.html`
    - استخدم رابط الصفحة الذي يفتح منه المستخدم عند طلب الاستعادة؛ يجب أن يكون مسموحاً حرفياً في القائمة.
 3. افتح **Authentication → Email Templates** وعدّل كلاً من:
    - **Confirm signup**
@@ -157,3 +157,6 @@
 
 
 21. `supabase/migrations/20261225_live_security_and_restaurant_portal.sql` — تثبيت إعداد بوابة المطاعم ودوالها المحمية، وإيقاف دوال RPC القديمة غير المستخدمة، وتثبيت search_path للدوال الحساسة. الملف قابل لإعادة التشغيل ويجب تطبيقه بعد الخطوات السابقة؛ لا تعتبر طلبات المطاعم مكتملة قبل اختبار عميل مسجل يرسل طلب توصيل مرتبطاً بحسابه، ثم ظهور الطلب في صندوق المطعم الصحيح، ثم تجربة انتقال الحالات بحساب المطعم.
+22. `supabase/migrations/20261225_email_wallet_compatibility.sql` — مزامنة دوال شحن المحفظة والدفع مع تسجيل العميل بالبريد الإلكتروني؛ الدفع يتطلب ملكية الطلب وتأكيد المكتب، مع الإبقاء على مطابقة الهاتف الموثّق للطلبات القديمة فقط. تم تطبيقه على قاعدة الإنتاج بعد نسخة احتياطية واختبار تراجعي.
+23. `supabase/migrations/20261225_foreign_key_indexes.sql` — إضافة فهارس المفاتيح الخارجية المفقودة وحذف فهرس دفع مكرر مطابق، دون تعديل بيانات العملاء. تم تطبيقه والتحقق من وجود الفهارس الأساسية.
+
