@@ -1,7 +1,9 @@
 name: Build AHMEDKO signed Android release
 
-# Signed release builds for the trusted development branch are private artifacts.
-# Tags and an explicitly approved manual dispatch are the only public-release paths.
+# Signed release. The native app is packaged from the local www bundle; the public
+# website is a separate download-only portal and is never loaded by the app.
+# A version tag builds and publishes the APK from the exact commit deployed to Pages.
+# Manual builds remain private unless explicitly approved by the owner.
 on:
   push:
     branches:
@@ -221,10 +223,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           BUILD_NUMBER: ${{ github.run_number }}
+          RELEASE_TAG: ${{ github.event_name == 'push' && github.ref_name || format('android-v{0}', github.run_number) }}
         shell: bash
         run: |
           set -euo pipefail
-          gh release create "android-v${BUILD_NUMBER}" \
+          gh release create "$RELEASE_TAG" \
             android/app/build/outputs/apk/release/app-release.apk \
             android/app/build/outputs/bundle/release/app-release.aab \
             --target "$GITHUB_SHA" \
