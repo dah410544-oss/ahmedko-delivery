@@ -41,6 +41,9 @@ if (!moneyTransfer.includes('function detectDial(value)') ||
     !moneyTransfer.includes('["050","052","053","054","055","058"].some(p=>d.startsWith(p))') ||
     !moneyTransfer.includes('id="interestPhone"') ||
     !moneyTransfer.includes('id="interestDirection"') ||
+    !moneyTransfer.includes('href="tel:+970598407547">0598407547</a>') ||
+    !moneyTransfer.includes('href="https://wa.me/972598407547?text=') ||
+    moneyTransfer.includes("0598463438") ||
     moneyTransfer.includes('id="recipientPhone"') ||
     moneyTransfer.includes('id="transferAmount"') ||
     !moneyTransfer.includes('window.open(url,"_blank","noopener,noreferrer")')) {
