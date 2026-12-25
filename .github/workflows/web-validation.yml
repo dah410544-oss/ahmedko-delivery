@@ -55,7 +55,7 @@ jobs:
           const manifest = JSON.parse(await readFile('site/app/manifest.webmanifest', 'utf8'));
           const app = await readFile('site/app/index.html', 'utf8');
           if (!shippingPage.includes('id="shippingInquiry"') ||
-              !shippingPage.includes('wa.me/972598407547') ||
+              !shippingPage.includes('wa.me/970598407547') ||
               !shippingPage.includes('ليس تأكيداً للشحن') ||
               !portal.includes('href="./shipping.html"') ||
               !partnerPage.includes('AHMEDKO PARTNERS') || !partnerPage.includes('0598407547') ||
