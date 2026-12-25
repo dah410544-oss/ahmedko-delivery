@@ -259,3 +259,29 @@ Never create a replacement signing key for an already distributed app. Never pla
 - Updated `driver.html` with a personal earnings section showing order reference, agreed fare, driver amount, registration date, and pending/paid status. The section is hidden for pending, rejected, or inactive driver accounts and refreshes after an order status update.
 - Verified the live policy definition and confirmed the authenticated role already has table SELECT grant; row-level visibility is controlled by RLS.
 - Remaining acceptance test: sign in with a real approved driver account and verify it sees only its own rows; sign in as a different driver and verify no cross-driver rows are visible. Also verify admin settlement changes from pending to paid are reflected after refresh.
+
+
+## Independent follow-up audit — 2026-12-26
+
+### Repository and Pages
+- Corrected hosted PWA manifest generation to use relative id, start_url, and scope (./) so the /app/ application remains scoped correctly on both the custom apex domain and the repository-path GitHub Pages fallback.
+- Added required explicit consent before the Masarat inquiry form opens WhatsApp with sender/recipient details; the privacy-policy link is displayed next to the consent.
+- GitHub Actions all passed for commit 11f54034a1fc311ec95bfc3c45c5a0f5d5de64e3: Pages deploy run 51854907639, web validation run 51854907708, single-app validation run 51854907719.
+- The deploy log reports GitHub Pages deployment success and environment URL http://ahmedk-dahbour.cc.cd/. External browser checks could not retrieve either the custom domain or the GitHub Pages project URL in this audit. This is not proof of a confirmed HTTP failure, but public DNS/HTTPS availability remains unverified; confirm DNSHE status and test each route from a real phone before sharing the site as operational.
+
+### Read-only live Supabase snapshot
+- Project pqulzfhisidcatrakxsx is ACTIVE_HEALTHY; database PostgreSQL 17.12.0.002.
+- Every listed table in the exposed public schema has RLS enabled.
+- Counts: orders 6; stores 22; drivers 1; regions 12; delivery_rates 0; store_orders 0; customer_wallets 1; wallet_transactions 1; wallet_topup_requests 1; user_roles 1; business_settings 1.
+- Orders by status: new 3 (all without price), confirmed 1, assigned 1, cancelled 1. No driver_earnings rows and no store_order_items rows. No active delivery rates; continue manual fare confirmation via WhatsApp.
+- Wallet snapshot: one customer wallet, one transaction, one approved top-up, zero pending and zero rejected top-ups. No wallet balances or records were changed in this audit.
+- Current business settings: currency ILS, office_commission_percent = 0; the current policy is no percentage commission and manual WhatsApp-agreed delivery fares.
+- No transfer-related tables and no Supabase Edge Functions are present. Masarat remains a WhatsApp inquiry page, not an operational remittance product.
+
+### Security and launch blockers
+- Supabase Security Advisor reports leaked-password protection disabled. Enable it in Authentication password security settings before commercial onboarding.
+- public.test_ahmedko has RLS enabled with no policies and zero rows. It currently denies client access; leave untouched until its purpose is confirmed.
+- create_customer_order() is intentionally callable by anon as a SECURITY DEFINER RPC for guest orders. Its live definition validates customer fields, vehicle type, active region IDs, assigns new status, leaves price null, links authenticated users by auth.uid(), and enforces a rolling three-successful-orders-per-phone/10-minute limit using an HMAC fingerprint in the private schema.
+- Other reviewed SECURITY DEFINER endpoints are not executable by anon; authenticated endpoints are guarded in-function by admin/driver/store ownership checks. Advisor warnings for authenticated SECURITY DEFINER calls and anonymous-access lint should be reviewed individually; do not mass-revoke RPC grants or policies, as that would break the app.
+- Performance Advisor reports multiple permissive-policy warnings and unused-index informational findings. Defer cleanup until the actual query workload is observed; do not drop indexes blindly.
+- No end-to-end transaction was performed. No role-based customer/office/driver/restaurant acceptance test, physical Android install/update test, or real public HTTPS reachability test is proven by these checks.
