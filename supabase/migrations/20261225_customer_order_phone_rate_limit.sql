@@ -42,7 +42,6 @@ security definer
 set search_path = pg_catalog, public
 as $function$
 declare
-  v_price_count integer;
   v_delivery_price numeric;
   v_order_id uuid;
   v_regions_count integer;
@@ -133,28 +132,9 @@ begin
     end if;
   end if;
 
-  v_price_count := 0;
+  -- The delivery fare is agreed with the customer over WhatsApp.
+  -- Never apply automatic tariffs; the office enters the agreed fare manually.
   v_delivery_price := null;
-  if p_pickup_region_id is not null and p_delivery_region_id is not null then
-    select count(*), min(dr.price)
-      into v_price_count, v_delivery_price
-    from public.delivery_rates dr
-    where dr.pickup_region_id = p_pickup_region_id
-      and dr.delivery_region_id = p_delivery_region_id
-      and dr.vehicle_type = p_vehicle_type
-      and dr.is_active is true
-      and dr.currency = 'ILS';
-
-    if v_price_count > 1 then
-      raise exception 'يوجد أكثر من سعر نشط لهذا المسار. يجب على الإدارة مراجعة جدول الأسعار قبل استقبال الطلب.';
-    elsif v_price_count = 1 then
-      if v_delivery_price is null or v_delivery_price <= 0 then
-        raise exception 'سعر التوصيل المعتمد غير صحيح. يرجى التواصل مع الإدارة.';
-      end if;
-    else
-      v_delivery_price := null;
-    end if;
-  end if;
 
   insert into public.orders (
     customer_name, customer_phone, pickup_address, delivery_address,
