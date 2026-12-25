@@ -102,7 +102,7 @@ a,button{opacity:1!important}
 <div class="wide"><label for="transferNotes">ملاحظات إضافية (اختياري)</label><textarea id="transferNotes" name="transferNotes" rows="3" maxlength="500" placeholder="أي تفاصيل تساعدنا على فهم الاستفسار"></textarea></div>
 </div></div>
 <label class="consent"><input id="transferConsent" type="checkbox" required><span>أوافق على فتح واتساب مع بيانات الاستفسار التي أدخلتها لمراجعتها وإرسالها إلى مكتب أحمدكو. أفهم أن واتساب سيستلم الرسالة عند إرسالها، وأن هذه الخطوة لا تنشئ حوالة ولا تعني قبولها أو استلام أموال.</span></label>
-<div class="action"><button class="cta" type="submit">مراجعة وإرسال الاستفسار عبر واتساب ←</button><a class="secondary" href="https://wa.me/970598407547" target="_blank" rel="noopener noreferrer">تواصل دون تعبئة النموذج</a></div>
+<div class="action"><button class="cta" type="submit">مراجعة وإرسال الاستفسار عبر واتساب ←</button><a class="secondary" href="https://wa.me/972598407547" target="_blank" rel="noopener noreferrer">تواصل دون تعبئة النموذج</a></div>
 <p class="form-footnote">الخصوصية: لا نطلب رقم هوية أو بيانات بطاقة أو حساب بنكي أو كلمة مرور أو رمز تحقق. لا تكتب عنوان منزل دقيقاً. لا تحفظ الصفحة البيانات محلياً أو في قاعدة بيانات؛ ستظهر المعلومات المختارة في رسالة واتساب قبل إرسالها.</p>
 </form></section>
 <section class="panel">
@@ -168,7 +168,7 @@ inquiryForm.addEventListener("submit",event=>{
  const amount=Number(data.get("transferAmount"));
  if(!Number.isFinite(amount)||amount<=0){alert("يرجى إدخال مبلغ صحيح أكبر من صفر.");return;}
  const lines=["مرحباً أحمدكو، أريد تقديم استفسار أولي عن خدمة مسارات — وليس طلب تحويل أو إيداع.","بيانات المرسل:","الاسم: "+data.get("senderName"),"الهاتف: "+data.get("senderDial")+senderDigits.replace(/^0/,""),"منطقة الإرسال: "+from,"عنوان المرسل: "+data.get("senderAddress"),"بيانات المستلم:","الاسم: "+data.get("recipientName"),"الهاتف: "+data.get("recipientDial")+recipientDigits.replace(/^0/,""),"منطقة الاستلام: "+to,"عنوان الاستلام: "+data.get("recipientAddress"),"المبلغ المطلوب: "+amount.toLocaleString("en-US")+" "+data.get("transferCurrency"),"ملاحظات: "+(data.get("transferNotes")||"لا يوجد"),"أوافق على مشاركة هذه البيانات مع مكتب أحمدكو لغرض دراسة الاستفسار والتواصل معي."];
- const url="https://wa.me/970598407547?text="+encodeURIComponent(lines.join("\n"));
+ const url="https://wa.me/972598407547?text="+encodeURIComponent(lines.join("\n"));
  if(!confirm("سيتم فتح واتساب برسالة تتضمن بيانات الاستفسار. راجعها قبل الإرسال، ولا ترسلها إذا احتوت على معلومات لا ترغب بمشاركتها. هل تريد المتابعة؟"))return;
  window.open(url,"_blank","noopener,noreferrer");
 });
