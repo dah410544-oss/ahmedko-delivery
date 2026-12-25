@@ -1490,24 +1490,6 @@ body.ak-native-app .ak-app-trust{line-height:1.8!important}
 @media(hover:hover){.card:hover,.store:hover{box-shadow:0 15px 32px #0003}}
 @media(prefers-reduced-motion:reduce){.hero .eyebrow,.hero h1,.hero p,.hero .btn,.hero:after{animation:none!important}.ak-reveal{opacity:1!important;transform:none!important;transition:none!important}.card,.store,.btn,.small{transition:none!important}}
 </style>
-<style id="ahmedko-native-vertical-scroll-fix">
-/* Keep vertical gestures on the document in Android WebView; clip horizontal overflow without creating a nested scroll container. */
-html,body.ak-native-app{
-  overflow-x:clip!important;
-  overflow-y:visible!important;
-  overscroll-behavior-y:auto!important;
-  -webkit-overflow-scrolling:touch;
-}
-body.ak-native-app{
-  touch-action:pan-y pinch-zoom!important;
-  min-height:100dvh!important;
-}
-body.ak-native-app main,
-body.ak-native-app .ak-app-home{
-  overflow:visible!important;
-  touch-action:pan-y pinch-zoom!important;
-}
-</style>
 </head>
 <body>
 <script id="ahmedko-native-app-mode">
