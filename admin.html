@@ -1359,7 +1359,7 @@ async function loadOrderWorkflow(){
    : "";
   card.innerHTML=
    '<h4>طلب: '+escapeHTML(order.customer_name||"بدون اسم")+' <span class="status">'+escapeHTML(orderStatusLabels[order.status]||order.status||"—")+'</span></h4>'+
-   '<div class="workflow-meta">الهاتف: '+escapeHTML(order.customer_phone||"—")+'<br>الاستلام: '+escapeHTML(order.pickup_address||"—")+'<br>التسليم: '+escapeHTML(order.delivery_address||"—")+'<br>تفاصيل الطلب: '+escapeHTML(order.notes||"—")+'<br>المركبة المطلوبة: '+escapeHTML(vehicleLabels[order.vehicle_type]||order.vehicle_type||"غير محددة")+'<br>الأجرة: '+(order.delivery_price===null||order.delivery_price===undefined?"قيد الاتفاق مع العميل":escapeHTML(order.delivery_price)+" ₪")+'<br>السائق الحالي: '+escapeHTML(driver?.full_name|| (order.driver_id?"معرّف سائق مسجل":"لم يُسند بعد"))+'<br>تاريخ الطلب: '+escapeHTML(created)+'</div>'+
+   '<div class="workflow-meta">الهاتف: '+escapeHTML(order.customer_phone||"—")+'<br>الاستلام: '+escapeHTML(order.pickup_address||"—")+'<br>التسليم: '+escapeHTML(order.delivery_address||"—")+'<br>تفاصيل الطلب: '+escapeHTML(order.notes||"—")+'<br>المركبة المطلوبة: '+escapeHTML(vehicleLabels[order.vehicle_type]||order.vehicle_type||"غير محددة")+'<br>أجرة السائق المتفق عليها: '+(order.delivery_price===null||order.delivery_price===undefined?"بانتظار الاتفاق عبر واتساب":escapeHTML(order.delivery_price)+" ₪")+'<br>السائق الحالي: '+escapeHTML(driver?.full_name|| (order.driver_id?"معرّف سائق مسجل":"لم يُسند بعد"))+'<br>تاريخ الطلب: '+escapeHTML(created)+'</div>'+
    pricePanel+
    '<div class="workflow-controls"><select class="assign-driver" aria-label="اختيار السائق">'+driverOptions+'</select><button type="button" data-action="assign">إسناد السائق</button><select class="change-status" aria-label="حالة الطلب">'+statusOptions+'</select><button type="button" class="secondary" data-action="status">حفظ الحالة</button>'+
    (whatsappNumber(order.customer_phone)?'<a class="button" style="margin-top:0;background:#16845b;color:#fff" target="_blank" rel="noopener" href="https://wa.me/'+whatsappNumber(order.customer_phone)+'?text='+encodeURIComponent("مرحباً "+(order.customer_name||"بك")+"، تحديث من أحمدكو ديلفري لطلبك رقم "+order.id+": "+(orderStatusLabels[order.status]||order.status)+". للاستفسار تواصل معنا على 0598407547 أو 0598463438، وللتصعيد الإداري 0597407547.")+'">إبلاغ الزبون عبر واتساب</a>':"")+
@@ -1386,7 +1386,7 @@ async function loadOrderWorkflow(){
    const driverId=select.value;
    const statusBox=card.querySelector(".workflow-status");
    if(!["confirmed","assigned"].includes(order.status)){statusBox.textContent="لا يمكن إسناد الطلب قبل اعتماد السعر وتأكيده من الإدارة.";return;}
-   if(order.delivery_price===null||order.delivery_price===undefined||Number(order.delivery_price)<=0){statusBox.textContent="اعتمد سعر التوصيل أولاً قبل إسناد الطلب إلى سائق.";return;}
+   if(order.delivery_price===null||order.delivery_price===undefined||Number(order.delivery_price)<=0){statusBox.textContent="اتفق مع الزبون عبر واتساب وأدخل أجرة السائق أولاً قبل إسناد الطلب.";return;}
    if(!driverId){statusBox.textContent="اختر سائقاً معتمداً أولاً.";return;}
    const button=card.querySelector('[data-action="assign"]');button.disabled=true;statusBox.textContent="جارٍ إسناد الطلب...";
    const result=await db.from("orders").update({driver_id:driverId,status:"assigned"}).eq("id",order.id);
