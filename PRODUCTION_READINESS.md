@@ -10,7 +10,7 @@ Android application ID: `com.ahmedko.delivery`
 
 - Applied and verified `20261224_customer_email_order_access.sql` against the live AHMEDKO-DELIVERY Supabase project. Customer order history now requires a signed-in, email-confirmed account and returns only rows whose `customer_user_id = auth.uid()`; the legacy phone-confirmation requirement is removed. Existing unlinked orders are intentionally not auto-claimed.
 - Applied and verified `20261225_route_customer_orders_through_rpc.sql`. Removed the broad direct INSERT policy on `public.orders`; guest and authenticated order creation remain available through the validated SECURITY DEFINER `create_customer_order()` RPC only.
-- Rechecked the live office settings: commission remains 16% and currency remains ILS.
+- Historical audit note (superseded by the 2026-12-25 commission update below): at that earlier checkpoint the office setting was 16% and currency was ILS. The latest live verification is 22% / ILS.
 - Added a team-account password-recovery flow to `account.html`. It sends a recovery link to the entered team email, then allows a new password only after Supabase returns a PASSWORD_RECOVERY session. The custom-domain and PWA account URLs still need to be added to Supabase Authentication → URL Configuration before recovery links are considered ready.
 - The intended management email `dah410544@gmail.com` is confirmed but does not yet have an `admin` role. The existing admin role remains attached to the previous account; do not remove it until the new account can sign in and its admin access is verified.
 - GitHub Actions web validation and GitHub Pages deployment completed successfully for commit `a8d843b04bfc5a905ebf6486c3ed9e9c8487a2c6` (runs `51686032828` and `51686032810`). The Android preview build initially hit a Gradle distribution download timeout; the wrapper timeout was raised to 120 seconds. Android preview run `51686411769` then completed successfully and uploaded `AHMEDKO-DELIVERY-preview-debug` (debug-only, not an official signed release).
@@ -42,7 +42,7 @@ This evidence covers repository files and GitHub Actions only. It does not prove
 - Applied the restaurant portal schema and RPCs that were present in the repository but missing from the live database: `store_orders.delivery_order_id`, its foreign key and unique index, guarded `create_store_order_for_delivery()`, and `restaurant_update_order_status()`.
 - Verified both restaurant RPCs are `SECURITY DEFINER`, have pinned `search_path=pg_catalog, public`, and are executable by `authenticated` but not `anon`. The create RPC checks `auth.uid()` owns the linked `orders.customer_user_id` delivery order before creating the store inbox order.
 - Verified `get_my_customer_orders()` remains authenticated-only and `create_customer_order()` remains available to `anon` and `authenticated` for the intended guest-order path.
-- Rechecked office commission **16%** and currency **ILS**; neither was changed.
+- Historical audit note: office commission was **16%** and currency **ILS** at that checkpoint. This was superseded by the owner-approved 22% update documented below.
 - Reproducible SQL is recorded in `supabase/migrations/20261225_live_security_and_restaurant_portal.sql`.
 
 These checks do not replace end-to-end tests with separate customer, restaurant, driver, and office accounts. Password-recovery Redirect URLs in Supabase Auth still need configuration before the new management account can be activated; the existing admin role remains in place until the replacement account is verified.
@@ -83,7 +83,7 @@ These checks do not replace end-to-end tests with separate customer, restaurant,
 2. Verify the actual columns, constraints, RLS policies and function definitions before applying migrations. In particular, re-check the previously identified customer-order insert-policy risk: customers must not be able to choose order status, driver assignment, or delivery price.
 3. Compare the live schema with `supabase/PRODUCTION_SETUP.md`. Apply only missing, reviewed migrations in its documented order, after a backup.
 4. Verify driver self-read access and office finance access for `driver_earnings` before adding an earnings screen.
-5. Confirm the 16% commission and ILS currency in the live `business_settings` row; do not overwrite them with a duplicate settings row.
+5. Confirm the owner-approved **22%** office commission and **ILS** currency in the single live `business_settings` row; do not create a duplicate settings row.
 6. Verify Realtime publication membership for `orders`, `drivers`, `store_orders` and catalogue tables. Realtime respects RLS.
 
 No production SQL migration should be assumed applied merely because its file is committed.
@@ -115,6 +115,15 @@ Never create a replacement signing key for an already distributed app. Never pla
 - [ ] Public download portal points only to the verified signed release.
 - [ ] Google Play listing, privacy declarations, screenshots and policy checks completed before store submission.
 
+## Latest pricing and transfer-scope verification — 2026-12-25
+
+- Live Supabase verification confirms the single office setting is **22%** and currency is **ILS**.
+- Live Supabase currently has **zero active delivery-rate rows**. Do not enable automatic delivery-price calculation until approved route/vehicle rates are imported and checked.
+- The live public schema currently has **no transfer-related tables**. The “مسارات” page is an interest-only WhatsApp inquiry form; it does not create transfer requests, store beneficiary details, accept funds, or execute remittances.
+- WhatsApp price messages are not accessible to this system directly. Price entries must be extracted from user-provided screenshots/export, reviewed route-by-route and amount-band-by-amount-band, and explicitly approved before any database import.
+- The pricing design must keep delivery tariffs separate from financial-transfer pricing. Do not apply the 22% delivery commission to remittance amounts or transfer fees without an explicit commercial agreement.
+- Before implementing amount bands, confirm whether “amount” means the **value of a financial transfer** or the **declared value of goods/parcels**. These are different pricing models and must not be conflated.
+
 ## Latest independent verification — 2026-12-25 (after commit c56b4a8)
 
 - GitHub Actions for commit `c56b4a824fe84e936796770c1d34e588e7b312dd` completed successfully:
@@ -130,7 +139,7 @@ Never create a replacement signing key for an already distributed app. Never pla
   - The advisor flags SECURITY DEFINER RPCs callable by authenticated users. The reviewed office/driver/customer/wallet/restaurant functions have role-specific checks in their bodies and are not executable by `anon`, except `create_customer_order()`, which intentionally supports guest orders and validates submitted fields/regions. Continue endpoint-by-endpoint review; do not broadly revoke these RPCs because that would break app workflows.
   - Several policies are reported under the anonymous-access lint even though their role target is `authenticated`; the live `auth.users` table contained zero anonymous users at this check. Public-read policies for active catalog/regions/announcements remain intentionally available.
   - Confirmed the retired `place_store_order()` and `get_available_drivers()` functions are executable by neither `anon` nor `authenticated`.
-- No order, wallet balance, driver assignment, pricing, or commission data was changed during this audit. Office commission remains 16% and currency remains ILS.
+- Historical audit note: no order, wallet balance, driver assignment, pricing, or commission data was changed during that audit. At that time the commission was 16% / ILS; this was superseded by the later 22% update below.
 - No end-to-end customer/restaurant/driver transaction was created. The production app is still not accepted for public launch; the existing signing keystore and the new management account's recovery/admin access remain outstanding.
 
 ## Latest production follow-up — 2026-12-25
@@ -140,7 +149,7 @@ Never create a replacement signing key for an already distributed app. Never pla
 - Created private internal rollback snapshots of customer wallets, wallet transactions, top-up requests, orders, business settings and the prior payment function before changing wallet RPCs.
 - Executed rollback-only SQL acceptance tests: a linked customer payment debited once, a retry did not debit twice, and a pending top-up request could be created from an authenticated session. Test rows were rolled back; no test order, test transaction or test top-up was retained.
 - Added missing foreign-key indexes and removed the duplicate equivalent partial wallet-payment index. Verified all 12 added indexes and the single retained unique payment index.
-- Office commission remains 16%; currency remains ILS.
+- Historical audit note: office commission was 16% / ILS at that checkpoint; superseded by the later 22% update.
 - Latest source validation completed successfully before the final documentation-only updates. The newest website and web-release workflows were queued/in progress at the time of this note and must finish successfully before relying on the deployed output.
 - Remaining launch gates: build the permanent-key signed APK/AAB using the existing keystore; install and update-test that signed APK on a real Android device; test customer, office, driver and restaurant workflows with their separate real accounts; enable leaked-password protection in Supabase Auth; and verify admin account recovery. Do not publish a promotional launch post until these gates are complete.
 - The generic Supabase SECURITY DEFINER lint remains visible. The reviewed customer, wallet, office, driver and restaurant RPCs enforce identity/role/ownership checks; guest order creation intentionally remains available to `anon` through its validated RPC only. The advisor's anonymous-access and policy-performance warnings still require dashboard-level review; do not mass-revoke client RPC grants or public catalog read policies.
@@ -148,7 +157,7 @@ Never create a replacement signing key for an already distributed app. Never pla
 
 ## Live follow-up — 2026-12-25 (wallet and publication gate)
 
-- Re-verified the live Supabase project after the wallet changes: internal rollback snapshots contain the same row counts as live tables (customer wallets 1, wallet transactions 1, top-up requests 1, orders 6); office commission remains 16% and currency remains ILS.
+- Historical audit note: after the wallet changes at that checkpoint, internal rollback snapshots matched live row counts (customer wallets 1, wallet transactions 1, top-up requests 1, orders 6); commission was then 16% / ILS. The later owner-approved 22% update supersedes that rate.
 - Replaced `wallet_request_topup(numeric,text,text)` so email-OTP authenticated users can create top-up requests without phone verification. The function rejects unauthenticated callers, validates the amount (1–50,000 ILS), method and reference length, and is executable by `authenticated` only (not `anon`). The matching source migration is `supabase/migrations/20261225_wallet_topup_email_auth.sql`.
 - Re-verified the critical RPC grants: customer/office/driver/restaurant RPCs are not executable by `anon`, except `create_customer_order()` which intentionally supports validated guest orders. The wallet payment and top-up RPCs require an authenticated session. Admin/driver/restaurant functions retain their in-function identity/ownership checks; do not mass-revoke SECURITY DEFINER grants.
 - GitHub Actions for commit `1abada3d1dd8db9954120eca89fc54c09c597b24` completed successfully: single-app source validation, web-release validation (including JavaScript and hosted-app checks), and GitHub Pages build/deployment. The Pages artifact was uploaded successfully. These runs did not build a signed Android APK/AAB.
