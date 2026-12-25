@@ -273,3 +273,11 @@ body.ak-native-app .mobile-bottom-nav a[aria-current="page"] span{
   background:rgba(245,195,43,.28)!important;
   color:#071a35!important;
 }
+
+/* Five destination tabs: keep every slot evenly sized in browser and native app. */
+.mobile-bottom-nav{
+  grid-template-columns:repeat(5,minmax(0,1fr))!important;
+}
+@media(max-width:699px){
+  .mobile-bottom-nav{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+}
