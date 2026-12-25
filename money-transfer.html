@@ -34,6 +34,7 @@ input::placeholder,textarea::placeholder{color:#aebed2}
 textarea{min-height:78px;resize:vertical}
 input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 button{width:100%;min-height:54px;margin-top:17px;border:0;border-radius:13px;background:linear-gradient(110deg,#ffe99d,#f5c32b 65%,#dfa20d);color:#071a35;font:950 15px system-ui,Tahoma,Arial;cursor:pointer}
+.consent{display:flex;align-items:flex-start;gap:9px;margin-top:16px;color:#d4e0ef;font-size:11px;line-height:1.8}.consent input{width:19px;min-width:19px;min-height:19px;margin:3px 0 0;accent-color:var(--gold)}.consent a{color:#ffe28a}
 .privacy{margin:11px 0 0;color:#bdcadd;font-size:11px;text-align:center}
 .notice{margin-top:14px;padding:12px 14px;border-right:3px solid var(--gold);border-radius:10px;background:#f5c32b12;color:#f8e8b4;font-size:11px}
 .contact{margin-top:14px;padding:14px;text-align:center;border:1px solid var(--line);border-radius:13px;color:#d4e0ef;font-size:12px}
@@ -70,6 +71,7 @@ footer{text-align:center;padding:17px 5px 0;color:#aebed2;font-size:10px}
 <div class="field"><label for="toArea">منطقة التحويل (إلى)</label><input id="toArea" name="toArea" required maxlength="100" autocomplete="off" placeholder="اكتب المدينة أو المنطقة"></div>
 <div class="field wide"><label for="details">ملاحظات إضافية (اختياري)</label><input id="details" name="details" maxlength="180" placeholder="تفاصيل مختصرة عن طريقة التحويل إن لزم"></div>
 </div>
+<label class="consent"><input id="consent" type="checkbox" required><span>أوافق على إرسال بيانات الاستفسار التي أدخلتها إلى أحمدكو عبر واتساب، وأفهم أن هذا استفسار أولي فقط وليس تأكيداً لتنفيذ حوالة. <a href="./privacy.html">سياسة الخصوصية</a>.</span></label>
 <button type="submit">إرسال الاستفسار عبر واتساب ←</button>
 
 </form>
