@@ -30,7 +30,7 @@ for (const file of requiredFiles) {
   }
 }
 
-const canonicalDomain = "ahmedk-dahbour.cc.cd";
+const canonicalDomain = "ahmedko-dahbour.cc.cd";
 const cname = (await readFile("CNAME", "utf8")).trim();
 const domainFiles = [
   "index.html", "download.html", "robots.txt", "sitemap.xml",
