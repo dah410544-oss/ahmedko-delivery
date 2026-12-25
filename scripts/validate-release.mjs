@@ -336,7 +336,9 @@ if (!walletCheckout.includes("wallet_claim_orders_by_phone") ||
 const setupGuide = await readFile("supabase/PRODUCTION_SETUP.md", "utf8");
 if (!setupGuide.includes("supabase/wallet_checkout.sql") ||
     !setupGuide.includes("لا تشغّل") ||
-    !setupGuide.includes("wallet_order_payment.sql")) {
+    !setupGuide.includes("wallet_order_payment.sql") ||
+    !setupGuide.includes("migrations/20261225_email_wallet_order_payment.sql") ||
+    !setupGuide.includes("orders.customer_user_id")) {
   throw new Error("Production setup must document the canonical wallet migration and exclude the legacy alternative.");
 }
 const snowinuSeed = await readFile("supabase/snowinu_menu_seed.sql", "utf8");
