@@ -296,4 +296,18 @@ if (!manualPricing.includes("v_price_count = 0") ||
   throw new Error("Manual office-agreed delivery pricing migration is incomplete.");
 }
 
+
+const orderRateLimitSource = await readFile("supabase/create_customer_order.sql", "utf8");
+const orderRateLimitMigration = await readFile("supabase/migrations/20261225_customer_order_phone_rate_limit.sql", "utf8");
+for (const source of [orderRateLimitSource, orderRateLimitMigration]) {
+  if (!source.includes("private.order_request_rate_limits") ||
+      !source.includes("extensions.hmac") ||
+      !source.includes("interval '10 minutes'") ||
+      !source.includes("cardinality(v_recent_requests) >= 3") ||
+      !source.includes("grant execute on function public.create_customer_order") ||
+      !source.includes("to anon, authenticated")) {
+    throw new Error("Customer order RPC must preserve guest checkout and enforce the three-per-phone rolling ten-minute limit.");
+  }
+}
+
 console.log("AHMEDKO release validation passed: app pages, offline shell, email OTP with backup phone contact, WhatsApp fallback, privacy-minimized Masarat interest page, wallet ledger, private receipt storage, manual pricing, wallet checkout, Snowinu catalog seed and protected partner flows.");
