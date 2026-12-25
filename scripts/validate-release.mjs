@@ -156,6 +156,12 @@ if (customer.includes("window.location.assign(whatsappUrl)") ||
     !customer.includes("إرسال نسخة للمكتب عبر واتساب (اختياري)")) {
   throw new Error("Customer delivery orders must complete in-app, with WhatsApp only as an optional fallback.");
 }
+
+if (!customer.includes('id="receiverPhone"') ||
+    !customer.includes('noteParts.push("هاتف المستلم: "+receiverPhone)') ||
+    !customer.includes('(noteParts.join("\\n")||"لا يوجد")')) {
+  throw new Error("The optional recipient phone must be stored with order notes and included in the WhatsApp copy.");
+}
 if (!customer.includes("restoreEmailAccountTracking") ||
     !customer.includes("if(!session?.user)") ||
     !customer.includes("emailTrackingState") ||
