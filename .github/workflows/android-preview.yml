@@ -21,7 +21,7 @@ on:
       - "supabase/**"
       - ".github/workflows/android-preview.yml"
   push:
-    branches: [main]
+    branches: [main, redesign/phase-1-ux]
     paths:
       - "package.json"
       - "capacitor.config.json"
