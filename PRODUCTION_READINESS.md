@@ -157,3 +157,5 @@ Never create a replacement signing key for an already distributed app. Never pla
 - Supabase Auth leaked-password protection remains disabled and requires an owner-level dashboard setting. Password-recovery Redirect URLs and the intended management account's verified admin role remain outstanding.
 - The existing live tables and wallet/order data were not changed by this audit beyond the wallet RPC definitions. No real customer transaction or public launch was performed.
 - **Release decision:** keep the public APK download disabled and do not publish a launch announcement until the signed permanent-key APK is built, installed and update-tested on real Android devices, the separate customer/office/driver/restaurant end-to-end flows pass, Auth protections and management access are completed, and the approved brand icon is supplied.
+
+- Final wallet RPC hardening: `wallet_request_topup()` now explicitly rejects a NULL payment method as well as unsupported methods; live migration `wallet_topup_reject_null_method_20261225` applied. Authenticated-only grant remains intact.
