@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#071A35">
-<meta name="description" content="خطة أحمدكو لتطوير خدمة طلبات استلام وتسليم الحوالات بالتعاون مع جهات مالية مرخصة، تربط الضفة الغربية وقطاع غزة ومناطق أخرى مستقبلاً.">
-<title>حوالاتي | بوابة الاستفسار والشراكات — أحمدكو</title>
+<meta name="description" content="مسارات أحمدكو: مشروع قيد الدراسة لخدمات التحويل والاستلام بالتعاون مع جهات مالية مرخّصة وشركاء مختصين.">
+<title>مسارات | خدمات التحويل والاستلام — أحمدكو</title>
 <style>
 :root{color-scheme:dark;--navy:#071A35;--blue:#102849;--blue2:#173c68;--gold:#F5C32B;--white:#fff;--muted:#c5d2e2;--line:#ffffff22}
 *{box-sizing:border-box}
@@ -52,10 +52,10 @@ footer{padding:22px 8px 0;text-align:center;color:#9fb1c8;font-size:11px}
 <a class="back" href="index.html">← العودة للتطبيق</a>
 </header>
 <section class="hero">
-<span class="kicker">✦ توسّع خدمات أحمدكو اللوجستية</span>
-<h1>حوالاتي والشراكات اللوجستية</h1>
-<p>واجهة أولية للتعريف بمشروع حوالاتي واستقبال الاستفسارات المبدئية من الأفراد والشركات في الداخل والضفة وغزة. نعمل على دراسة شراكات مع جهات مختصة ومرخّصة لتطوير مسارات آمنة وواضحة عند استكمال الموافقات اللازمة.</p>
-<div class="status">◷ خدمة حوالاتي قيد التجهيز — لم يبدأ استقبال الحوالات بعد</div>
+<span class="kicker">✦ مسارات أحمدكو — استفسارات وشراكات</span>
+<h1>مسارات أحمدكو للتحويل والاستلام</h1>
+<p>واجهة أولية للتعريف بمشروع مسارات واستقبال الاستفسارات المبدئية من الأفراد والشركات، ودراسة التعاون مع شركاء مختصين. نعمل على دراسة شراكات مع جهات مختصة ومرخّصة لتطوير مسارات آمنة وواضحة عند استكمال الموافقات اللازمة.</p>
+<div class="status">◷ خدمة مسارات قيد التجهيز — لم يبدأ استقبال الطلبات المالية</div>
 </section>
 <div class="grid">
 <section class="panel">
@@ -112,7 +112,7 @@ inquiryForm.addEventListener("submit",event=>{
  if(from===to){alert("يرجى اختيار منطقتين مختلفتين للإرسال والاستلام.");return;}
  const amount=Number(data.get("transferAmount"));
  if(!Number.isFinite(amount)||amount<=0){alert("يرجى إدخال مبلغ صحيح أكبر من صفر.");return;}
- const lines=["مرحباً أحمدكو، أريد تقديم استفسار أولي عن خدمة حوالاتي — وليس طلب تحويل أو إيداع.","بيانات المرسل:","الاسم: "+data.get("senderName"),"الهاتف: "+data.get("senderDial")+String(data.get("senderPhone")).replace(/\\D/g,"").replace(/^0/,""),"منطقة الإرسال: "+from,"عنوان المرسل: "+data.get("senderAddress"),"بيانات المستلم:","الاسم: "+data.get("recipientName"),"الهاتف: "+data.get("recipientDial")+String(data.get("recipientPhone")).replace(/\\D/g,"").replace(/^0/,""),"منطقة الاستلام: "+to,"عنوان الاستلام: "+data.get("recipientAddress"),"المبلغ المطلوب: "+amount.toLocaleString("en-US")+" "+data.get("transferCurrency"),"ملاحظات: "+(data.get("transferNotes")||"لا يوجد"),"أوافق على مشاركة هذه البيانات مع مكتب أحمدكو لغرض دراسة الاستفسار والتواصل معي."];
+ const lines=["مرحباً أحمدكو، أريد تقديم استفسار أولي عن خدمة مسارات — وليس طلب تحويل أو إيداع.","بيانات المرسل:","الاسم: "+data.get("senderName"),"الهاتف: "+data.get("senderDial")+String(data.get("senderPhone")).replace(/\\D/g,"").replace(/^0/,""),"منطقة الإرسال: "+from,"عنوان المرسل: "+data.get("senderAddress"),"بيانات المستلم:","الاسم: "+data.get("recipientName"),"الهاتف: "+data.get("recipientDial")+String(data.get("recipientPhone")).replace(/\\D/g,"").replace(/^0/,""),"منطقة الاستلام: "+to,"عنوان الاستلام: "+data.get("recipientAddress"),"المبلغ المطلوب: "+amount.toLocaleString("en-US")+" "+data.get("transferCurrency"),"ملاحظات: "+(data.get("transferNotes")||"لا يوجد"),"أوافق على مشاركة هذه البيانات مع مكتب أحمدكو لغرض دراسة الاستفسار والتواصل معي."];
  const url="https://wa.me/972598407547?text="+encodeURIComponent(lines.join("\n"));
  window.open(url,"_blank","noopener,noreferrer");
 });
