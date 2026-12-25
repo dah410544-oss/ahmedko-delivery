@@ -87,6 +87,8 @@ if (!moneyTransfer.includes("استفسارات ومعلومات أولية عب
     moneyTransfer.includes("لم يبدأ استقبال الحوالات بعد") ||
     moneyTransfer.includes("قيد التجهيز") ||
     !moneyTransfer.includes("wa.me/972598407547") ||
+    !moneyTransfer.includes('id="consent"') ||
+    !moneyTransfer.includes('type="checkbox" required') ||
     moneyTransfer.includes("wa.me/970598407547") ||
     !moneyTransfer.includes("encodeURIComponent(lines.join") ||
     !moneyTransfer.includes('href="tel:+970598407547">0598407547</a>')) {
