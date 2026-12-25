@@ -12,6 +12,7 @@ const files = [
   "restaurant.html",
   "customer.html",
   "privacy.html",
+  "terms.html",
   "partners.html",
   "taj-menu.html",
   "auto-o2-menu.js",
@@ -28,6 +29,7 @@ const polishedHtml = appHtml.replace("</head>", '<link rel="stylesheet" href="ap
 await writeFile("www/index.html", polishedHtml, "utf8");
 await copyFile("app-polish.css", "www/app-polish.css");
 for (const file of files) {
-  await copyFile(file, `www/${file}`);
+  const source = file === "partners.html" ? "_app/partners.html" : file;
+  await copyFile(source, `www/${file}`);
 }
 console.log("Prepared standalone AHMEDKO app bundle from _app/index.html; public website is download-only.");
