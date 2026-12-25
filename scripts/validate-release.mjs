@@ -166,6 +166,7 @@ if (!customer.includes("restoreEmailAccountTracking") ||
     !customer.includes("if(!session?.user)") ||
     !customer.includes("emailTrackingState") ||
     !customer.includes('id="trackingMessage"') ||
+    !customer.includes("el.hidden=false") ||
     !customer.includes("enable-order-notifications") ||
     customer.includes('id="otpForm"') ||
     customer.includes('channel:"whatsapp"') ||
