@@ -111,7 +111,7 @@ const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
 const statusNames={new:"تم استلام الطلب",confirmed:"تم تأكيد الطلب",assigned:"تم تعيين السائق",picked_up:"استلم السائق الطلب — جارٍ التوصيل",in_transit:"الطلب في الطريق",delivered:"تم التسليم",cancelled:"تم إلغاء الطلب"};
 const esc=v=>String(v??"—").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#039;");
-function setMessage(id,text,type){const el=$(id);el.textContent=text;el.className="message"+(type?" "+type:"");}
+function setMessage(id,text,type){const el=$(id);el.textContent=text;el.className="message"+(type?" "+type:"");el.hidden=false;}
 function normalizePhone(value){
  let digits=String(value||"").replace(/\D/g,"");
  if(digits.startsWith("00"))digits=digits.slice(2);
