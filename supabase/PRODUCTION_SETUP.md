@@ -65,8 +65,8 @@
    - أضف روابط Redirect URL المسموحة التالية حتى تعمل روابط استعادة كلمة المرور على رابط الموقع أو داخل التطبيق المثبت:
      - `https://dah410544-oss.github.io/ahmedko-delivery/account.html`
      - `https://dah410544-oss.github.io/ahmedko-delivery/app/account.html`
-     - `https://ahmedk-dahbour.cc.cd/account.html`
-     - `https://ahmedk-dahbour.cc.cd/app/account.html`
+     - `https://ahmedko-dahbour.cc.cd/account.html`
+     - `https://ahmedko-dahbour.cc.cd/app/account.html`
    - استخدم رابط الصفحة الذي يفتح منه المستخدم عند طلب الاستعادة؛ يجب أن يكون مسموحاً حرفياً في القائمة.
 3. افتح **Authentication → Email Templates** وعدّل كلاً من:
    - **Confirm signup**
