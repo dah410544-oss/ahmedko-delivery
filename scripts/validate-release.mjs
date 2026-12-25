@@ -304,6 +304,8 @@ for (const source of [orderRateLimitSource, orderRateLimitMigration]) {
       !source.includes("extensions.hmac") ||
       !source.includes("interval '10 minutes'") ||
       !source.includes("cardinality(v_recent_requests) >= 3") ||
+      !source.includes("left(v_phone_digits, 2) = '00'") ||
+      !source.includes("left(v_phone_digits, 3) in ('970', '972')") ||
       !source.includes("grant execute on function public.create_customer_order") ||
       !source.includes("to anon, authenticated")) {
     throw new Error("Customer order RPC must preserve guest checkout and enforce the three-per-phone rolling ten-minute limit.");
