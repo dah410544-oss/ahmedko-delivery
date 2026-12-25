@@ -32,7 +32,7 @@ returns table (
 language plpgsql
 stable
 security definer
-set search_path = pg_catalog, public, auth
+set search_path = ''
 as $function$
 declare
   v_verified_phone text;
