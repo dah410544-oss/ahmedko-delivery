@@ -304,12 +304,18 @@ for (const source of [orderRateLimitSource, orderRateLimitMigration]) {
       !source.includes("extensions.hmac") ||
       !source.includes("interval '10 minutes'") ||
       !source.includes("cardinality(v_recent_requests) >= 3") ||
-      !source.includes("left(v_phone_digits, 2) = '00'") ||
-      !source.includes("left(v_phone_digits, 3) in ('970', '972')") ||
       !source.includes("grant execute on function public.create_customer_order") ||
       !source.includes("to anon, authenticated")) {
     throw new Error("Customer order RPC must preserve guest checkout and enforce the three-per-phone rolling ten-minute limit.");
   }
+}
+
+const normalizedRateLimitMigration = await readFile("supabase/migrations/20261225_normalize_order_rate_limit_phone.sql", "utf8");
+if (!orderRateLimitSource.includes("left(v_phone_digits, 2) = '00'") ||
+    !orderRateLimitSource.includes("left(v_phone_digits, 3) in ('970', '972')") ||
+    !normalizedRateLimitMigration.includes("left(v_phone_digits, 2) = '00'") ||
+    !normalizedRateLimitMigration.includes("left(v_phone_digits, 3) in ('970', '972')")) {
+  throw new Error("Customer order throttling must normalize local and international phone formats.");
 }
 
 console.log("AHMEDKO release validation passed: app pages, offline shell, email OTP with backup phone contact, WhatsApp fallback, privacy-minimized Masarat interest page, wallet ledger, private receipt storage, manual pricing, wallet checkout, Snowinu catalog seed and protected partner flows.");
