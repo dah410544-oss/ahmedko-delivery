@@ -2,7 +2,7 @@
 
 Last repository audit: 2026-12-25
 Repository: `dah410544-oss/ahmedko-delivery`
-Production commission: **16% office / 84% driver**
+Production commission: **22% office / 78% driver**
 Currency: **ILS (₪)**
 Android application ID: `com.ahmedko.delivery`
 
@@ -107,7 +107,7 @@ Never create a replacement signing key for an already distributed app. Never pla
 - [ ] Customer order, manual pricing and customer tracking tested on real accounts.
 - [ ] Restaurant order tested end-to-end.
 - [ ] Driver approval, assignment, pickup and delivery tested.
-- [ ] 16% office / 84% driver earnings reconciled against a delivered order.
+- [ ] 22% office / 78% driver earnings reconciled against a delivered order.
 - [ ] Wallet top-up receipt reviewed and approved by office; wallet checkout tested.
 - [ ] Office notifications and customer/driver notifications tested on real Android devices.
 - [ ] Android signed APK and AAB built with the existing permanent keystore.
@@ -227,3 +227,16 @@ Never create a replacement signing key for an already distributed app. Never pla
 - Repository search found no browser-side direct inserts into `public.orders`; customer and restaurant delivery orders use validated RPC functions.
 - Revoked direct `INSERT` from `anon` and `authenticated` on `public.orders`. The `SECURITY DEFINER` guest-order RPC retains its validated insert path.
 - Applied the ACL migration to live Supabase. A transaction-scoped guest-order RPC smoke test completed and rolled back; live order count remained 6.
+
+
+## Current commission confirmation — 2026-12-25
+
+- Owner-approved office commission is now **22%** and driver share is **78%** of the delivery fee; currency remains ILS.
+- Applied the change directly to the existing single `public.business_settings` row. Live verification returned exactly one settings row with `office_commission_percent = 22` and `currency = ILS`; no duplicate settings row was created.
+- Live `public.calculate_driver_earnings()` reads the commission from `business_settings` at the time an earnings row is inserted and raises an exception if the setting is missing. Existing earnings snapshots are not recalculated.
+- Updated `admin.html` so manual earnings creation no longer silently falls back to the obsolete 16% value when the setting is missing; it stops and reports a configuration error instead.
+- Updated `supabase/driver_order_lifecycle.sql` and `supabase/production_readiness.sql` to fail closed if no commission is configured rather than silently using a hard-coded 16% fallback.
+- Updated the Arabic operations runbook and master control document to 22% / 78%. The 16% statements in older dated audit entries above describe the historical state at those audit times and are superseded by this section.
+- Current live check also returned **0 active delivery rates**. Do not enable automatic delivery pricing or invent route prices until the owner supplies and approves the WhatsApp price list.
+- The web-release validation passed for commit `75f6bea727b324c1437b4850927324b30046271b`. The latest Pages deployment for that commit was still running at the last check; a subsequent set of commits has triggered new validation/deployment runs.
+- No new APK was built or published. Do not publish an APK until the existing signed-release and real-device acceptance gates are completed.
