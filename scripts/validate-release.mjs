@@ -84,6 +84,11 @@ if (homeDesignMarkers.some(marker => !appSource.includes(marker) || !bundledApp.
   throw new Error("The Ahmedko reference-inspired native home design is incomplete or missing from the bundled Android app.");
 }
 
+if (!appSource.includes('grid-template-columns:repeat(5,minmax(0,1fr))') ||
+    !bundledApp.includes('grid-template-columns:repeat(5,minmax(0,1fr))')) {
+  throw new Error("The mobile bottom navigation must allocate equal width to its five visible actions.");
+}
+
 if (!appSource.includes('id="akHomeSearch"') ||
     !appSource.includes('id="akHomeSearchInput"') ||
     !appSource.includes('data-home-filter="restaurant"') ||
