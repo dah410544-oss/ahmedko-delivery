@@ -2,7 +2,7 @@
 -- Safe focused migration: does not recreate tables, policies, indexes, or driver lifecycle functions.
 -- Run once in Supabase SQL Editor as project owner.
 
--- Create customer orders through a controlled RPC. The server calculates the delivery fee.
+-- Create customer orders through a controlled RPC. The office agrees the driver fare with the customer over WhatsApp and enters it manually.
 create or replace function public.create_customer_order(
   p_customer_name text,
   p_customer_phone text,
