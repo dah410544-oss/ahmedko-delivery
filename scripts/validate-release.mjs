@@ -325,5 +325,8 @@ if (!appPolish.includes('.mobile-bottom-nav a[aria-current="page"]') ||
     !appPolish.includes('.mobile-bottom-nav a[href="#home"]')) {
   throw new Error("Customer bottom navigation must visibly highlight the active destination.");
 }
+if (!appPolish.includes("grid-template-columns:repeat(5,minmax(0,1fr))!important")) {
+  throw new Error("Customer bottom navigation must use five evenly sized destinations on mobile.");
+}
 
 console.log("AHMEDKO release validation passed: app pages, offline shell, email OTP with backup phone contact, WhatsApp fallback, wallet ledger, private receipt storage, manual pricing, wallet checkout, Snowinu catalog seed and protected partner flows.");
