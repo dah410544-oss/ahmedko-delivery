@@ -29,6 +29,36 @@ for (const file of requiredFiles) {
   }
 }
 
+const canonicalDomain = "ahmedk-dahbour.cc.cd";
+const cname = (await readFile("CNAME", "utf8")).trim();
+const domainFiles = [
+  "index.html", "download.html", "robots.txt", "sitemap.xml",
+  "_app/index.html", "www/index.html", "www/partners.html"
+];
+if (cname !== canonicalDomain) {
+  throw new Error("GitHub Pages CNAME must match the registered AHMEDKO domain.");
+}
+for (const file of domainFiles) {
+  const source = await readFile(file, "utf8");
+  if (!source.includes(canonicalDomain) || source.includes("ahmedko-dahbour.cc.cd")) {
+    throw new Error("Canonical domain mismatch in " + file);
+  }
+}
+const contactFiles = [
+  "index.html", "terms.html", "privacy.html",
+  "_app/index.html", "_app/partners.html",
+  "www/index.html", "www/terms.html", "www/privacy.html", "www/partners.html"
+];
+for (const file of contactFiles) {
+  const source = await readFile(file, "utf8");
+  if (!source.includes("0598407547") ||
+      !source.includes("0598463438") ||
+      !source.includes("0597407547") ||
+      source.includes("0592099777")) {
+    throw new Error("Official support and escalation contacts must remain consistent in " + file);
+  }
+}
+
 const manifest = JSON.parse(await readFile("www/manifest.webmanifest", "utf8"));
 const moneyTransfer = await readFile("www/money-transfer.html", "utf8");
 if (!moneyTransfer.includes("لم يبدأ استقبال الحوالات بعد") ||
