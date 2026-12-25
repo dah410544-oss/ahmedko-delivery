@@ -196,7 +196,9 @@ begin
     from public.business_settings as bs
     limit 1;
 
-    v_commission_rate := coalesce(v_commission_rate, 16);
+    if v_commission_rate is null then
+      raise exception 'نسبة عمولة المكتب غير مضبوطة؛ لا يمكن إنشاء مستحقات السائق.';
+    end if;
     if v_commission_rate < 0 or v_commission_rate > 100 then
       raise exception 'إعدادات توزيع أجرة التوصيل غير صحيحة.';
     end if;
