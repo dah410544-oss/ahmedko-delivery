@@ -51,7 +51,7 @@ jobs:
           const manifest = JSON.parse(await readFile('site/app/manifest.webmanifest', 'utf8'));
           const app = await readFile('site/app/index.html', 'utf8');
           if (!portal.includes('id="webAppInstall"') || !portal.includes('href="./app/"') ||
-              !portal.includes("./build-info.json") || !portal.includes("/git/ref/tags/") ||
+              !portal.includes('releases?per_page=30') || !portal.includes('sha256:[0-9a-f]{64}') ||\n              !portal.includes('application/vnd.android.package-archive') || !portal.includes('browser_download_url') ||
               manifest.start_url !== '/app/' ||
               manifest.scope !== '/app/' ||
               !app.includes('navigator.serviceWorker.register') ||
