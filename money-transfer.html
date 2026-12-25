@@ -64,13 +64,13 @@ footer{padding:22px 8px 0;text-align:center;color:#9fb1c8;font-size:11px}
 <form id="transferInquiryForm" class="transfer-form">
 <div class="form-block"><h3>١. بيانات المرسل</h3><div class="form-grid">
 <div><label for="senderName">اسم المرسل الكامل</label><input id="senderName" name="senderName" autocomplete="name" required maxlength="90" placeholder="الاسم كما في الهوية"></div>
-<div><label for="senderPhone">رقم هاتف المرسل</label><input id="senderPhone" name="senderPhone" type="tel" inputmode="tel" autocomplete="tel" required minlength="8" maxlength="20" pattern="[0-9+()\\s-]{8,20}" placeholder="مثال: 05XXXXXXXX"></div>
+<div><label for="senderPhone">رقم هاتف المرسل</label><input id="senderPhone" name="senderPhone" type="tel" inputmode="tel" autocomplete="tel" required minlength="8" maxlength="20" pattern="[0-9+()\s-]{8,20}" placeholder="مثال: 05XXXXXXXX"></div>
 <div><label for="fromRegion">منطقة الإرسال</label><select id="fromRegion" name="fromRegion" required><option value="" disabled>اختر منطقة الإرسال</option><option value="الداخل الفلسطيني (48)" selected>الداخل الفلسطيني (48)</option><option value="القدس">القدس</option><option value="رهط">رهط</option></select></div>
 <div class="wide"><label for="senderAddress">عنوان المرسل بالتفصيل</label><input id="senderAddress" name="senderAddress" autocomplete="street-address" required maxlength="180" placeholder="المدينة، الحي، الشارع، أقرب علامة مميزة"></div>
 </div></div>
 <div class="form-block"><h3>٢. بيانات المستلم</h3><div class="form-grid">
 <div><label for="recipientName">اسم المستلم الكامل</label><input id="recipientName" name="recipientName" required maxlength="90" placeholder="اسم الشخص الذي سيستلم"></div>
-<div><label for="recipientPhone">رقم هاتف المستلم</label><input id="recipientPhone" name="recipientPhone" type="tel" inputmode="tel" required minlength="8" maxlength="20" pattern="[0-9+()\\s-]{8,20}" placeholder="رقم يمكن التواصل معه"></div>
+<div><label for="recipientPhone">رقم هاتف المستلم</label><input id="recipientPhone" name="recipientPhone" type="tel" inputmode="tel" required minlength="8" maxlength="20" pattern="[0-9+()\s-]{8,20}" placeholder="رقم يمكن التواصل معه"></div>
 <div><label for="toRegion">منطقة الاستلام</label><select id="toRegion" name="toRegion" required><option value="" disabled>اختر منطقة الاستلام</option><option value="غزة" selected>غزة</option><option value="شمال غزة">شمال غزة</option><option value="دير البلح">دير البلح</option><option value="خانيونس">خانيونس</option><option value="رفح">رفح</option></select></div>
 <div class="wide"><label for="recipientAddress">عنوان الاستلام بالتفصيل</label><input id="recipientAddress" name="recipientAddress" autocomplete="street-address" required maxlength="180" placeholder="المدينة، الحي، الشارع، أقرب علامة مميزة"></div>
 </div></div>
