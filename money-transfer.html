@@ -42,7 +42,7 @@ select:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(
 .contact{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-top:18px;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:#071a3577;color:#d7e2ef;font-size:12px}
 .contact a{color:var(--gold);font-weight:900;text-decoration:none;direction:ltr;display:inline-block}
 footer{padding:22px 8px 0;text-align:center;color:#9fb1c8;font-size:11px}
-@media(max-width:680px){.grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.route{grid-template-columns:1fr}.panel{padding:18px}.top{align-items:flex-start}}.transfer-form{display:grid;gap:16px;margin-top:18px}.phone-row{display:grid;grid-template-columns:minmax(105px,.38fr) minmax(0,1fr);gap:8px}.phone-row select,.phone-row input{min-width:0}.form-block{box-shadow:inset 0 1px #ffffff08}.form-block h3{display:flex;align-items:center;gap:8px}.form-block h3:before{content:"";width:5px;height:18px;border-radius:8px;background:var(--gold)}.form-block{padding:17px;border:1px solid #ffffff20;border-radius:16px;background:#071a3555}.form-block h3{margin:0 0 12px;color:var(--gold);font-size:15px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.form-grid>div{min-width:0}input,textarea{width:100%;min-height:48px;padding:11px 12px;border:1px solid #ffffff30;border-radius:12px;background:#071a35;color:#fff;font:inherit;font-size:14px}textarea{resize:vertical;min-height:88px}input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}.wide{grid-column:1/-1}.consent{display:flex;align-items:flex-start;gap:10px;margin:0;padding:13px;border:1px solid #f5c32b55;border-radius:13px;background:#f5c32b10;color:#f3e6b7;font-size:12px;line-height:1.8}.consent input{width:19px;min-width:19px;height:19px;min-height:19px;margin:3px 0 0;accent-color:var(--gold)}.form-footnote{font-size:11px!important;color:#b9c7d9!important}@media(max-width:680px){.form-grid{grid-template-columns:1fr}.wide{grid-column:auto}}
+@media(max-width:680px){.grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.route{grid-template-columns:1fr}.panel{padding:18px}.top{align-items:flex-start}}.transfer-form{display:grid;gap:16px;margin-top:18px}.phone-row{display:grid;grid-template-columns:minmax(105px,.38fr) minmax(0,1fr);gap:8px}.phone-row select,.phone-row input{min-width:0}.form-block{box-shadow:inset 0 1px #ffffff08}.form-block h3{display:flex;align-items:center;gap:8px}.form-block h3:before{content:"";width:5px;height:18px;border-radius:8px;background:var(--gold)}.form-block{padding:17px;border:1px solid #ffffff20;border-radius:16px;background:#071a3555}.form-block h3{margin:0 0 12px;color:var(--gold);font-size:15px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.form-grid>div{min-width:0}input,textarea{width:100%;min-height:48px;padding:11px 12px;border:1px solid #ffffff30;border-radius:12px;background:#071a35;color:#fff;font:inherit;font-size:14px}textarea{resize:vertical;min-height:88px}input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}.wide{grid-column:1/-1}.consent{display:flex;align-items:flex-start;gap:10px;margin:0;padding:13px;border:1px solid #f5c32b55;border-radius:13px;background:#f5c32b10;color:#f3e6b7;font-size:12px;line-height:1.8}.consent input{width:19px;min-width:19px;height:19px;min-height:19px;margin:3px 0 0;accent-color:var(--gold)}.form-footnote{font-size:11px!important;color:#b9c7d9!important}.phone-hint{display:block;margin-top:5px;color:#d7e3f1;font-size:10px;line-height:1.7}@media(max-width:680px){.form-grid{grid-template-columns:1fr}.wide{grid-column:auto}}
 
 /* Readability guard: keep every text layer fully opaque and high-contrast. */
 html,body{opacity:1!important;filter:none!important}
@@ -86,13 +86,13 @@ a,button{opacity:1!important}
 <form id="transferInquiryForm" class="transfer-form">
 <div class="form-block"><h3>١. بيانات المرسل</h3><div class="form-grid">
 <div><label for="senderName">اسم المرسل الكامل</label><input id="senderName" name="senderName" autocomplete="name" required maxlength="90" placeholder="الاسم كما في الهوية"></div>
-<div><label for="senderPhone">رقم جوال المرسل</label><div class="phone-row"><select id="senderDial" name="senderDial" aria-label="مفتاح دولة المرسل"><option value="+970">+970 فلسطين</option><option value="+972" selected>+972 الداخل</option></select><input id="senderPhone" name="senderPhone" type="tel" inputmode="numeric" autocomplete="tel-national" required minlength="7" maxlength="15" pattern="[0-9]{7,15}" placeholder="رقم الجوال"></div></div>
+<div><label for="senderPhone">رقم جوال المرسل</label><div class="phone-row"><select id="senderDial" name="senderDial" aria-label="مفتاح دولة المرسل"><option value="+970">+970 فلسطين</option><option value="+972" selected>+972 إسرائيل</option></select><input id="senderPhone" name="senderPhone" type="tel" inputmode="numeric" autocomplete="tel-national" required minlength="10" maxlength="10" pattern="0(59|56|50|52|53|54|55|58)[0-9]{7}" placeholder="059 أو 056 أو 054 ثم بقية الرقم" aria-describedby="senderPhoneHint"><small class="phone-hint" id="senderPhoneHint">اكتب الرقم المحلي مع الصفر الأول؛ سيتحدد المفتاح تلقائياً حسب بداية الرقم.</small></div></div>
 <div><label for="fromRegion">منطقة الإرسال</label><select id="fromRegion" name="fromRegion" required><option value="" disabled>اختر منطقة الإرسال</option><optgroup label="الداخل والقدس"><option value="الداخل الفلسطيني (48)" selected>الداخل الفلسطيني (48)</option><option value="القدس">القدس</option><option value="رهط">رهط</option></optgroup><optgroup label="الضفة الغربية"><option value="رام الله">رام الله</option><option value="نابلس">نابلس</option><option value="الخليل">الخليل</option><option value="جنين">جنين</option><option value="طولكرم">طولكرم</option><option value="بيت لحم">بيت لحم</option></optgroup></select></div>
 <div class="wide"><label for="senderAddress">عنوان المرسل بالتفصيل</label><input id="senderAddress" name="senderAddress" autocomplete="street-address" required maxlength="180" placeholder="المدينة، الحي، الشارع، أقرب علامة مميزة"></div>
 </div></div>
 <div class="form-block"><h3>٢. بيانات المستلم</h3><div class="form-grid">
 <div><label for="recipientName">اسم المستلم الكامل</label><input id="recipientName" name="recipientName" required maxlength="90" placeholder="اسم الشخص الذي سيستلم"></div>
-<div><label for="recipientPhone">رقم جوال المستلم</label><div class="phone-row"><select id="recipientDial" name="recipientDial" aria-label="مفتاح دولة المستلم"><option value="+970" selected>+970 فلسطين</option></select><input id="recipientPhone" name="recipientPhone" type="tel" inputmode="numeric" required minlength="7" maxlength="15" pattern="[0-9]{7,15}" placeholder="رقم الجوال"></div></div>
+<div><label for="recipientPhone">رقم جوال المستلم</label><div class="phone-row"><select id="recipientDial" name="recipientDial" aria-label="مفتاح دولة المستلم"><option value="+970" selected>+970 فلسطين</option></select><input id="recipientPhone" name="recipientPhone" type="tel" inputmode="numeric" autocomplete="tel-national" required minlength="10" maxlength="10" pattern="0(59|56)[0-9]{7}" placeholder="059 أو 056 ثم بقية الرقم" aria-describedby="recipientPhoneHint"><small class="phone-hint" id="recipientPhoneHint">أرقام غزة: اكتب الرقم المحلي كاملاً ويبدأ بـ 059 أو 056.</small></div></div>
 <div><label for="toRegion">منطقة الاستلام</label><select id="toRegion" name="toRegion" required><option value="" disabled>اختر منطقة الاستلام</option><option value="غزة" selected>غزة</option><option value="شمال غزة">شمال غزة</option><option value="دير البلح">دير البلح</option><option value="خانيونس">خانيونس</option><option value="رفح">رفح</option></select></div>
 <div class="wide"><label for="recipientAddress">عنوان الاستلام بالتفصيل</label><input id="recipientAddress" name="recipientAddress" autocomplete="street-address" required maxlength="180" placeholder="المدينة، الحي، الشارع، أقرب علامة مميزة"></div>
 </div></div>
@@ -129,8 +129,24 @@ a,button{opacity:1!important}
 const inquiryForm=document.getElementById("transferInquiryForm");
 const senderRegion=document.getElementById("fromRegion");
 const senderDial=document.getElementById("senderDial");
-function syncSenderDial(){const region=senderRegion.value;senderDial.value=(region==="الداخل الفلسطيني (48)"||region==="رهط")?"+972":"+970";}
+const senderPhone=document.getElementById("senderPhone");
+const recipientPhone=document.getElementById("recipientPhone");
+function detectSenderDial(value){
+ const digits=String(value||"").replace(/\\D/g,"");
+ if(/^0(?:59|56)\\d{7}$/.test(digits))return "+970";
+ if(/^0(?:50|52|53|54|55|58)\\d{7}$/.test(digits))return "+972";
+ return "";
+}
+function syncSenderDial(){
+ const detected=detectSenderDial(senderPhone.value);
+ if(detected){senderDial.value=detected;return;}
+ if(!senderPhone.value.trim()){
+  const region=senderRegion.value;
+  senderDial.value=(region==="الداخل الفلسطيني (48)"||region==="رهط")?"+972":"+970";
+ }
+}
 senderRegion.addEventListener("change",syncSenderDial);
+senderPhone.addEventListener("input",syncSenderDial);
 syncSenderDial();
 inquiryForm.addEventListener("submit",event=>{
  event.preventDefault();
@@ -138,10 +154,21 @@ inquiryForm.addEventListener("submit",event=>{
  if(!document.getElementById("transferConsent").checked){alert("يرجى الموافقة على إرسال البيانات لغرض الاستفسار أولاً.");return;}
  const data=new FormData(inquiryForm),from=data.get("fromRegion"),to=data.get("toRegion");
  if(from===to){alert("يرجى اختيار منطقتين مختلفتين للإرسال والاستلام.");return;}
+ const senderDigits=String(data.get("senderPhone")).replace(/\\D/g,"");
+ const detectedDial=detectSenderDial(senderDigits);
+ if(!detectedDial||detectedDial!==data.get("senderDial")){
+  alert("تحقق من رقم المرسل: 059 أو 056 يستخدم +970، و050 أو 052 أو 053 أو 054 أو 055 أو 058 يستخدم +972.");
+  senderPhone.focus();return;
+ }
+ const recipientDigits=String(data.get("recipientPhone")).replace(/\\D/g,"");
+ if(!/^0(?:59|56)\\d{7}$/.test(recipientDigits)){
+  alert("رقم المستلم في غزة يجب أن يبدأ بـ 059 أو 056 ويتكون من 10 أرقام.");
+  recipientPhone.focus();return;
+ }
  const amount=Number(data.get("transferAmount"));
  if(!Number.isFinite(amount)||amount<=0){alert("يرجى إدخال مبلغ صحيح أكبر من صفر.");return;}
- const lines=["مرحباً أحمدكو، أريد تقديم استفسار أولي عن خدمة مسارات — وليس طلب تحويل أو إيداع.","بيانات المرسل:","الاسم: "+data.get("senderName"),"الهاتف: "+data.get("senderDial")+String(data.get("senderPhone")).replace(/\D/g,"").replace(/^0/,""),"منطقة الإرسال: "+from,"عنوان المرسل: "+data.get("senderAddress"),"بيانات المستلم:","الاسم: "+data.get("recipientName"),"الهاتف: "+data.get("recipientDial")+String(data.get("recipientPhone")).replace(/\D/g,"").replace(/^0/,""),"منطقة الاستلام: "+to,"عنوان الاستلام: "+data.get("recipientAddress"),"المبلغ المطلوب: "+amount.toLocaleString("en-US")+" "+data.get("transferCurrency"),"ملاحظات: "+(data.get("transferNotes")||"لا يوجد"),"أوافق على مشاركة هذه البيانات مع مكتب أحمدكو لغرض دراسة الاستفسار والتواصل معي."];
- const url="https://wa.me/970598407547?text="+encodeURIComponent(lines.join("\n"));
+ const lines=["مرحباً أحمدكو، أريد تقديم استفسار أولي عن خدمة مسارات — وليس طلب تحويل أو إيداع.","بيانات المرسل:","الاسم: "+data.get("senderName"),"الهاتف: "+data.get("senderDial")+senderDigits.replace(/^0/,""),"منطقة الإرسال: "+from,"عنوان المرسل: "+data.get("senderAddress"),"بيانات المستلم:","الاسم: "+data.get("recipientName"),"الهاتف: "+data.get("recipientDial")+recipientDigits.replace(/^0/,""),"منطقة الاستلام: "+to,"عنوان الاستلام: "+data.get("recipientAddress"),"المبلغ المطلوب: "+amount.toLocaleString("en-US")+" "+data.get("transferCurrency"),"ملاحظات: "+(data.get("transferNotes")||"لا يوجد"),"أوافق على مشاركة هذه البيانات مع مكتب أحمدكو لغرض دراسة الاستفسار والتواصل معي."];
+ const url="https://wa.me/970598407547?text="+encodeURIComponent(lines.join("\\n"));
  window.open(url,"_blank","noopener,noreferrer");
 });
 </script>

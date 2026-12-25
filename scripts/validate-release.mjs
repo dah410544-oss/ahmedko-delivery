@@ -35,6 +35,13 @@ if (!moneyTransfer.includes("لم يبدأ استقبال الحوالات بع�
     !moneyTransfer.includes("لا ترسل أموالاً")) {
   throw new Error("Future money-transfer page must remain interest-only and clearly state licensed-partner and customer-safety limits.");
 }
+if (!moneyTransfer.includes('function detectSenderDial(value)') ||
+    !moneyTransfer.includes('0(?:59|56)\\\\d{7}') ||
+    !moneyTransfer.includes('0(?:50|52|53|54|55|58)\\\\d{7}') ||
+    !moneyTransfer.includes('id="senderPhoneHint"') ||
+    !moneyTransfer.includes('id="recipientPhoneHint"')) {
+  throw new Error("Masarat phone numbers must detect Palestinian +970 and Israeli +972 prefixes and validate Gaza recipient numbers.");
+}
 if (manifest.display !== "standalone" ||
     manifest.id !== "/app/" ||
     manifest.start_url !== "/app/" ||
