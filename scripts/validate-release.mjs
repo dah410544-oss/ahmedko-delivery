@@ -157,6 +157,15 @@ if (customer.includes("window.location.assign(whatsappUrl)") ||
   throw new Error("Customer delivery orders must complete in-app, with WhatsApp only as an optional fallback.");
 }
 
+if (!customer.includes('id="rememberContactDetails"') ||
+    !customer.includes('id="clearSavedContact"') ||
+    !customer.includes('const CONTACT_STORAGE_KEY="ahmedko.customer.contact.v1"') ||
+    !customer.includes('name:payload.p_customer_name') ||
+    !customer.includes('phone:payload.p_customer_phone') ||
+    !customer.includes('لا نحفظ عنوانك أو تفاصيل طلباتك هنا')) {
+  throw new Error("Optional on-device contact autofill must require customer consent, provide a clear action, and store only name and phone.");
+}
+
 if (!customer.includes('id="receiverPhone"') ||
     !customer.includes('noteParts.push("هاتف المستلم: "+receiverPhone)') ||
     !customer.includes('(noteParts.join("\\n")||"لا يوجد")')) {
