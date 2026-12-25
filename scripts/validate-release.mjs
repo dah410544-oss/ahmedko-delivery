@@ -13,6 +13,7 @@ const requiredFiles = [
   "www/privacy.html",
   "www/terms.html",
   "www/partners.html",
+  "www/shipping.html",
   "www/taj-menu.html",
   "www/auto-o2-menu.js",
   "www/manifest.webmanifest",
@@ -33,7 +34,7 @@ const canonicalDomain = "ahmedk-dahbour.cc.cd";
 const cname = (await readFile("CNAME", "utf8")).trim();
 const domainFiles = [
   "index.html", "download.html", "robots.txt", "sitemap.xml",
-  "_app/index.html", "www/index.html", "www/partners.html"
+  "_app/index.html", "www/index.html", "www/partners.html", "www/shipping.html"
 ];
 if (cname !== canonicalDomain) {
   throw new Error("GitHub Pages CNAME must match the registered AHMEDKO domain.");
