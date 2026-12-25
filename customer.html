@@ -78,7 +78,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 <option value="bicycle">دراجة عادية</option>
 <option value="motorcycle">دراجة نارية</option>
 </select>
-<label for="orderNotes">تفاصيل إضافية (اختياري)</label><textarea id="orderNotes" maxlength="1000" placeholder="مثلاً: رقم هاتف المستلم، نوع الطلب (طعام، طرد، مشتريات)، وقت مناسب للاستلام، أو تعليمات خاصة للسائق"></textarea>
+<label for="receiverPhone">رقم هاتف المستلم (اختياري)</label><input id="receiverPhone" maxlength="20" inputmode="tel" autocomplete="tel" placeholder="رقم الشخص الذي سيستلم الطلب">
+<label for="orderNotes">تفاصيل إضافية (اختياري)</label><textarea id="orderNotes" maxlength="1000" placeholder="نوع الطلب، الوقت المناسب للاستلام، أو تعليمات خاصة للسائق"></textarea>
 <button id="submitOrder" class="yellow full order-submit" type="submit">تأكيد وإرسال الطلب إلى أحمدكو</button>
 <p class="form-hint">سيُسجّل طلبك مباشرة في نظام أحمدكو. إذا كنت مسجلاً بالبريد الإلكتروني فسيُربط الطلب بحسابك؛ وواتساب وسيلة مساعدة اختيارية فقط.</p>
 <div id="orderMessage" class="message" role="status" aria-live="polite">أجرة التوصيل تُحدد بالاتفاق مع مكتب أحمدكو بعد مراجعة الطلب.</div>
@@ -125,6 +126,8 @@ $("orderForm").addEventListener("submit",async event=>{
  const pickupRegionLabel="";
  const deliveryRegionLabel="";
  const noteParts=[];
+ const receiverPhone=$("receiverPhone").value.trim();
+ if(receiverPhone)noteParts.push("هاتف المستلم: "+receiverPhone);
  const customerNotes=$("orderNotes").value.trim();if(customerNotes)noteParts.push(customerNotes);
  const button=$("submitOrder");
  const {data:{session:preOrderSession},error:preOrderSessionError}=await db.auth.getSession();
@@ -151,7 +154,7 @@ $("orderForm").addEventListener("submit",async event=>{
   const feeIsSet=saved.delivery_price!==null&&saved.delivery_price!==undefined&&Number(saved.delivery_price)>0;
   const feeText=feeIsSet?("أجرة التوصيل المعتمدة: "+Number(saved.delivery_price).toLocaleString("ar-PS")+" ₪"):"أجرة التوصيل: قيد الاتفاق مع مكتب أحمدكو";
   const vehicleLabel=$("vehicleType").selectedOptions[0].textContent;
-  const whatsappText="مرحباً أحمدكو ديلفري، أرسل لكم طلب التوصيل التالي:\n\nرقم الطلب: "+saved.order_id+"\nالاسم: "+payload.p_customer_name+"\nرقم الهاتف: "+payload.p_customer_phone+"\nعنوان الاستلام: "+payload.p_pickup_address+(pickupRegionLabel?"\nمنطقة الاستلام: "+pickupRegionLabel:"")+"\nعنوان التسليم: "+payload.p_delivery_address+(deliveryRegionLabel?"\nمنطقة التسليم: "+deliveryRegionLabel:"")+"\nوسيلة النقل: "+vehicleLabel+"\nتفاصيل إضافية: "+(customerNotes||"لا يوجد")+"\n"+feeText;
+  const whatsappText="مرحباً أحمدكو ديلفري، أرسل لكم طلب التوصيل التالي:\n\nرقم الطلب: "+saved.order_id+"\nالاسم: "+payload.p_customer_name+"\nرقم الهاتف: "+payload.p_customer_phone+"\nعنوان الاستلام: "+payload.p_pickup_address+(pickupRegionLabel?"\nمنطقة الاستلام: "+pickupRegionLabel:"")+"\nعنوان التسليم: "+payload.p_delivery_address+(deliveryRegionLabel?"\nمنطقة التسليم: "+deliveryRegionLabel:"")+"\nوسيلة النقل: "+vehicleLabel+"\nتفاصيل إضافية: "+(noteParts.join("\n")||"لا يوجد")+"\n"+feeText;
   const whatsappUrl="https://wa.me/972598407547?text="+encodeURIComponent(whatsappText);
   setMessage("orderMessage","تم استلام طلبك داخل نظام أحمدكو بنجاح ✓\nرقم الطلب: "+saved.order_id+"\n"+feeText+"\nسيظهر الطلب في لوحة المكتب لمراجعته. يمكنك متابعة حالته من حسابك.","success");
   button.disabled=true;
