@@ -133,8 +133,8 @@ const senderPhone=document.getElementById("senderPhone");
 const recipientPhone=document.getElementById("recipientPhone");
 function detectSenderDial(value){
  const digits=String(value||"").replace(/\D/g,"");
- if(/^0(?:59|56)\d{7}$/.test(digits))return "+970";
- if(/^0(?:50|52|53|54|55|58)\d{7}$/.test(digits))return "+972";
+ if(digits.startsWith("059")||digits.startsWith("056"))return "+970";
+ if(["050","052","053","054","055","058"].some(prefix=>digits.startsWith(prefix)))return "+972";
  return "";
 }
 function syncSenderDial(){
