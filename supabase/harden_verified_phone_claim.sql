@@ -42,7 +42,7 @@ begin
 end;
 $function$;
 
-revoke all on function public.wallet_claim_orders_by_phone() from public, anon;
-grant execute on function public.wallet_claim_orders_by_phone() to authenticated;
+-- Legacy guest-order claiming is retired: current checkout/history uses customer_user_id.
+revoke all on function public.wallet_claim_orders_by_phone() from public, anon, authenticated;
 
 notify pgrst, 'reload schema';
