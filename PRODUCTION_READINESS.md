@@ -61,7 +61,7 @@ These checks do not replace end-to-end tests with separate customer, restaurant,
 ## Remaining product work
 
 ### Driver experience
-- Add a real earnings statement (daily/weekly/monthly, pending vs paid) after verifying driver-level RLS on `driver_earnings`.
+- Driver portal now includes a personal earnings list (latest 100 entries, pending vs paid). Live RLS permits an approved, active driver to SELECT only rows linked to their own driver profile; drivers cannot update or manage earnings. A consolidated daily/weekly/monthly statement remains future work.
 - Add availability / break / shift controls only after the office workflow and database representation are agreed.
 - Add dispatch offer accept/decline and multi-stop route handling only if the dispatch model is implemented server-side; do not simulate assignment in the browser.
 - Consider delivery proof / customer OTP as a later secure workflow.
@@ -82,7 +82,7 @@ These checks do not replace end-to-end tests with separate customer, restaurant,
 1. Run `supabase/diagnose_live_database.sql` and `supabase/diagnose_orders_wallet_security.sql` in the AHMEDKO-DELIVERY project. Save all result sets.
 2. Verify the actual columns, constraints, RLS policies and function definitions before applying migrations. In particular, re-check the previously identified customer-order insert-policy risk: customers must not be able to choose order status, driver assignment, or delivery price.
 3. Compare the live schema with `supabase/PRODUCTION_SETUP.md`. Apply only missing, reviewed migrations in its documented order, after a backup.
-4. Verify driver self-read access and office finance access for `driver_earnings` before adding an earnings screen.
+4. Verified live driver self-read access and office finance access for `driver_earnings`; the personal earnings screen is now implemented. Still test with separate real driver and admin accounts.
 5. Confirm the single live `business_settings` row has the compatibility value `office_commission_percent = 0` and currency `ILS`; the app and earnings lifecycle must not calculate a percentage commission.
 6. Verify Realtime publication membership for `orders`, `drivers`, `store_orders` and catalogue tables. Realtime respects RLS.
 
@@ -250,3 +250,12 @@ Never create a replacement signing key for an already distributed app. Never pla
 - The 16% and 22% entries in older audit sections describe historical states only. Both commission update scripts are retired and must not be run.
 - The corrected validator and GitHub Pages deployment both completed successfully for commit `12a648088ad5a5e30d8aa6ed21e1f79f912bd4d1`: web validation run `51817875251` passed all steps, and Pages deployment run `51817875310` completed both build and publish successfully. The separate single-app source validation also passed on commit `3b1d3e9c832cfcd81d108a88721f300719c54cc5` (run `51817807174`).
 - No new APK was built or published. Do not publish an APK until signed-release and real-device acceptance gates are completed.
+
+
+## Driver earnings privacy and statement — 2026-12-25
+
+- Added migration `20261225_driver_earnings_self_read.sql` and applied it to the live Supabase project.
+- The new SELECT-only RLS policy requires an authenticated user to own an active, approved driver profile matching the earnings row. The existing admin management policy remains unchanged; no driver INSERT, UPDATE, or DELETE policy was added.
+- Updated `driver.html` with a personal earnings section showing order reference, agreed fare, driver amount, registration date, and pending/paid status. The section is hidden for pending, rejected, or inactive driver accounts and refreshes after an order status update.
+- Verified the live policy definition and confirmed the authenticated role already has table SELECT grant; row-level visibility is controlled by RLS.
+- Remaining acceptance test: sign in with a real approved driver account and verify it sees only its own rows; sign in as a different driver and verify no cross-driver rows are visible. Also verify admin settlement changes from pending to paid are reflected after refresh.
