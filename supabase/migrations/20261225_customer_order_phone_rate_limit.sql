@@ -82,10 +82,10 @@ begin
   if not found then
     v_recent_requests := array[]::timestamptz[];
   else
-    select coalesce(array_agg(requested_at order by requested_at), array[]::timestamptz[])
+    select coalesce(array_agg(recent.requested_at order by recent.requested_at), array[]::timestamptz[])
       into v_recent_requests
-    from unnest(v_recent_requests) as requested_at
-    where requested_at >= clock_timestamp() - interval '10 minutes';
+    from unnest(v_recent_requests) as recent(requested_at)
+    where recent.requested_at >= clock_timestamp() - interval '10 minutes';
   end if;
 
   if cardinality(v_recent_requests) >= 3 then
