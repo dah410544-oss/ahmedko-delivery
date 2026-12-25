@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ahmedko-dahbour.cc.cd/sitemap.xml
+Sitemap: https://ahmedk-dahbour.cc.cd/sitemap.xml
