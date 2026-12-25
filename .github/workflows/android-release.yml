@@ -6,26 +6,8 @@ name: Build AHMEDKO signed Android release
 # Manual builds remain private unless explicitly approved by the owner.
 on:
   push:
-    branches:
-      - redesign/phase-1-ux
     tags:
       - "android-v*"
-    paths:
-      - "package.json"
-      - "capacitor.config.json"
-      - "index.html"
-      - "_app/**"
-      - "*.html"
-      - "live-app.js"
-      - "manifest.webmanifest"
-      - "service-worker.js"
-      - "icon.svg"
-      - "auto-o2-menu.js"
-      - "src/**"
-      - "assets/**"
-      - "scripts/**"
-      - "supabase/**"
-      - ".github/workflows/android-release.yml"
   workflow_dispatch:
     inputs:
       publish_release:
