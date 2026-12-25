@@ -135,6 +135,20 @@ for (const file of [
   }
 }
 
+// Palestinian WhatsApp links must use the international country code without a leading local zero.
+for (const file of ["www/account.html", "www/wallet.html", "www/customer.html", "www/driver.html", "www/restaurant.html", "www/admin.html", "www/index.html", "www/live-app.js"]) {
+  const source = await readFile(file, "utf8");
+  if (source.includes("wa.me/972")) {
+    throw new Error("WhatsApp contact link uses an incorrect country prefix in " + file);
+  }
+}
+for (const file of ["www/account.html", "www/wallet.html"]) {
+  const source = await readFile(file, "utf8");
+  if (!source.includes("https://wa.me/970598463438?text=")) {
+    throw new Error("Customer-service WhatsApp fallback must use the verified second Ahmedko contact number in " + file);
+  }
+}
+
 const home = await readFile("www/index.html", "utf8");
 if (!home.includes("async function getOrderRpcHeaders()") ||
     home.split("headers:await getOrderRpcHeaders()").length - 1 !== 2 ||
