@@ -48,3 +48,12 @@
 ## حدود الجاهزية
 
 نجاح بناء APK التجريبي لا يثبت اكتمال التشغيل التجاري. يجب أيضاً اختبار إنشاء طلب حقيقي، ظهوره في لوحة الإدارة، إسناده لسائق معتمد، تحديث حالته، وحساب مستحقاته. كما يجب إكمال حسابات وصلاحيات المطاعم والشركات والتحقق من مخطط جداول الشركاء الحالي قبل ربطها؛ لا تشغّل SQL غير مفحوص ولا تنشئ جداول مكررة.
+
+
+## Android signing clarification — 2026-12-25
+
+- The earlier signing-password failure recorded above is superseded by successful signed-release workflow run 51777825580 on main commit 42503de0baeacff2156fe2fa81de3df972978f68. All release steps succeeded, including persistent keystore configuration, approved certificate fingerprint verification, signed APK/AAB verification and artifact upload. The public-publish step was intentionally skipped (owner approval input was false).
+- The resulting private Actions artifact is AHMEDKO-DELIVERY-signed-release (artifact ID 17845761438); retrieve it from https://github.com/dah410544-oss/ahmedko-delivery/actions/runs/51777825580 . It is a signed candidate for device testing, not yet a public release.
+- Comparing the successful signed-build commit with the current source shows no later changes to _app/, account.html, Android app configuration or other app runtime files; subsequent changes are to the download portal, validation/deployment workflow, canonical domain and documentation. Thus the signed candidate matches the current app source. Still verify install/update on physical Android devices before publishing.
+- Public GitHub Release android-v129 exists and contains app-release.apk (3,457,060 bytes, SHA-256 e92e320591a5507577ca3f30c34a40e7a7dab1c540e71304202731f7af5459a4) and app-release.aab. The public release is older than the private signed candidate; the portal correctly chooses the latest published release, not a private Actions artifact.
+- Do not create a new public tag/release or promotional launch post until the signed candidate is installed and update-tested on the owner phone, all role-based order flows pass, and the remaining Auth/brand gates are closed.
