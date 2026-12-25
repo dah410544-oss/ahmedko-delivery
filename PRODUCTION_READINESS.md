@@ -189,3 +189,14 @@ Never create a replacement signing key for an already distributed app. Never pla
 - This does not delete, relink, or modify any order, wallet, balance, or transaction. New signed-in orders continue linking through `create_customer_order()`; guest order creation remains enabled.
 - Updated the canonical SQL and legacy hardening SQL so rerunning setup cannot restore customer execution of this retired RPC.
 - Remaining: implement tested guest-order anti-abuse throttling; enable leaked-password protection in Auth settings; complete customer/driver/restaurant/office end-to-end tests. No rate limit or Auth setting was changed in this correction.
+
+
+## Live customer-order anti-abuse control — 2026-12-25
+
+- Added and applied migration `20261225_customer_order_phone_rate_limit.sql`.
+- `create_customer_order()` now allows at most 3 successful submissions per normalized phone number in any rolling 10-minute window. The rule applies equally to guest and signed-in checkout.
+- Requests are serialized per phone fingerprint with a transaction advisory lock. Only an HMAC fingerprint and recent request timestamps are stored in the non-API `private` schema; raw phone numbers are not copied into the limiter.
+- Verified live: limiter and secret tables exist, secret initialized, anon and authenticated retain EXECUTE on customer order creation, and the retired phone-claim RPC remains unavailable to both roles.
+- Ran a rollback-only database test: three requests with a test phone were accepted and the fourth was rejected with the intended limit message. The test transaction was rolled back, so no test orders or limiter timestamps were retained.
+- This limit is keyed by phone number; customers sharing one phone may share the same temporary limit. No existing orders, wallet balances, transactions, or the 16% office commission were changed.
+- Leaked-password protection remains disabled and must still be enabled in Supabase Auth settings. Physical Android testing and role-based end-to-end testing remain open.
