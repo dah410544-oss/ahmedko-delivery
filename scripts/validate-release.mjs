@@ -30,7 +30,7 @@ for (const file of requiredFiles) {
   }
 }
 
-const canonicalDomain = "ahmedk-dahbour.cc.cd";
+const canonicalDomain = "ahmedko-dahbour.cc.cd";
 const cname = (await readFile("CNAME", "utf8")).trim();
 const domainFiles = [
   "index.html", "download.html", "robots.txt", "sitemap.xml",
@@ -41,7 +41,7 @@ if (cname !== canonicalDomain) {
 }
 for (const file of domainFiles) {
   const source = await readFile(file, "utf8");
-  if (!source.includes(canonicalDomain) || source.includes("ahmedko-dahbour.cc.cd")) {
+  if (!source.includes(canonicalDomain) || source.includes("ahmedk-dahbour.cc.cd")) {
     throw new Error("Canonical domain mismatch in " + file);
   }
 }
