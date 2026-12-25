@@ -132,7 +132,7 @@ Never create a replacement signing key for an already distributed app. Never pla
   - Android preview APK: run `51686736577`.
 - The Android run uploaded artifact `AHMEDKO-DELIVERY-preview-debug` (artifact ID `17808972091`, about 4.1 MB, retained until 2027-01-07). It is a verified **debug preview only**, not a permanent-key signed release and not for public release.
 - Earlier runs `51686724536` and `51686710256` were cancelled while newer pushes were being processed. The workflows use `concurrency.cancel-in-progress: true`; these cancellations explain the extra GitHub notifications and are not evidence that the latest build failed.
-- At that historical check, the misspelled domain `ahmedk-dahbour.cc.cd` was tested and did not open. The canonical registered domain is `ahmedko-dahbour.cc.cd`; its DNS and site access were subsequently confirmed by the owner. The app canonical URL, robots.txt and sitemap are now aligned to the correct spelling.
+- At that historical check, the misspelled domain `ahmedk-dahbour.cc.cd` was tested and did not open. The canonical registered domain is `ahmedk-dahbour.cc.cd`; its DNS and site access were subsequently confirmed by the owner. The app canonical URL, robots.txt and sitemap are now aligned to the correct spelling.
 - Re-ran the Supabase security advisor. Findings requiring follow-up:
   - Leaked-password protection is disabled in Supabase Auth; this is a dashboard-level setting and was not changed.
   - `public.test_ahmedko` has RLS enabled but no policies; the table currently has zero rows. It was left untouched rather than dropped without owner confirmation.
@@ -144,7 +144,7 @@ Never create a replacement signing key for an already distributed app. Never pla
 
 ## Latest production follow-up — 2026-12-25
 
-- Corrected the app canonical/Open Graph URL, robots.txt sitemap URL and sitemap entry to `https://ahmedko-dahbour.cc.cd/` (the registered `ahmedko` spelling).
+- Corrected the app canonical/Open Graph URL, robots.txt sitemap URL and sitemap entry to `https://ahmedk-dahbour.cc.cd/` (the registered `ahmedko` spelling).
 - Applied and recorded `20261225_email_wallet_compatibility.sql`: email-authenticated customers can request wallet top-ups and pay orders linked to their own Auth ID; legacy guest orders still require a verified phone match; payments require office confirmation and are idempotent.
 - Created private internal rollback snapshots of customer wallets, wallet transactions, top-up requests, orders, business settings and the prior payment function before changing wallet RPCs.
 - Executed rollback-only SQL acceptance tests: a linked customer payment debited once, a retry did not debit twice, and a pending top-up request could be created from an authenticated session. Test rows were rolled back; no test order, test transaction or test top-up was retained.
@@ -187,7 +187,7 @@ Never create a replacement signing key for an already distributed app. Never pla
 - Current Supabase issues include leaked-password protection disabled, one guest-order SECURITY DEFINER RPC (`create_customer_order`) callable by `anon` which must retain strict input/region validation, authenticated SECURITY DEFINER RPC advisories requiring endpoint-by-endpoint review, anonymous-access policy lint findings requiring review (do not mass-revoke), and RLS init-plan performance advisories. No database rows, balances, roles, policies, or settings were changed in this audit.
 - The money-transfer inquiry page now validates Palestinian sender prefixes `059/056` as `+970`, Israeli sender prefixes `050/052/053/054/055/058` as `+972`, and Gaza recipient prefixes `059/056` as `+970`. It removes the local leading zero only when composing the WhatsApp international number. The page remains inquiry-only, not a money-transfer service.
 - The current `icon.svg` and the public portal's inline logo both contain the Arabic «أحمدكو» wordmark and gold crown on the navy/gold palette. This supersedes the older historical notes below that described a generic placeholder icon; only final visual acceptance on the target Android device remains.
-- The repository CNAME currently points to `ahmedko-dahbour.cc.cd`. The DNSHE domain spelling previously shown in owner screenshots was `ahmedk-dahbour.cc.cd` (without the second “o”). Keep DNS and CNAME unchanged until the owner confirms which domain is actually registered and intended.
+- The repository CNAME currently points to `ahmedk-dahbour.cc.cd`. The DNSHE domain spelling previously shown in owner screenshots was `ahmedk-dahbour.cc.cd` (without the second “o”). Keep DNS and CNAME unchanged until the owner confirms which domain is actually registered and intended.
 - Release decision: public website deployment is technically available; AHMEDKO is **not yet cleared for a commercial launch**. Remaining gates include physical Android install/update testing, role-separated customer/office/driver/restaurant order acceptance tests, admin recovery and Auth security settings, visual confirmation of the existing Arabic wordmark with gold crown on Android screens, and domain spelling confirmation. Do not enable financial transfers or publish a launch campaign before the relevant gates are closed.
 
 
