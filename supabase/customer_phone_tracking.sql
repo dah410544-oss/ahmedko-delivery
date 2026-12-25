@@ -57,8 +57,8 @@ begin
     o.pickup_address,
     o.delivery_address,
     o.delivery_price,
-    o.order_type,
-    o.vehicle_type
+    o.order_type::text,
+    o.vehicle_type::text
   from public.orders as o
   where o.customer_user_id = auth.uid()
      or (
