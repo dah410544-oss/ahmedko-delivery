@@ -312,7 +312,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
  <button class="nav-button" data-page="stores">🏪 المتاجر</button>
  <button class="nav-button" data-page="menus">🍽️ القوائم والمنتجات</button>
  <button class="nav-button" data-page="regions">📍 المناطق</button>
- <button class="nav-button" data-page="rates">💰 الأسعار</button>
+ <button class="nav-button" data-page="rates">💬 أجرة التوصيل عبر واتساب</button>
  <button class="nav-button" data-page="finance">💳 الحسابات</button>
  <button class="nav-button" data-page="wallet">👛 محفظة العملاء</button>
  <button class="nav-button" data-page="announcements">📣 العروض والإعلانات</button>
@@ -348,9 +348,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
    <small>كل الطلبات المسجلة</small>
   </div>
   <div class="stat">
-   <p>💰 عمولة المكتب</p>
-   <h2 id="commission">—</h2>
-   <small>النسبة المعتمدة</small>
+   <p>💬 أجرة السائق</p>
+   <h2>عبر واتساب</h2>
+   <small>تُحدد لكل طلب بعد الاتفاق مع الزبون</small>
   </div>
  </div>
 
@@ -460,47 +460,29 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 </section>
 
 <section class="page" id="page-rates">
- <h2 class="section-title">أسعار التوصيل</h2>
+ <h2 class="section-title">أجرة التوصيل عبر واتساب</h2>
  <div class="panel">
-  <h3>إضافة أو تحديث سعر توصيل معتمد</h3>
-  <p class="muted">يُحدد السعر حسب منطقة الاستلام ومنطقة التسليم ووسيلة النقل. لا يقبل النظام الطلب إذا لم يوجد سعر نشط وحيد لهذا المسار.</p>
-  <form id="delivery-rate-form" class="workflow-controls">
-   <select id="rate-pickup-region" required aria-label="منطقة الاستلام"><option value="">منطقة الاستلام</option></select>
-   <select id="rate-delivery-region" required aria-label="منطقة التسليم"><option value="">منطقة التسليم</option></select>
-   <select id="rate-vehicle" required aria-label="وسيلة النقل">
-    <option value="">وسيلة النقل</option><option value="motorcycle">دراجة نارية</option><option value="electric_bicycle">دراجة كهربائية</option><option value="bicycle">دراجة عادية</option><option value="tuk_tuk">توك توك</option><option value="car">سيارة / جيب</option><option value="bus">باص</option>
-   </select>
-   <input id="rate-price" type="number" min="0.01" step="0.01" required placeholder="السعر بالشيكل">
-   <button type="submit" class="primary">حفظ السعر</button>
-  </form>
-  <p id="delivery-rate-message" class="workflow-status" aria-live="polite"></p>
- </div>
- <div class="panel">
-  <div class="toolbar"><h3>جدول الأسعار</h3><button type="button" class="primary" id="refresh-rates">تحديث الأسعار</button></div>
-  <div id="table-delivery_rates" class="muted">جارٍ التحميل...</div>
+  <h3>لا توجد تعرفة ثابتة أو عمولة لأحمدكو</h3>
+  <p class="muted">يعرض التطبيق خدمات النقل ووسائل التوصيل فقط. يتواصل مكتب أحمدكو مع الزبون عبر واتساب للاتفاق على أجرة السائق حسب منطقة الاستلام والتسليم وتفاصيل الطلب. بعد الاتفاق، أدخل الأجرة المتفق عليها في بطاقة الطلب قبل تأكيده أو إسناده إلى السائق. لا تُحتسب أي نسبة تلقائية لأحمدكو.</p>
+  <p><a class="primary" href="https://wa.me/972598407547" target="_blank" rel="noopener noreferrer">فتح واتساب مكتب أحمدكو</a></p>
  </div>
 </section>
 
 
 
 <section class="page" id="page-finance">
- <h2 class="section-title">الحسابات والعمولات</h2>
+ <h2 class="section-title">حسابات أجور السائقين</h2>
  <div class="panel">
-  <h3>إعدادات العمولة</h3>
-  <p>عمولة المكتب: <strong id="finance-commission">—</strong></p>
-  <p>العملة: <strong id="finance-currency">—</strong></p>
-  <p class="muted">
-   يتم عرض نسبة العمولة من إعدادات النشاط التجاري.
-   لا يتم تعديل سجلات الأرباح تلقائياً من هذه الصفحة.
-  </p>
+  <h3>آلية الأجرة المعتمدة</h3>
+  <p class="muted">تُحدد أجرة السائق بالاتفاق مع الزبون عبر واتساب، ثم تُسجل في الطلب. لا تخصم أحمدكو عمولة أو نسبة من أجرة السائق؛ كامل الأجرة المعتمدة تُسجل مستحقاً للسائق.</p>
  </div>
  <div class="panel">
   <h3>ملخص الطلبات</h3>
   <p id="finance-summary" class="muted">جارٍ التحميل...</p>
  </div>
  <div class="panel">
-  <div class="toolbar"><h3>مستحقات السائقين والمدفوعات</h3><button class="primary" type="button" id="refresh-earnings">تحديث السجلات</button></div>
-  <div id="earnings-workflow" class="muted">جارٍ تحميل المستحقات...</div>
+  <div class="toolbar"><h3>أجور السائقين والمدفوعات</h3><button class="primary" type="button" id="refresh-earnings">تحديث السجلات</button></div>
+  <div id="earnings-workflow" class="muted">جارٍ تحميل الأجور...</div>
  </div>
 </section>
 
@@ -662,13 +644,6 @@ const tableConfig = {
  regions:{
   title:"المناطق",
   columns:["id","name","is_active","created_at"]
- },
- delivery_rates:{
-  title:"أسعار التوصيل",
-  columns:[
-   "id","pickup_region_id","delivery_region_id",
-   "vehicle_type","price","currency","is_active"
-  ]
  },
 
 };
@@ -915,74 +890,6 @@ $("store-form").addEventListener("submit",async event=>{
  }catch(error){message.textContent="تعذر تسجيل الشريك: "+error.message;}
  finally{button.disabled=false;}
 });
-
-async function loadRateFormOptions(){
- const pickup=$("rate-pickup-region"),delivery=$("rate-delivery-region");
- try{
-  const result=await db.from("regions").select("id,name").eq("is_active",true).order("name");
-  if(result.error)throw result.error;
-  const options='<option value="">اختر المنطقة</option>'+(result.data||[]).map(r=>'<option value="'+escapeHTML(r.id)+'">'+escapeHTML(r.name)+'</option>').join("");
-  pickup.innerHTML=options;delivery.innerHTML=options;
-  if(!result.data?.length)$("delivery-rate-message").textContent="لا توجد مناطق مفعّلة. راجع جدول المناطق أولاً.";
- }catch(error){$("delivery-rate-message").textContent="تعذر تحميل المناطق: "+error.message;}
-}
-$("delivery-rate-form").addEventListener("submit",async event=>{
- event.preventDefault();
- const message=$("delivery-rate-message"),button=event.currentTarget.querySelector('[type="submit"]');
- const pickup=$("rate-pickup-region").value,delivery=$("rate-delivery-region").value;
- const vehicle=$("rate-vehicle").value,price=Number($("rate-price").value);
- if(!pickup||!delivery||!vehicle||!Number.isFinite(price)||price<=0){message.textContent="أكمل جميع الحقول بسعر صحيح أكبر من صفر.";return;}
- button.disabled=true;message.textContent="جارٍ حفظ السعر...";
- try{
-  const existing=await db.from("delivery_rates").select("id").eq("pickup_region_id",pickup).eq("delivery_region_id",delivery).eq("vehicle_type",vehicle).eq("is_active",true);
-  if(existing.error)throw existing.error;
-  if(existing.data.length>1)throw new Error("يوجد أكثر من سعر نشط لهذا المسار. عالج التكرار في جدول الأسعار قبل الحفظ.");
-  let result;
-  if(existing.data.length===1){
-   result=await db.from("delivery_rates").update({price,currency:"ILS",is_active:true}).eq("id",existing.data[0].id);
-  }else{
-   result=await db.from("delivery_rates").insert({pickup_region_id:pickup,delivery_region_id:delivery,vehicle_type:vehicle,price,currency:"ILS",is_active:true});
-  }
-  if(result.error)throw result.error;
-  message.textContent="تم حفظ السعر المعتمد بالشيكل بنجاح.";
-  $("rate-price").value="";
-  await loadTable("delivery_rates");
- }catch(error){message.textContent="تعذر حفظ السعر: "+error.message;}
- finally{button.disabled=false;}
-});
-$("refresh-rates")?.addEventListener("click",()=>loadTable("delivery_rates"));
-
-async  function loadSettings(){
- const result = await db
-  .from("business_settings")
-  .select("office_commission_percent,currency")
-  .limit(1)
-.maybeSingle();
-
- if(result.error){
-  $("commission").textContent = "خطأ";
-  $("finance-commission").textContent = "غير متاح";
-  $("finance-currency").textContent = "غير متاح";
-
-  setDiagnostic("business_settings",false,result.error.message);
-  return;
- }
-
- setDiagnostic("business_settings",true,"تم تحميل إعدادات المكتب.");
-
- const commission = result.data?.office_commission_percent;
- const currency = result.data?.currency;
-
- $("commission").textContent =
-  commission === null || commission === undefined
-   ? "—" : commission+"%";
-
- $("finance-commission").textContent =
-  commission === null || commission === undefined
-   ? "—" : commission+"%";
-
- $("finance-currency").textContent = currency || "—";
-}
 
 async function loadStatistics(){
   const now = new Date();
@@ -1448,7 +1355,7 @@ async function loadOrderWorkflow(){
   const statusOptions=allowedStatuses.map(value=>'<option value="'+escapeHTML(value)+'">'+escapeHTML(orderStatusLabels[value]||value)+'</option>').join("");
   const created=order.created_at?new Date(order.created_at).toLocaleString("ar-PS"):"—";
   const pricePanel=order.status==="new"&&(order.delivery_price===null||order.delivery_price===undefined)
-   ? '<div class="workflow-controls" style="background:#fff9e6;border:1px solid #f5c542;padding:12px;border-radius:10px;margin-top:12px"><label style="font-weight:bold">السعر المتفق عليه مع العميل (₪)</label><input class="order-price-input" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="أدخل السعر بالشيكل" style="padding:10px;border:1px solid var(--border);border-radius:8px;width:160px"><button type="button" data-action="approve-price">اعتماد السعر وتأكيد الطلب</button></div>'
+   ? '<div class="workflow-controls" style="background:#fff9e6;border:1px solid #f5c542;padding:12px;border-radius:10px;margin-top:12px"><label style="font-weight:bold">أجرة السائق المتفق عليها عبر واتساب (₪)</label><input class="order-price-input" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="أدخل الأجرة التي اتفقت عليها" style="padding:10px;border:1px solid var(--border);border-radius:8px;width:190px"><button type="button" data-action="approve-price">اعتماد الأجرة وتأكيد الطلب</button></div>'
    : "";
   card.innerHTML=
    '<h4>طلب: '+escapeHTML(order.customer_name||"بدون اسم")+' <span class="status">'+escapeHTML(orderStatusLabels[order.status]||order.status||"—")+'</span></h4>'+
@@ -1520,24 +1427,15 @@ async function loadOrderWorkflow(){
 async function ensureOrderEarning(order){
  if(!order.driver_id)throw new Error("لا يوجد سائق مسند لهذا الطلب.");
  const amount=Number(order.delivery_price);
- if(!Number.isFinite(amount)||amount<=0)throw new Error("أجرة التوصيل غير محددة أو غير صحيحة.");
- const settings=await db.from("business_settings").select("office_commission_percent").limit(1).maybeSingle();
- if(settings.error)throw new Error("تعذر قراءة نسبة عمولة المكتب: "+settings.error.message);
- const configuredRate=settings.data?.office_commission_percent;
- if(configuredRate===null||configuredRate===undefined)throw new Error("نسبة عمولة المكتب غير مضبوطة في إعدادات النشاط؛ أوقفنا احتساب المستحقات لحماية المبالغ.");
- const rate=Number(configuredRate);
- if(!Number.isFinite(rate)||rate<0||rate>100)throw new Error("نسبة عمولة المكتب غير صحيحة.");
- const officeCommission=Number((amount*rate/100).toFixed(2));
- const driverAmount=Number((amount-officeCommission).toFixed(2));
- const existing=await db.from("driver_earnings").select("id,delivery_amount,office_commission,driver_amount,driver_id,payment_status").eq("order_id",order.id).limit(1);
+ if(!Number.isFinite(amount)||amount<=0)throw new Error("أجرة السائق المتفق عليها غير محددة أو غير صحيحة.");
+ const existing=await db.from("driver_earnings").select("id,delivery_amount,driver_amount,driver_id,payment_status").eq("order_id",order.id).limit(1);
  if(existing.error)throw new Error(existing.error.message);
- const values={driver_id:order.driver_id,delivery_amount:amount,office_commission:officeCommission,driver_amount:driverAmount};
-  if(existing.data&&existing.data.length){
-   // Preserve the commission snapshot recorded when this order was delivered.
-   // A later settings change must never rewrite historical driver earnings.
-   return existing.data[0].id;
-  }
-  const inserted=await db.from("driver_earnings").insert({...values,order_id:order.id,payment_status:"pending",notes:"تم احتساب عمولة المكتب "+rate+"% ومستحق السائق "+(100-rate)+"% تلقائياً"});
+ if(existing.data&&existing.data.length)return existing.data[0].id;
+ const inserted=await db.from("driver_earnings").insert({
+  driver_id:order.driver_id,order_id:order.id,delivery_amount:amount,
+  office_commission:0,driver_amount:amount,payment_status:"pending",
+  notes:"أجرة السائق كاملة حسب الاتفاق مع الزبون عبر واتساب؛ لا توجد عمولة لأحمدكو."
+ });
  if(inserted.error)throw new Error(inserted.error.message);
  return true;
 }
@@ -1597,15 +1495,15 @@ $("refresh-wallet-topups")?.addEventListener("click",loadWalletTopups);
 async function loadFinanceEarnings(){
  const box=$("earnings-workflow");if(!box)return;
  box.textContent="جارٍ تحميل المستحقات...";
- const result=await db.from("driver_earnings").select("id,driver_id,order_id,delivery_amount,office_commission,driver_amount,payment_status,notes,created_at").order("created_at",{ascending:false}).limit(200);
+ const result=await db.from("driver_earnings").select("id,driver_id,order_id,delivery_amount,driver_amount,payment_status,notes,created_at").order("created_at",{ascending:false}).limit(200);
  if(result.error){box.innerHTML='<div class="error">تعذر قراءة المستحقات: '+escapeHTML(result.error.message)+'</div>';return;}
  if(!result.data.length){box.innerHTML='<p class="muted">لا توجد سجلات مستحقات بعد. تُنشأ عند تأكيد تسليم الطلب من مركز تشغيل الطلبات.</p>';return;}
  const driverIds=[...new Set(result.data.map(x=>x.driver_id).filter(Boolean))];
  let names={};
  if(driverIds.length){const d=await db.from("drivers").select("id,full_name").in("id",driverIds);if(!d.error)(d.data||[]).forEach(x=>names[x.id]=x.full_name);}
- let html='<div class="table-wrap"><table><thead><tr><th>السائق</th><th>رقم الطلب</th><th>قيمة التوصيل</th><th>عمولة المكتب</th><th>مستحق السائق</th><th>الدفع</th><th>الإجراء</th></tr></thead><tbody>';
+ let html='<div class="table-wrap"><table><thead><tr><th>السائق</th><th>رقم الطلب</th><th>أجرة السائق المتفق عليها</th><th>المستحق للسائق</th><th>الدفع</th><th>الإجراء</th></tr></thead><tbody>';
  result.data.forEach(item=>{
-  html+='<tr><td>'+escapeHTML(names[item.driver_id]||item.driver_id)+'</td><td>'+escapeHTML(item.order_id||"—")+'</td><td>'+escapeHTML(item.delivery_amount)+' ₪</td><td>'+escapeHTML(item.office_commission)+' ₪</td><td>'+escapeHTML(item.driver_amount)+' ₪</td><td>'+escapeHTML(item.payment_status==="paid"?"مدفوع":"قيد الدفع")+'</td><td>'+(item.payment_status==="pending"?'<button type="button" class="primary mark-paid" data-id="'+escapeHTML(item.id)+'" style="padding:7px 10px">تسجيل الدفع</button>':"—")+'</td></tr>';
+  html+='<tr><td>'+escapeHTML(names[item.driver_id]||item.driver_id)+'</td><td>'+escapeHTML(item.order_id||"—")+'</td><td>'+escapeHTML(item.delivery_amount)+' ₪</td><td>'+escapeHTML(item.driver_amount)+' ₪</td><td>'+escapeHTML(item.payment_status==="paid"?"مدفوع":"قيد الدفع")+'</td><td>'+(item.payment_status==="pending"?'<button type="button" class="primary mark-paid" data-id="'+escapeHTML(item.id)+'" style="padding:7px 10px">تسجيل الدفع</button>':"—")+'</td></tr>';
  });
  html+='</tbody></table></div>';box.innerHTML=html;
  box.querySelectorAll(".mark-paid").forEach(button=>button.addEventListener("click",async()=>{
@@ -1657,14 +1555,12 @@ async function loadDashboard(){
 
  await Promise.all([
   loadStatistics(),
-  loadSettings(),
   loadAnnouncements(),
   loadOrderWorkflow(),
   loadDriverApplications(),
   loadFinanceEarnings(),
   loadWalletTopups(),
   loadMenuManager(),
-  loadRateFormOptions(),
   ...Object.keys(tableConfig).map(loadTable)
  ]);
 }
