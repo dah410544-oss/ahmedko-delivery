@@ -256,8 +256,8 @@ if (!manualPricing.includes("v_price_count = 0") ||
   throw new Error("Manual office-agreed delivery pricing migration is incomplete.");
 }
 
-const appNav = appSource.match(/<nav class="mobile-bottom-nav"[\\s\\S]*?<\\/nav>/)?.[0] || "";
-const navTargets = [...appNav.matchAll(/<a\\s+href="([^"]+)"/g)].map(match => match[1]);
+const appNav = appSource.match(/<nav class="mobile-bottom-nav"[\s\S]*?<\/nav>/)?.[0] || "";
+const navTargets = [...appNav.matchAll(/<a\s+href="([^"]+)"/g)].map(match => match[1]);
 if (navTargets.length !== 5 ||
     !navTargets.includes("#home") ||
     !navTargets.includes("#market") ||
