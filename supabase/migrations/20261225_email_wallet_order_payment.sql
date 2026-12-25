@@ -132,5 +132,56 @@ $function$;
 revoke all on function public.wallet_pay_delivery_order(uuid) from public,anon;
 grant execute on function public.wallet_pay_delivery_order(uuid) to authenticated;
 
+create or replace function public.wallet_request_topup(
+  p_amount numeric,
+  p_payment_method text,
+  p_payment_reference text default null
+)
+returns uuid
+language plpgsql
+security definer
+set search_path = ''
+as $function$
+declare
+  v_request_id uuid;
+begin
+  if auth.uid() is null then
+    raise exception 'يرجى تسجيل الدخول إلى حسابك أولاً.';
+  end if;
+
+  if not exists (
+    select 1 from auth.users u
+    where u.id = auth.uid()
+      and u.email_confirmed_at is not null
+  ) then
+    raise exception 'يرجى تأكيد بريدك الإلكتروني أولاً.';
+  end if;
+
+  if p_amount is null or p_amount < 1 or p_amount > 50000 then
+    raise exception 'مبلغ الشحن يجب أن يكون بين 1 و50000 شيكل.';
+  end if;
+  if p_payment_method is null
+     or p_payment_method not in ('palpay','jawwal_pay','bank_transfer','cash') then
+    raise exception 'وسيلة الدفع غير معتمدة.';
+  end if;
+  if length(coalesce(p_payment_reference,'')) > 120 then
+    raise exception 'رقم المرجع طويل جداً.';
+  end if;
+
+  insert into public.customer_wallets(user_id)
+  values (auth.uid())
+  on conflict (user_id) do nothing;
+
+  insert into public.wallet_topup_requests(user_id, amount, payment_method, payment_reference)
+  values (auth.uid(), round(p_amount,2), p_payment_method, nullif(trim(p_payment_reference),''))
+  returning id into v_request_id;
+
+  return v_request_id;
+end;
+$function$;
+
+revoke all on function public.wallet_request_topup(numeric,text,text) from public,anon;
+grant execute on function public.wallet_request_topup(numeric,text,text) to authenticated;
+
 notify pgrst, 'reload schema';
 commit;
