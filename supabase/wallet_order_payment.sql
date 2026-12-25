@@ -13,7 +13,7 @@ create or replace function public.wallet_pay_delivery_order(p_order_id uuid)
 returns jsonb
 language plpgsql
 security definer
-set search_path = pg_catalog, public
+set search_path = ''
 as $function$
 declare
   v_phone text;
@@ -24,21 +24,30 @@ declare
   v_existing_id uuid;
 begin
   if auth.uid() is null then
-    raise exception 'يرجى تسجيل الدخول برقم الهاتف الموثّق أولاً.';
+    raise exception 'يرجى تسجيل الدخول أولاً.';
   end if;
 
+  if not exists (
+    select 1 from auth.users u
+    where u.id = auth.uid()
+      and u.email_confirmed_at is not null
+  ) then
+    raise exception 'يرجى تأكيد بريدك الإلكتروني أولاً.';
+  end if;
+
+  -- Email-authenticated customers own new orders through customer_user_id.
+  -- Verified phone matching remains a restricted fallback for legacy guest orders only.
   select u.phone into v_phone
   from auth.users u
   where u.id = auth.uid()
     and u.phone_confirmed_at is not null;
 
-  if v_phone is null then
-    raise exception 'رقم الهاتف غير موثّق.';
-  end if;
-
-  v_phone_digits := right(regexp_replace(v_phone, '[^0-9]', '', 'g'), 9);
-  if length(v_phone_digits) <> 9 then
-    raise exception 'صيغة رقم الهاتف غير مدعومة.';
+  v_phone_digits := null;
+  if v_phone is not null then
+    v_phone_digits := right(regexp_replace(v_phone, '[^0-9]', '', 'g'), 9);
+    if length(v_phone_digits) <> 9 then
+      v_phone_digits := null;
+    end if;
   end if;
 
   select * into v_order
@@ -50,8 +59,12 @@ begin
     raise exception 'الطلب غير موجود.';
   end if;
 
-  if right(regexp_replace(coalesce(v_order.customer_phone, ''), '[^0-9]', '', 'g'), 9) <> v_phone_digits then
-    raise exception 'هذا الطلب لا يخص حسابك.';
+  if v_order.customer_user_id is distinct from auth.uid() then
+    if v_order.customer_user_id is not null
+       or v_phone_digits is null
+       or right(regexp_replace(coalesce(v_order.customer_phone, ''), '[^0-9]', '', 'g'), 9) is distinct from v_phone_digits then
+      raise exception 'هذا الطلب لا يخص حسابك.';
+    end if;
   end if;
 
   if v_order.status::text <> 'confirmed' then

@@ -256,7 +256,7 @@ section{background:#f4f7fb}
 .mobile-bottom-nav{display:none}
 @media(max-width:699px){
  body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
- .mobile-bottom-nav{position:fixed;inset:auto 0 0;z-index:25;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;padding:7px 8px calc(7px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #e5eaf1;box-shadow:0 -5px 20px #10284910}
+ .mobile-bottom-nav{position:fixed;inset:auto 0 0;z-index:25;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:7px 8px calc(7px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #e5eaf1;box-shadow:0 -5px 20px #10284910}
  .mobile-bottom-nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:48px;color:#52627a;text-decoration:none;font-size:19px}
  .mobile-bottom-nav a small{font-size:10px;font-weight:700}
  .mobile-bottom-nav a[href="#market"]{color:#102849}
@@ -1331,7 +1331,7 @@ body.ak-native-app .ak-home-assistant{font-family:inherit;cursor:pointer}
 <style id="ahmedko-home-premium-polish-2026">
 /* Phase 1: polished, adaptive Ahmedko home for phones, tablets and desktop web */
 :root{--ak-navy:#071a35;--ak-navy-2:#102849;--ak-gold:#f5c32b;--ak-gold-soft:#ffe27a}
-body.ak-native-app{box-sizing:border-box;width:100%;max-width:100%;overflow-x:hidden;background:linear-gradient(180deg,#071a35 0%,#0b2342 54%,#071a35 100%)!important}
+body.ak-native-app{box-sizing:border-box;width:100%;max-width:100%;overflow-x:clip;overflow-y:visible;background:linear-gradient(180deg,#071a35 0%,#0b2342 54%,#071a35 100%)!important}
 body.ak-native-app *,body.ak-native-app *:before,body.ak-native-app *:after{box-sizing:border-box}
 body.ak-native-app .ak-app-home{width:min(100%,760px)!important;max-width:760px!important;margin:0 auto!important;padding:clamp(10px,2.5vw,20px) clamp(10px,3vw,18px) 26px!important}
 body.ak-native-app .ak-home-hero{grid-template-columns:minmax(0,1.15fr) minmax(112px,.85fr)!important;align-items:center!important;min-width:0!important}
@@ -1586,7 +1586,7 @@ body.ak-native-app .ak-app-trust{line-height:1.8!important}
  <a class="shortcut-card" href="#market"><span class="shortcut-icon">🛒</span><span><strong>السوبر ماركت والمتاجر</strong><small>تسوق احتياجاتك من مكان واحد</small></span><b aria-hidden="true">←</b></a>
  <a class="shortcut-card" href="account.html"><span class="shortcut-icon">👤</span><span><strong>حسابي</strong><small>دخول آمن وإدارة بياناتك</small></span><b aria-hidden="true">←</b></a>
  <a class="shortcut-card" href="wallet.html"><span class="shortcut-icon">💳</span><span><strong>المحفظة</strong><small>الرصيد وطرق الدفع</small></span><b aria-hidden="true">←</b></a>
- <a class="shortcut-card" href="https://wa.me/972598407547" target="_blank" rel="noopener"><span class="shortcut-icon">💬</span><span><strong>واتساب أحمدكو</strong><small>تواصل مباشر مع المكتب</small></span><b aria-hidden="true">←</b></a>
+ <a class="shortcut-card" href="https://wa.me/970598407547" target="_blank" rel="noopener"><span class="shortcut-icon">💬</span><span><strong>واتساب أحمدكو</strong><small>تواصل مباشر مع المكتب</small></span><b aria-hidden="true">←</b></a>
  <a class="shortcut-card" href="#transport"><span class="shortcut-icon">🚘</span><span><strong>خدمات النقل</strong><small>اختر وسيلة النقل المناسبة</small></span><b aria-hidden="true">←</b></a>
 </section>
 <section id="ak-trust-standard" class="ak-trust-standard" aria-labelledby="ak-trust-title">
@@ -1638,7 +1638,7 @@ body.ak-native-app .ak-app-trust{line-height:1.8!important}
   <article class="card"><div class="ico">🚌</div><h3>باصات وحافلات</h3><p>تنقل جماعي بالتنسيق المسبق.</p></article>
   <article class="card"><div class="ico">📦</div><h3>نقل وشحن</h3><p>طرود وبضائع وتوزيع.</p></article>
  </div>
- <a class="btn yellow" href="https://wa.me/972598407547?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D8%A7%D9%84%D9%86%D9%82%D9%84" target="_blank" rel="noopener">استفسر عن وسيلة نقل</a>
+ <a class="btn yellow" href="https://wa.me/970598407547?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D8%A7%D9%84%D9%86%D9%82%D9%84" target="_blank" rel="noopener">استفسر عن وسيلة نقل</a>
 </section>
 
 <!-- Official social channels are surfaced near the top so customers can find them easily. -->
@@ -1673,7 +1673,7 @@ body.ak-native-app .ak-app-trust{line-height:1.8!important}
   <div class="ak-merchant-tags" aria-label="أنواع الأنشطة التي نرحب بها">
    <span>🍽️ مطاعم</span><span>☕ مقاهي</span><span>🛒 سوبرماركت</span><span>🥬 خضار وفواكه</span><span>🌶️ توابل وعطارة</span><span>👕 ملابس وأحذية</span><span>🥐 مخابز وحلويات</span><span>📱 إلكترونيات</span><span>🏠 مستلزمات منزلية</span>
   </div>
-  <a class="ak-merchant-cta" href="https://wa.me/972598407547?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D8%A3%D8%AD%D9%85%D8%AF%D9%83%D9%88%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%86%D8%B6%D9%85%D8%A7%D9%85%20%D9%85%D8%AA%D8%AC%D8%B1%D9%8A%20%D8%A5%D9%84%D9%89%20%D8%B4%D8%A8%D9%83%D8%A9%20%D8%A3%D8%AD%D9%85%D8%AF%D9%83%D9%88.%20%D8%A7%D8%B1%D8%AC%D9%88%20%D8%A5%D8%B1%D8%B3%D8%A7%D9%84%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A7%D9%84%D8%A7%D9%86%D8%B6%D9%85%D8%A7%D9%85." target="_blank" rel="noopener">🤝 أريد الانضمام كتاجر</a>
+  <a class="ak-merchant-cta" href="https://wa.me/970598407547?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D8%A3%D8%AD%D9%85%D8%AF%D9%83%D9%88%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%86%D8%B6%D9%85%D8%A7%D9%85%20%D9%85%D8%AA%D8%AC%D8%B1%D9%8A%20%D8%A5%D9%84%D9%89%20%D8%B4%D8%A8%D9%83%D8%A9%20%D8%A3%D8%AD%D9%85%D8%AF%D9%83%D9%88.%20%D8%A7%D8%B1%D8%AC%D9%88%20%D8%A5%D8%B1%D8%B3%D8%A7%D9%84%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A7%D9%84%D8%A7%D9%86%D8%B6%D9%85%D8%A7%D9%85." target="_blank" rel="noopener">🤝 أريد الانضمام كتاجر</a>
   <small>التواصل الأولي عبر واتساب، وقبول المتاجر ونشرها بعد مراجعة المكتب.</small>
  </div>
  <div class="ak-merchant-mark" aria-hidden="true"><span>AK</span><b>شركاء النجاح</b><i>معًا نصل أبعد</i></div>
@@ -1710,7 +1710,7 @@ body.ak-native-app .ak-app-trust{line-height:1.8!important}
   <div class="contact-item">الإدارة<br>أحمد الدحبور</div>
  </div>
  <div id="whatsapp-channel" class="contact-social-links" aria-label="تابع أحمدكو على منصات التواصل"><p><a href="https://www.facebook.com/AHMEDKODILVERY" target="_blank" rel="noopener noreferrer">فيسبوك أحمدكو</a>　|　<a href="https://instagram.com/ahmedkodilvery" target="_blank" rel="noopener noreferrer">إنستغرام أحمدكو</a>　|　<a href="https://whatsapp.com/channel/0029Vb9HYN91CYoJPfUhN916" target="_blank" rel="noopener noreferrer">قناة واتساب</a>　|　<a href="https://t.me/ahmedkodelivery" target="_blank" rel="noopener noreferrer">قناة تيليجرام</a>　|　<a href="https://www.tiktok.com/@ahmedko.delivery" target="_blank" rel="noopener noreferrer">تيك توك</a></p></div>
- <a class="btn yellow" href="https://wa.me/972598407547" target="_blank" rel="noopener">ابدأ محادثة واتساب</a>
+ <a class="btn yellow" href="https://wa.me/970598407547" target="_blank" rel="noopener">ابدأ محادثة واتساب</a>
 </section>
 </main>
 
@@ -1735,9 +1735,13 @@ body.ak-native-app .ak-app-trust{line-height:1.8!important}
  else activate();
 })();
 </script>
-<script id="ak-home-assistant-action">(()=>{const b=document.getElementById("akHomeAssistantButton");if(!b||b.dataset.bound)return;b.dataset.bound="1";b.addEventListener("click",()=>{const t=document.getElementById("ahmedkoAssistantToggle");if(t)t.click();else location.href="https://wa.me/972598407547?text="+encodeURIComponent("مرحباً أحمدكو، أحتاج مساعدة.");});})();</script>
+<script id="ak-home-assistant-action">(()=>{const b=document.getElementById("akHomeAssistantButton");if(!b||b.dataset.bound)return;b.dataset.bound="1";b.addEventListener("click",()=>{const t=document.getElementById("ahmedkoAssistantToggle");if(t)t.click();else location.href="https://wa.me/970598407547?text="+encodeURIComponent("مرحباً أحمدكو، أحتاج مساعدة.");});})();</script>
 <nav class="mobile-bottom-nav" aria-label="التنقل السريع">
- <a href="#contact"><span>☏</span><small>تواصل معنا</small></a><a href="wallet.html"><span>👛</span><small>المحفظة</small></a><a href="#home"><span>⌂</span><small>الرئيسية</small></a><a href="#market"><span>🍽️</span><small>المطاعم</small></a><a href="account.html"><span>♟</span><small>حسابي</small></a>
+ <a href="#home"><span>⌂</span><small>الرئيسية</small></a>
+ <a href="#market"><span>▦</span><small>الأقسام</small></a>
+ <a href="customer.html#ordersList"><span>📦</span><small>طلباتي</small></a>
+ <a href="wallet.html"><span>👛</span><small>المحفظة</small></a>
+ <a href="account.html"><span>♙</span><small>حسابي</small></a>
 </nav>
 <div id="storeDetailsModal" hidden role="dialog" aria-modal="true" aria-labelledby="storeDetailsTitle">
  <section class="store-modal-card">
@@ -1786,7 +1790,7 @@ body.ak-native-app .ak-app-trust{line-height:1.8!important}
 "use strict";
 const SUPABASE_URL = "https://pqulzfhisidcatrakxsx.supabase.co";
 const SUPABASE_KEY = "sb_publishable_AvzTA7z_LiZNlWTYomSocg_sybVgx2x";
-const WHATSAPP = "972598407547";
+const WHATSAPP = "970598407547";
 function showPublicDate(){
  const el=document.getElementById("publicDate");
  if(!el)return;
@@ -2206,7 +2210,7 @@ function renderMenu(store,holder){
  const cats=categories.filter(c=>String(c.store_id)===String(store.id));
  const list=products.filter(p=>String(p.store_id)===String(store.id));
  holder.className="menu";
- if(!list.length){holder.innerHTML="<div class=\"menu-empty\"><strong>المنيو غير منشور بعد</strong><p>لم يرفع هذا المطعم أصنافاً إلى كتالوج أحمدكو حتى الآن. يمكنك طلب المنيو من المكتب وسنساعدك.</p><a class=\"store-modal-action help\" target=\"_blank\" rel=\"noopener\" href=\"https://wa.me/972598407547?text="+encodeURIComponent("مرحباً أحمدكو، أريد منيو "+(store.store_name||"هذا المطعم"))+"\">اطلب المنيو عبر واتساب</a></div>";return;}
+ if(!list.length){holder.innerHTML="<div class=\"menu-empty\"><strong>المنيو غير منشور بعد</strong><p>لم يرفع هذا المطعم أصنافاً إلى كتالوج أحمدكو حتى الآن. يمكنك طلب المنيو من المكتب وسنساعدك.</p><a class=\"store-modal-action help\" target=\"_blank\" rel=\"noopener\" href=\"https://wa.me/970598407547?text="+encodeURIComponent("مرحباً أحمدكو، أريد منيو "+(store.store_name||"هذا المطعم"))+"\">اطلب المنيو عبر واتساب</a></div>";return;}
  let html="<h4>المنيو والمنتجات</h4>";const grouped=new Set();
  const isMuhannad=normalize(store.store_name).includes(normalize("مهند"));
  cats.forEach(c=>{
@@ -2477,7 +2481,7 @@ function openStoreDetails(store){
  const actions=document.createElement("div");actions.className="store-modal-actions";
  if(phone){const call=document.createElement("a");call.className="store-modal-action call";call.href="tel:"+phone;call.textContent="اتصال بالمطعم";actions.appendChild(call);}
  const order=document.createElement("a");order.className="store-modal-action order";order.href=waLink(store);order.target="_blank";order.rel="noopener";order.textContent="اطلب عبر أحمدكو";actions.appendChild(order);
- if(!phone){const help=document.createElement("a");help.className="store-modal-action help";help.href="https://wa.me/972598407547?text="+encodeURIComponent("مرحباً أحمدكو، أريد رقم التواصل مع "+name);help.target="_blank";help.rel="noopener";help.textContent="اسأل أحمدكو عن رقم المطعم";actions.appendChild(help);}
+ if(!phone){const help=document.createElement("a");help.className="store-modal-action help";help.href="https://wa.me/970598407547?text="+encodeURIComponent("مرحباً أحمدكو، أريد رقم التواصل مع "+name);help.target="_blank";help.rel="noopener";help.textContent="اسأل أحمدكو عن رقم المطعم";actions.appendChild(help);}
  body.appendChild(actions);
  const menuTitle=document.createElement("h3");menuTitle.className="store-modal-menu-title";menuTitle.textContent="قائمة الطعام والمنيو";body.appendChild(menuTitle);
  const menu=document.createElement("div");menu.className="menu store-modal-menu";renderMenu(store,menu);body.appendChild(menu);
@@ -2876,7 +2880,7 @@ assistantPanel.querySelectorAll("[data-assistant-query]").forEach(button=>button
 init();
 </script>
 <style>
-html,body{overscroll-behavior-y:contain}
+html,body{overscroll-behavior-y:auto}
 #ahmedkoPullRefresh{position:fixed;top:0;left:50%;z-index:9999;transform:translate(-50%,-110%);opacity:0;pointer-events:none;display:flex;align-items:center;gap:9px;padding:9px 17px;border:1px solid #f5c32b88;border-radius:0 0 16px 16px;background:#102849;color:#fff;font: bold 13px Arial,Tahoma,sans-serif;box-shadow:0 8px 22px #0005;transition:transform .16s ease,opacity .16s ease}
 #ahmedkoPullRefresh.visible{opacity:1}
 #ahmedkoPullRefresh .pullIcon{display:inline-block;color:#f5c32b;font-size:20px;line-height:1}

@@ -82,18 +82,28 @@ create or replace function public.wallet_request_topup(
 returns uuid
 language plpgsql
 security definer
-set search_path = pg_catalog, public
+set search_path = ''
 as $function$
 declare
   v_request_id uuid;
 begin
   if auth.uid() is null then
-    raise exception 'يجب تسجيل الدخول برقم الهاتف أولاً.';
+    raise exception 'يرجى تسجيل الدخول إلى حسابك أولاً.';
   end if;
+
+  if not exists (
+    select 1 from auth.users u
+    where u.id = auth.uid()
+      and u.email_confirmed_at is not null
+  ) then
+    raise exception 'يرجى تأكيد بريدك الإلكتروني أولاً.';
+  end if;
+
   if p_amount is null or p_amount < 1 or p_amount > 50000 then
     raise exception 'مبلغ الشحن يجب أن يكون بين 1 و50000 شيكل.';
   end if;
-  if p_payment_method not in ('palpay','jawwal_pay','bank_transfer','cash') then
+  if p_payment_method is null
+     or p_payment_method not in ('palpay','jawwal_pay','bank_transfer','cash') then
     raise exception 'وسيلة الدفع غير معتمدة.';
   end if;
   if length(coalesce(p_payment_reference,'')) > 120 then

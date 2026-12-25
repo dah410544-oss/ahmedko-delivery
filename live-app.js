@@ -135,7 +135,8 @@
     if(top>1){pullTracking=false;setPullVisual(0);return;}
     pullDistance=dy;
     if(dy>8){
-      if(event.cancelable)event.preventDefault();
+      /* Do not cancel ordinary finger movement: reserve preventDefault for a deliberate pull-to-refresh. */
+      if(dy>=pullThreshold&&event.cancelable)event.preventDefault();
       indicator.classList.add("show");
       indicator.innerHTML=dy>=pullThreshold
         ?'<span class="spin">↻</span><span>اترك الشاشة لتحديث أحمدكو</span>'
@@ -160,7 +161,7 @@
   document.addEventListener("touchend",finishPull,{passive:true});
   document.addEventListener("touchcancel",finishPull,{passive:true});
   const pullStyle=document.createElement("style");
-  pullStyle.textContent="#ahmedkoLiveRefresh{top:0;left:50%;transform:translate(-50%,-100%);opacity:0;transition:transform .16s ease,opacity .16s ease;pointer-events:none}#ahmedkoLiveRefresh.show{opacity:1}#ahmedkoLiveRefresh.busy .spin{animation:ahmedkoLiveSpin .8s linear infinite}html,body{overscroll-behavior-y:contain}";
+  pullStyle.textContent="#ahmedkoLiveRefresh{top:0;left:50%;transform:translate(-50%,-100%);opacity:0;transition:transform .16s ease,opacity .16s ease;pointer-events:none}#ahmedkoLiveRefresh.show{opacity:1}#ahmedkoLiveRefresh.busy .spin{animation:ahmedkoLiveSpin .8s linear infinite}html,body{overscroll-behavior-y:auto}";
   document.head.appendChild(pullStyle);
   if("serviceWorker" in navigator&&location.protocol==="https:"){
     let reloading=false;
@@ -190,7 +191,7 @@
       {icon:"🧾",title:"تتبع طلباتي",detail:"راجع حالة طلباتك",href:"customer.html"},
       {icon:"💳",title:"محفظتي",detail:"طرق الدفع وحسابك",href:"wallet.html"},
       {icon:"👤",title:"حسابي",detail:"الدخول وبياناتك الشخصية",href:"account.html"},
-      {icon:"💬",title:"تواصل مع المكتب",detail:"مساعدة مباشرة عبر واتساب",href:"https://wa.me/972598407547",external:true}
+      {icon:"💬",title:"تواصل مع المكتب",detail:"مساعدة مباشرة عبر واتساب",href:"https://wa.me/970598407547",external:true}
     ];
     shortcuts.setAttribute("aria-label","الخدمات السريعة في أحمدكو");
     shortcuts.innerHTML=items.map(item=>
@@ -214,9 +215,14 @@
     if(nav){
       const sync=()=>{
         const hash=location.hash||"#home";
+        const path=location.pathname.split("/").pop()||"index.html";
         nav.querySelectorAll("a").forEach(link=>{
-          const active=link.getAttribute("href")===hash ||
-            (hash==="#home"&&link.getAttribute("href")==="#home");
+          const href=link.getAttribute("href")||"";
+          const active=href===hash ||
+            (href==="#home"&&(path==="index.html"||path==="")) ||
+            (href.startsWith("customer.html")&&path==="customer.html") ||
+            (href==="wallet.html"&&path==="wallet.html") ||
+            (href==="account.html"&&path==="account.html");
           if(active)link.setAttribute("aria-current","page");
           else link.removeAttribute("aria-current");
         });
