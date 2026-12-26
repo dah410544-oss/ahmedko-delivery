@@ -46,7 +46,6 @@ jobs:
           cp privacy.html site/privacy.html
           cp terms.html site/terms.html
           cp partners.html site/partners.html
-          cp shipping.html site/shipping.html
           cp money-transfer.html site/money-transfer.html
           cp robots.txt site/robots.txt
           cp sitemap.xml site/sitemap.xml
