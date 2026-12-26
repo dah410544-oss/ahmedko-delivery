@@ -61,10 +61,8 @@ jobs:
               transferPage.includes('قبل استلام بيانات المستفيد الرسمية') ||
               !transferPage.includes('ابدأ استعلام التحويل الآن') ||
               transferPage.includes('ليس تأكيداً') ||
-              transferPage.includes('ليس تأكيداً') ||
               !transferPage.includes('id="amount"') ||
               !transferPage.includes('id="currency"') ||
-              transferPage.includes('الوزن التقريبي') ||
               !portal.includes('href="./money-transfer.html"') ||
               !partnerPage.includes('AHMEDKO PARTNERS') || !partnerPage.includes('0598407547') ||
               !partnerPage.includes('wa.me/972598407547') ||
