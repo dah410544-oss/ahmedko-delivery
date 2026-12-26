@@ -38,7 +38,6 @@ jobs:
           mkdir -p site/app
           cp -R www/. site/app/
           cp partners.html site/partners.html
-          cp shipping.html site/shipping.html
           npm install --no-save --no-package-lock --no-audit --no-fund sharp
           node --input-type=module <<'NODE'
           import sharp from 'sharp';
@@ -51,22 +50,22 @@ jobs:
           import { readFile } from 'node:fs/promises';
           const portal = await readFile('index.html', 'utf8');
           const partnerPage = await readFile('partners.html', 'utf8');
-          const shippingPage = await readFile('shipping.html', 'utf8');
+          const transferPage = await readFile('money-transfer.html', 'utf8');
           const manifest = JSON.parse(await readFile('site/app/manifest.webmanifest', 'utf8'));
           const app = await readFile('site/app/index.html', 'utf8');
-          if (!shippingPage.includes('id="shippingInquiry"') ||
-              !shippingPage.includes('wa.me/972598407547') ||
-              !shippingPage.includes('من الضفة والداخل إلى غزة. أرسل تفاصيل التحويل وسنتواصل معك عبر واتساب.') ||
-              shippingPage.includes('<p>من الضفة والداخل إلى غزة. أرسل تفاصيل التحويل وسنتواصل معك عبر واتساب.</p>') ||
-              shippingPage.includes('لن أرسل أي مبلغ') ||
-              shippingPage.includes('قبل استلام بيانات المستفيد الرسمية') ||
-              !shippingPage.includes('ابدأ طلب التحويل الآن') ||
-              shippingPage.includes('استفسار أولي') ||
-              shippingPage.includes('ليس تأكيداً') ||
-              !shippingPage.includes('id="amount"') ||
-              !shippingPage.includes('id="currency"') ||
-              shippingPage.includes('الوزن التقريبي') ||
-              !portal.includes('href="./shipping.html"') ||
+          if (!transferPage.includes('id="transferForm"') ||
+              !transferPage.includes('wa.me/972598407547') ||
+              !transferPage.includes('سيتواصل معك فريق أحمدكو لمتابعة الطلب واستكمال الترتيبات') ||
+              transferPage.includes('الوزن التقريبي') ||
+              transferPage.includes('لن أرسل أي مبلغ') ||
+              transferPage.includes('قبل استلام بيانات المستفيد الرسمية') ||
+              !transferPage.includes('ابدأ استعلام التحويل الآن') ||
+              transferPage.includes('ليس تأكيداً') ||
+              transferPage.includes('ليس تأكيداً') ||
+              !transferPage.includes('id="amount"') ||
+              !transferPage.includes('id="currency"') ||
+              transferPage.includes('الوزن التقريبي') ||
+              !portal.includes('href="./money-transfer.html"') ||
               !partnerPage.includes('AHMEDKO PARTNERS') || !partnerPage.includes('0598407547') ||
               !partnerPage.includes('wa.me/972598407547') ||
               !portal.includes('href="./partners.html"') ||
@@ -82,7 +81,7 @@ jobs:
           }
           const cname = (await readFile('site/CNAME', 'utf8')).trim();
           if (cname !== 'ahmedko-dahbour.cc.cd') throw new Error('Custom-domain CNAME is missing from the Pages artifact.');
-          console.log('Custom-domain portal, shipping inquiry page, relative app-root manifest, offline service worker, install prompt and CNAME passed.');
+          console.log('Custom-domain portal, single Masarat transfer page, relative app-root manifest, offline service worker, install prompt and CNAME passed.');
           NODE
 
       - name: Lint GitHub Actions workflows
