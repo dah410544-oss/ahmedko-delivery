@@ -23,7 +23,7 @@ header{display:flex;justify-content:space-between;align-items:center;gap:10px;pa
 .kicker{color:#ffe28a;font-size:11px;font-weight:900}
 h1{font-size:clamp(28px,6vw,43px);line-height:1.3;margin:10px 0}
 .hero p{margin:0;color:#e0eaf5;font-size:14px}
-.status{display:inline-block;margin-top:14px;padding:6px 11px;border:1px solid #f5c32b66;border-radius:9px;background:#f5c32b12;color:#ffe28a;font-size:11px;font-weight:850}
+.start-link{display:inline-flex;margin-top:19px;padding:11px 17px;border-radius:12px;background:linear-gradient(110deg,#ffe99d,#f5c32b 65%,#dfa20d);color:#071a35;text-decoration:none;font-size:13px;font-weight:950;box-shadow:0 8px 20px #0003}
 .panel{margin-top:14px;padding:clamp(17px,3vw,25px);border:1px solid var(--line);border-radius:19px;background:linear-gradient(145deg,#173657ed,#0a1d37f2)}
 h2{font-size:19px;margin:0 0 5px}.sub{font-size:12px;color:var(--muted);margin:0 0 17px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
@@ -35,7 +35,7 @@ textarea{min-height:78px;resize:vertical}
 input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 button{width:100%;min-height:54px;margin-top:17px;border:0;border-radius:13px;background:linear-gradient(110deg,#ffe99d,#f5c32b 65%,#dfa20d);color:#071a35;font:950 15px system-ui,Tahoma,Arial;cursor:pointer}
 .consent{display:flex;align-items:flex-start;gap:9px;margin-top:16px;color:#d4e0ef;font-size:11px;line-height:1.8}.consent input{width:19px;min-width:19px;min-height:19px;margin:3px 0 0;accent-color:var(--gold)}.consent a{color:#ffe28a}
-.privacy{margin:11px 0 0;color:#bdcadd;font-size:11px;text-align:center}
+.privacy{margin:11px 0 0;color:#bdcadd;font-size:11px;line-height:1.8;text-align:center}
 .notice{margin-top:14px;padding:12px 14px;border-right:3px solid var(--gold);border-radius:10px;background:#f5c32b12;color:#f8e8b4;font-size:11px}
 .contact{margin-top:14px;padding:14px;text-align:center;border:1px solid var(--line);border-radius:13px;color:#d4e0ef;font-size:12px}
 .contact a{color:#ffe28a;text-decoration:none;font-weight:900;direction:ltr;display:inline-block;margin:0 5px}
@@ -52,8 +52,8 @@ footer{text-align:center;padding:17px 5px 0;color:#aebed2;font-size:10px}
 <section class="hero">
 <div class="kicker">مسارات أحمدكو</div>
 <h1>مسارات أحمدكو<br>لتحويل الأموال</h1>
-<p>أدخل تفاصيل التحويل والمناطق، وسنتواصل معك عبر واتساب.</p>
-<div class="status">أرسل بيانات التحويل، وسيتواصل معك فريق أحمدكو لمتابعة الطلب واستكمال الترتيبات.</div>
+<p>قدّم استعلامك عن التحويل بين غزة والضفة والداخل، وحدّد المبلغ والعملة وطريقة التحويل المطلوبة.</p>
+<a class="start-link" href="#transferForm">ابدأ استعلام التحويل الآن ↓</a>
 </section>
 <section class="panel">
 <h2>بيانات التحويل</h2>
@@ -67,17 +67,18 @@ footer{text-align:center;padding:17px 5px 0;color:#aebed2;font-size:10px}
 <div class="field"><label for="amount">المبلغ</label><input id="amount" name="amount" type="number" min="1" step="any" required placeholder="أدخل المبلغ"></div>
 <div class="field"><label for="currency">العملة</label><select id="currency" name="currency" required><option value="">اختر العملة</option><option>شيكل (ILS)</option><option>دولار (USD)</option><option>دينار أردني (JOD)</option></select></div>
 <div class="field"><label for="method">طريقة التحويل المطلوبة</label><select id="method" name="method" required><option value="">اختر الطريقة</option><option>تحويل بنكي</option><option>تسليم يد بيد / استلام نقدي</option><option>محفظة إلكترونية</option><option>طريقة أخرى — أذكرها بالملاحظات</option></select></div>
-<div class="field"><label for="fromArea">منطقة التحويل (من)</label><input id="fromArea" name="fromArea" required maxlength="100" autocomplete="off" placeholder="اكتب المدينة أو المنطقة"></div>
-<div class="field"><label for="toArea">منطقة التحويل (إلى)</label><input id="toArea" name="toArea" required maxlength="100" autocomplete="off" placeholder="اكتب المدينة أو المنطقة"></div>
+<div class="field"><label for="fromArea">منطقة التحويل (من)</label><input id="fromArea" name="fromArea" list="areas" required maxlength="100" autocomplete="off" placeholder="اختر أو اكتب المنطقة"></div>
+<div class="field"><label for="toArea">منطقة التحويل (إلى)</label><input id="toArea" name="toArea" list="areas" required maxlength="100" autocomplete="off" placeholder="اختر أو اكتب المنطقة"></div>
+<datalist id="areas"><option value="مدينة غزة"><option value="شمال غزة"><option value="دير البلح"><option value="خانيونس"><option value="رفح"><option value="القدس"><option value="رام الله"><option value="نابلس"><option value="الخليل"><option value="جنين"><option value="طولكرم"><option value="بيت لحم"><option value="الضفة الغربية"><option value="الداخل الفلسطيني 48"><option value="رهط"></datalist>
 <div class="field wide"><label for="details">ملاحظات إضافية (اختياري)</label><input id="details" name="details" maxlength="180" placeholder="تفاصيل مختصرة عن طريقة التحويل إن لزم"></div>
 </div>
 <label class="consent"><input id="consent" type="checkbox" required><span>أوافق على إرسال بيانات التحويل التي أدخلتها إلى فريق أحمدكو عبر واتساب للتواصل معي واستكمال التفاصيل. <a href="./privacy.html">سياسة الخصوصية</a>.</span></label>
-<button type="submit">إرسال تفاصيل التحويل عبر واتساب ←</button>
+<button type="submit">متابعة الاستعلام عبر واتساب ←</button>
 
 </form>
 
 </section>
-<div class="notice">يسعدنا خدمتك 🌟 أرسل بيانات التحويل، وسيتواصل معك فريق أحمدكو لمتابعة طلبك بكل اهتمام.</div>
+<p class="privacy">هذا استعلام أولي فقط؛ يتواصل معك الفريق لتأكيد إمكانية الخدمة والتفاصيل قبل أي إجراء.</p>
 <div class="contact">خدمة العملاء: <a href="tel:+970598407547">0598407547</a> · <a href="tel:+970598463438">0598463438</a><br><span style="color:#ffe28a">الشكاوى والطوارئ: <a href="tel:+970597407547">0597407547</a></span></div>
 <footer>© 2026 أحمدكو للنقل والتوصيل والخدمات اللوجستية · المؤسس: أحمد سمير سعيد الدحبور · تأسست عام 2023</footer>
 </main>
