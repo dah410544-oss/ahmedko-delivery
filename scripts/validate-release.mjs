@@ -414,10 +414,12 @@ if (!pagesWorkflow.includes("cp shipping.html site/shipping.html") ||
     !publicShippingPage.includes('id="destinationCityOther"') ||
     !publicShippingPage.includes('other.value="__other__"') ||
     !publicShippingPage.includes('areaValue("originCity","originCityOther")') ||
+    !publicShippingPage.includes('city.dispatchEvent(new Event("change"))') ||
     !publicTransferPage.includes('id="fromAreaOther"') ||
     !publicTransferPage.includes('id="toAreaOther"') ||
     !publicTransferPage.includes('other.value="__other__"') ||
-    !publicTransferPage.includes('areaValue("fromArea","fromAreaOther")')) {
+    !publicTransferPage.includes('areaValue("fromArea","fromAreaOther")') ||
+    !publicTransferPage.includes('area.dispatchEvent(new Event("change"))')) {
   throw new Error("Public Masarat pages must be deployed at the root and allow customers to enter an unlisted origin or destination area.");
 }
 
