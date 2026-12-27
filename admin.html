@@ -310,6 +310,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
  <button class="nav-button" data-page="orders">📦 الطلبات</button>
  <button class="nav-button" data-page="drivers">🛵 السائقون</button>
  <button class="nav-button" data-page="stores">🏪 المتاجر</button>
+ <button class="nav-button" data-page="candidates">📋 الشركاء المرشحون</button>
  <button class="nav-button" data-page="menus">🍽️ القوائم والمنتجات</button>
  <button class="nav-button" data-page="regions">📍 المناطق</button>
  <button class="nav-button" data-page="rates">💬 أجرة التوصيل عبر واتساب</button>
@@ -420,6 +421,16 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
    <input class="search" data-table="stores" placeholder="بحث عن شريك">
   </div>
   <div id="table-stores" class="muted">جارٍ التحميل...</div>
+ </div>
+</section>
+
+<section class="page" id="page-candidates">
+ <h2 class="section-title">شركاء قيد التحقق والانضمام</h2>
+ <div class="panel">
+  <h3>قائمة الترشيحات التجارية</h3>
+  <p class="muted">هذه القائمة داخلية للإدارة فقط. لا تظهر للزبائن ولا تستقبل طلبات حتى تأكيد التشغيل والعنوان والهاتف، والحصول على موافقة الصور، ومراجعة المنيو والأسعار وربط حساب المتجر.</p>
+  <div class="toolbar"><input class="search" data-table="store_catalog_candidates" placeholder="ابحث عن مطعم أو كافيه أو حلويات"><button type="button" class="primary" id="refresh-candidates">تحديث القائمة</button></div>
+  <div id="table-store_catalog_candidates" class="muted">جارٍ التحميل...</div>
  </div>
 </section>
 
@@ -651,6 +662,10 @@ const tableConfig = {
    "phone","address","store_type","is_active"
   ]
  },
+ store_catalog_candidates:{
+  title:"الشركاء المرشحون",
+  columns:["candidate_name","business_type","city","area","phone","instagram_url","facebook_url","website_url","menu_url","price_notes","last_activity_date","verification_status","image_permission_status","notes"]
+ },
  regions:{
   title:"المناطق",
   columns:["id","name","is_active","created_at"]
@@ -689,11 +704,12 @@ function showPage(name,fromHistory=false){
 }
 window.addEventListener("popstate",()=>{
  const requested=location.hash.replace(/^#/,"");
- const allowed=["home","orders","drivers","stores","menus","regions","rates","finance","wallet","announcements","diagnostics"];
+ const allowed=["home","orders","drivers","stores","candidates","menus","regions","rates","finance","wallet","announcements","diagnostics"];
  const page=allowed.includes(requested)?requested:"home";
  showPage(page,true);
  if(page==="menus")loadMenuManager();
  if(page==="stores")loadStoreLinkOptions();
+ if(page==="candidates")loadTable("store_catalog_candidates");
  if(page==="wallet")loadWalletTopups();
 });
 
@@ -702,6 +718,7 @@ document.querySelectorAll(".nav-button").forEach(button=>{
   showPage(button.dataset.page);
   if(button.dataset.page==="menus")loadMenuManager();
   if(button.dataset.page==="stores")loadStoreLinkOptions();
+  if(button.dataset.page==="candidates")loadTable("store_catalog_candidates");
   if(button.dataset.page==="wallet")loadWalletTopups();
  });
 });
@@ -865,7 +882,11 @@ function renderTable(name,search=""){
     value = JSON.stringify(value);
    }
 
-   html += "<td>"+escapeHTML(value)+"</td>";
+   if(typeof value==="string" && /^https:\/\//i.test(value)){
+    html += '<td><a href="'+escapeHTML(value)+'" target="_blank" rel="noopener noreferrer">فتح الرابط</a></td>';
+   }else{
+    html += "<td>"+escapeHTML(value)+"</td>";
+   }
   });
   html += "</tr>";
  });
@@ -873,6 +894,8 @@ function renderTable(name,search=""){
  html += "</tbody></table></div>";
  container.innerHTML = html;
 }
+
+$("refresh-candidates")?.addEventListener("click",()=>loadTable("store_catalog_candidates"));
 
 document.querySelectorAll(".search").forEach(input=>{
  input.addEventListener("input",()=>{
