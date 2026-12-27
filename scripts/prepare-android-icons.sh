@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Use the approved AHMEDKO brand artwork for every Android launcher icon.
+# Render the approved AHMEDKO mark into Android legacy and adaptive launcher assets.
 command -v rsvg-convert >/dev/null 2>&1 || {
   echo "::error::librsvg (rsvg-convert) is required to render the AHMEDKO icon."
   exit 1
 }
 test -s icon.svg
+test -s icon-foreground.svg
 RES="android/app/src/main/res"
 mkdir -p "$RES/values" "$RES/mipmap-anydpi-v26"
 
@@ -24,8 +25,8 @@ for entry in "mdpi:48" "hdpi:72" "xhdpi:96" "xxhdpi:144" "xxxhdpi:192"; do
   mkdir -p "$dir"
   rsvg-convert -w "$pixels" -h "$pixels" icon.svg -o "$dir/ic_launcher.png"
   cp "$dir/ic_launcher.png" "$dir/ic_launcher_round.png"
-  # Adaptive-icon foreground uses the same approved brand artwork.
-  rsvg-convert -w "$((pixels * 9 / 4))" -h "$((pixels * 9 / 4))" icon.svg -o "$dir/ic_launcher_foreground.png"
+  # Android adaptive foreground is transparent and stays within the central safe area.
+  rsvg-convert -w "$((pixels * 9 / 4))" -h "$((pixels * 9 / 4))" icon-foreground.svg -o "$dir/ic_launcher_foreground.png"
 done
 
 for name in ic_launcher ic_launcher_round; do
@@ -38,4 +39,4 @@ for name in ic_launcher ic_launcher_round; do
 XML
 done
 
-echo "AHMEDKO launcher icons generated from repository icon.svg."
+echo "AHMEDKO launcher icons generated from the approved brand artwork."
