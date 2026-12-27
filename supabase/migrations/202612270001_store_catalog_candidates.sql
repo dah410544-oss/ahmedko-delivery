@@ -27,6 +27,8 @@ create table if not exists public.store_catalog_candidates (
 
 create unique index if not exists store_catalog_candidates_name_city_uq
   on public.store_catalog_candidates (lower(candidate_name), lower(city));
+create index if not exists store_catalog_candidates_created_by_idx
+  on public.store_catalog_candidates (created_by);
 
 alter table public.store_catalog_candidates enable row level security;
 revoke all on public.store_catalog_candidates from anon;
