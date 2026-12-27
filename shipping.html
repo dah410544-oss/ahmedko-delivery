@@ -102,9 +102,10 @@ footer{padding-top:20px;text-align:center;color:#aabbd0;font-size:11px}
 <div class="grid">
 <div class="field"><label for="sender">اسم المرسل</label><input id="sender" name="sender" autocomplete="name" required maxlength="70" placeholder="الاسم الكامل"></div>
 <div class="field"><label for="senderPhone">هاتف المرسل</label><input id="senderPhone" name="senderPhone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="24" placeholder="رقم للتواصل"></div>
-<div class="field"><label for="origin">منطقة الإرسال</label><select id="origin" name="origin" required><option value="">اختر المنطقة</option><option>الضفة الغربية</option><option>الداخل الفلسطيني (48)</option></select></div>
-<div class="field"><label for="originCity">المدينة / البلدة ومكان الاستلام</label><input id="originCity" name="originCity" required maxlength="100" placeholder="مثال: رام الله، نابلس، حيفا..."></div>
-<div class="field"><label for="destination">منطقة التسليم في غزة</label><select id="destination" name="destination" required><option value="">اختر المنطقة</option><option>شمال غزة</option><option>مدينة غزة</option><option>دير البلح / الوسطى</option><option>خانيونس</option><option>رفح</option><option>منطقة أخرى — اذكرها بالملاحظات</option></select></div>
+<div class="field"><label for="origin">منطقة الإرسال</label><select id="origin" name="origin" required><option value="">اختر النطاق الجغرافي</option><option>القدس وضواحيها</option><option>الضفة الغربية</option><option>الداخل الفلسطيني (48)</option><option>قطاع غزة</option></select></div>
+<div class="field"><label for="originCity">المدينة / القرية / المخيم / الحي (من)</label><input id="originCity" name="originCity" list="originPlaces" required maxlength="100" placeholder="اكتب اسم المنطقة أو اختر من المقترحات"><datalist id="originPlaces"></datalist><p class="hint">يمكنك كتابة أي قرية أو ضاحية حتى إن لم تظهر في المقترحات.</p></div>
+<div class="field"><label for="destination">منطقة الوصول</label><select id="destination" name="destination" required><option value="">اختر النطاق الجغرافي</option><option>القدس وضواحيها</option><option>الضفة الغربية</option><option>الداخل الفلسطيني (48)</option><option>قطاع غزة</option></select></div>
+<div class="field"><label for="destinationCity">المدينة / القرية / المخيم / الحي (إلى)</label><input id="destinationCity" name="destinationCity" list="destinationPlaces" required maxlength="100" placeholder="اكتب اسم المنطقة أو اختر من المقترحات"><datalist id="destinationPlaces"></datalist><p class="hint">يمكنك كتابة اسم الحي أو التجمع أو الضاحية بالتفصيل.</p></div>
 <div class="field"><label for="recipient">اسم المستلم</label><input id="recipient" name="recipient" required maxlength="70" placeholder="اسم المستلم"></div>
 <div class="field"><label for="recipientPhone">هاتف المستلم</label><input id="recipientPhone" name="recipientPhone" type="tel" inputmode="tel" required maxlength="24" placeholder="رقم هاتف المستلم"></div>
 <div class="field"><label for="amount">مبلغ التحويل</label><input id="amount" name="amount" type="number" min="1" step="0.01" required inputmode="decimal" placeholder="أدخل المبلغ"></div>
@@ -125,6 +126,18 @@ footer{padding-top:20px;text-align:center;color:#aabbd0;font-size:11px}
 "use strict";
 (function(){
  const form=document.getElementById("shippingInquiry");
+ const places={
+  "القدس وضواحيها":["القدس","عناتا","الرام","ضاحية البريد","كفر عقب","قلنديا","مخيم قلنديا","بيت حنينا","بيت حنينا البلد","شعفاط","مخيم شعفاط","العيسوية","الطور","سلوان","رأس العامود","جبل المكبر","صور باهر","أم طوبا","بيت صفافا","شرفات","أبو ديس","العيزرية","الزعيم","حزما","جبع","السواحرة الشرقية","السواحرة الغربية","الشيخ سعد","مخماس","بدو","قطنة","بيت إكسا","بيت سوريك","بيت دقو","النبي صموئيل","بير نبالا","الجيب","الجديرة","رافات","بيت عنان","القبيبة"],
+  "الضفة الغربية":["جنين","مخيم جنين","قباطية","اليامون","برقين","عرابة","سيلة الحارثية","يعبد","طمون","طوباس","عقابا","تياسير","الفارعة","مخيم الفارعة","نابلس","مخيم بلاطة","مخيم عسكر","مخيم عين بيت الماء","بيت فوريك","بيت دجن","حوارة","عورتا","عصيرة الشمالية","سبسطية","برقة","طولكرم","مخيم طولكرم","مخيم نور شمس","عنبتا","بلعا","دير الغصون","قفين","قلقيلية","عزون","حبلة","جيوس","كفر ثلث","سلفيت","بديا","الزاوية","كفر الديك","دير استيا","رام الله","البيرة","بيتونيا","بيرزيت","الجلزون","مخيم الأمعري","بيتللو","نعلين","بلعين","دير دبوان","سلواد","ترمسعيا","سنجل","روابي","أريحا","العوجا","الجفتلك","فصايل","الخليل","دورا","يطا","السموع","الظاهرية","بيت أمر","حلحول","ترقوميا","إذنا","بيت عوا","مخيم الفوار","مخيم العروب","بيت لحم","بيت جالا","بيت ساحور","الخضر","الدوحة","تقوع","زعترة","حوسان","نحالين","وادي فوكين","جناتا","مخيم الدهيشة","مخيم عايدة","مخيم العزة"],
+  "الداخل الفلسطيني (48)":["حيفا","يافا","عكا","الناصرة","شفاعمرو","سخنين","عرابة البطوف","دير حنا","طمرة","كابول","مجد الكروم","البعنة","دير الأسد","نحف","الجديدة المكر","أبو سنان","يركا","جولس","كفر ياسيف","نهاريا","صفد","عكا القديمة","طبريا","بيسان","القدس الغربية","أم الفحم","باقة الغربية","جت","عرعرة","كفر قرع","مصمص","مشيرفة","سالم","معاوية","الطيبة","الطيرة","قلنسوة","كفر قاسم","جلجولية","كفر برا","اللد","الرملة","يافا البلد","الطيبة الزعبية","رهط","اللقية","حورة","كسيفة","تل السبع","شقيب السلام","عرعرة النقب","أبو تلول","بير هداج","ديمونا","بئر السبع","أوفاكيم","نتيفوت","سديروت","عسقلان","أشدود","كريات جات","كفر مندا","الرينة","يافة الناصرة","إكسال","عين ماهل","كفر كنا","طرعان","المشهد","الزرازير","بسمة طبعون","إبطن","حسينية","البعينة نجيدات","كفر ياسيف","فسوطة","الجش","حرفيش","بيت جن","مجدل شمس","مسعدة","بقعاثا","الغجر","دالية الكرمل","عسفيا","الفريديس","جسر الزرقاء","كفر ياسيف","زيمر","جت المثلث","كفر قرع"],
+  "قطاع غزة":["مدينة غزة","الشاطئ","مخيم الشاطئ","الشيخ رضوان","النصر","الرمال","التفاح","الشجاعية","الزيتون","الصبرة","تل الهوى","الدرج","البلدة القديمة","جباليا","مخيم جباليا","بيت لاهيا","بيت حانون","عزبة بيت حانون","القرية البدوية","أم النصر","دير البلح","مخيم دير البلح","الزوايدة","النصيرات","مخيم النصيرات","البريج","مخيم البريج","المغازي","مخيم المغازي","خانيونس","مخيم خانيونس","بني سهيلا","عبسان الكبيرة","عبسان الجديدة","خزاعة","القرارة","الفخاري","رفح","مخيم رفح","تل السلطان","الشابورة","يبنا","حي الجنينة","حي السلام","المواصي","النصر رفح","شوكة الصوفي"]
+ };
+ function fillPlaces(regionId,listId){
+  const region=document.getElementById(regionId),list=document.getElementById(listId);
+  const update=()=>{list.replaceChildren();(places[region.value]||[]).forEach(name=>{const option=document.createElement("option");option.value=name;list.appendChild(option);});};
+  region.addEventListener("change",update);update();
+ }
+ fillPlaces("origin","originPlaces");fillPlaces("destination","destinationPlaces");
  form.addEventListener("submit",function(event){
   event.preventDefault();
   if(!form.reportValidity()) return;
@@ -133,9 +146,10 @@ footer{padding-top:20px;text-align:center;color:#aabbd0;font-size:11px}
    "مرحباً أحمدكو، أود متابعة طلب تحويل أموال إلى قطاع غزة.",
    "اسم المرسل: "+value("sender"),
    "هاتف المرسل: "+value("senderPhone"),
-   "منطقة الإرسال: "+value("origin"),
-   "مدينة ومكان الاستلام: "+value("originCity"),
-   "منطقة التسليم في غزة: "+value("destination"),
+   "نطاق الإرسال: "+value("origin"),
+   "المدينة / القرية / المخيم / الحي (من): "+value("originCity"),
+   "نطاق الوصول: "+value("destination"),
+   "المدينة / القرية / المخيم / الحي (إلى): "+value("destinationCity"),
    "اسم المستلم: "+value("recipient"),
    "هاتف المستلم: "+value("recipientPhone"),
    "مبلغ التحويل: "+value("amount"),
