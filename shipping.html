@@ -105,9 +105,9 @@ footer{padding-top:20px;text-align:center;color:#aabbd0;font-size:11px}
 <div class="field"><label for="origin">منطقة الإرسال</label><select id="origin" name="origin" required><option value="">اختر النطاق الجغرافي</option><option>القدس وضواحيها</option><option>الضفة الغربية</option><option>الداخل الفلسطيني (48)</option><option>قطاع غزة</option></select></div>
 <div class="field"><label for="originGovernorate">المحافظة / المنطقة الإدارية (من)</label><select id="originGovernorate" name="originGovernorate"><option value="">اختر المحافظة أو المنطقة</option></select></div>
 <div class="field"><label for="destinationGovernorate">المحافظة / المنطقة الإدارية (إلى)</label><select id="destinationGovernorate" name="destinationGovernorate"><option value="">اختر المحافظة أو المنطقة</option></select></div>
-<div class="field"><label for="originCity">المنطقة (من)</label><select id="originCity" name="originCity" required><option value="">اختر المنطقة</option></select><p class="hint">اختر المنطقة من القائمة، وإذا لم تجدها فاكتبها في خانة التفاصيل.</p></div>
+<div class="field"><label for="originCity">المنطقة (من)</label><select id="originCity" name="originCity" required><option value="">اختر المنطقة</option></select><div class="field" id="originCityOtherWrap" hidden><label for="originCityOther">اكتب منطقة الإرسال</label><input id="originCityOther" name="originCityOther" maxlength="90" placeholder="اسم المدينة أو البلدة أو الحي"></div><p class="hint">إذا لم تجد منطقتك، اختر «منطقة أخرى» واكتب اسمها.</p></div>
 <div class="field"><label for="destination">منطقة الوصول</label><select id="destination" name="destination" required><option value="">اختر النطاق الجغرافي</option><option>القدس وضواحيها</option><option>الضفة الغربية</option><option>الداخل الفلسطيني (48)</option><option>قطاع غزة</option></select></div>
-<div class="field"><label for="destinationCity">المنطقة (إلى)</label><select id="destinationCity" name="destinationCity" required><option value="">اختر المنطقة</option></select><p class="hint">اختر المنطقة من القائمة، وإذا لم تجدها فاكتبها في خانة التفاصيل.</p></div>
+<div class="field"><label for="destinationCity">المنطقة (إلى)</label><select id="destinationCity" name="destinationCity" required><option value="">اختر المنطقة</option></select><div class="field" id="destinationCityOtherWrap" hidden><label for="destinationCityOther">اكتب منطقة الوصول</label><input id="destinationCityOther" name="destinationCityOther" maxlength="90" placeholder="اسم المدينة أو البلدة أو الحي"></div><p class="hint">إذا لم تجد منطقتك، اختر «منطقة أخرى» واكتب اسمها.</p></div>
 <div class="field"><label for="recipient">اسم المستلم</label><input id="recipient" name="recipient" required maxlength="70" placeholder="اسم المستلم"></div>
 <div class="field"><label for="recipientPhone">هاتف المستلم</label><input id="recipientPhone" name="recipientPhone" type="tel" inputmode="tel" required maxlength="24" placeholder="رقم هاتف المستلم"></div>
 <div class="field"><label for="amount">مبلغ التحويل</label><input id="amount" name="amount" type="number" min="1" step="0.01" required inputmode="decimal" placeholder="أدخل المبلغ"></div>
@@ -142,10 +142,18 @@ footer{padding-top:20px;text-align:center;color:#aabbd0;font-size:11px}
  };
  function fillPlaces(regionId,cityId,governorateId){
   const region=document.getElementById(regionId),city=document.getElementById(cityId),gov=document.getElementById(governorateId);
-  const update=()=>{city.replaceChildren();const cityFirst=document.createElement("option");cityFirst.value="";cityFirst.textContent="اختر المنطقة";city.appendChild(cityFirst);(places[region.value]||[]).forEach(name=>{const option=document.createElement("option");option.value=name;option.textContent=name;city.appendChild(option);});gov.replaceChildren();const first=document.createElement("option");first.value="";first.textContent="اختر المحافظة أو المنطقة";gov.appendChild(first);(governorates[region.value]||[]).forEach(name=>{const option=document.createElement("option");option.value=name;option.textContent=name;gov.appendChild(option);});};
+  const update=()=>{city.replaceChildren();const cityFirst=document.createElement("option");cityFirst.value="";cityFirst.textContent="اختر المنطقة";city.appendChild(cityFirst);(places[region.value]||[]).forEach(name=>{const option=document.createElement("option");option.value=name;option.textContent=name;city.appendChild(option);});const other=document.createElement("option");other.value="__other__";other.textContent="منطقة أخرى";city.appendChild(other);gov.replaceChildren();const first=document.createElement("option");first.value="";first.textContent="اختر المحافظة أو المنطقة";gov.appendChild(first);(governorates[region.value]||[]).forEach(name=>{const option=document.createElement("option");option.value=name;option.textContent=name;gov.appendChild(option);});};
   region.addEventListener("change",update);update();
  }
  fillPlaces("origin","originCity","originGovernorate");fillPlaces("destination","destinationCity","destinationGovernorate");
+ function bindOtherArea(selectId,inputId,wrapId){
+  const select=document.getElementById(selectId),input=document.getElementById(inputId),wrap=document.getElementById(wrapId);
+  const sync=()=>{const other=select.value==="__other__";wrap.hidden=!other;input.required=other;if(!other)input.value="";};
+  select.addEventListener("change",sync);sync();
+ }
+ bindOtherArea("originCity","originCityOther","originCityOtherWrap");
+ bindOtherArea("destinationCity","destinationCityOther","destinationCityOtherWrap");
+ function areaValue(selectId,inputId){const selected=value(selectId);return selected==="__other__"?value(inputId):selected;}
  form.addEventListener("submit",function(event){
   event.preventDefault();
   if(!form.reportValidity()) return;
@@ -156,10 +164,10 @@ footer{padding-top:20px;text-align:center;color:#aabbd0;font-size:11px}
    "هاتف المرسل: "+value("senderPhone"),
    "نطاق الإرسال: "+value("origin"),
    "المحافظة / المنطقة (من): "+(value("originGovernorate")||"غير محددة"),
-   "المدينة / القرية / المخيم / الحي (من): "+value("originCity"),
+   "المدينة / القرية / المخيم / الحي (من): "+areaValue("originCity","originCityOther"),
    "نطاق الوصول: "+value("destination"),
    "المحافظة / المنطقة (إلى): "+(value("destinationGovernorate")||"غير محددة"),
-   "المدينة / القرية / المخيم / الحي (إلى): "+value("destinationCity"),
+   "المدينة / القرية / المخيم / الحي (إلى): "+areaValue("destinationCity","destinationCityOther"),
    "اسم المستلم: "+value("recipient"),
    "هاتف المستلم: "+value("recipientPhone"),
    "مبلغ التحويل: "+value("amount"),
