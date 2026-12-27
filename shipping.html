@@ -103,6 +103,8 @@ footer{padding-top:20px;text-align:center;color:#aabbd0;font-size:11px}
 <div class="field"><label for="sender">اسم المرسل</label><input id="sender" name="sender" autocomplete="name" required maxlength="70" placeholder="الاسم الكامل"></div>
 <div class="field"><label for="senderPhone">هاتف المرسل</label><input id="senderPhone" name="senderPhone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="24" placeholder="رقم للتواصل"></div>
 <div class="field"><label for="origin">منطقة الإرسال</label><select id="origin" name="origin" required><option value="">اختر النطاق الجغرافي</option><option>القدس وضواحيها</option><option>الضفة الغربية</option><option>الداخل الفلسطيني (48)</option><option>قطاع غزة</option></select></div>
+<div class="field"><label for="originGovernorate">المحافظة / المنطقة الإدارية (من)</label><select id="originGovernorate" name="originGovernorate"><option value="">اختر المحافظة أو المنطقة</option></select></div>
+<div class="field"><label for="destinationGovernorate">المحافظة / المنطقة الإدارية (إلى)</label><select id="destinationGovernorate" name="destinationGovernorate"><option value="">اختر المحافظة أو المنطقة</option></select></div>
 <div class="field"><label for="originCity">المدينة / القرية / المخيم / الحي (من)</label><input id="originCity" name="originCity" list="originPlaces" required maxlength="100" placeholder="اكتب اسم المنطقة أو اختر من المقترحات"><datalist id="originPlaces"></datalist><p class="hint">يمكنك كتابة أي قرية أو ضاحية حتى إن لم تظهر في المقترحات.</p></div>
 <div class="field"><label for="destination">منطقة الوصول</label><select id="destination" name="destination" required><option value="">اختر النطاق الجغرافي</option><option>القدس وضواحيها</option><option>الضفة الغربية</option><option>الداخل الفلسطيني (48)</option><option>قطاع غزة</option></select></div>
 <div class="field"><label for="destinationCity">المدينة / القرية / المخيم / الحي (إلى)</label><input id="destinationCity" name="destinationCity" list="destinationPlaces" required maxlength="100" placeholder="اكتب اسم المنطقة أو اختر من المقترحات"><datalist id="destinationPlaces"></datalist><p class="hint">يمكنك كتابة اسم الحي أو التجمع أو الضاحية بالتفصيل.</p></div>
@@ -132,12 +134,18 @@ footer{padding-top:20px;text-align:center;color:#aabbd0;font-size:11px}
   "الداخل الفلسطيني (48)":["حيفا","يافا","عكا","الناصرة","شفاعمرو","سخنين","عرابة البطوف","دير حنا","طمرة","كابول","مجد الكروم","البعنة","دير الأسد","نحف","الجديدة المكر","أبو سنان","يركا","جولس","كفر ياسيف","نهاريا","صفد","عكا القديمة","طبريا","بيسان","القدس الغربية","أم الفحم","باقة الغربية","جت","عرعرة","كفر قرع","مصمص","مشيرفة","سالم","معاوية","الطيبة","الطيرة","قلنسوة","كفر قاسم","جلجولية","كفر برا","اللد","الرملة","يافا البلد","الطيبة الزعبية","رهط","اللقية","حورة","كسيفة","تل السبع","شقيب السلام","عرعرة النقب","أبو تلول","بير هداج","ديمونا","بئر السبع","أوفاكيم","نتيفوت","سديروت","عسقلان","أشدود","كريات جات","كفر مندا","الرينة","يافة الناصرة","إكسال","عين ماهل","كفر كنا","طرعان","المشهد","الزرازير","بسمة طبعون","إبطن","حسينية","البعينة نجيدات","كفر ياسيف","فسوطة","الجش","حرفيش","بيت جن","مجدل شمس","مسعدة","بقعاثا","الغجر","دالية الكرمل","عسفيا","الفريديس","جسر الزرقاء","كفر ياسيف","زيمر","جت المثلث","كفر قرع"],
   "قطاع غزة":["مدينة غزة","الشاطئ","مخيم الشاطئ","الشيخ رضوان","النصر","الرمال","التفاح","الشجاعية","الزيتون","الصبرة","تل الهوى","الدرج","البلدة القديمة","جباليا","مخيم جباليا","بيت لاهيا","بيت حانون","عزبة بيت حانون","القرية البدوية","أم النصر","دير البلح","مخيم دير البلح","الزوايدة","النصيرات","مخيم النصيرات","البريج","مخيم البريج","المغازي","مخيم المغازي","خانيونس","مخيم خانيونس","بني سهيلا","عبسان الكبيرة","عبسان الجديدة","خزاعة","القرارة","الفخاري","رفح","مخيم رفح","تل السلطان","الشابورة","يبنا","حي الجنينة","حي السلام","المواصي","النصر رفح","شوكة الصوفي"]
  };
- function fillPlaces(regionId,listId){
-  const region=document.getElementById(regionId),list=document.getElementById(listId);
-  const update=()=>{list.replaceChildren();(places[region.value]||[]).forEach(name=>{const option=document.createElement("option");option.value=name;list.appendChild(option);});};
+ const governorates={
+  "القدس وضواحيها":["محافظة القدس"],
+  "الضفة الغربية":["جنين","طوباس والأغوار الشمالية","طولكرم","نابلس","قلقيلية","سلفيت","رام الله والبيرة","أريحا والأغوار","القدس","بيت لحم","الخليل"],
+  "الداخل الفلسطيني (48)":["الجليل الأعلى","الجليل الأسفل","الساحل والجليل الغربي","حيفا والكرمل","المثلث الشمالي","المثلث الجنوبي","منطقة المركز","يافا واللد والرملة","النقب"],
+  "قطاع غزة":["شمال غزة","غزة","دير البلح","خانيونس","رفح"]
+ };
+ function fillPlaces(regionId,listId,governorateId){
+  const region=document.getElementById(regionId),list=document.getElementById(listId),gov=document.getElementById(governorateId);
+  const update=()=>{list.replaceChildren();(places[region.value]||[]).forEach(name=>{const option=document.createElement("option");option.value=name;list.appendChild(option);});gov.replaceChildren();const first=document.createElement("option");first.value="";first.textContent="اختر المحافظة أو المنطقة";gov.appendChild(first);(governorates[region.value]||[]).forEach(name=>{const option=document.createElement("option");option.value=name;option.textContent=name;gov.appendChild(option);});};
   region.addEventListener("change",update);update();
  }
- fillPlaces("origin","originPlaces");fillPlaces("destination","destinationPlaces");
+ fillPlaces("origin","originPlaces","originGovernorate");fillPlaces("destination","destinationPlaces","destinationGovernorate");
  form.addEventListener("submit",function(event){
   event.preventDefault();
   if(!form.reportValidity()) return;
@@ -147,8 +155,10 @@ footer{padding-top:20px;text-align:center;color:#aabbd0;font-size:11px}
    "اسم المرسل: "+value("sender"),
    "هاتف المرسل: "+value("senderPhone"),
    "نطاق الإرسال: "+value("origin"),
+   "المحافظة / المنطقة (من): "+(value("originGovernorate")||"غير محددة"),
    "المدينة / القرية / المخيم / الحي (من): "+value("originCity"),
    "نطاق الوصول: "+value("destination"),
+   "المحافظة / المنطقة (إلى): "+(value("destinationGovernorate")||"غير محددة"),
    "المدينة / القرية / المخيم / الحي (إلى): "+value("destinationCity"),
    "اسم المستلم: "+value("recipient"),
    "هاتف المستلم: "+value("recipientPhone"),
