@@ -1,6 +1,7 @@
 const CACHE_NAME = "ahmedko-live-v98";
 const appUrl = path => new URL(path, self.registration.scope).toString();
 const APP_SHELL = [appUrl("index.html"), appUrl("manifest.webmanifest"), appUrl("icon.svg"), appUrl("live-app.js"), appUrl("app-polish.css")];
+const OPTIONAL_OFFLINE_PAGES = [appUrl("account.html"), appUrl("account-deletion.html"), appUrl("wallet.html"), appUrl("money-transfer.html"), appUrl("customer.html"), appUrl("admin.html"), appUrl("driver.html"), appUrl("restaurant.html"), appUrl("privacy.html"), appUrl("terms.html"), appUrl("partners.html"), appUrl("shipping.html"), appUrl("taj-menu.html"), appUrl("auto-o2-menu.js")];
 const NAVIGATION_TIMEOUT_MS = 1400;
 
 async function cacheResponse(request, response) {
