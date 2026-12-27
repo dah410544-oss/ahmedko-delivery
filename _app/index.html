@@ -1672,7 +1672,14 @@ body.ak-native-app .ak-store-filters button{min-height:38px!important}
  <button type="button" data-filter="bakery" aria-pressed="false">🥐 المخابز</button>
  <button type="button" data-filter="sweets" aria-pressed="false">🍰 محلات الحلويات</button>
  <button type="button" data-filter="seafood" aria-pressed="false">🐟 الأسماك والمسمكات</button>
+ <button type="button" data-filter="butchery" aria-pressed="false">🥩 الملاحم واللحوم</button>
  <button type="button" data-filter="spices" aria-pressed="false">🌶️ التوابل والعطارة</button>
+ <button type="button" data-filter="beauty" aria-pressed="false">💄 التجميل والعناية</button>
+ <button type="button" data-filter="toys" aria-pressed="false">🧸 الألعاب</button>
+ <button type="button" data-filter="books" aria-pressed="false">📚 الكتب والقرطاسية</button>
+ <button type="button" data-filter="sports" aria-pressed="false">⚽ الرياضة</button>
+ <button type="button" data-filter="automotive" aria-pressed="false">🚗 السيارات وقطعها</button>
+ <button type="button" data-filter="pet_supplies" aria-pressed="false">🐾 مستلزمات الحيوانات</button>
  <button type="button" data-filter="clothing" aria-pressed="false">👕 الملابس</button>
  <button type="button" data-filter="shoes" aria-pressed="false">👟 الأحذية</button>
  <button type="button" data-filter="electronics" aria-pressed="false">📱 الإلكترونيات</button>
@@ -2535,6 +2542,13 @@ document.addEventListener("keydown",event=>{if(event.key==="Escape")closeStoreDe
 function inferAhmedkoStoreType(name){
  const value=normalize(name||"");
  if(/صيدليه|صيدليات|دواء|ادويه/.test(value))return "pharmacy";
+ if(/ملحمه|لحوم|جزاره|جزار/.test(value))return "butchery";
+ if(/تجميل|مكياج|عنايه بالبشره/.test(value))return "beauty";
+ if(/العاب|لعب اطفال/.test(value))return "toys";
+ if(/قرطاسيه|مكتبه|كتب/.test(value))return "books";
+ if(/رياضه|معدات رياضيه/.test(value))return "sports";
+ if(/قطع غيار|اكسسوارات سيارات|سيارات/.test(value))return "automotive";
+ if(/حيوانات|مستلزمات حيوانات/.test(value))return "pet_supplies";
  if(/احذيه|شوز|shoe/.test(value))return "shoes";
  if(/ملابس|فاشن|fashion|بوتيك/.test(value))return "clothing";
  if(/مسمكه|سمك|بحري/.test(value))return "seafood";
@@ -2558,7 +2572,7 @@ function storeCard(store){
  card.dataset.hasMenu=String(storeHasMenu(store));
  const normalizedName=normalize(store.store_name);
  const displayName=normalizedName==="فهد"?"مطعم فهد":(normalizedName==="ايوان"?"مطعم إيوان":(store.store_name||"مطعم أو متجر"));
- const typeLabel=({restaurant:"مطعم",cafe:"مقهى",sweets:"حلويات",bakery:"مخبز",food_court:"ردهة مطاعم",mall:"مول ومركز تجاري",supermarket:"سوبر ماركت",store:"متجر",grocery:"مواد غذائية",pharmacy:"صيدلية",shoes:"أحذية",clothing:"ملابس",electronics:"إلكترونيات",home:"مستلزمات منزلية",seafood:"أسماك ومسمكات",spices:"توابل وعطارة",services:"خدمات",produce:"خضار وفواكه",market:"متجر"})[card.dataset.storeType]||"متجر وخدمات";
+ const typeLabel=({restaurant:"مطعم",cafe:"مقهى",sweets:"حلويات",bakery:"مخبز",food_court:"ردهة مطاعم",mall:"مول ومركز تجاري",supermarket:"سوبر ماركت",store:"متجر",grocery:"مواد غذائية",pharmacy:"صيدلية",shoes:"أحذية",clothing:"ملابس",electronics:"إلكترونيات",home:"مستلزمات منزلية",seafood:"أسماك ومسمكات",butchery:"ملحمة ولحوم",spices:"توابل وعطارة",beauty:"تجميل وعناية",toys:"ألعاب",books:"كتب وقرطاسية",sports:"مستلزمات رياضية",automotive:"سيارات وقطع غيار",pet_supplies:"مستلزمات حيوانات",services:"خدمات",produce:"خضار وفواكه",market:"متجر"})[card.dataset.storeType]||"متجر وخدمات";
  const hasMenu=storeHasMenu(store);
  const menuTag=hasMenu?'<span class="menu-tag">📋 منيو متوفر</span>':'<span class="menu-tag no-menu">التفاصيل متاحة</span>';
  card.innerHTML='<div class="store-visual"><div class="ico">'+icon(store.store_type,store.store_name)+'</div><span class="store-type-pill">'+esc(typeLabel)+'</span><span class="store-brand-mark">AHMEDKO</span></div><div class="store-content"><button type="button" class="store-title-button">'+esc(displayName)+'</button>'+menuTag+'<div class="meta">'+(store.address?"📍 "+esc(store.address)+"<br>":"📍 العنوان غير مضاف بعد<br>")+(store.phone?"📞 "+esc(store.phone):"📞 رقم التواصل غير منشور حالياً")+'</div><div class="actions"><button type="button" class="small dark menuButton">عرض التفاصيل</button>'+(isHamadaFish?'<a class="small dark" href="https://gazasouq.com/shop/مسمكة-ومطعم-حمادة/" target="_blank" rel="noopener noreferrer">استعراض منتجات حمادة</a>':'')+(isHamadaFish&&store.phone?'<a class="small dark" href="tel:'+esc(store.phone)+'">اتصل بالمسمكة</a>':'')+'<a class="small yellow" href="'+waLink(store)+'" target="_blank" rel="noopener">اطلب عبر أحمدكو</a></div></div>';
@@ -3057,7 +3071,14 @@ document.addEventListener("DOMContentLoaded",function(){
    const type=clean(card.dataset.storeType);
    const name=clean(card.querySelector(".store-title-button")?.textContent||"");
    const value=type+" "+name;
+   if(/butcher|butchery|ملحمه|لحوم|جزاره|جزار/.test(value))return "butchery";
    if(/seafood|fish|سمك|مسمكه|بحري/.test(value))return "seafood";
+   if(/beauty|cosmetic|makeup|تجميل|مكياج|عنايه بالبشره/.test(value))return "beauty";
+   if(/toy|toys|العاب|لعب اطفال/.test(value))return "toys";
+   if(/book|stationery|قرطاسيه|مكتبه|كتب/.test(value))return "books";
+   if(/sport|fitness|رياضه|رياضيه|معدات رياضيه/.test(value))return "sports";
+   if(/automotive|auto parts|سيارات|قطع غيار|اكسسوارات سيارات/.test(value))return "automotive";
+   if(/pet supplies|pets|حيوانات|مستلزمات حيوانات/.test(value))return "pet_supplies";
    if(/spice|herb|عطار|توابل|بهار|اعشاب|مكسرات/.test(value))return "spices";
    if(/clothing|fashion|ملابس|ازياء|البسه|بوتيك/.test(value))return "clothing";
    if(/shoe|footwear|احذيه|حذاء|جزمه|جزم/.test(value))return "shoes";
