@@ -48,6 +48,7 @@ jobs:
           cp terms.html site/terms.html
           cp partners.html site/partners.html
           cp money-transfer.html site/money-transfer.html
+          cp shipping.html site/shipping.html
           cp robots.txt site/robots.txt
           cp sitemap.xml site/sitemap.xml
           cp icon.svg site/icon.svg
