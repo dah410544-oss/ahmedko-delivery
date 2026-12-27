@@ -2970,10 +2970,10 @@ async function sendAssistantQuery(value){
   assistantConversation=assistantConversation.slice(-12);
   assistantBubble(String(result.reply),"bot");
  }catch(error){
-  console.warn("AHMEDKO AI assistant fallback:",error);
+  console.warn("AHMEDKO AI assistant request failed:",error);
   typing.remove();
-  assistantConversation.pop();
-  assistantReply(query);
+  const box=assistantBubble("تعذّر الاتصال بالمساعد الذكي الآن. لم يتم إرسال إجابة تخمينية. اضغط «إعادة المحاولة» أو أرسل سؤالك مرة أخرى بعد لحظات. 💛","bot");
+  assistantAction(box,"إعادة المحاولة",()=>sendAssistantQuery(query));
  }finally{
   assistantBusy=false;if(submit)submit.disabled=false;
  }
