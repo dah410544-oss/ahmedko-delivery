@@ -70,9 +70,9 @@ footer{text-align:center;padding:17px 5px 0;color:#aebed2;font-size:10px}
 <div class="field"><label for="currency">العملة</label><select id="currency" name="currency" required><option value="">اختر العملة</option><option>شيكل (ILS)</option><option>دولار (USD)</option><option>دينار أردني (JOD)</option></select></div>
 <div class="field"><label for="method">طريقة التحويل المطلوبة</label><select id="method" name="method" required><option value="">اختر الطريقة</option><option>تحويل بنكي</option><option>تسليم يد بيد / استلام نقدي</option><option>محفظة إلكترونية</option><option>طريقة أخرى — أذكرها بالملاحظات</option></select></div>
 <div class="field"><label for="fromRegion">نطاق التحويل (من)</label><select id="fromRegion" required><option value="">اختر النطاق</option><option>القدس وضواحيها</option><option>الضفة الغربية</option><option>الداخل الفلسطيني (48)</option><option>قطاع غزة</option></select></div>
-<div class="field"><label for="fromArea">المنطقة (من)</label><select id="fromArea" name="fromArea" required><option value="">اختر المنطقة</option></select></div>
+<div class="field"><label for="fromArea">المنطقة (من)</label><select id="fromArea" name="fromArea" required><option value="">اختر المنطقة</option></select><div class="field" id="fromAreaOtherWrap" hidden><label for="fromAreaOther">اكتب منطقة الإرسال</label><input id="fromAreaOther" maxlength="90" placeholder="اسم المدينة أو البلدة أو الحي"></div></div>
 <div class="field"><label for="toRegion">نطاق التحويل (إلى)</label><select id="toRegion" required><option value="">اختر النطاق</option><option>القدس وضواحيها</option><option>الضفة الغربية</option><option>الداخل الفلسطيني (48)</option><option>قطاع غزة</option></select></div>
-<div class="field"><label for="toArea">المنطقة (إلى)</label><select id="toArea" name="toArea" required><option value="">اختر المنطقة</option></select></div>
+<div class="field"><label for="toArea">المنطقة (إلى)</label><select id="toArea" name="toArea" required><option value="">اختر المنطقة</option></select><div class="field" id="toAreaOtherWrap" hidden><label for="toAreaOther">اكتب منطقة الوصول</label><input id="toAreaOther" maxlength="90" placeholder="اسم المدينة أو البلدة أو الحي"></div></div>
 <div class="field wide"><label for="details">تفاصيل أكثر (اختياري)</label><textarea id="details" name="details" maxlength="500" placeholder="اكتب أي تفاصيل إضافية..."></textarea></div>
 </div>
 <label class="consent"><input id="consent" type="checkbox" required><span>أوافق على إرسال بيانات التحويل التي أدخلتها إلى فريق أحمدكو عبر واتساب للتواصل معي واستكمال التفاصيل. <a href="./privacy.html">سياسة الخصوصية</a>.</span></label>
@@ -100,9 +100,18 @@ function bindAreas(regionId,areaId){
   area.replaceChildren();
   const first=document.createElement("option");first.value="";first.textContent="اختر المنطقة";area.appendChild(first);
   (places[region.value]||[]).forEach(name=>{const option=document.createElement("option");option.value=name;option.textContent=name;area.appendChild(option);});
+  const other=document.createElement("option");other.value="__other__";other.textContent="منطقة أخرى";area.appendChild(other);
  });
 }
 bindAreas("fromRegion","fromArea");bindAreas("toRegion","toArea");
+function bindOtherArea(selectId,inputId,wrapId){
+ const select=document.getElementById(selectId),input=document.getElementById(inputId),wrap=document.getElementById(wrapId);
+ const sync=()=>{const other=select.value==="__other__";wrap.hidden=!other;input.required=other;if(!other)input.value="";};
+ select.addEventListener("change",sync);sync();
+}
+bindOtherArea("fromArea","fromAreaOther","fromAreaOtherWrap");
+bindOtherArea("toArea","toAreaOther","toAreaOtherWrap");
+function areaValue(selectId,inputId){const selected=v(selectId);return selected==="__other__"?v(inputId):selected;}
 document.getElementById("transferForm").addEventListener("submit",function(e){
  e.preventDefault();
  const form=e.currentTarget;
@@ -117,9 +126,9 @@ document.getElementById("transferForm").addEventListener("submit",function(e){
  "المبلغ والعملة: "+v("amount")+" "+v("currency"),
  "طريقة التحويل / الاستلام المطلوبة: "+v("method"),
  "نطاق التحويل (من): "+v("fromRegion"),
- "المنطقة (من): "+v("fromArea"),
+ "المنطقة (من): "+areaValue("fromArea","fromAreaOther"),
  "نطاق التحويل (إلى): "+v("toRegion"),
- "المنطقة (إلى): "+v("toArea"),
+ "المنطقة (إلى): "+areaValue("toArea","toAreaOther"),
  "ملاحظات: "+(v("details")||"لا توجد"),
  ];
  window.location.href="https://wa.me/972598407547?text="+encodeURIComponent(lines.join("\n"));
