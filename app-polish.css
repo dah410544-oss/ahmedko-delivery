@@ -252,3 +252,169 @@ body.ak-native-app #market{
   body.ak-native-app .ak-app-action-icon{flex-basis:35px!important;width:35px!important;height:35px!important;font-size:18px!important}
   body.ak-native-app .ak-app-action strong{font-size:11px!important}
 }
+
+/* AHMEDKO customer home refresh — premium marketplace hierarchy */
+body.ak-native-app .ak-app-home{
+  max-width:1080px!important;
+  padding:14px 13px calc(182px + env(safe-area-inset-bottom))!important;
+}
+body.ak-native-app .ak-app-welcome{
+  border-radius:23px!important;
+  padding:21px 17px 18px!important;
+  background:
+    radial-gradient(ellipse at 92% 4%,rgba(245,195,43,.20),transparent 29%),
+    linear-gradient(125deg,#06152d 0%,#0b2a50 58%,#174574 100%)!important;
+  box-shadow:0 13px 30px rgba(7,26,53,.16),inset 0 1px rgba(255,255,255,.08)!important;
+}
+body.ak-native-app .ak-app-welcome h1{
+  font-size:clamp(25px,6.4vw,35px)!important;
+  line-height:1.35!important;
+  letter-spacing:-.3px!important;
+}
+body.ak-native-app .ak-app-welcome p{
+  max-width:650px!important;
+  font-size:13px!important;
+  line-height:1.85!important;
+}
+body.ak-native-app .ak-home-search{
+  border:1px solid #dfe6ef!important;
+  border-radius:16px!important;
+  box-shadow:0 7px 20px rgba(7,26,53,.12)!important;
+}
+body.ak-native-app .ak-app-section-title{
+  display:flex!important;
+  justify-content:space-between!important;
+  gap:10px!important;
+  padding-bottom:9px!important;
+  border-bottom:1px solid #e7ecf3!important;
+}
+body.ak-native-app .ak-app-section-title h2{
+  font-size:19px!important;
+  font-weight:950!important;
+}
+body.ak-native-app .ak-app-actions{
+  gap:10px!important;
+}
+body.ak-native-app .ak-app-action{
+  min-height:82px!important;
+  border-radius:17px!important;
+  border-color:#e3e9f1!important;
+  box-shadow:0 6px 18px rgba(16,40,73,.06)!important;
+}
+body.ak-native-app .ak-app-action:active{
+  transform:scale(.985)!important;
+  border-color:#e6b91c!important;
+}
+body.ak-native-app #market{
+  padding:20px 12px 105px!important;
+}
+body.ak-native-app #market .heading{
+  margin:0 2px 12px!important;
+}
+body.ak-native-app #market .heading h2{
+  color:#102849!important;
+  font-size:20px!important;
+  font-weight:950!important;
+}
+body.ak-native-app #market .restaurant-search-toolbar{
+  display:flex!important;
+  gap:8px!important;
+  padding:8px!important;
+  border:1px solid #e3e9f1!important;
+  border-radius:16px!important;
+  background:#fff!important;
+  box-shadow:0 6px 18px rgba(16,40,73,.06)!important;
+}
+body.ak-native-app #market .search{
+  min-height:47px!important;
+  border-radius:12px!important;
+  background:#f7f9fc!important;
+  color:#17243a!important;
+  border-color:#e1e7ef!important;
+}
+body.ak-native-app #market .store-grid{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:10px!important;
+}
+body.ak-native-app #market .store{
+  display:flex!important;
+  flex-direction:column!important;
+  min-width:0!important;
+  padding:12px!important;
+  border:1px solid #e3e9f1!important;
+  border-radius:17px!important;
+  background:linear-gradient(155deg,#fff 0%,#fbfcfe 100%)!important;
+  box-shadow:0 7px 19px rgba(16,40,73,.065)!important;
+}
+body.ak-native-app #market .store .ico{
+  display:grid!important;
+  place-items:center!important;
+  width:48px!important;
+  height:48px!important;
+  margin-bottom:9px!important;
+  border:1px solid #f0dfa6!important;
+  border-radius:14px!important;
+  background:linear-gradient(145deg,#fff8df,#ffefb7)!important;
+  font-size:24px!important;
+}
+body.ak-native-app #market .store h3,
+body.ak-native-app #market .store .store-title-button{
+  color:#102849!important;
+  font-size:14px!important;
+  font-weight:950!important;
+  line-height:1.55!important;
+}
+body.ak-native-app #market .store .meta{
+  color:#718096!important;
+  font-size:11px!important;
+  line-height:1.8!important;
+}
+body.ak-native-app #market .store .actions{
+  display:grid!important;
+  grid-template-columns:1fr 1fr!important;
+  gap:7px!important;
+  margin-top:auto!important;
+  padding-top:11px!important;
+}
+body.ak-native-app #market .store .actions .small{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-width:0!important;
+  min-height:39px!important;
+  padding:7px 5px!important;
+  border-radius:10px!important;
+  font-size:10px!important;
+  text-align:center!important;
+}
+body.ak-native-app .mobile-bottom-nav{
+  grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  border-top:1px solid #e5eaf1!important;
+  box-shadow:0 -7px 22px rgba(16,40,73,.10)!important;
+}
+body.ak-native-app .mobile-bottom-nav a[aria-current="page"]{
+  color:#102849!important;
+  font-weight:950!important;
+}
+body.ak-native-app .mobile-bottom-nav a[aria-current="page"] span{
+  min-width:35px!important;
+  padding:2px 8px!important;
+  border-radius:11px!important;
+  background:#fff1bf!important;
+}
+@media(min-width:700px){
+  body.ak-native-app #market .store-grid{
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    gap:14px!important;
+  }
+  body.ak-native-app #market .store{padding:16px!important}
+}
+@media(max-width:360px){
+  body.ak-native-app .ak-app-home{padding-inline:9px!important}
+  body.ak-native-app #market .store-grid{gap:8px!important}
+  body.ak-native-app #market .store{padding:9px!important}
+  body.ak-native-app #market .store h3,
+  body.ak-native-app #market .store .store-title-button{font-size:12px!important}
+  body.ak-native-app #market .store .actions{grid-template-columns:1fr!important}
+}
