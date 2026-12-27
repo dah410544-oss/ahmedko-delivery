@@ -69,10 +69,11 @@ footer{text-align:center;padding:17px 5px 0;color:#aebed2;font-size:10px}
 <div class="field"><label for="amount">المبلغ</label><input id="amount" name="amount" type="number" min="1" step="any" required placeholder="أدخل المبلغ"></div>
 <div class="field"><label for="currency">العملة</label><select id="currency" name="currency" required><option value="">اختر العملة</option><option>شيكل (ILS)</option><option>دولار (USD)</option><option>دينار أردني (JOD)</option></select></div>
 <div class="field"><label for="method">طريقة التحويل المطلوبة</label><select id="method" name="method" required><option value="">اختر الطريقة</option><option>تحويل بنكي</option><option>تسليم يد بيد / استلام نقدي</option><option>محفظة إلكترونية</option><option>طريقة أخرى — أذكرها بالملاحظات</option></select></div>
-<div class="field"><label for="fromArea">منطقة التحويل (من)</label><input id="fromArea" name="fromArea" list="areas" required maxlength="100" autocomplete="off" placeholder="اختر أو اكتب المنطقة"></div>
-<div class="field"><label for="toArea">منطقة التحويل (إلى)</label><input id="toArea" name="toArea" list="areas" required maxlength="100" autocomplete="off" placeholder="اختر أو اكتب المنطقة"></div>
-<datalist id="areas"><option value="مدينة غزة"><option value="شمال غزة"><option value="دير البلح"><option value="خانيونس"><option value="رفح"><option value="القدس"><option value="رام الله"><option value="نابلس"><option value="الخليل"><option value="جنين"><option value="طولكرم"><option value="بيت لحم"><option value="الضفة الغربية"><option value="الداخل الفلسطيني 48"><option value="رهط"></datalist>
-<div class="field wide"><label for="details">ملاحظات إضافية (اختياري)</label><input id="details" name="details" maxlength="180" placeholder="تفاصيل مختصرة عن طريقة التحويل إن لزم"></div>
+<div class="field"><label for="fromRegion">نطاق التحويل (من)</label><select id="fromRegion" required><option value="">اختر النطاق</option><option>القدس وضواحيها</option><option>الضفة الغربية</option><option>الداخل الفلسطيني (48)</option><option>قطاع غزة</option></select></div>
+<div class="field"><label for="fromArea">المنطقة (من)</label><select id="fromArea" name="fromArea" required><option value="">اختر المنطقة</option></select></div>
+<div class="field"><label for="toRegion">نطاق التحويل (إلى)</label><select id="toRegion" required><option value="">اختر النطاق</option><option>القدس وضواحيها</option><option>الضفة الغربية</option><option>الداخل الفلسطيني (48)</option><option>قطاع غزة</option></select></div>
+<div class="field"><label for="toArea">المنطقة (إلى)</label><select id="toArea" name="toArea" required><option value="">اختر المنطقة</option></select></div>
+<div class="field wide"><label for="details">تفاصيل أكثر (اختياري)</label><textarea id="details" name="details" maxlength="500" placeholder="إذا لم تجد منطقتك في القائمة، اكتب اسمها هنا مع أقرب شارع أو معلم معروف، وأضف أي تفاصيل أخرى تساعدنا."></textarea></div>
 </div>
 <label class="consent"><input id="consent" type="checkbox" required><span>أوافق على إرسال بيانات التحويل التي أدخلتها إلى فريق أحمدكو عبر واتساب للتواصل معي واستكمال التفاصيل. <a href="./privacy.html">سياسة الخصوصية</a>.</span></label>
 <button type="submit">متابعة الاستعلام عبر واتساب ←</button>
@@ -87,6 +88,21 @@ footer{text-align:center;padding:17px 5px 0;color:#aebed2;font-size:10px}
 </main>
 <script>
 "use strict";
+const places={
+"القدس وضواحيها":["القدس","البلدة القديمة","بيت حنينا","شعفاط","مخيم شعفاط","عناتا","الرام","كفر عقب","قلنديا","مخيم قلنديا","العيسوية","الطور","سلوان","جبل المكبر","صور باهر","أم طوبا","بيت صفافا","أبو ديس","العيزرية","حزما","الزعيم","السواحرة الشرقية","بدو","بير نبالا"],
+"الضفة الغربية":["جنين","قباطية","اليامون","يعبد","طوباس","طمون","طولكرم","عنبتا","قلقيلية","عزون","نابلس","حوارة","بيت فوريك","سلفيت","بديا","رام الله","البيرة","بيتونيا","بيرزيت","روابي","أريحا","العوجا","الخليل","دورا","يطا","الظاهرية","بيت أمر","حلحول","بني نعيم","ترقوميا","بيت لحم","بيت جالا","بيت ساحور","الخضر","الدوحة","تقوع","جناتا","مخيم الدهيشة","مخيم عايدة","مخيم العروب","مخيم الفوار"],
+"الداخل الفلسطيني (48)":["حيفا","يافا","عكا","الناصرة","شفاعمرو","طمرة","سخنين","عرابة البطوف","دير حنا","مجد الكروم","البعنة","دير الأسد","نحف","أبو سنان","يركا","كفر ياسيف","نهاريا","صفد","طبريا","أم الفحم","باقة الغربية","جت المثلث","عرعرة","كفر قرع","الطيبة","الطيرة","قلنسوة","كفر قاسم","جلجولية","كفر برا","اللد","الرملة","رهط","اللقية","حورة","كسيفة","تل السبع","شقيب السلام","عرعرة النقب","بئر السبع","ديمونا","عسقلان","أشدود","كفر مندا","الرينة","يافة الناصرة","إكسال","كفر كنا","طرعان","دالية الكرمل","عسفيا","جسر الزرقاء","الفريديس","مجدل شمس","بقعاثا"],
+"قطاع غزة":["جباليا","مخيم جباليا","بيت لاهيا","بيت حانون","مدينة غزة","مخيم الشاطئ","الشيخ رضوان","الرمال","الشجاعية","التفاح","الزيتون","الصبرة","تل الهوى","دير البلح","مخيم دير البلح","الزوايدة","النصيرات","مخيم النصيرات","البريج","مخيم البريج","المغازي","مخيم المغازي","خانيونس","مخيم خانيونس","بني سهيلا","عبسان الكبيرة","عبسان الجديدة","خزاعة","القرارة","رفح","مخيم رفح","تل السلطان","الشابورة","حي الجنينة","المواصي"]
+};
+function bindAreas(regionId,areaId){
+ const region=document.getElementById(regionId),area=document.getElementById(areaId);
+ region.addEventListener("change",()=>{
+  area.replaceChildren();
+  const first=document.createElement("option");first.value="";first.textContent="اختر المنطقة";area.appendChild(first);
+  (places[region.value]||[]).forEach(name=>{const option=document.createElement("option");option.value=name;option.textContent=name;area.appendChild(option);});
+ });
+}
+bindAreas("fromRegion","fromArea");bindAreas("toRegion","toArea");
 document.getElementById("transferForm").addEventListener("submit",function(e){
  e.preventDefault();
  const form=e.currentTarget;
@@ -100,8 +116,8 @@ document.getElementById("transferForm").addEventListener("submit",function(e){
  "هاتف المستلم: "+(v("recipientPhone")||"غير متوفر"),
  "المبلغ والعملة: "+v("amount")+" "+v("currency"),
  "طريقة التحويل / الاستلام المطلوبة: "+v("method"),
- "منطقة التحويل (من): "+v("fromArea"),
- "منطقة التحويل (إلى): "+v("toArea"),
+ "نطاق التحويل (من): "+v("fromRegion"),\n "المنطقة (من): "+v("fromArea"),
+ "نطاق التحويل (إلى): "+v("toRegion"),\n "المنطقة (إلى): "+v("toArea"),
  "ملاحظات: "+(v("details")||"لا توجد"),
  ];
  window.location.href="https://wa.me/972598407547?text="+encodeURIComponent(lines.join("\n"));
