@@ -2502,7 +2502,7 @@ function openStoreDetails(store){
  const type=({restaurant:"مطعم",store:"متجر",cafe:"كافيه ومطعم"})[normalize(store.store_type)]||"مطعم أو متجر";
  body.replaceChildren();
  const hero=document.createElement("div");hero.className="store-modal-hero";
- const iconBox=document.createElement("div");iconBox.className="store-modal-icon";iconBox.textContent=icon(store.store_type,store.store_name);
+ const iconBox=document.createElement("div");iconBox.className="store-modal-icon";iconBox.textContent=icon(card.dataset.storeType,store.store_name);
  const heading=document.createElement("div");heading.className="store-modal-heading";
  const title=document.createElement("h2");title.textContent=name;
  const kind=document.createElement("span");kind.textContent=type;
@@ -2532,15 +2532,33 @@ document.addEventListener("click",event=>{
  if(event.target.id==="storeDetailsModal")closeStoreDetails();
 });
 document.addEventListener("keydown",event=>{if(event.key==="Escape")closeStoreDetails();});
+function inferAhmedkoStoreType(name){
+ const value=normalize(name||"");
+ if(/صيدليه|صيدليات|دواء|ادويه/.test(value))return "pharmacy";
+ if(/احذيه|شوز|shoe/.test(value))return "shoes";
+ if(/ملابس|فاشن|fashion|بوتيك/.test(value))return "clothing";
+ if(/مسمكه|سمك|بحري/.test(value))return "seafood";
+ if(/الكترون|موبايل|جوال|كمبيوتر|اتصالات/.test(value))return "electronics";
+ if(/مول|mall|سنتر تجاري/.test(value))return "mall";
+ if(/سوبر ماركت|بقاله|مواد غذائيه/.test(value))return "supermarket";
+ if(/خضار|فواكه/.test(value))return "produce";
+ if(/عطاره|توابل|بهارات/.test(value))return "spices";
+ if(/حلويات|جلاسيه|كنافه|بقلاوه/.test(value))return "sweets";
+ if(/مخبز|مخبوزات|معجنات/.test(value))return "bakery";
+ if(/كافيه|قهوه|دافنشي/.test(value))return "cafe";
+ if(/مطعم|مطبخ|شاورما|الشيف|التايلندي/.test(value))return "restaurant";
+ if(/خدمات|صيانه|مغسله|تنظيف|حلاق|صالون/.test(value))return "services";
+ return "store";
+}
 function storeCard(store){
  const card=document.createElement("article");card.className="store";
  const isHamadaFish=normalize(store.store_name).includes(normalize("مسمكة حمادة"));
  if(isHamadaFish)card.classList.add("seafood-store");
- card.dataset.storeType=String(store.store_type||"restaurant").toLowerCase();
+ card.dataset.storeType=String(store.store_type||inferAhmedkoStoreType(store.store_name)).toLowerCase();
  card.dataset.hasMenu=String(storeHasMenu(store));
  const normalizedName=normalize(store.store_name);
  const displayName=normalizedName==="فهد"?"مطعم فهد":(normalizedName==="ايوان"?"مطعم إيوان":(store.store_name||"مطعم أو متجر"));
- const typeLabel=({restaurant:"مطعم",cafe:"مقهى",sweets:"حلويات",bakery:"مخبز",food_court:"ردهة مطاعم",mall:"مول ومركز تجاري",supermarket:"سوبر ماركت",store:"متجر",grocery:"مواد غذائية",pharmacy:"صيدلية",market:"متجر"})[card.dataset.storeType]||"متجر وخدمات";
+ const typeLabel=({restaurant:"مطعم",cafe:"مقهى",sweets:"حلويات",bakery:"مخبز",food_court:"ردهة مطاعم",mall:"مول ومركز تجاري",supermarket:"سوبر ماركت",store:"متجر",grocery:"مواد غذائية",pharmacy:"صيدلية",shoes:"أحذية",clothing:"ملابس",electronics:"إلكترونيات",home:"مستلزمات منزلية",seafood:"أسماك ومسمكات",spices:"توابل وعطارة",services:"خدمات",produce:"خضار وفواكه",market:"متجر"})[card.dataset.storeType]||"متجر وخدمات";
  const hasMenu=storeHasMenu(store);
  const menuTag=hasMenu?'<span class="menu-tag">📋 منيو متوفر</span>':'<span class="menu-tag no-menu">التفاصيل متاحة</span>';
  card.innerHTML='<div class="store-visual"><div class="ico">'+icon(store.store_type,store.store_name)+'</div><span class="store-type-pill">'+esc(typeLabel)+'</span><span class="store-brand-mark">AHMEDKO</span></div><div class="store-content"><button type="button" class="store-title-button">'+esc(displayName)+'</button>'+menuTag+'<div class="meta">'+(store.address?"📍 "+esc(store.address)+"<br>":"📍 العنوان غير مضاف بعد<br>")+(store.phone?"📞 "+esc(store.phone):"📞 رقم التواصل غير منشور حالياً")+'</div><div class="actions"><button type="button" class="small dark menuButton">عرض التفاصيل</button>'+(isHamadaFish?'<a class="small dark" href="https://gazasouq.com/shop/مسمكة-ومطعم-حمادة/" target="_blank" rel="noopener noreferrer">استعراض منتجات حمادة</a>':'')+(isHamadaFish&&store.phone?'<a class="small dark" href="tel:'+esc(store.phone)+'">اتصل بالمسمكة</a>':'')+'<a class="small yellow" href="'+waLink(store)+'" target="_blank" rel="noopener">اطلب عبر أحمدكو</a></div></div>';
@@ -3061,6 +3079,13 @@ document.addEventListener("DOMContentLoaded",function(){
    filters.querySelectorAll("button").forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.filter===active)));
    filters.querySelector(".ak-filter-count")?.remove();
    if(cards.length){const count=document.createElement("span");count.className="ak-filter-count";count.textContent="المعروض: "+shown+" من "+matching;filters.appendChild(count);}
+   if(statusBox){
+    if(matching===0&&active!=="all"){
+     const labels={restaurant:"مطاعم",cafe:"مقاهٍ",pharmacy:"صيدليات",mall:"مولات",shoes:"محلات أحذية",clothing:"محلات ملابس",electronics:"متاجر إلكترونيات",supermarket:"سوبرماركت",sweets:"محلات حلويات",bakery:"مخابز",seafood:"مسمكات",spices:"عطارة وتوابل",services:"خدمات",produce:"خضار وفواكه",home:"مستلزمات منزلية",store:"متاجر"};
+     statusBox.hidden=false;statusBox.className="notice";
+     statusBox.textContent="لا توجد حالياً "+(labels[active]||"نتائج")+" منشورة للطلب داخل أحمدكو. نعمل على اعتماد الأنشطة وإضافة بياناتها بعد التأكد من استمرارها وموافقة أصحابها.";
+    }else{statusBox.hidden=true;}
+   }
    const pager=ensurePagination();
    pager.replaceChildren();
    if(matching>shown){
