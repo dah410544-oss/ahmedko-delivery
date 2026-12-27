@@ -1,6 +1,6 @@
-const CACHE_NAME = "ahmedko-live-v97";
+const CACHE_NAME = "ahmedko-live-v98";
 const appUrl = path => new URL(path, self.registration.scope).toString();
-const APP_SHELL = [appUrl("index.html"), appUrl("account.html"), appUrl("account-deletion.html"), appUrl("wallet.html"), appUrl("money-transfer.html"), appUrl("customer.html"), appUrl("admin.html"), appUrl("driver.html"), appUrl("restaurant.html"), appUrl("privacy.html"), appUrl("terms.html"), appUrl("partners.html"), appUrl("shipping.html"), appUrl("taj-menu.html"), appUrl("auto-o2-menu.js"), appUrl("manifest.webmanifest"), appUrl("icon.svg"), appUrl("live-app.js"), appUrl("app-polish.css")];
+const APP_SHELL = [appUrl("index.html"), appUrl("manifest.webmanifest"), appUrl("icon.svg"), appUrl("live-app.js"), appUrl("app-polish.css")];
 const NAVIGATION_TIMEOUT_MS = 1400;
 
 async function cacheResponse(request, response) {
@@ -72,11 +72,16 @@ self.addEventListener("fetch", event => {
       try { const lateResponse = await networkTask; if (lateResponse) return lateResponse; } catch {}
       return (await cache.match(appUrl("index.html"))) || Response.error();
     }
-    // Network-first for every same-origin asset: a manual refresh must load
-    // the newest HTML/CSS/JS immediately, while retaining offline fallback.
+    // Static assets use stale-while-revalidate: repeat visits render instantly
+    // from cache while the newest copy is fetched for the next page load.
+    const isStaticAsset = ["style", "script", "image", "font", "manifest", "worker"].includes(request.destination);
+    const networkTask = fetch(request, { cache: "no-cache" }).then(response => cacheResponse(request, response));
+    if (isStaticAsset && cached) {
+      event.waitUntil(networkTask.catch(() => {}));
+      return cached;
+    }
     try {
-      const fresh = await fetch(request, { cache: "no-cache" });
-      return await cacheResponse(request, fresh);
+      return await networkTask;
     } catch {
       if (cached) return cached;
       return Response.error();
