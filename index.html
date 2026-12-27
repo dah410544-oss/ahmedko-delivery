@@ -175,17 +175,41 @@ h1{grid-column:1;font-size:clamp(38px,5.8vw,64px);margin:17px 0 8px;line-height:
 <script>
 (async()=>{
  const button=document.getElementById("apkDownload"),label=document.getElementById("buttonText"),status=document.getElementById("downloadStatus");
+ const cacheKey="ahmedko-official-apk-metadata-v1",cacheMaxAge=12*60*60*1000;
+ const validRelease=release=>{
+  if(!release||!/^android-v[0-9]+$/i.test(release.tag_name||"")||release.draft||release.prerelease||!Array.isArray(release.assets))return null;
+  const asset=release.assets.find(item=>item.name==="app-release.apk"&&item.size>0&&item.content_type==="application/vnd.android.package-archive"&&/^sha256:[0-9a-f]{64}$/i.test(item.digest||"")&&/^https:\/\/github\.com\/dah410544-oss\/ahmedko-delivery\/releases\/download\//.test(item.browser_download_url||""));
+  return asset?{tag_name:release.tag_name,asset:{name:asset.name,size:asset.size,digest:asset.digest,browser_download_url:asset.browser_download_url}}:null;
+ };
+ const showRelease=(release,cached=false)=>{
+  if(!release?.asset)return;
+  button.href=release.asset.browser_download_url;button.removeAttribute("aria-disabled");
+  label.textContent="تحميل تطبيق أحمدكو";
+  status.textContent=release.tag_name.replace("android-","")+" · "+(release.asset.size/1048576).toFixed(1)+" ميغابايت · "+(cached?"آخر نسخة موثوقة محفوظة":"تم التحقق من الإصدار الرسمي");
+ };
+ let cached=null;
  try{
-  const response=await fetch("https://api.github.com/repos/dah410544-oss/ahmedko-delivery/releases?per_page=30",{cache:"no-store",headers:{Accept:"application/vnd.github+json"}});
-  if(!response.ok)throw new Error("release lookup failed");
-  const releases=await response.json();
-  const candidates=releases.filter(item=>/^android-v[0-9]+$/i.test(item.tag_name||"")&&!item.draft&&!item.prerelease&&Array.isArray(item.assets)).map(item=>({...item,version:Number((item.tag_name.match(/[0-9]+$/)||[])[0]||0)})).sort((a,b)=>b.version-a.version);
-  const release=candidates.find(item=>item.assets.some(asset=>asset.name==="app-release.apk"&&asset.size>0&&asset.content_type==="application/vnd.android.package-archive"&&/^sha256:[0-9a-f]{64}$/i.test(asset.digest||"")&&/^https:\/\/github\.com\/dah410544-oss\/ahmedko-delivery\/releases\/download\//.test(asset.browser_download_url||"")));
-  if(!release){label.textContent="الإصدار الرسمي قيد التجهيز";status.textContent="لا يوجد حالياً ملف APK رسمي منشور ومكتمل ببصمة تحقق؛ لن نعرض ملفاً تجريبياً.";return;}
-  const asset=release.assets.find(item=>item.name==="app-release.apk");
-  button.href=asset.browser_download_url;button.removeAttribute("aria-disabled");label.textContent="تحميل تطبيق أحمدكو";
-  status.textContent=release.tag_name.replace("android-","")+" · "+(asset.size/1048576).toFixed(1)+" ميغابايت · ملف رسمي ببصمة SHA-256";
- }catch(e){label.textContent="تعذّر التحقق من التحميل";status.textContent="تعذّر الاتصال بمصدر الإصدارات الرسمي. أعد تحميل الصفحة لاحقاً.";}
+  const saved=JSON.parse(localStorage.getItem(cacheKey)||"null");
+  if(saved&&Date.now()-saved.checkedAt<cacheMaxAge&&saved.release?.asset?.browser_download_url&&/^sha256:[0-9a-f]{64}$/i.test(saved.release.asset.digest||"")){cached=saved.release;showRelease(cached,true);}
+ }catch(_){}
+ try{
+  let release=null;
+  const latest=await fetch("https://api.github.com/repos/dah410544-oss/ahmedko-delivery/releases/latest",{cache:"default",headers:{Accept:"application/vnd.github+json"}});
+  if(latest.ok)release=validRelease(await latest.json());
+  if(!release){
+   const fallback=await fetch("https://api.github.com/repos/dah410544-oss/ahmedko-delivery/releases?per_page=5",{cache:"default",headers:{Accept:"application/vnd.github+json"}});
+   if(!fallback.ok)throw new Error("release lookup failed");
+   const releases=await fallback.json();
+   const candidates=releases.map(validRelease).filter(Boolean).sort((a,b)=>Number((b.tag_name.match(/[0-9]+$/)||[])[0]||0)-Number((a.tag_name.match(/[0-9]+$/)||[])[0]||0));
+   release=candidates[0]||null;
+  }
+  if(!release)throw new Error("no verified official APK release");
+  showRelease(release,false);
+  try{localStorage.setItem(cacheKey,JSON.stringify({checkedAt:Date.now(),release}));}catch(_){}
+ }catch(e){
+  if(cached){status.textContent=status.textContent+" · تعذّر تحديث معلومات الإصدار الآن.";}
+  else{label.textContent="تعذّر التحقق من التحميل";status.textContent="تعذّر الاتصال بمصدر الإصدارات الرسمي. أعد تحميل الصفحة لاحقاً.";}
+ }
 })();
 </script>
 </body>
