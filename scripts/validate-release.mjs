@@ -404,4 +404,21 @@ if (!adminPage.includes('id="store-link-form"') ||
   throw new Error("Admin-only restaurant account linking must be present in the portal and protected by an admin-checked RPC.");
 }
 
+
+// Public website routes must include both Masarat pages and support places not listed in presets.
+const publicShippingPage = await readFile("shipping.html", "utf8");
+const publicTransferPage = await readFile("money-transfer.html", "utf8");
+const pagesWorkflow = await readFile(".github/workflows/deploy-pages.yml", "utf8");
+if (!pagesWorkflow.includes("cp shipping.html site/shipping.html") ||
+    !publicShippingPage.includes('id="originCityOther"') ||
+    !publicShippingPage.includes('id="destinationCityOther"') ||
+    !publicShippingPage.includes('value="__other__"') ||
+    !publicShippingPage.includes('areaValue("originCity","originCityOther")') ||
+    !publicTransferPage.includes('id="fromAreaOther"') ||
+    !publicTransferPage.includes('id="toAreaOther"') ||
+    !publicTransferPage.includes('value="__other__"') ||
+    !publicTransferPage.includes('areaValue("fromArea","fromAreaOther")')) {
+  throw new Error("Public Masarat pages must be deployed at the root and allow customers to enter an unlisted origin or destination area.");
+}
+
 console.log("AHMEDKO release validation passed: app pages, offline shell, email OTP with backup phone contact, WhatsApp fallback, privacy-minimized Masarat interest page, wallet ledger, private receipt storage, manual pricing, wallet checkout, Snowinu catalog seed and protected partner flows.");
