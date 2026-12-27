@@ -4,6 +4,7 @@ const requiredFiles = [
   "www/index.html",
   "www/download.html",
   "www/account.html",
+  "www/account-deletion.html",
   "www/wallet.html",
   "www/money-transfer.html",
   "www/customer.html",
@@ -76,6 +77,19 @@ for (const file of whatsappAuditFiles) {
 const whatsappShortcut = manifest.shortcuts?.find(item => item.name === "اطلب عبر واتساب");
 if (whatsappShortcut?.url !== "https://wa.me/972598407547") {
   throw new Error("The installed app WhatsApp shortcut must use the official AHMEDKO number.");
+}
+const deletionPage = await readFile("www/account-deletion.html", "utf8");
+const accountPage = await readFile("www/account.html", "utf8");
+const privacyPage = await readFile("www/privacy.html", "utf8");
+const adminPage = await readFile("www/admin.html", "utf8");
+if (!deletionPage.includes("account_deletion_requests") ||
+    !deletionPage.includes("shouldCreateUser:false") ||
+    !deletionPage.includes("verifyOtp") ||
+    !accountPage.includes('href="account-deletion.html"') ||
+    !privacyPage.includes('href="./account-deletion.html"') ||
+    !adminPage.includes('id="page-deletions"') ||
+    !adminPage.includes('table-account_deletion_requests')) {
+  throw new Error("Account deletion must be available from the app, from a public web URL, and visible to admins for processing.");
 }
 const moneyTransfer = await readFile("www/money-transfer.html", "utf8");
 if (!moneyTransfer.includes("سيتواصل معك فريق أحمدكو لمتابعة الطلب واستكمال الترتيبات") ||
@@ -198,7 +212,7 @@ if (!appSource.includes('id="akHomeSearch"') ||
 }
 
 for (const file of [
-  "www/index.html", "www/account.html", "www/wallet.html", "www/money-transfer.html",
+  "www/index.html", "www/account.html", "www/account-deletion.html", "www/wallet.html", "www/money-transfer.html",
   "www/customer.html", "www/driver.html", "www/restaurant.html", "www/admin.html", "www/partners.html"
 ]) {
   const source = await readFile(file, "utf8");
@@ -213,7 +227,7 @@ for (const file of [
 // New Supabase publishable keys (sb_publishable_*) are API keys, not JWTs.
 // Raw REST/RPC fetch calls must send them in apikey only, never as Bearer tokens.
 for (const file of [
-  "www/index.html", "www/account.html", "www/wallet.html", "www/customer.html",
+  "www/index.html", "www/account.html", "www/account-deletion.html", "www/wallet.html", "www/customer.html",
   "www/driver.html", "www/restaurant.html", "www/admin.html", "www/live-app.js"
 ]) {
   const source = await readFile(file, "utf8");
