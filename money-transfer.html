@@ -101,10 +101,8 @@ document.getElementById("transferForm").addEventListener("submit",function(e){
  "هاتف المستلم: "+(v("recipientPhone")||"غير متوفر"),
  "المبلغ والعملة: "+v("amount")+" "+v("currency"),
  "طريقة التحويل / الاستلام المطلوبة: "+v("method"),
- "نطاق التحويل (من): "+v("fromRegion"),
- "المنطقة (من): "+areaValue("fromArea","fromAreaOther"),
- "نطاق التحويل (إلى): "+v("toRegion"),
- "المنطقة (إلى): "+areaValue("toArea","toAreaOther"),
+ "عنوان الاستلام: "+v("fromArea"),
+ "عنوان التسليم: "+v("toArea"),
  "ملاحظات: "+(v("details")||"لا توجد"),
  ];
  window.location.href="https://wa.me/972598407547?text="+encodeURIComponent(lines.join("\n"));
