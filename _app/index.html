@@ -2997,23 +2997,24 @@ document.addEventListener("DOMContentLoaded",function(){
   filters.dataset.ready="1";
   let active="all",timer=0,frame=0;
   const classify=card=>{
-   const type=(card.dataset.storeType||"").toLowerCase();
-   const name=(card.querySelector(".store-title-button")?.textContent||"").toLowerCase();
+   const clean=value=>String(value||"").toLowerCase().replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/[\u064B-\u065F]/g,"").replace(/\s+/g," ").trim();
+   const type=clean(card.dataset.storeType);
+   const name=clean(card.querySelector(".store-title-button")?.textContent||"");
    const value=type+" "+name;
-   if(/سمك|مسمكه|بحري/.test(value))return "seafood";
-   if(/spice|herb|عطار|توابل|بهار|بهارات|أعشاب|اعشاب|مكسرات/.test(value))return "spices";
-   if(/clothing|fashion|ملابس|أزياء|ازياء|ألبسة|البسة|بوتيك/.test(value))return "clothing";
-   if(/shoe|footwear|أحذية|احذية|حذاء|جزمة|جزم/.test(value))return "shoes";
-   if(/electronic|mobile|phone|إلكترون|الكترون|هواتف|موبايل|جوال|كمبيوتر/.test(value))return "electronics";
-   if(/home goods|household|منزلي|أدوات منزل|ادوات منزل|مفروشات|أثاث|اثاث/.test(value))return "home";
-   if(/mall|shopping center|مول|مولات|مركز تجاري|مراكز تجاريه/.test(value))return "mall";
+   if(/seafood|fish|سمك|مسمكه|بحري/.test(value))return "seafood";
+   if(/spice|herb|عطار|توابل|بهار|اعشاب|مكسرات/.test(value))return "spices";
+   if(/clothing|fashion|ملابس|ازياء|البسه|بوتيك/.test(value))return "clothing";
+   if(/shoe|footwear|احذيه|حذاء|جزمه|جزم/.test(value))return "shoes";
+   if(/electronic|mobile|phone|الكترون|هواتف|موبايل|جوال|كمبيوتر/.test(value))return "electronics";
+   if(/home goods|household|منزلي|ادوات منزل|مفروشات|اثاث/.test(value))return "home";
+   if(/mall|shopping center|مول|مركز تجاري/.test(value))return "mall";
    if(/pharmacy|صيدليه|صيدليات|دواء|ادويه|مستلزمات طبيه/.test(value))return "pharmacy";
-   if(/service|خدمات|صيانة|صيانه|مغسله|تنظيف|حلاق|صالون/.test(value))return "services";
-   if(/restaurant|مطعم|مطبخ|ملحمه|ملحمة/.test(value))return "restaurant";
-   if(/cafe|coffee|كافيه|مقهى|قهوة/.test(value))return "cafe";
-   if(/supermarket|grocery|market|سوبر|بقال|تموين|مواد غذائية/.test(value))return "supermarket";
+   if(/service|خدمات|صيانه|مغسله|تنظيف|حلاق|صالون/.test(value))return "services";
+   if(/restaurant|مطعم|مطبخ|ملحمه/.test(value))return "restaurant";
+   if(/cafe|coffee|كافيه|مقهي|قهوه/.test(value))return "cafe";
+   if(/supermarket|grocery|market|سوبر|بقال|تموين|مواد غذائيه/.test(value))return "supermarket";
    if(/produce|fruit|vegetable|خضار|فواكه|خضروات/.test(value))return "produce";
-   if(/sweet|sweets|حلويات|باتيسري|بقلاوة|كنافة|كيك/.test(value))return "sweets";
+   if(/sweet|sweets|حلويات|باتيسري|بقلاوه|كنافه|كيك/.test(value))return "sweets";
    if(/bakery|مخبز|مخبوزات|معجنات|خبز/.test(value))return "bakery";
    return "store";
   };
@@ -3053,6 +3054,10 @@ document.addEventListener("DOMContentLoaded",function(){
     card.hidden=!withinPage;
     if(withinPage)shown++;
    });
+   // Product search hits must not leak into a different selected business category.
+   grid.querySelectorAll(".product-result").forEach(card=>{
+    card.hidden=!(active==="all"||active==="menu");
+   });
    filters.querySelectorAll("button").forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.filter===active)));
    filters.querySelector(".ak-filter-count")?.remove();
    if(cards.length){const count=document.createElement("span");count.className="ak-filter-count";count.textContent="المعروض: "+shown+" من "+matching;filters.appendChild(count);}
@@ -3074,9 +3079,9 @@ document.addEventListener("DOMContentLoaded",function(){
   const schedule=()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>apply(true));};
   new MutationObserver(schedule).observe(grid,{childList:true});
   if(search&&form)search.addEventListener("input",()=>{clearTimeout(timer);timer=setTimeout(()=>form.requestSubmit(),320);});
-  const restaurantFilter=filters.querySelector('[data-filter="restaurant"]');
-  if(restaurantFilter){filters.querySelectorAll("button[data-filter]").forEach(button=>button.setAttribute("aria-pressed",String(button===restaurantFilter)));}
-  apply();
+  // Keep the visual selection synchronized with the actual initial filter (all).
+   filters.querySelectorAll("button[data-filter]").forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.filter===active)));
+   apply();
  };
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot,{once:true});else boot();
 })();
