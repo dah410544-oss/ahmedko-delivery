@@ -2749,6 +2749,9 @@ async function init(){
  canonicalRestaurantPlaces.forEach(place=>{const key=restaurantNameKey(place.store_name);if(!stores.some(store=>restaurantNameKey(store.store_name)===key))stores.push({...place});});
  // Keep verified local partner listings visible if a database refresh omits them; database records remain authoritative.
  verifiedLocalPlaces.forEach(place=>{const key=restaurantNameKey(place.store_name);if(!stores.some(store=>restaurantNameKey(store.store_name)===key))stores.push({...place});});
+ stores=stores.filter(store=>store&&typeof store==="object");
+ products=products.filter(product=>product&&typeof product==="object");
+ categories=categories.filter(category=>category&&typeof category==="object");
  stores.sort((a,b)=>Number(storeHasMenu(b))-Number(storeHasMenu(a)));
  const uniqueStores=[],uniqueRestaurantKeys=new Set();
  stores.forEach(store=>{const key=restaurantNameKey(store.store_name);if(!uniqueRestaurantKeys.has(key)){uniqueStores.push(store);uniqueRestaurantKeys.add(key);}});
@@ -2797,6 +2800,9 @@ async function init(){
  }
  const autoMenuStore=stores.find(s=>normalize(s.store_name).includes(normalize("أوتو"))||normalize(s.store_name).includes("o2"));
  if(autoMenuStore&&Array.isArray(window.AUTO_O2_MENU))mergeLocalMenu(autoMenuStore.id,window.AUTO_O2_MENU);
+ stores=stores.filter(store=>store&&typeof store==="object");
+ products=products.filter(product=>product&&typeof product==="object");
+ categories=categories.filter(category=>category&&typeof category==="object");
  if(searchBox.value.trim())filterRestaurants();else render(stores);
  if(results.some(r=>r.status==="rejected")&&stores.length)setStatus("تظهر المطاعم المتاحة. تعذر تحديث بعض البيانات من الخادم الآن؛ يمكنك البحث واستخدام البيانات المحفوظة.",true);
  else{setStatus("تم تحديث بيانات أحمدكو.");setTimeout(()=>{if(statusBox.textContent==="تم تحديث بيانات أحمدكو.")statusBox.hidden=true;},3500);}
@@ -2962,14 +2968,17 @@ async function sendAssistantQuery(value){
  const submit=document.querySelector("#ahmedkoAssistantForm button[type='submit']");
  assistantBusy=true;if(submit)submit.disabled=true;
  try{
+  // Guard the AI payload against sparse/undefined rows left by local catalogue fallbacks.
+  const safeStores=(Array.isArray(stores)?stores:[]).filter(store=>store&&typeof store==="object");
+  const safeProducts=(Array.isArray(products)?products:[]).filter(product=>product&&typeof product==="object");
   const catalog={
-   stores:(Array.isArray(stores)?stores:[]).slice(0,45).map(store=>({
+   stores:safeStores.slice(0,45).map(store=>({
     name:store.store_name||"",
-    type:store.store_type||inferAhmedkoStoreType(store.store_name),
+    type:store.store_type||inferAhmedkoStoreType(store.store_name||""),
     address:store.address||""
    })),
-   products:(Array.isArray(products)?products:[]).slice(0,55).map(product=>{
-    const owner=stores.find(item=>String(item.id)===String(product.store_id));
+   products:safeProducts.slice(0,55).map(product=>{
+    const owner=safeStores.find(item=>String(item.id)===String(product.store_id));
     return {name:product.name||"",store:owner?.store_name||"",description:product.description||"",price:product.price??null};
    })
   };
