@@ -100,7 +100,7 @@ function bindAreas(regionId,areaId){
   area.replaceChildren();
   const first=document.createElement("option");first.value="";first.textContent="اختر المنطقة";area.appendChild(first);
   (places[region.value]||[]).forEach(name=>{const option=document.createElement("option");option.value=name;option.textContent=name;area.appendChild(option);});
-  const other=document.createElement("option");other.value="__other__";other.textContent="منطقة أخرى";area.appendChild(other);
+  const other=document.createElement("option");other.value="__other__";other.textContent="منطقة أخرى";area.appendChild(other);area.dispatchEvent(new Event("change"));
  });
 }
 bindAreas("fromRegion","fromArea");bindAreas("toRegion","toArea");
