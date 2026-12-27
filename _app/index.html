@@ -2621,7 +2621,7 @@ function storeCard(store){
  const card=document.createElement("article");card.className="store";
  const isHamadaFish=normalize(store.store_name).includes(normalize("مسمكة حمادة"));
  if(isHamadaFish)card.classList.add("seafood-store");
- card.dataset.storeType=String(store.store_type||inferAhmedkoStoreType(store.store_name)).toLowerCase();
+ card.dataset.storeType=isHamadaFish?"seafood":String(store.store_type||inferAhmedkoStoreType(store.store_name)).toLowerCase();
  card.dataset.hasMenu=String(storeHasMenu(store));
  const normalizedName=normalize(store.store_name);
  const displayName=normalizedName==="فهد"?"مطعم فهد":(normalizedName==="ايوان"?"مطعم إيوان":(store.store_name||"مطعم أو متجر"));
