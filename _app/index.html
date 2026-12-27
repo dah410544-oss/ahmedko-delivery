@@ -1490,6 +1490,20 @@ body.ak-native-app .ak-app-trust{line-height:1.8!important}
 @media(hover:hover){.card:hover,.store:hover{box-shadow:0 15px 32px #0003}}
 @media(prefers-reduced-motion:reduce){.hero .eyebrow,.hero h1,.hero p,.hero .btn,.hero:after{animation:none!important}.ak-reveal{opacity:1!important;transform:none!important;transition:none!important}.card,.store,.btn,.small{transition:none!important}}
 </style>
+<style id="ahmedko-home-space-speed-v4">
+/* Remove the oversized empty fold in the Android app and keep the catalogue close to the home actions. */
+body.ak-native-app #akAppHome{height:auto!important;min-height:0!important;margin-top:8px!important;margin-bottom:0!important;padding-bottom:12px!important}
+body.ak-native-app main{margin-top:0!important;padding-top:0!important}
+body.ak-native-app #market{min-height:0!important;height:auto!important;margin-top:0!important;padding-top:14px!important;padding-bottom:calc(92px + env(safe-area-inset-bottom))!important;scroll-margin-top:72px!important}
+body.ak-native-app #market .heading{margin-top:0!important;margin-bottom:10px!important}
+body.ak-native-app #market .toolbar{margin-top:10px!important}
+body.ak-native-app #market .search-hint{margin-bottom:9px!important}
+body.ak-native-app .ak-home-quickbar{margin-bottom:8px!important}
+body.ak-native-app .ak-app-trust{margin-bottom:0!important}
+body.ak-native-app #storeGrid{content-visibility:auto;contain-intrinsic-size:1px 900px}
+body.ak-native-app .store[hidden]{display:none!important}
+body.ak-native-app .ak-store-filters button{min-height:38px!important}
+</style>
 </head>
 <body>
 <script id="ahmedko-native-app-mode">
@@ -1662,7 +1676,10 @@ body.ak-native-app .ak-app-trust{line-height:1.8!important}
  <button type="button" data-filter="shoes" aria-pressed="false">👟 الأحذية</button>
  <button type="button" data-filter="electronics" aria-pressed="false">📱 الإلكترونيات</button>
  <button type="button" data-filter="home" aria-pressed="false">🏠 المنزل والأدوات</button>
- <button type="button" data-filter="store" aria-pressed="false">🏬 متاجر متنوعة</button>
+ <button type="button" data-filter="mall" aria-pressed="false">🏬 المولات والمراكز</button>
+ <button type="button" data-filter="pharmacy" aria-pressed="false">💊 الصيدليات</button>
+ <button type="button" data-filter="services" aria-pressed="false">🧰 خدمات متنوعة</button>
+ <button type="button" data-filter="store" aria-pressed="false">🏪 متاجر متنوعة</button>
  <button type="button" data-filter="menu" aria-pressed="false">📋 لديها منيو</button>
 </div>
  <div id="storeStatus" class="notice" role="status">جارٍ تحميل بيانات المطاعم والمتاجر…</div>
@@ -2977,7 +2994,7 @@ document.addEventListener("DOMContentLoaded",function(){
   const filters=document.getElementById("ahmedko-store-filters"),grid=document.getElementById("storeGrid"),search=document.getElementById("storeSearch"),form=document.getElementById("storeSearchForm");
   if(!filters||!grid||filters.dataset.ready)return;
   filters.dataset.ready="1";
-  let active="restaurant",timer=0,frame=0;
+  let active="all",timer=0,frame=0;
   const classify=card=>{
    const type=(card.dataset.storeType||"").toLowerCase();
    const name=(card.querySelector(".store-title-button")?.textContent||"").toLowerCase();
@@ -2988,7 +3005,10 @@ document.addEventListener("DOMContentLoaded",function(){
    if(/shoe|footwear|أحذية|احذية|حذاء|جزمة|جزم/.test(value))return "shoes";
    if(/electronic|mobile|phone|إلكترون|الكترون|هواتف|موبايل|جوال|كمبيوتر/.test(value))return "electronics";
    if(/home goods|household|منزلي|أدوات منزل|ادوات منزل|مفروشات|أثاث|اثاث/.test(value))return "home";
-   if(/restaurant|مطعم|مطبخ/.test(value))return "restaurant";
+   if(/mall|shopping center|مول|مولات|مركز تجاري|مراكز تجاريه/.test(value))return "mall";
+   if(/pharmacy|صيدليه|صيدليات|دواء|ادويه|مستلزمات طبيه/.test(value))return "pharmacy";
+   if(/service|خدمات|صيانة|صيانه|مغسله|تنظيف|حلاق|صالون/.test(value))return "services";
+   if(/restaurant|مطعم|مطبخ|ملحمه|ملحمة/.test(value))return "restaurant";
    if(/cafe|coffee|كافيه|مقهى|قهوة/.test(value))return "cafe";
    if(/supermarket|grocery|market|سوبر|بقال|تموين|مواد غذائية/.test(value))return "supermarket";
    if(/produce|fruit|vegetable|خضار|فواكه|خضروات/.test(value))return "produce";
@@ -3007,7 +3027,7 @@ document.addEventListener("DOMContentLoaded",function(){
    return pagination;
   };
   const apply=(reset=false)=>{
-   if(reset)pageLimit=active==="restaurant"?5:9;
+   if(reset)pageLimit=active==="all"?9:active==="restaurant"?5:9;
    const cards=[...grid.querySelectorAll(".store")];let matching=0,shown=0;
    cards.forEach(card=>{
     const category=classify(card);
