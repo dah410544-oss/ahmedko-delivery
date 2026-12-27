@@ -546,3 +546,54 @@ body.ak-native-app #storeGrid .store .actions>*{
  body.ak-native-app #storeGrid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important}
  body.ak-native-app #akAppHome .ak-home-hero{min-height:260px!important;padding:30px!important}
 }
+
+/* AHMEDKO merchant cards — clear visual identity without fake photos or ratings */
+body.ak-native-app #storeGrid .store{overflow:hidden!important;padding:0!important;gap:0!important}
+body.ak-native-app #storeGrid .store-visual{
+ position:relative!important;display:flex!important;align-items:center!important;justify-content:center!important;
+ min-height:104px!important;padding:14px!important;overflow:hidden!important;
+ background:
+  radial-gradient(circle at 82% 18%,rgba(245,195,43,.22),transparent 30%),
+  linear-gradient(135deg,#071a35 0%,#102849 65%,#1b4169 100%)!important;
+}
+body.ak-native-app #storeGrid .store-visual:after{
+ content:""!important;position:absolute!important;inset:auto -18px -48px auto!important;
+ width:120px!important;height:120px!important;border:1px solid #f5c32b30!important;
+ border-radius:50%!important;box-shadow:0 0 0 14px #f5c32b0d,0 0 0 29px #f5c32b08!important;
+}
+body.ak-native-app #storeGrid .store-visual .ico{
+ position:relative!important;z-index:1!important;display:grid!important;place-items:center!important;
+ width:58px!important;height:58px!important;margin:0!important;border:1px solid #f5c32b88!important;
+ border-radius:18px!important;background:linear-gradient(145deg,#fff9e8,#f8e4a4)!important;
+ color:#102849!important;font-size:27px!important;box-shadow:0 7px 17px #0003!important;
+}
+body.ak-native-app #storeGrid .store-type-pill{
+ position:absolute!important;z-index:2!important;top:9px!important;right:9px!important;
+ padding:4px 8px!important;border:1px solid #ffffff30!important;border-radius:99px!important;
+ background:#ffffff18!important;color:#fff!important;font-size:9px!important;font-weight:850!important;
+}
+body.ak-native-app #storeGrid .store-brand-mark{
+ position:absolute!important;z-index:2!important;bottom:8px!important;left:10px!important;
+ color:#f5d77d!important;font-size:8px!important;font-weight:950!important;letter-spacing:1.5px!important;
+}
+body.ak-native-app #storeGrid .store-content{display:flex!important;flex-direction:column!important;align-items:stretch!important;padding:11px!important;min-width:0!important}
+body.ak-native-app #storeGrid .store-content .store-title-button{
+ display:block!important;width:100%!important;text-align:right!important;margin:0 0 7px!important;
+ font-size:13px!important;line-height:1.55!important;
+}
+body.ak-native-app #storeGrid .store-content .menu-tag{
+ display:inline-flex!important;align-self:flex-start!important;align-items:center!important;
+ min-height:23px!important;margin:0 0 7px!important;padding:3px 8px!important;
+ border:1px solid #d9eadf!important;border-radius:8px!important;background:#eff8f1!important;
+ color:#24623a!important;font-size:9px!important;font-weight:900!important;
+}
+body.ak-native-app #storeGrid .store-content .menu-tag.no-menu{
+ border-color:#e5eaf1!important;background:#f4f6f9!important;color:#66758a!important;
+}
+body.ak-native-app #storeGrid .store-content .meta{min-height:37px!important;overflow-wrap:anywhere!important}
+body.ak-native-app #storeGrid .store-content .actions{display:grid!important;grid-template-columns:1fr!important;gap:6px!important;margin-top:auto!important}
+body.ak-native-app #storeGrid .store-content .actions>*{width:100%!important;min-height:37px!important}
+@media(min-width:700px){
+ body.ak-native-app #storeGrid .store-visual{min-height:125px!important}
+ body.ak-native-app #storeGrid .store-content{padding:14px!important}
+}
