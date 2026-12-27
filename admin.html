@@ -311,6 +311,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
  <button class="nav-button" data-page="drivers">🛵 السائقون</button>
  <button class="nav-button" data-page="stores">🏪 المتاجر</button>
  <button class="nav-button" data-page="candidates">📋 الشركاء المرشحون</button>
+ <button class="nav-button" data-page="deletions">🗑️ طلبات حذف الحساب</button>
  <button class="nav-button" data-page="menus">🍽️ القوائم والمنتجات</button>
  <button class="nav-button" data-page="regions">📍 المناطق</button>
  <button class="nav-button" data-page="rates">💬 أجرة التوصيل عبر واتساب</button>
@@ -431,6 +432,16 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
   <p class="muted">هذه القائمة داخلية للإدارة فقط. لا تظهر للزبائن ولا تستقبل طلبات حتى تأكيد التشغيل والعنوان والهاتف، والحصول على موافقة الصور، ومراجعة المنيو والأسعار وربط حساب المتجر.</p>
   <div class="toolbar"><input class="search" data-table="store_catalog_candidates" placeholder="ابحث عن مطعم أو كافيه أو حلويات"><button type="button" class="primary" id="refresh-candidates">تحديث القائمة</button></div>
   <div id="table-store_catalog_candidates" class="muted">جارٍ التحميل...</div>
+ </div>
+</section>
+
+<section class="page" id="page-deletions">
+ <h2 class="section-title">طلبات حذف الحساب والبيانات</h2>
+ <div class="panel">
+  <h3>طلبات العملاء الموثّقة</h3>
+  <p class="muted">تظهر هنا طلبات الحذف بعد تحقق العميل من بريده الإلكتروني. راجع هوية صاحب الطلب، ثم نفّذ الحذف أو إخفاء الهوية وفق الالتزامات القانونية والمحاسبية. لا تحذف سجلات مالية أو طلبات يجب الاحتفاظ بها دون مراجعة.</p>
+  <div class="toolbar"><input class="search" data-table="account_deletion_requests" placeholder="بحث بالبريد أو حالة الطلب"><button type="button" class="primary" id="refresh-deletions">تحديث الطلبات</button></div>
+  <div id="table-account_deletion_requests" class="muted">جارٍ التحميل...</div>
  </div>
 </section>
 
@@ -666,6 +677,10 @@ const tableConfig = {
   title:"الشركاء المرشحون",
   columns:["candidate_name","business_type","city","area","phone","instagram_url","facebook_url","website_url","menu_url","price_notes","last_activity_date","verification_status","image_permission_status","notes"]
  },
+ account_deletion_requests:{
+  title:"طلبات حذف الحساب",
+  columns:["id","email","status","reason","created_at","reviewed_at","reviewed_by","office_note"]
+ },
  regions:{
   title:"المناطق",
   columns:["id","name","is_active","created_at"]
@@ -704,12 +719,13 @@ function showPage(name,fromHistory=false){
 }
 window.addEventListener("popstate",()=>{
  const requested=location.hash.replace(/^#/,"");
- const allowed=["home","orders","drivers","stores","candidates","menus","regions","rates","finance","wallet","announcements","diagnostics"];
+ const allowed=["home","orders","drivers","stores","candidates","deletions","menus","regions","rates","finance","wallet","announcements","diagnostics"];
  const page=allowed.includes(requested)?requested:"home";
  showPage(page,true);
  if(page==="menus")loadMenuManager();
  if(page==="stores")loadStoreLinkOptions();
  if(page==="candidates")loadTable("store_catalog_candidates");
+ if(page==="deletions")loadTable("account_deletion_requests");
  if(page==="wallet")loadWalletTopups();
 });
 
@@ -719,6 +735,7 @@ document.querySelectorAll(".nav-button").forEach(button=>{
   if(button.dataset.page==="menus")loadMenuManager();
   if(button.dataset.page==="stores")loadStoreLinkOptions();
   if(button.dataset.page==="candidates")loadTable("store_catalog_candidates");
+  if(button.dataset.page==="deletions")loadTable("account_deletion_requests");
   if(button.dataset.page==="wallet")loadWalletTopups();
  });
 });
@@ -896,6 +913,7 @@ function renderTable(name,search=""){
 }
 
 $("refresh-candidates")?.addEventListener("click",()=>loadTable("store_catalog_candidates"));
+$("refresh-deletions")?.addEventListener("click",()=>loadTable("account_deletion_requests"));
 
 document.querySelectorAll(".search").forEach(input=>{
  input.addEventListener("input",()=>{
