@@ -3207,5 +3207,33 @@ body.ak-native-app #market {
 })();
 </script>
 
+<style id="ahmedko-native-trust-to-market-gap-fix">
+/* Keep the restaurant catalogue directly after the trust note in the Android app. */
+@media (max-width: 699px) {
+  body.ak-native-app #akAppHome {
+    margin-bottom: 0 !important;
+    padding-bottom: 8px !important;
+  }
+  body.ak-native-app #publicAnnouncement {
+    display: none !important;
+    height: 0 !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+  }
+  body.ak-native-app main {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+  }
+  body.ak-native-app #market {
+    display: block !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin-top: 0 !important;
+    padding-top: 10px !important;
+  }
+}
+</style>
 </body>
 </html>
