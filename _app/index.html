@@ -2922,9 +2922,47 @@ function assistantReply(raw){
  const box=say("أنا معك 💛 حتى أساعدك صح، احكيلي بالتحديد: هل تريد طلب توصيل، البحث عن مطعم أو وجبة، معرفة أجرة مشوار، متابعة طلب، أم حل مشكلة؟ اكتبها بطريقتك العادية، وسأتابع معك خطوة بخطوة.");
  ["طلب توصيل","البحث عن مطعم","أجرة التوصيل","متابعة طلب","مشكلة في طلب"].forEach(label=>assistantAction(box,label,()=>sendAssistantQuery(label)));
 }
-function sendAssistantQuery(value){
- const query=String(value||"").trim();if(!query)return;
- assistantBubble(query,"user");assistantInput.value="";assistantReply(query);
+let assistantConversation=[];
+let assistantBusy=false;
+async function sendAssistantQuery(value){
+ const query=String(value||"").trim();if(!query||assistantBusy)return;
+ assistantBubble(query,"user");assistantInput.value="";
+ assistantConversation.push({role:"user",content:query});
+ assistantConversation=assistantConversation.slice(-12);
+ const typing=assistantBubble("لحظة، أفكر في سؤالك…","bot");
+ const submit=document.querySelector("#ahmedkoAssistantForm button[type='submit']");
+ assistantBusy=true;if(submit)submit.disabled=true;
+ try{
+  const catalog={
+   stores:(Array.isArray(stores)?stores:[]).slice(0,45).map(store=>({
+    name:store.store_name||"",
+    type:store.store_type||inferAhmedkoStoreType(store.store_name),
+    address:store.address||""
+   })),
+   products:(Array.isArray(products)?products:[]).slice(0,55).map(product=>{
+    const owner=stores.find(item=>String(item.id)===String(product.store_id));
+    return {name:product.name||"",store:owner?.store_name||"",description:product.description||"",price:product.price??null};
+   })
+  };
+  const response=await fetch(SUPABASE_URL+"/functions/v1/ahmedko-assistant",{
+   method:"POST",
+   headers:{"Content-Type":"application/json","apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY},
+   body:JSON.stringify({messages:assistantConversation,catalog})
+  });
+  const result=await response.json().catch(()=>({}));
+  typing.remove();
+  if(!response.ok||!result.reply)throw new Error(result.message||"assistant unavailable");
+  assistantConversation.push({role:"assistant",content:String(result.reply)});
+  assistantConversation=assistantConversation.slice(-12);
+  assistantBubble(String(result.reply),"bot");
+ }catch(error){
+  console.warn("AHMEDKO AI assistant fallback:",error);
+  typing.remove();
+  assistantConversation.pop();
+  assistantReply(query);
+ }finally{
+  assistantBusy=false;if(submit)submit.disabled=false;
+ }
 }
 assistantToggle.addEventListener("click",()=>{
  assistantPanel.hidden=!assistantPanel.hidden;
