@@ -105,7 +105,7 @@ footer{padding-top:20px;text-align:center;color:#aabbd0;font-size:11px}
 
 <div class="field"><label for="originCity">عنوان الاستلام</label><input id="originCity" name="originCity" maxlength="180" placeholder="المدينة، الحي، الشارع، وأقرب معلم" required></div>
 
-<div class="field"><label for="destinationCity">المنطقة (إلى)</label><select id="destinationCity" name="destinationCity" required><option value="">اختر المنطقة</option></select><div class="field" id="destinationCityOtherWrap" hidden><label for="destinationCityOther">اكتب منطقة الوصول</label><input id="destinationCityOther" name="destinationCityOther" maxlength="90" placeholder="اسم المدينة أو البلدة أو الحي"></div><p class="hint">إذا لم تجد منطقتك، اختر «منطقة أخرى» واكتب اسمها.</p></div>
+<div class="field"><label for="destinationCity">عنوان التسليم</label><input id="destinationCity" name="destinationCity" maxlength="180" placeholder="المدينة، الحي، الشارع، وأقرب معلم" required></div>
 <div class="field"><label for="recipient">اسم المستلم</label><input id="recipient" name="recipient" required maxlength="70" placeholder="اسم المستلم"></div>
 <div class="field"><label for="recipientPhone">هاتف المستلم</label><input id="recipientPhone" name="recipientPhone" type="tel" inputmode="tel" required maxlength="24" placeholder="رقم هاتف المستلم"></div>
 <div class="field"><label for="amount">مبلغ التحويل</label><input id="amount" name="amount" type="number" min="1" step="0.01" required inputmode="decimal" placeholder="أدخل المبلغ"></div>
@@ -134,10 +134,8 @@ footer{padding-top:20px;text-align:center;color:#aabbd0;font-size:11px}
    "مرحباً أحمدكو، أود متابعة طلب تحويل أموال إلى قطاع غزة.",
    "اسم المرسل: "+value("sender"),
    "هاتف المرسل: "+value("senderPhone"),
-   "نطاق الإرسال: "+value("origin"),
-   "المدينة / القرية / المخيم / الحي (من): "+areaValue("originCity","originCityOther"),
-   "نطاق الوصول: "+value("destination"),
-   "المدينة / القرية / المخيم / الحي (إلى): "+areaValue("destinationCity","destinationCityOther"),
+   "عنوان الاستلام: "+value("originCity"),
+   "عنوان التسليم: "+value("destinationCity"),
    "اسم المستلم: "+value("recipient"),
    "هاتف المستلم: "+value("recipientPhone"),
    "مبلغ التحويل: "+value("amount"),
