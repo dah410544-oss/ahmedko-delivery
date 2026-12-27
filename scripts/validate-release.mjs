@@ -4,6 +4,7 @@ const requiredFiles = [
   "www/index.html",
   "www/download.html",
   "www/account.html",
+  "account-deletion.html",
   "www/account-deletion.html",
   "www/wallet.html",
   "www/money-transfer.html",
