@@ -412,11 +412,11 @@ const pagesWorkflow = await readFile(".github/workflows/deploy-pages.yml", "utf8
 if (!pagesWorkflow.includes("cp shipping.html site/shipping.html") ||
     !publicShippingPage.includes('id="originCityOther"') ||
     !publicShippingPage.includes('id="destinationCityOther"') ||
-    !publicShippingPage.includes('value="__other__"') ||
+    !publicShippingPage.includes('other.value="__other__"') ||
     !publicShippingPage.includes('areaValue("originCity","originCityOther")') ||
     !publicTransferPage.includes('id="fromAreaOther"') ||
     !publicTransferPage.includes('id="toAreaOther"') ||
-    !publicTransferPage.includes('value="__other__"') ||
+    !publicTransferPage.includes('other.value="__other__"') ||
     !publicTransferPage.includes('areaValue("fromArea","fromAreaOther")')) {
   throw new Error("Public Masarat pages must be deployed at the root and allow customers to enter an unlisted origin or destination area.");
 }
