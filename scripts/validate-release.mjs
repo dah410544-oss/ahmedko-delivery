@@ -405,20 +405,23 @@ if (!adminPage.includes('id="store-link-form"') ||
 }
 
 
-// Public website routes must include both Masarat pages and the two required free-text address fields.
+// Public Masarat pages must expose grouped pickup and delivery location selectors.
 const publicShippingPage = await readFile("shipping.html", "utf8");
 const publicTransferPage = await readFile("money-transfer.html", "utf8");
 const pagesWorkflow = await readFile(".github/workflows/deploy-pages.yml", "utf8");
+const requiredRegions = ["القدس وضواحيها", "الضفة الغربية", "الداخل الفلسطيني (48)", "قطاع غزة"];
+const hasGroupedLocations = (page, ids) => ids.every(id =>
+  page.includes('id="' + id + '" name="' + id + '"') &&
+  requiredRegions.every(region => page.includes('<optgroup label="' + region + '">'))
+);
 if (!pagesWorkflow.includes("cp shipping.html site/shipping.html") ||
-    !publicShippingPage.includes('id="originCity" name="originCity" maxlength="180"') ||
-    !publicShippingPage.includes('id="destinationCity" name="destinationCity" maxlength="180"') ||
+    !hasGroupedLocations(publicShippingPage, ["originCity", "destinationCity"]) ||
+    !hasGroupedLocations(publicTransferPage, ["fromArea", "toArea"]) ||
     !publicShippingPage.includes('"عنوان الاستلام: "+value("originCity")') ||
     !publicShippingPage.includes('"عنوان التسليم: "+value("destinationCity")') ||
-    !publicTransferPage.includes('id="fromArea" name="fromArea" maxlength="180"') ||
-    !publicTransferPage.includes('id="toArea" name="toArea" maxlength="180"') ||
     !publicTransferPage.includes('"عنوان الاستلام: "+v("fromArea")') ||
     !publicTransferPage.includes('"عنوان التسليم: "+v("toArea")')) {
-  throw new Error("Public Masarat pages must be deployed at the root and include required pickup and delivery address fields in WhatsApp inquiries.");
+  throw new Error("Public Masarat pages must include grouped pickup and delivery location selectors and pass their selected values to WhatsApp inquiries.");
 }
 
 console.log("AHMEDKO release validation passed: app pages, offline shell, email OTP with backup phone contact, WhatsApp fallback, privacy-minimized Masarat interest page, wallet ledger, private receipt storage, manual pricing, wallet checkout, Snowinu catalog seed and protected partner flows.");
