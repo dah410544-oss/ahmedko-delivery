@@ -140,6 +140,8 @@ footer{text-align:center;background:#041124;color:#cbd5e1;padding:25px 6%;font-s
 @media(max-width:520px){#market{padding-inline:4%}.store-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.store{padding:11px;min-height:198px}.store .actions .small{flex:1 1 auto;text-align:center}.ak-store-filters{margin-inline:-2px}}
 @media(max-width:360px){.store-grid{grid-template-columns:1fr}.store{min-height:unset}}
 
+
+.store-visual{position:relative;overflow:hidden}.store-visual .store-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.store-visual .store-type-pill,.store-visual .store-brand-mark{position:relative;z-index:1}
 </style>
 
 <style id="ahmedko-responsive-layout">
@@ -1924,6 +1926,8 @@ const alrimalStoreId="local-alrimal";
 const autoStoreId="local-auto";
 const verifiedLocalPlaces = [
  {"store_name":"كافيه ومطعم دافنشي","contact_name":"","phone":"0592083207","address":"مفترق شارع الثورة مع النصر – غزة","store_type":"cafe","is_active":true},
+ {"id":"local-glace-elameer","store_name":"جلاسيه الأمير","contact_name":"","phone":"0592226522","address":"غزة – الرمال، شارع الشهداء، بالقرب من شركة الاتصالات","store_type":"sweets","is_active":true,"image_url":"https://pbs.twimg.com/media/F3l3Kj7W4AIVQ3k.jpg"},
+ {"id":"local-dahab-sweets","store_name":"حلويات دهب","contact_name":"","phone":"0592303092","address":"غزة – شارع النصر","store_type":"sweets","is_active":true,"image_url":"https://pbs.twimg.com/media/EdczRIMXsAEuuvH.jpg"},
  {"store_name":"مسمكة حمادة","contact_name":"","phone":"0568120160","address":"معسكر الشاطئ – سوق السمك، غزة","store_type":"store","is_active":true},
  {"store_name":"مطعم أوركا","contact_name":"","phone":"0595615332","address":"غزة – شارع الوحدة، عمارة نيرو، الطابق الأول","store_type":"restaurant","is_active":true},
  {"store_name":"مطعم شاورما ومشاوي الحلو","contact_name":"","phone":"0592345585","address":"غزة – النصر، مقابل مسجد النصر","store_type":"restaurant","is_active":true},
@@ -2590,7 +2594,8 @@ function storeCard(store){
  const typeLabel=({restaurant:"مطعم",cafe:"مقهى",sweets:"حلويات",bakery:"مخبز",food_court:"ردهة مطاعم",mall:"مول ومركز تجاري",supermarket:"سوبر ماركت",store:"متجر",grocery:"مواد غذائية",pharmacy:"صيدلية",shoes:"أحذية",clothing:"ملابس",electronics:"إلكترونيات",home:"مستلزمات منزلية",seafood:"أسماك ومسمكات",butchery:"ملحمة ولحوم",spices:"توابل وعطارة",beauty:"تجميل وعناية",toys:"ألعاب",books:"كتب وقرطاسية",sports:"مستلزمات رياضية",automotive:"سيارات وقطع غيار",pet_supplies:"مستلزمات حيوانات",services:"خدمات",produce:"خضار وفواكه",market:"متجر"})[card.dataset.storeType]||"متجر وخدمات";
  const hasMenu=storeHasMenu(store);
  const menuTag=hasMenu?'<span class="menu-tag">📋 قائمة متاحة</span>':'<span class="menu-tag no-menu">التفاصيل متاحة</span>';
- card.innerHTML='<div class="store-visual"><div class="ico">'+icon(store.store_type,store.store_name)+'</div><span class="store-type-pill">'+esc(typeLabel)+'</span><span class="store-brand-mark">AHMEDKO</span></div><div class="store-content"><button type="button" class="store-title-button">'+esc(displayName)+'</button>'+menuTag+'<div class="meta">'+(store.address?"📍 "+esc(store.address)+"<br>":"📍 العنوان غير مضاف بعد<br>")+(store.phone?"📞 "+esc(store.phone):"📞 رقم التواصل غير منشور حالياً")+'</div><div class="actions"><button type="button" class="small dark menuButton">عرض التفاصيل</button>'+(isHamadaFish?'<a class="small dark" href="https://gazasouq.com/shop/مسمكة-ومطعم-حمادة/" target="_blank" rel="noopener noreferrer">استعراض منتجات حمادة</a>':'')+(isHamadaFish&&store.phone?'<a class="small dark" href="tel:'+esc(store.phone)+'">اتصل بالمسمكة</a>':'')+'<a class="small yellow" href="'+waLink(store)+'" target="_blank" rel="noopener">اطلب عبر أحمدكو</a></div></div>';
+ const photo=typeof store.image_url==="string"&&/^https:\/\//i.test(store.image_url)?'<img class="store-photo" src="'+esc(store.image_url)+'" alt="'+esc(displayName)+'" loading="lazy" referrerpolicy="no-referrer">':'';
+ card.innerHTML='<div class="store-visual">'+photo+'<div class="ico"'+(photo?' style="display:none"':'')+'>'+icon(store.store_type,store.store_name)+'</div><span class="store-type-pill">'+esc(typeLabel)+'</span><span class="store-brand-mark">AHMEDKO</span></div><div class="store-content"><button type="button" class="store-title-button">'+esc(displayName)+'</button>'+menuTag+'<div class="meta">'+(store.address?"📍 "+esc(store.address)+"<br>":"📍 العنوان غير مضاف بعد<br>")+(store.phone?"📞 "+esc(store.phone):"📞 رقم التواصل غير منشور حالياً")+'</div><div class="actions"><button type="button" class="small dark menuButton">عرض التفاصيل</button>'+(isHamadaFish?'<a class="small dark" href="https://gazasouq.com/shop/مسمكة-ومطعم-حمادة/" target="_blank" rel="noopener noreferrer">استعراض منتجات حمادة</a>':'')+(isHamadaFish&&store.phone?'<a class="small dark" href="tel:'+esc(store.phone)+'">اتصل بالمسمكة</a>':'')+'<a class="small yellow" href="'+waLink(store)+'" target="_blank" rel="noopener">اطلب عبر أحمدكو</a></div></div>';
  const open=()=>openStoreDetails(store);
  card.setAttribute("role","button");card.setAttribute("tabindex","0");card.setAttribute("aria-label","فتح "+displayName+" وعرض القائمة والتفاصيل");
  card.addEventListener("click",event=>{if(event.target.closest("a,button"))return;open();});
