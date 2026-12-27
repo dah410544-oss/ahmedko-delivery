@@ -3139,7 +3139,8 @@ html {
 body.ak-native-app {
   height:auto!important;
   min-height:100dvh!important;
-  overflow-x:hidden!important;
+  /* Keep the body from becoming a second nested vertical scroll container. */
+  overflow-x:clip!important;
   overflow-y:visible!important;
   overscroll-behavior-y:auto!important;
   touch-action:pan-y!important;
