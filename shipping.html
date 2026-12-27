@@ -102,9 +102,9 @@ footer{padding-top:20px;text-align:center;color:#aabbd0;font-size:11px}
 <div class="grid">
 <div class="field"><label for="sender">اسم المرسل</label><input id="sender" name="sender" autocomplete="name" required maxlength="70" placeholder="الاسم الكامل"></div>
 <div class="field"><label for="senderPhone">هاتف المرسل</label><input id="senderPhone" name="senderPhone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="24" placeholder="رقم للتواصل"></div>
-<div class="field"><label for="origin">منطقة الإرسال</label><select id="origin" name="origin" required><option value="">اختر النطاق الجغرافي</option><option>القدس وضواحيها</option><option>الضفة الغربية</option><option>الداخل الفلسطيني (48)</option><option>قطاع غزة</option></select></div>
-<div class="field"><label for="originCity">المنطقة (من)</label><select id="originCity" name="originCity" required><option value="">اختر المنطقة</option></select><div class="field" id="originCityOtherWrap" hidden><label for="originCityOther">اكتب منطقة الإرسال</label><input id="originCityOther" name="originCityOther" maxlength="90" placeholder="اسم المدينة أو البلدة أو الحي"></div></div>
-<div class="field"><label for="destination">منطقة الوصول</label><select id="destination" name="destination" required><option value="">اختر النطاق الجغرافي</option><option>القدس وضواحيها</option><option>الضفة الغربية</option><option>الداخل الفلسطيني (48)</option><option>قطاع غزة</option></select></div>
+
+<div class="field"><label for="originCity">عنوان الاستلام</label><input id="originCity" name="originCity" maxlength="180" placeholder="المدينة، الحي، الشارع، وأقرب معلم" required></div>
+
 <div class="field"><label for="destinationCity">المنطقة (إلى)</label><select id="destinationCity" name="destinationCity" required><option value="">اختر المنطقة</option></select><div class="field" id="destinationCityOtherWrap" hidden><label for="destinationCityOther">اكتب منطقة الوصول</label><input id="destinationCityOther" name="destinationCityOther" maxlength="90" placeholder="اسم المدينة أو البلدة أو الحي"></div><p class="hint">إذا لم تجد منطقتك، اختر «منطقة أخرى» واكتب اسمها.</p></div>
 <div class="field"><label for="recipient">اسم المستلم</label><input id="recipient" name="recipient" required maxlength="70" placeholder="اسم المستلم"></div>
 <div class="field"><label for="recipientPhone">هاتف المستلم</label><input id="recipientPhone" name="recipientPhone" type="tel" inputmode="tel" required maxlength="24" placeholder="رقم هاتف المستلم"></div>
@@ -126,32 +126,6 @@ footer{padding-top:20px;text-align:center;color:#aabbd0;font-size:11px}
 "use strict";
 (function(){
  const form=document.getElementById("shippingInquiry");
- const places={
-  "القدس وضواحيها":["القدس","البلدة القديمة","بيت حنينا","شعفاط","مخيم شعفاط","عناتا","الرام","كفر عقب","قلنديا","مخيم قلنديا","العيسوية","الطور","سلوان","جبل المكبر","صور باهر","أم طوبا","بيت صفافا","أبو ديس","العيزرية","حزما","الزعيم","السواحرة الشرقية","بدو","بير نبالا"],
-  "الضفة الغربية":["جنين","قباطية","اليامون","يعبد","طوباس","طمون","طولكرم","عنبتا","قلقيلية","عزون","نابلس","حوارة","بيت فوريك","سلفيت","بديا","رام الله","البيرة","بيتونيا","بيرزيت","روابي","أريحا","العوجا","الخليل","دورا","يطا","الظاهرية","بيت أمر","حلحول","بني نعيم","ترقوميا","بيت لحم","بيت جالا","بيت ساحور","الخضر","الدوحة","تقوع","جناتا","مخيم الدهيشة","مخيم عايدة","مخيم العروب","مخيم الفوار"],
-  "الداخل الفلسطيني (48)":["حيفا","يافا","عكا","الناصرة","شفاعمرو","طمرة","سخنين","عرابة البطوف","دير حنا","مجد الكروم","البعنة","دير الأسد","نحف","أبو سنان","يركا","كفر ياسيف","نهاريا","صفد","طبريا","أم الفحم","باقة الغربية","جت المثلث","عرعرة","كفر قرع","الطيبة","الطيرة","قلنسوة","كفر قاسم","جلجولية","كفر برا","اللد","الرملة","رهط","اللقية","حورة","كسيفة","تل السبع","شقيب السلام","عرعرة النقب","بئر السبع","ديمونا","عسقلان","أشدود","كفر مندا","الرينة","يافة الناصرة","إكسال","كفر كنا","طرعان","دالية الكرمل","عسفيا","جسر الزرقاء","الفريديس","مجدل شمس","بقعاثا"],
-  "قطاع غزة":["جباليا","مخيم جباليا","بيت لاهيا","بيت حانون","مدينة غزة","مخيم الشاطئ","الشيخ رضوان","الرمال","الشجاعية","التفاح","الزيتون","الصبرة","تل الهوى","دير البلح","مخيم دير البلح","الزوايدة","النصيرات","مخيم النصيرات","البريج","مخيم البريج","المغازي","مخيم المغازي","خانيونس","مخيم خانيونس","بني سهيلا","عبسان الكبيرة","عبسان الجديدة","خزاعة","القرارة","رفح","مخيم رفح","تل السلطان","الشابورة","حي الجنينة","المواصي"]
- };
- const governorates={
-  "القدس وضواحيها":["محافظة القدس"],
-  "الضفة الغربية":["جنين","طوباس والأغوار الشمالية","طولكرم","نابلس","قلقيلية","سلفيت","رام الله والبيرة","أريحا والأغوار","القدس","بيت لحم","الخليل"],
-  "الداخل الفلسطيني (48)":["الجليل الأعلى","الجليل الأسفل","الساحل والجليل الغربي","حيفا والكرمل","المثلث الشمالي","المثلث الجنوبي","منطقة المركز","يافا واللد والرملة","النقب"],
-  "قطاع غزة":["شمال غزة","غزة","دير البلح","خانيونس","رفح"]
- };
- function fillPlaces(regionId,cityId){
-  const region=document.getElementById(regionId),city=document.getElementById(cityId);
-  const update=()=>{city.replaceChildren();const cityFirst=document.createElement("option");cityFirst.value="";cityFirst.textContent="اختر المنطقة";city.appendChild(cityFirst);(places[region.value]||[]).forEach(name=>{const option=document.createElement("option");option.value=name;option.textContent=name;city.appendChild(option);});const other=document.createElement("option");other.value="__other__";other.textContent="منطقة أخرى";city.appendChild(other);city.dispatchEvent(new Event("change"));};
-  region.addEventListener("change",update);update();
- }
- fillPlaces("origin","originCity");fillPlaces("destination","destinationCity");
- function bindOtherArea(selectId,inputId,wrapId){
-  const select=document.getElementById(selectId),input=document.getElementById(inputId),wrap=document.getElementById(wrapId);
-  const sync=()=>{const other=select.value==="__other__";wrap.hidden=!other;input.required=other;if(!other)input.value="";};
-  select.addEventListener("change",sync);sync();
- }
- bindOtherArea("originCity","originCityOther","originCityOtherWrap");
- bindOtherArea("destinationCity","destinationCityOther","destinationCityOtherWrap");
- function areaValue(selectId,inputId){const selected=document.getElementById(selectId).value.trim();return selected==="__other__"?document.getElementById(inputId).value.trim():selected;}
  form.addEventListener("submit",function(event){
   event.preventDefault();
   if(!form.reportValidity()) return;
