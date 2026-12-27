@@ -5,25 +5,11 @@ name: Build AHMEDKO signed Android release
 # A version tag builds and publishes the APK from the exact commit deployed to Pages.
 # Manual builds remain private unless explicitly approved by the owner.
 on:
+  # Signed Android builds are manual or explicitly version-tagged.
+  # Do not rebuild a full APK/AAB for every website, catalogue, or documentation commit.
   push:
-    branches:
-      - main
     tags:
       - "android-v*"
-    paths:
-      - "_app/**"
-      - "*.html"
-      - "*.js"
-      - "*.css"
-      - "*.json"
-      - "*.webmanifest"
-      - "manifest.webmanifest"
-      - "service-worker.js"
-      - "live-app.js"
-      - "icon.svg"
-      - "scripts/**"
-      - "package-lock.json"
-      - ".github/workflows/android-release.yml"
   workflow_dispatch:
     inputs:
       publish_release:
