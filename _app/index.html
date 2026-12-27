@@ -1807,7 +1807,7 @@ body.ak-native-app .ak-store-filters button{min-height:38px!important}
  </section>
 </div>
 <div id="ahmedkoAssistantPanel" class="assistant-panel" aria-label="مساعد أحمدكو" hidden>
- <div class="assistant-head"><div><strong>مساعد أحمدكو 💛</strong><small>موجودين لمساعدتك بالطلبات والاستفسارات 💛</small></div><button id="ahmedkoAssistantClose" class="assistant-close" type="button" aria-label="إغلاق المساعد">✕</button></div>
+ <div class="assistant-head"><div><strong>مساعد أحمدكو 💛</strong><small>موجودين لمساعدتك بالطلبات والاستفسارات 💛</small><small id="ahmedkoAssistantHealth" role="status" aria-live="polite">جارٍ التحقق من الاتصال…</small></div><button id="ahmedkoAssistantClose" class="assistant-close" type="button" aria-label="إغلاق المساعد">✕</button></div>
  <div id="ahmedkoAssistantMessages" class="assistant-messages" role="log" aria-live="polite"><div class="assistant-bubble bot">أهلاً بك في أحمدكو! أستطيع مساعدتك في العثور على مطعم أو وجبة، وشرح طريقة الطلب والتتبع.</div></div>
  <div class="assistant-quick"><button type="button" data-assistant-query="المطاعم والمتاجر">المطاعم والمتاجر</button><button type="button" data-assistant-query="أسعار التوصيل">أسعار التوصيل</button><button type="button" data-assistant-query="كيف أطلب؟">كيف أطلب؟</button><button type="button" data-assistant-query="تتبع طلبي">تتبع طلبي</button><button type="button" data-assistant-query="رقم التواصل">اتصل بنا</button></div>
  <form id="ahmedkoAssistantForm" class="assistant-form"><input id="ahmedkoAssistantInput" type="text" maxlength="240" placeholder="اكتب سؤالك هنا…" autocomplete="off" aria-label="اكتب سؤالك للمساعد"><button type="submit">إرسال</button></form>
@@ -2980,23 +2980,51 @@ async function sendAssistantQuery(value){
   });
   const result=await response.json().catch(()=>({}));
   typing.remove();
-  if(!response.ok||!result.reply)throw new Error(result.message||"assistant unavailable");
+  if(!response.ok||!result.reply)throw new Error((result.error||"request_failed")+" (HTTP "+response.status+")");
   assistantConversation.push({role:"assistant",content:String(result.reply)});
   assistantConversation=assistantConversation.slice(-12);
   assistantBubble(String(result.reply),"bot");
  }catch(error){
   console.warn("AHMEDKO AI assistant request failed:",error);
   typing.remove();
-  const box=assistantBubble("تعذّر الاتصال بالمساعد الذكي الآن. لم يتم إرسال إجابة تخمينية. اضغط «إعادة المحاولة» أو أرسل سؤالك مرة أخرى بعد لحظات. 💛","bot");
+  const diagnostic=String(error?.message||"network_error").slice(0,90);
+  const box=assistantBubble("تعذّر إكمال الرد الآن. لم يتم إرسال إجابة تخمينية. رمز التشخيص: "+diagnostic+". اضغط «إعادة المحاولة» بعد قليل. 💛","bot");
   assistantAction(box,"إعادة المحاولة",()=>sendAssistantQuery(query));
  }finally{
   assistantBusy=false;if(submit)submit.disabled=false;
  }
 }
+let assistantHealthCheckedAt=0;
+async function checkAssistantHealth(force=false){
+ const status=document.getElementById("ahmedkoAssistantHealth");
+ if(!status)return;
+ if(!force&&Date.now()-assistantHealthCheckedAt<60000)return;
+ assistantHealthCheckedAt=Date.now();
+ status.textContent="جارٍ التحقق من الاتصال…";
+ try{
+  const response=await fetch(SUPABASE_URL+"/functions/v1/ahmedko-assistant",{
+   method:"GET",headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY},
+   signal:AbortSignal.timeout(8000),cache:"no-store"
+  });
+  const result=await response.json().catch(()=>({}));
+  if(!response.ok||!result.ok)throw new Error("HTTP "+response.status);
+  if(!result.api_key_configured){
+   status.textContent="الخادم متصل، لكن إعداد مفتاح الذكاء الاصطناعي غير مكتمل.";
+   status.style.color="#b45309";
+  }else{
+   status.textContent="الخادم متصل؛ يتم اختبار الرد الذكي عند إرسال رسالتك.";
+   status.style.color="#15803d";
+  }
+ }catch(error){
+  status.textContent="تعذر الوصول إلى خادم المساعد. أعد المحاولة لاحقاً.";
+  status.style.color="#b91c1c";
+  console.warn("AHMEDKO assistant health check failed:",error);
+ }
+}
 assistantToggle.addEventListener("click",()=>{
  assistantPanel.hidden=!assistantPanel.hidden;
  assistantToggle.setAttribute("aria-expanded",String(!assistantPanel.hidden));
- if(!assistantPanel.hidden)assistantInput.focus();
+ if(!assistantPanel.hidden){assistantInput.focus();checkAssistantHealth();}
 });
 document.getElementById("ahmedkoAssistantClose").addEventListener("click",()=>{
  assistantPanel.hidden=true;assistantToggle.setAttribute("aria-expanded","false");
