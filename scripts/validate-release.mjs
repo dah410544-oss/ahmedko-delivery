@@ -82,14 +82,14 @@ if (whatsappShortcut?.url !== "https://wa.me/972598407547") {
 const deletionPage = await readFile("www/account-deletion.html", "utf8");
 const accountPage = await readFile("www/account.html", "utf8");
 const privacyPage = await readFile("www/privacy.html", "utf8");
-const adminPage = await readFile("www/admin.html", "utf8");
+const adminDeletionReviewPage = await readFile("www/admin.html", "utf8");
 if (!deletionPage.includes("account_deletion_requests") ||
     !deletionPage.includes("shouldCreateUser:false") ||
     !deletionPage.includes("verifyOtp") ||
     !accountPage.includes('href="account-deletion.html"') ||
     !privacyPage.includes('href="./account-deletion.html"') ||
-    !adminPage.includes('id="page-deletions"') ||
-    !adminPage.includes('table-account_deletion_requests')) {
+    !adminDeletionReviewPage.includes('id="page-deletions"') ||
+    !adminDeletionReviewPage.includes('table-account_deletion_requests')) {
   throw new Error("Account deletion must be available from the app, from a public web URL, and visible to admins for processing.");
 }
 const moneyTransfer = await readFile("www/money-transfer.html", "utf8");
