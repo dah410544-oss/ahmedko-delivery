@@ -5,6 +5,7 @@ import { mkdir, copyFile, rm, readFile, writeFile } from "node:fs/promises";
 const files = [
   "download.html",
   "account.html",
+  "account-deletion.html",
   "wallet.html",
   "money-transfer.html",
   "admin.html",
