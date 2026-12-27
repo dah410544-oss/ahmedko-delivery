@@ -44,6 +44,7 @@ jobs:
           cp index.html site/index.html
           cp download.html site/download.html
           cp privacy.html site/privacy.html
+          cp account-deletion.html site/account-deletion.html
           cp terms.html site/terms.html
           cp partners.html site/partners.html
           cp money-transfer.html site/money-transfer.html
