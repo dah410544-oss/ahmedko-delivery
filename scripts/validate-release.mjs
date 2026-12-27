@@ -261,6 +261,27 @@ if (!home.includes("if(canCreateStoreOrder)") ||
   throw new Error("Restaurant checkout must request customer sign-in before creating a store order.");
 }
 
+const appHome = await readFile("www/index.html", "utf8");
+const checkoutStart = appHome.indexOf('<form id="checkoutForm"');
+const checkoutEnd = appHome.indexOf("</form>", checkoutStart);
+const checkoutForm = checkoutStart >= 0 && checkoutEnd > checkoutStart
+  ? appHome.slice(checkoutStart, checkoutEnd)
+  : "";
+if (!checkoutForm.includes('id="buyerPickupRegion" required') ||
+    !checkoutForm.includes('id="buyerDeliveryRegion" required') ||
+    !checkoutForm.includes('تفاصيل أكثر (اختياري)') ||
+    checkoutForm.includes('id="buyerAddress"') ||
+    checkoutForm.includes('id="buyerPickup"') ||
+    checkoutForm.includes('id="buyerPickupRegionText"') ||
+    checkoutForm.includes('id="buyerDeliveryRegionText"') ||
+    !appHome.includes('label:"القدس وضواحيها"') ||
+    !appHome.includes('label:"الضفة الغربية"') ||
+    !appHome.includes('label:"الداخل الفلسطيني (48)"') ||
+    !appHome.includes('label:"قطاع غزة"') ||
+    !appHome.includes('p_pickup_address:pickup,p_delivery_address:address')) {
+  throw new Error("Customer checkout must have only two grouped pickup/delivery region selectors, optional details, and matching order payload fields.");
+}
+
 const customer = await readFile("www/customer.html", "utf8");
 if (customer.includes("window.location.assign(whatsappUrl)") ||
     !customer.includes("تأكيد وإرسال الطلب إلى أحمدكو") ||
