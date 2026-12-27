@@ -2,7 +2,7 @@
 create table if not exists public.store_catalog_candidates (
   id uuid primary key default gen_random_uuid(),
   candidate_name text not null,
-  business_type text not null check (business_type in ('restaurant','cafe','sweets','bakery','food_court')),
+  business_type text not null check (business_type in ('restaurant','cafe','sweets','bakery','food_court','mall','supermarket','retail')),
   city text not null default 'غزة',
   area text,
   phone text,
