@@ -2744,14 +2744,22 @@ async function init(){
 
 searchBox.addEventListener("keydown",event=>{if(event.key==="Enter"){event.preventDefault();filterRestaurants();grid.scrollIntoView({behavior:"smooth",block:"start"});}});
 searchBox.addEventListener("keydown",event=>{if(event.key==="Escape"){searchBox.value="";filterRestaurants();}});
-window.addEventListener("focus",()=>{if(Date.now()-lastCatalogRefresh>45000)init();});
-document.addEventListener("visibilitychange",()=>{if(!document.hidden&&Date.now()-lastCatalogRefresh>45000)init();});
-setInterval(()=>{if(!document.hidden)init();},45000);
+// Refresh the catalog only when it may be stale; avoid repeated full re-renders.
+const CATALOG_REFRESH_INTERVAL=180000;
+window.addEventListener("focus",()=>{if(Date.now()-lastCatalogRefresh>CATALOG_REFRESH_INTERVAL)init();});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&Date.now()-lastCatalogRefresh>CATALOG_REFRESH_INTERVAL)init();});
+setInterval(()=>{if(!document.hidden&&Date.now()-lastCatalogRefresh>CATALOG_REFRESH_INTERVAL)init();},CATALOG_REFRESH_INTERVAL);
 let catalogRealtimeClient=null;
+let catalogRealtimeTimer=null;
 try{
  if(window.supabase?.createClient){
   catalogRealtimeClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-  const refreshCatalog=()=>{if(!document.hidden)init();};
+  // Coalesce bursts of row-change events into one catalog refresh.
+  const refreshCatalog=()=>{
+   if(document.hidden)return;
+   clearTimeout(catalogRealtimeTimer);
+   catalogRealtimeTimer=setTimeout(()=>{if(!document.hidden)init();},1200);
+  };
   catalogRealtimeClient.channel("ahmedko-public-catalog")
    .on("postgres_changes",{event:"*",schema:"public",table:"stores"},refreshCatalog)
    .on("postgres_changes",{event:"*",schema:"public",table:"product_categories"},refreshCatalog)
