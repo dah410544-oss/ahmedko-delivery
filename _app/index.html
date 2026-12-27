@@ -3371,6 +3371,11 @@ body.ak-native-app #market {
 <style id="ahmedko-market-tight-and-labels-v2">
 /* Tighten the handoff from the trust note to the restaurant/store catalogue on mobile Android. */
 @media(max-width:699px){
+ /* The native app already has its own modern home. Hide the legacy landing blocks that were creating a large gap before the marketplace. */
+ body.ak-native-app main > :not(#market):not(#transport):not(#contact):not(#ahmedko-merchant-partner):not(#ahmedko-business-partners):not(#whatsapp-channel):not(#telegram-channel):not(#tiktok-channel){display:none!important}
+ body.ak-native-app main{display:block!important;margin:0!important;padding:0!important}
+ body.ak-native-app #market{margin:0!important;padding-top:0!important}
+ body.ak-native-app #market .heading{margin-top:0!important;padding-top:0!important}
  body.ak-native-app #akAppHome{
   margin-bottom:0!important;padding-bottom:0!important;
  }
