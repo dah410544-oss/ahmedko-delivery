@@ -405,22 +405,20 @@ if (!adminPage.includes('id="store-link-form"') ||
 }
 
 
-// Public website routes must include both Masarat pages and support places not listed in presets.
+// Public website routes must include both Masarat pages and the two required free-text address fields.
 const publicShippingPage = await readFile("shipping.html", "utf8");
 const publicTransferPage = await readFile("money-transfer.html", "utf8");
 const pagesWorkflow = await readFile(".github/workflows/deploy-pages.yml", "utf8");
 if (!pagesWorkflow.includes("cp shipping.html site/shipping.html") ||
-    !publicShippingPage.includes('id="originCityOther"') ||
-    !publicShippingPage.includes('id="destinationCityOther"') ||
-    !publicShippingPage.includes('other.value="__other__"') ||
-    !publicShippingPage.includes('areaValue("originCity","originCityOther")') ||
-    !publicShippingPage.includes('city.dispatchEvent(new Event("change"))') ||
-    !publicTransferPage.includes('id="fromAreaOther"') ||
-    !publicTransferPage.includes('id="toAreaOther"') ||
-    !publicTransferPage.includes('other.value="__other__"') ||
-    !publicTransferPage.includes('areaValue("fromArea","fromAreaOther")') ||
-    !publicTransferPage.includes('area.dispatchEvent(new Event("change"))')) {
-  throw new Error("Public Masarat pages must be deployed at the root and allow customers to enter an unlisted origin or destination area.");
+    !publicShippingPage.includes('id="originCity" name="originCity" maxlength="180"') ||
+    !publicShippingPage.includes('id="destinationCity" name="destinationCity" maxlength="180"') ||
+    !publicShippingPage.includes('"عنوان الاستلام: "+value("originCity")') ||
+    !publicShippingPage.includes('"عنوان التسليم: "+value("destinationCity")') ||
+    !publicTransferPage.includes('id="fromArea" name="fromArea" maxlength="180"') ||
+    !publicTransferPage.includes('id="toArea" name="toArea" maxlength="180"') ||
+    !publicTransferPage.includes('"عنوان الاستلام: "+v("fromArea")') ||
+    !publicTransferPage.includes('"عنوان التسليم: "+v("toArea")')) {
+  throw new Error("Public Masarat pages must be deployed at the root and include required pickup and delivery address fields in WhatsApp inquiries.");
 }
 
 console.log("AHMEDKO release validation passed: app pages, offline shell, email OTP with backup phone contact, WhatsApp fallback, privacy-minimized Masarat interest page, wallet ledger, private receipt storage, manual pricing, wallet checkout, Snowinu catalog seed and protected partner flows.");
