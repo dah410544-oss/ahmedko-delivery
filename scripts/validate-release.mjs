@@ -93,6 +93,11 @@ if (!deletionPage.includes("account_deletion_requests") ||
   throw new Error("Account deletion must be available from the app, from a public web URL, and visible to admins for processing.");
 }
 const moneyTransfer = await readFile("www/money-transfer.html", "utf8");
+const requestedMethodLabel = "طريقة استلام أو تسليم الحوالة المطلوبة";
+if (!moneyTransfer.includes('for="method">' + requestedMethodLabel + '</label>') ||
+    !moneyTransfer.includes('"' + requestedMethodLabel + ': "+v("method")')) {
+  throw new Error("The transfer method label and WhatsApp message must use the approved pickup/delivery wording.");
+}
 if (!moneyTransfer.includes("سيتواصل معك فريق أحمدكو لمتابعة الطلب واستكمال الترتيبات") ||
     moneyTransfer.includes("استفسار أولي فقط") ||
     moneyTransfer.includes("لن أرسل أي مبلغ") ||
