@@ -68,7 +68,7 @@ jobs:
               !partnerPage.includes('wa.me/972598407547') ||
               !portal.includes('href="./partners.html"') ||
               !portal.includes('id="webAppInstall"') || !portal.includes('href="./app/"') ||
-              !portal.includes('releases?per_page=30') || !portal.includes('sha256:[0-9a-f]{64}') ||
+              !portal.includes('releases/latest') || !portal.includes('releases?per_page=5') || !portal.includes('ahmedko-official-apk-metadata-v1') || !portal.includes('sha256:[0-9a-f]{64}') ||
               !portal.includes('application/vnd.android.package-archive') || !portal.includes('browser_download_url') ||
               manifest.start_url !== './' ||
               manifest.scope !== './' ||
