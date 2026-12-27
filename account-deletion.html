@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071A35">
+<meta name="description" content="طلب حذف حساب وبيانات المستخدم من أحمدكو ديلفري.">
+<title>طلب حذف الحساب والبيانات | أحمدكو</title>
+<style>
+:root{--navy:#071A35;--blue:#102849;--gold:#F5C32B;--ink:#17243a;--muted:#64748b;--line:#dce3ed}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:linear-gradient(145deg,#071A35,#102849 65%,#173c68);font-family:Tahoma,Arial,sans-serif;color:#fff;line-height:1.8;display:flex;flex-direction:column}
+header{padding:15px 5%;border-bottom:1px solid #ffffff22;display:flex;justify-content:space-between;align-items:center;gap:12px}header strong{font-size:19px}header span{color:var(--gold)}header a{color:var(--gold);text-decoration:none;font-size:13px}
+main{width:min(560px,92%);margin:clamp(24px,7vh,65px) auto;flex:1}.panel{background:#fff;color:var(--ink);border-radius:20px;padding:22px;box-shadow:0 18px 48px #0003}.panel h1{font-size:23px;color:var(--navy);margin:0 0 6px}.hint{font-size:13px;color:var(--muted);margin:0 0 14px}
+label{display:block;font-size:13px;font-weight:bold;margin:12px 0 5px}input,textarea{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:11px;font:inherit;color:var(--ink);background:#fff}textarea{min-height:86px;resize:vertical}
+button{font:inherit;font-weight:bold;border:0;border-radius:11px;padding:12px 15px;cursor:pointer;min-height:46px}.primary{width:100%;background:var(--gold);color:var(--navy);margin-top:13px}.secondary{width:100%;background:#edf2f8;color:var(--navy);margin-top:10px}button:disabled{opacity:.55;cursor:wait}
+.message{padding:11px 12px;background:#edf2f8;border-radius:10px;color:#334155;font-size:13px;margin-top:12px;white-space:pre-wrap}.message.error{background:#fff0ef;color:#a93232}.message.success{background:#eaf8f1;color:#137a4a}
+#codeArea,#requestArea{display:none}.policy-note{margin-top:16px;padding:12px;border:1px solid #e2e8f0;border-radius:12px;background:#f8fafc;color:#475569;font-size:12px}
+footer{text-align:center;color:#c5d2e2;font-size:11px;padding:20px}
+</style>
+</head>
+<body>
+<header><strong>AHMEDKO <span>DELIVERY</span></strong><a href="./index.html">العودة إلى أحمدكو ←</a></header>
+<main>
+<section class="panel">
+<h1>طلب حذف الحساب والبيانات</h1>
+<p class="hint">يمكنك تقديم طلب حذف حساب أحمدكو باستخدام البريد الإلكتروني المرتبط بحسابك. سنرسل رمز تحقق للتأكد من ملكيتك للحساب.</p>
+<div id="loginArea">
+<label for="email">البريد الإلكتروني للحساب</label>
+<input id="email" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="name@example.com">
+<button id="sendCode" class="primary" type="button">إرسال رمز التحقق</button>
+<div id="codeArea">
+<label for="code">رمز التحقق</label>
+<input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="أدخل الرمز الذي وصلك">
+<button id="verifyCode" class="primary" type="button">تأكيد البريد والمتابعة</button>
+</div>
+</div>
+<div id="requestArea">
+<p class="hint" id="signedInAs"></p>
+<label for="reason">سبب الطلب (اختياري)</label>
+<textarea id="reason" maxlength="500" placeholder="يمكنك ترك ملاحظة لفريق أحمدكو"></textarea>
+<button id="submitRequest" class="primary" type="button">تأكيد طلب حذف الحساب</button>
+</div>
+<div id="status" class="message" role="status">لن يتم حذف الحساب بمجرد فتح هذه الصفحة؛ يجب تأكيد البريد ثم إرسال الطلب.</div>
+<div class="policy-note">بعد التحقق، يراجع فريق أحمدكو الطلب ويتواصل معك عند الحاجة. قد نحتفظ بسجلات الطلبات والمعاملات أو المستندات التي يلزم الاحتفاظ بها لأسباب قانونية أو محاسبية أو لمنع الاحتيال، مع حذف أو إخفاء البيانات الشخصية الأخرى التي لم تعد لازمة وفق سياسة الخصوصية.</div>
+</section>
+</main>
+<footer>AHMEDKO DELIVERY © 2026 · معسكر الشاطئ – شارع حميد</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+"use strict";
+const db=window.supabase.createClient("https://pqulzfhisidcatrakxsx.supabase.co","sb_publishable_AvzTA7z_LiZNlWTYomSocg_sybVgx2x");
+const $=id=>document.getElementById(id);
+let pendingEmail="";
+function message(text,type){$("status").textContent=text;$("status").className="message"+(type?" "+type:"");}
+function showRequest(user){$("loginArea").style.display="none";$("requestArea").style.display="block";$("signedInAs").textContent="تم التحقق من الحساب: "+(user.email||"");}
+async function sendCode(){
+ const email=$("email").value.trim().toLowerCase();
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){message("أدخل بريداً إلكترونياً صحيحاً.","error");return;}
+ const b=$("sendCode");b.disabled=true;message("جارٍ إرسال رمز التحقق...");
+ try{
+  const {error}=await db.auth.signInWithOtp({email,options:{shouldCreateUser:false,emailRedirectTo:location.href}});
+  if(error)throw error;
+  pendingEmail=email;$("codeArea").style.display="block";message("تم إرسال رمز التحقق إلى بريدك الإلكتروني.","success");$("code").focus();
+ }catch(e){message("تعذر إرسال الرمز: "+(e.message||"تأكد من البريد وإعدادات التحقق."),"error");}
+ finally{b.disabled=false;}
+}
+async function verifyCode(){
+ const token=$("code").value.trim();if(!pendingEmail||!token){message("أدخل رمز التحقق أولاً.","error");return;}
+ const b=$("verifyCode");b.disabled=true;message("جارٍ التحقق من البريد...");
+ try{
+  const {data,error}=await db.auth.verifyOtp({email:pendingEmail,token,type:"email"});if(error)throw error;
+  if(!data.user?.id||!data.user?.email)throw new Error("تعذر تأكيد هوية الحساب.");
+  showRequest(data.user);message("تم التحقق. راجع الطلب ثم أرسله للتأكيد.","success");
+ }catch(e){message("تعذر التحقق: "+(e.message||"الرمز غير صحيح أو انتهت صلاحيته."),"error");}
+ finally{b.disabled=false;}
+}
+async function submitRequest(){
+ const b=$("submitRequest");b.disabled=true;message("جارٍ تسجيل طلب الحذف...");
+ try{
+  const {data:{user},error:userError}=await db.auth.getUser();if(userError)throw userError;
+  if(!user?.id||!user.email)throw new Error("انتهت الجلسة. أعد التحقق من بريدك.");
+  const {data:existing,error:readError}=await db.from("account_deletion_requests").select("id,status").eq("user_id",user.id).in("status",["pending","under_review"]).limit(1);
+  if(readError)throw readError;
+  if(existing?.length){message("يوجد طلب حذف سابق قيد المراجعة. لا حاجة لإرسال طلب مكرر.","success");return;}
+  const {error}=await db.from("account_deletion_requests").insert({user_id:user.id,email:user.email,reason:$("reason").value.trim()||null,status:"pending"});
+  if(error)throw error;
+  message("تم استلام طلب حذف الحساب بنجاح. سيقوم فريق أحمدكو بمراجعته والتواصل معك إذا احتاج إلى معلومات إضافية.","success");
+  $("submitRequest").disabled=true;
+ }catch(e){message("تعذر تسجيل الطلب: "+(e.message||"حاول مرة أخرى بعد تسجيل الدخول."),"error");}
+ finally{if(!$("submitRequest").disabled)b.disabled=false;}
+}
+$("sendCode").addEventListener("click",sendCode);
+$("verifyCode").addEventListener("click",verifyCode);
+$("submitRequest").addEventListener("click",submitRequest);
+(async()=>{try{const {data,error}=await db.auth.getSession();if(error)throw error;if(data.session?.user?.email)showRequest(data.session.user);}catch(e){console.warn("Deletion request session:",e);}})();
+</script>
+</body>
+</html>
