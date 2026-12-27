@@ -103,9 +103,129 @@ footer{padding-top:20px;text-align:center;color:#aabbd0;font-size:11px}
 <div class="field"><label for="sender">اسم المرسل</label><input id="sender" name="sender" autocomplete="name" required maxlength="70" placeholder="الاسم الكامل"></div>
 <div class="field"><label for="senderPhone">هاتف المرسل</label><input id="senderPhone" name="senderPhone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="24" placeholder="رقم للتواصل"></div>
 
-<div class="field"><label for="originCity">عنوان الاستلام</label><input id="originCity" name="originCity" maxlength="180" placeholder="المدينة، الحي، الشارع، وأقرب معلم" required></div>
+<div class="field"><label for="originCity">عنوان الاستلام</label><select id="originCity" name="originCity" required>
+<option value="">اختر المنطقة</option>
+<optgroup label="القدس وضواحيها">
+<option value="القدس">القدس</option>
+<option value="بيت حنينا">بيت حنينا</option>
+<option value="شعفاط">شعفاط</option>
+<option value="عناتا">عناتا</option>
+<option value="الرام">الرام</option>
+<option value="كفر عقب">كفر عقب</option>
+<option value="أبو ديس">أبو ديس</option>
+<option value="العيزرية">العيزرية</option>
+</optgroup>
+<optgroup label="الضفة الغربية">
+<option value="جنين">جنين</option>
+<option value="طوباس">طوباس</option>
+<option value="طولكرم">طولكرم</option>
+<option value="قلقيلية">قلقيلية</option>
+<option value="نابلس">نابلس</option>
+<option value="سلفيت">سلفيت</option>
+<option value="رام الله">رام الله</option>
+<option value="البيرة">البيرة</option>
+<option value="أريحا">أريحا</option>
+<option value="الخليل">الخليل</option>
+<option value="بيت لحم">بيت لحم</option>
+</optgroup>
+<optgroup label="الداخل الفلسطيني (48)">
+<option value="حيفا">حيفا</option>
+<option value="يافا">يافا</option>
+<option value="عكا">عكا</option>
+<option value="الناصرة">الناصرة</option>
+<option value="شفاعمرو">شفاعمرو</option>
+<option value="أم الفحم">أم الفحم</option>
+<option value="باقة الغربية">باقة الغربية</option>
+<option value="الطيبة">الطيبة</option>
+<option value="الطيرة">الطيرة</option>
+<option value="اللد">اللد</option>
+<option value="الرملة">الرملة</option>
+<option value="رهط">رهط</option>
+<option value="بئر السبع">بئر السبع</option>
+</optgroup>
+<optgroup label="قطاع غزة">
+<option value="شمال غزة">شمال غزة</option>
+<option value="جباليا">جباليا</option>
+<option value="بيت لاهيا">بيت لاهيا</option>
+<option value="بيت حانون">بيت حانون</option>
+<option value="مدينة غزة">مدينة غزة</option>
+<option value="مخيم الشاطئ">مخيم الشاطئ</option>
+<option value="الشيخ رضوان">الشيخ رضوان</option>
+<option value="الرمال">الرمال</option>
+<option value="الشجاعية">الشجاعية</option>
+<option value="دير البلح">دير البلح</option>
+<option value="النصيرات">النصيرات</option>
+<option value="البريج">البريج</option>
+<option value="المغازي">المغازي</option>
+<option value="خانيونس">خانيونس</option>
+<option value="بني سهيلا">بني سهيلا</option>
+<option value="عبسان">عبسان</option>
+<option value="رفح">رفح</option>
+<option value="المواصي">المواصي</option>
+</optgroup>
+</select></div>
 
-<div class="field"><label for="destinationCity">عنوان التسليم</label><input id="destinationCity" name="destinationCity" maxlength="180" placeholder="المدينة، الحي، الشارع، وأقرب معلم" required></div>
+<div class="field"><label for="destinationCity">عنوان التسليم</label><select id="destinationCity" name="destinationCity" required>
+<option value="">اختر المنطقة</option>
+<optgroup label="القدس وضواحيها">
+<option value="القدس">القدس</option>
+<option value="بيت حنينا">بيت حنينا</option>
+<option value="شعفاط">شعفاط</option>
+<option value="عناتا">عناتا</option>
+<option value="الرام">الرام</option>
+<option value="كفر عقب">كفر عقب</option>
+<option value="أبو ديس">أبو ديس</option>
+<option value="العيزرية">العيزرية</option>
+</optgroup>
+<optgroup label="الضفة الغربية">
+<option value="جنين">جنين</option>
+<option value="طوباس">طوباس</option>
+<option value="طولكرم">طولكرم</option>
+<option value="قلقيلية">قلقيلية</option>
+<option value="نابلس">نابلس</option>
+<option value="سلفيت">سلفيت</option>
+<option value="رام الله">رام الله</option>
+<option value="البيرة">البيرة</option>
+<option value="أريحا">أريحا</option>
+<option value="الخليل">الخليل</option>
+<option value="بيت لحم">بيت لحم</option>
+</optgroup>
+<optgroup label="الداخل الفلسطيني (48)">
+<option value="حيفا">حيفا</option>
+<option value="يافا">يافا</option>
+<option value="عكا">عكا</option>
+<option value="الناصرة">الناصرة</option>
+<option value="شفاعمرو">شفاعمرو</option>
+<option value="أم الفحم">أم الفحم</option>
+<option value="باقة الغربية">باقة الغربية</option>
+<option value="الطيبة">الطيبة</option>
+<option value="الطيرة">الطيرة</option>
+<option value="اللد">اللد</option>
+<option value="الرملة">الرملة</option>
+<option value="رهط">رهط</option>
+<option value="بئر السبع">بئر السبع</option>
+</optgroup>
+<optgroup label="قطاع غزة">
+<option value="شمال غزة">شمال غزة</option>
+<option value="جباليا">جباليا</option>
+<option value="بيت لاهيا">بيت لاهيا</option>
+<option value="بيت حانون">بيت حانون</option>
+<option value="مدينة غزة">مدينة غزة</option>
+<option value="مخيم الشاطئ">مخيم الشاطئ</option>
+<option value="الشيخ رضوان">الشيخ رضوان</option>
+<option value="الرمال">الرمال</option>
+<option value="الشجاعية">الشجاعية</option>
+<option value="دير البلح">دير البلح</option>
+<option value="النصيرات">النصيرات</option>
+<option value="البريج">البريج</option>
+<option value="المغازي">المغازي</option>
+<option value="خانيونس">خانيونس</option>
+<option value="بني سهيلا">بني سهيلا</option>
+<option value="عبسان">عبسان</option>
+<option value="رفح">رفح</option>
+<option value="المواصي">المواصي</option>
+</optgroup>
+</select></div>
 <div class="field"><label for="recipient">اسم المستلم</label><input id="recipient" name="recipient" required maxlength="70" placeholder="اسم المستلم"></div>
 <div class="field"><label for="recipientPhone">هاتف المستلم</label><input id="recipientPhone" name="recipientPhone" type="tel" inputmode="tel" required maxlength="24" placeholder="رقم هاتف المستلم"></div>
 <div class="field"><label for="amount">مبلغ التحويل</label><input id="amount" name="amount" type="number" min="1" step="0.01" required inputmode="decimal" placeholder="أدخل المبلغ"></div>
