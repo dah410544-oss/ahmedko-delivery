@@ -1669,7 +1669,8 @@ body.ak-native-app .ak-store-filters button{min-height:38px!important}
  <button type="button" data-filter="cafe" aria-pressed="false">☕ المقاهي</button>
  <button type="button" data-filter="supermarket" aria-pressed="false">🛒 السوبر ماركت</button>
  <button type="button" data-filter="produce" aria-pressed="false">🥬 خضار وفواكه</button>
- <button type="button" data-filter="bakery" aria-pressed="false">🥐 مخابز وحلويات</button>
+ <button type="button" data-filter="bakery" aria-pressed="false">🥐 المخابز</button>
+ <button type="button" data-filter="sweets" aria-pressed="false">🍰 محلات الحلويات</button>
  <button type="button" data-filter="seafood" aria-pressed="false">🐟 الأسماك والمسمكات</button>
  <button type="button" data-filter="spices" aria-pressed="false">🌶️ التوابل والعطارة</button>
  <button type="button" data-filter="clothing" aria-pressed="false">👕 الملابس</button>
@@ -2211,7 +2212,7 @@ function normalize(v){
   .replace(/\s+/g," ").trim();
 }
 function setStatus(message,error=false){statusBox.hidden=false;statusBox.className=error?"notice error":"notice";statusBox.textContent=message;}
-function icon(type,name=""){const n=normalize(name),t=normalize(type);if(n.includes("مسمكه")||n.includes("سمك"))return "🐟";if(t.includes("restaurant")||t.includes("مطعم"))return "🍔";if(t.includes("cafe")||t.includes("مقهي"))return "☕";return "🛍️";}
+function icon(type,name=""){const n=normalize(name),t=normalize(type);if(n.includes("مسمكه")||n.includes("سمك"))return "🐟";if(t.includes("sweets")||t.includes("حلويات"))return "🍰";if(t.includes("bakery")||t.includes("مخبز"))return "🥐";if(t.includes("food court")||t.includes("food_court"))return "🍽️";if(t.includes("mall")||t.includes("مول"))return "🏬";if(t.includes("restaurant")||t.includes("مطعم"))return "🍔";if(t.includes("cafe")||t.includes("مقهي"))return "☕";return "🛍️";}
 async function readTable(table,params){
  const url=new URL(SUPABASE_URL+"/rest/v1/"+table);
  Object.entries(params).forEach(([k,v])=>url.searchParams.set(k,v));
@@ -2539,7 +2540,7 @@ function storeCard(store){
  card.dataset.hasMenu=String(storeHasMenu(store));
  const normalizedName=normalize(store.store_name);
  const displayName=normalizedName==="فهد"?"مطعم فهد":(normalizedName==="ايوان"?"مطعم إيوان":(store.store_name||"مطعم أو متجر"));
- const typeLabel=({restaurant:"مطعم",cafe:"مقهى",store:"متجر",grocery:"مواد غذائية",pharmacy:"صيدلية",market:"متجر"})[card.dataset.storeType]||"متجر وخدمات";
+ const typeLabel=({restaurant:"مطعم",cafe:"مقهى",sweets:"حلويات",bakery:"مخبز",food_court:"ردهة مطاعم",mall:"مول ومركز تجاري",supermarket:"سوبر ماركت",store:"متجر",grocery:"مواد غذائية",pharmacy:"صيدلية",market:"متجر"})[card.dataset.storeType]||"متجر وخدمات";
  const hasMenu=storeHasMenu(store);
  const menuTag=hasMenu?'<span class="menu-tag">📋 منيو متوفر</span>':'<span class="menu-tag no-menu">التفاصيل متاحة</span>';
  card.innerHTML='<div class="store-visual"><div class="ico">'+icon(store.store_type,store.store_name)+'</div><span class="store-type-pill">'+esc(typeLabel)+'</span><span class="store-brand-mark">AHMEDKO</span></div><div class="store-content"><button type="button" class="store-title-button">'+esc(displayName)+'</button>'+menuTag+'<div class="meta">'+(store.address?"📍 "+esc(store.address)+"<br>":"📍 العنوان غير مضاف بعد<br>")+(store.phone?"📞 "+esc(store.phone):"📞 رقم التواصل غير منشور حالياً")+'</div><div class="actions"><button type="button" class="small dark menuButton">عرض التفاصيل</button>'+(isHamadaFish?'<a class="small dark" href="https://gazasouq.com/shop/مسمكة-ومطعم-حمادة/" target="_blank" rel="noopener noreferrer">استعراض منتجات حمادة</a>':'')+(isHamadaFish&&store.phone?'<a class="small dark" href="tel:'+esc(store.phone)+'">اتصل بالمسمكة</a>':'')+'<a class="small yellow" href="'+waLink(store)+'" target="_blank" rel="noopener">اطلب عبر أحمدكو</a></div></div>';
@@ -3012,7 +3013,8 @@ document.addEventListener("DOMContentLoaded",function(){
    if(/cafe|coffee|كافيه|مقهى|قهوة/.test(value))return "cafe";
    if(/supermarket|grocery|market|سوبر|بقال|تموين|مواد غذائية/.test(value))return "supermarket";
    if(/produce|fruit|vegetable|خضار|فواكه|خضروات/.test(value))return "produce";
-   if(/bakery|pastry|حلويات|مخبز|مخبوزات|كيك|معجنات/.test(value))return "bakery";
+   if(/sweet|sweets|حلويات|باتيسري|بقلاوة|كنافة|كيك/.test(value))return "sweets";
+   if(/bakery|مخبز|مخبوزات|معجنات|خبز/.test(value))return "bakery";
    return "store";
   };
   let pageLimit=5;
