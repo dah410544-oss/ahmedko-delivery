@@ -2559,10 +2559,11 @@ function openStoreDetails(store){
  if(!modal||!body)return;
  const phone=String(store.phone||"").replace(/[^\\d+]/g,"");
  const name=store.store_name||"مطعم أو متجر";
- const type=({restaurant:"مطعم",store:"متجر",cafe:"كافيه ومطعم"})[normalize(store.store_type)]||"مطعم أو متجر";
+ const storeType=normalize(store.store_name).includes(normalize("مسمكة حمادة"))?"seafood":String(store.store_type||inferAhmedkoStoreType(store.store_name)).toLowerCase();
+ const type=({restaurant:"مطعم",store:"متجر",cafe:"مقهى",seafood:"أسماك ومسمكات",shoes:"أحذية",sweets:"حلويات",bakery:"مخبز",food_court:"ردهة مطاعم",mall:"مول ومركز تجاري",supermarket:"سوبر ماركت",grocery:"مواد غذائية",pharmacy:"صيدلية",butchery:"ملحمة ولحوم",spices:"توابل وعطارة",beauty:"تجميل وعناية",toys:"ألعاب",books:"كتب وقرطاسية",sports:"مستلزمات رياضية",automotive:"سيارات وقطع غيار",pet_supplies:"مستلزمات حيوانات",services:"خدمات",produce:"خضار وفواكه",clothing:"ملابس",electronics:"إلكترونيات",home:"مستلزمات منزلية"})[storeType]||"متجر وخدمات";
  body.replaceChildren();
  const hero=document.createElement("div");hero.className="store-modal-hero";
- const iconBox=document.createElement("div");iconBox.className="store-modal-icon";iconBox.textContent=icon(card.dataset.storeType,store.store_name);
+ const iconBox=document.createElement("div");iconBox.className="store-modal-icon";iconBox.textContent=icon(storeType,store.store_name);
  const heading=document.createElement("div");heading.className="store-modal-heading";
  const title=document.createElement("h2");title.textContent=name;
  const kind=document.createElement("span");kind.textContent=type;
