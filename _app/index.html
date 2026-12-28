@@ -2853,8 +2853,7 @@ async function init(){
  const saadaId=saadaExisting?saadaExisting.id:"local-saada-shafout";
  if(!saadaExisting){const localSaada=verifiedLocalPlaces.find(s=>s.id==="local-saada-shafout");if(localSaada)stores.push(localSaada);}
  mergeLocalMenu(saadaId,saadaShafoutOriginalMenuData);
- // استبدال ظهور التاج في واجهة أحمدكو بمطعم ومطبخ الرمال.
- stores=stores.filter(s=>!normalize(s.store_name).includes(normalize("التاج")));
+ // إظهار مطبخ التاج ضمن قائمة المطاعم؛ لا نستبدله بمطعم آخر.
  const alrimalExisting=stores.find(s=>normalize(s.store_name).includes(normalize("مطعم ومطبخ الرمال")));
  if(!alrimalExisting){const localRimal=verifiedLocalPlaces.find(s=>s.id===alrimalStoreId);if(localRimal)stores.push(localRimal);}
  const autoExisting=stores.find(s=>normalize(s.store_name).includes(normalize("أوتو"))||normalize(s.store_name).includes("o2"));
