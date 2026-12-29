@@ -86,6 +86,13 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y librsvg2-bin
           bash scripts/prepare-android-icons.sh
+          for density in mdpi hdpi xhdpi xxhdpi xxxhdpi; do
+            test -s "android/app/src/main/res/mipmap-${density}/ic_launcher.png"
+            test -s "android/app/src/main/res/mipmap-${density}/ic_launcher_round.png"
+            test -s "android/app/src/main/res/mipmap-${density}/ic_launcher_foreground.png"
+          done
+          test -s android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
+          test -s android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
           grep -Eq 'targetSdkVersion[[:space:]]*=[[:space:]]*36' android/variables.gradle
 
       - name: Configure persistent release signing
