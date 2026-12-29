@@ -224,7 +224,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           BUILD_NUMBER: ${{ github.run_number }}
-          RELEASE_TAG: ${{ github.event_name == 'push' && github.ref_name || format('android-v{0}', github.run_number) }}
+          RELEASE_TAG: ${{ startsWith(github.ref, 'refs/tags/android-v') && github.ref_name || format('android-v{0}', github.run_number) }}
         shell: bash
         run: |
           set -euo pipefail
