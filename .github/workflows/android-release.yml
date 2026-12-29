@@ -12,6 +12,14 @@ on:
       - main
     paths:
       - ".github/workflows/android-release.yml"
+      - "_app/**"
+      - "scripts/prepare-web.mjs"
+      - "scripts/prepare-android-icons.sh"
+      - "scripts/validate-release.mjs"
+      - "icon.svg"
+      - "package.json"
+      - "package-lock.json"
+      - "capacitor.config.*"
     tags:
       - "android-v*"
   workflow_dispatch:
