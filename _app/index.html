@@ -1521,6 +1521,74 @@ body.ak-native-app #storeGrid{content-visibility:auto;contain-intrinsic-size:1px
 body.ak-native-app .store[hidden]{display:none!important}
 body.ak-native-app .ak-store-filters button{min-height:38px!important}
 </style>
+
+<style id="ak-global-home-redesign-v1">
+/* A calmer, operationally honest home: remove decorative clutter and use real merchant imagery. */
+body.ak-native-app .ak-app-home{padding-top:14px!important;padding-bottom:28px!important}
+body.ak-native-app .ak-home-hero{grid-template-columns:minmax(0,1.15fr) minmax(118px,.85fr)!important;min-height:220px!important;gap:12px!important;padding:22px 20px!important;border:1px solid #294766!important;border-bottom:3px solid #f5c32b!important;border-radius:22px!important;background:linear-gradient(125deg,#071a35 0%,#102849 64%,#173c68 100%)!important;box-shadow:0 12px 28px #071a351c!important}
+body.ak-native-app .ak-home-hero-copy{max-width:520px!important}
+body.ak-native-app .ak-app-kicker{background:transparent!important;border:0!important;border-radius:0!important;padding:0!important;color:#f5c32b!important;font-size:10px!important;letter-spacing:1px!important}
+body.ak-native-app .ak-home-hero h1{font-size:clamp(26px,6vw,38px)!important;line-height:1.35!important;letter-spacing:0!important}
+body.ak-native-app .ak-home-hero p{max-width:36ch!important;font-size:12px!important;line-height:1.85!important;color:#d6e0ed!important}
+body.ak-native-app .ak-home-hero-cta{min-height:44px!important;padding:10px 16px!important;border-radius:10px!important;box-shadow:none!important}
+body.ak-native-app .ak-home-hero-art{min-height:160px!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:center!important;gap:8px!important;padding:14px!important;border:1px solid #ffffff18!important;border-radius:16px!important;background:linear-gradient(145deg,#ffffff0a,#ffffff03)!important}
+body.ak-native-app .ak-route-label{display:flex;flex-direction:column;gap:4px;padding-inline:4px}
+body.ak-native-app .ak-route-label span{color:#f5c32b;font-size:8px;font-weight:900;letter-spacing:1.4px}
+body.ak-native-app .ak-route-label strong{color:#fff;font-size:13px;line-height:1.6}
+body.ak-native-app .ak-route-visual{width:100%;height:auto;max-height:112px;overflow:visible}
+body.ak-native-app .ak-route-caption{color:#c5d3e3;font-size:9px;line-height:1.5;text-align:center}
+body.ak-native-app .ak-home-categories button{min-height:82px!important;border-radius:13px!important;box-shadow:0 2px 8px #10284908!important}
+body.ak-native-app .ak-home-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#fff4cf;color:#102849}
+body.ak-native-app .ak-home-icon svg,body.ak-native-app .ak-service-icon svg,body.ak-native-app .ak-home-feature-icon svg,body.ak-native-app .ak-home-robot svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+body.ak-native-app .ak-home-categories button span:not(.ak-home-icon){display:none!important}
+body.ak-native-app .ak-home-section-head{margin-top:13px!important}
+body.ak-native-app .ak-home-section-head h2{font-size:17px!important}
+body.ak-native-app .ak-home-featured-stores{gap:9px!important}
+body.ak-native-app .ak-home-featured-card{flex-basis:clamp(155px,48%,220px)!important;border-radius:14px!important;box-shadow:0 3px 12px #1028490b!important}
+body.ak-native-app .ak-home-featured-art{min-height:100px!important;display:grid!important;place-items:center!important;background:linear-gradient(145deg,#102849,#173c68)!important}
+body.ak-native-app .ak-home-featured-card:nth-child(2n) .ak-home-featured-art,body.ak-native-app .ak-home-featured-card:nth-child(3n) .ak-home-featured-art{background:linear-gradient(145deg,#102849,#173c68)!important}
+body.ak-native-app .ak-home-featured-monogram{display:grid;place-items:center;width:54px;height:54px;border:1px solid #f5c32b99;border-radius:16px;color:#f5c32b;font-size:28px;font-weight:900}
+body.ak-native-app .ak-home-featured-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+body.ak-native-app .ak-home-featured-art em{font-size:7px!important;opacity:.95}
+body.ak-native-app .ak-home-featured-info{min-height:54px!important}
+body.ak-native-app .ak-home-service-grid{gap:8px!important}
+body.ak-native-app .ak-home-service-grid a{min-height:70px!important;padding:10px!important;border-radius:13px!important;box-shadow:none!important}
+body.ak-native-app .ak-home-service-grid a>span{display:grid;place-items:center;width:34px;height:34px;border:1px solid #f4d66d;border-radius:10px;background:#fff2b9;color:#102849}
+body.ak-native-app .ak-home-service-grid a>span:not(.ak-service-icon){display:none!important}
+body.ak-native-app .ak-home-service-grid b{font-size:11px!important}
+body.ak-native-app .ak-home-service-grid small{font-size:9px!important}
+body.ak-native-app .ak-home-feature-row{margin-top:10px!important}
+body.ak-native-app .ak-home-wallet,body.ak-native-app .ak-home-assistant{min-height:74px!important;border-radius:14px!important;box-shadow:none!important}
+body.ak-native-app .ak-home-feature-icon,body.ak-native-app .ak-home-robot{flex:0 0 36px!important;width:36px!important;height:36px!important;border-radius:10px!important;font-size:18px!important}
+body.ak-native-app .ak-home-feature-icon svg,body.ak-native-app .ak-home-robot svg{width:20px;height:20px}
+body.ak-native-app .ak-app-trust{display:flex;align-items:center;gap:9px;margin-top:12px!important;padding:11px 12px!important;border:1px solid #e5d28b!important;background:#fffdf5!important;color:#536174!important;font-size:10px!important}
+body.ak-native-app .ak-trust-icon-small{display:grid;place-items:center;flex:0 0 23px;width:23px;height:23px;border-radius:50%;background:#eaf6ee;color:#16834b;font-weight:900}
+body.ak-native-app .ak-home-quickbar{display:none!important}
+@media(max-width:420px){
+ body.ak-native-app .ak-home-hero{grid-template-columns:minmax(0,1fr) 104px!important;gap:7px!important;padding:16px 13px!important}
+ body.ak-native-app .ak-home-hero-art{min-height:146px!important;padding:8px!important}
+ body.ak-native-app .ak-route-label strong{font-size:11px!important}
+ body.ak-native-app .ak-route-caption{font-size:8px!important}
+ body.ak-native-app .ak-route-visual{max-height:84px!important}
+ body.ak-native-app .ak-home-categories{gap:6px!important}
+ body.ak-native-app .ak-home-categories button{min-height:74px!important}
+ body.ak-native-app .ak-home-icon{width:30px;height:30px}
+ body.ak-native-app .ak-home-icon svg{width:18px;height:18px}
+ body.ak-native-app .ak-home-service-grid a{grid-template-columns:32px minmax(0,1fr)!important;column-gap:7px!important}
+ body.ak-native-app .ak-home-feature-row{grid-template-columns:1fr 1fr!important}
+}
+@media(max-width:350px){
+ body.ak-native-app .ak-home-hero{grid-template-columns:minmax(0,1fr) 84px!important}
+ body.ak-native-app .ak-home-feature-row{grid-template-columns:1fr!important}
+}
+@media(min-width:700px){
+ body.ak-native-app .ak-app-home{max-width:1080px!important}
+ body.ak-native-app .ak-home-hero{min-height:260px!important;padding:28px!important}
+ body.ak-native-app .ak-home-hero-art{min-height:190px!important}
+ body.ak-native-app .ak-route-visual{max-height:135px!important}
+}
+@media(prefers-reduced-motion:reduce){body.ak-native-app .ak-home-featured-card,body.ak-native-app .ak-home-categories button{transition:none!important}}
+</style>
 </head>
 <body>
 <script id="ahmedko-native-app-mode">
@@ -1572,21 +1640,34 @@ body.ak-native-app .ak-store-filters button{min-height:38px!important}
 </header>
 <div class="date-strip"><span class="today">اليوم في أحمدكو</span><span class="date-label" id="publicDate">جارٍ تحميل التاريخ…</span></div>
 <section id="akAppHome" class="ak-app-home" aria-label="الرئيسية في تطبيق أحمدكو">
- <div class="ak-home-hero"><div class="ak-home-hero-copy"><span class="ak-app-kicker">✦ أهلاً بك في أحمدكو</span><h1>كل خدمات النقل<br><strong>في مكان واحد</strong></h1><p>أحمدكو للنقل والتوصيل والخدمات اللوجستية — أسطول ووسائل توصيل متنوعة لخدمتك.</p><a class="ak-home-hero-cta" href="customer.html#orderForm">اطلب خدمتك الآن ←</a></div><div class="ak-home-hero-art" aria-hidden="true"><span class="ak-home-speed">➟ ➟ ➟</span><svg class="ak-home-scooter" viewBox="0 0 240 150" role="img" aria-label="دراجة توصيل أحمدكو باللونين الكحلي والذهبي"><defs><linearGradient id="akBikeGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe47b"/><stop offset="1" stop-color="#e9a900"/></linearGradient></defs><circle cx="58" cy="116" r="24" fill="#07101e" stroke="#f5c32b" stroke-width="5"/><circle cx="58" cy="116" r="8" fill="#d9e5f2"/><circle cx="190" cy="116" r="24" fill="#07101e" stroke="#f5c32b" stroke-width="5"/><circle cx="190" cy="116" r="8" fill="#d9e5f2"/><path d="M58 116 L89 82 L137 84 L166 116 M89 82 L108 116 L166 116" fill="none" stroke="#f5c32b" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M101 77 Q116 57 147 72 L170 96 Q177 108 160 112 L111 110 Q89 105 88 91Z" fill="url(#akBikeGold)" stroke="#ffdf66" stroke-width="2"/><path d="M119 70 L135 42 L165 42 L177 79 L151 86Z" fill="#102849" stroke="#f5c32b" stroke-width="3"/><path d="M135 42 L127 28 L158 28 L165 42" fill="#071a35" stroke="#f5c32b" stroke-width="3"/><path d="M175 80 L193 55 L205 57" fill="none" stroke="#f5c32b" stroke-width="5" stroke-linecap="round"/><path d="M194 55 L211 50" stroke="#dce8f6" stroke-width="4" stroke-linecap="round"/><path d="M84 80 L71 58 L51 58" fill="none" stroke="#f5c32b" stroke-width="6" stroke-linecap="round"/><rect x="17" y="12" width="72" height="54" rx="8" fill="#071a35" stroke="#f5c32b" stroke-width="3"/><path d="M25 21 L81 21 L81 58 L25 58Z" fill="#102849"/><path d="M43 39 L52 28 L60 39 L69 32 L65 47 L47 47Z" fill="#f5c32b"/><text x="53" y="55" text-anchor="middle" font-size="7" font-weight="900" fill="#fff">AHMEDKO</text><path d="M18 73 L6 77 M26 84 L5 89 M19 96 L0 101" stroke="#f5c32b" stroke-width="4" stroke-linecap="round"/></svg><span class="ak-home-crown">♛</span><small>AHMEDKO DELIVERY</small></div></div>
+ <div class="ak-home-hero"><div class="ak-home-hero-copy"><span class="ak-app-kicker">✦ أهلاً بك في أحمدكو</span><h1>كل خدمات النقل<br><strong>في مكان واحد</strong></h1><p>أحمدكو للنقل والتوصيل والخدمات اللوجستية — أسطول ووسائل توصيل متنوعة لخدمتك.</p><a class="ak-home-hero-cta" href="customer.html#orderForm">اطلب خدمتك الآن ←</a></div><div class="ak-home-hero-art" aria-hidden="true">
+  <div class="ak-route-label"><span>AHMEDKO LOGISTICS</span><strong>من نقطة الاستلام<br>إلى وجهتك</strong></div>
+  <svg class="ak-route-visual" viewBox="0 0 260 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+   <path d="M34 145C65 145 63 104 103 104H151C183 104 177 55 226 55" stroke="#F5C32B" stroke-width="3" stroke-linecap="round" stroke-dasharray="5 8"/>
+   <circle cx="34" cy="145" r="9" fill="#F5C32B"/><circle cx="34" cy="145" r="15" stroke="#F5C32B" stroke-opacity=".28" stroke-width="2"/>
+   <circle cx="226" cy="55" r="9" fill="#F5C32B"/><circle cx="226" cy="55" r="15" stroke="#F5C32B" stroke-opacity=".28" stroke-width="2"/>
+   <path d="M151 104L164 91M151 104L164 117" stroke="#DCE8F6" stroke-width="2.5" stroke-linecap="round"/>
+   <path d="M226 29C214 29 204 39 204 52C204 69 226 87 226 87C226 87 248 69 248 52C248 39 238 29 226 29Z" fill="#F5C32B"/>
+   <circle cx="226" cy="52" r="6" fill="#071A35"/>
+  </svg>
+  <span class="ak-route-caption">وضوح في كل خطوة · تواصل مباشر</span>
+ </div></div>
  <form id="akHomeSearch" class="ak-home-search" role="search" aria-label="البحث في خدمات ومتاجر أحمدكو"><span aria-hidden="true">⌕</span><input id="akHomeSearchInput" type="search" placeholder="ابحث عن مطعم، متجر أو خدمة..." autocomplete="off"><button type="submit" aria-label="ابحث">بحث</button></form>
  <div class="ak-home-categories" aria-label="أقسام أحمدكو">
-  <button type="button" data-home-filter="restaurant"><span>🍽️</span><b>مطاعم ومقاهي</b></button><button type="button" data-home-filter="electronics"><span>🛒</span><b>متاجر إلكترونية</b></button><button type="button" data-home-filter="supermarket"><span>📦</span><b>طرود وبضائع</b></button><button type="button" data-home-filter="transport"><span>🚘</span><b>مواصلات ومركبات</b></button>
+  <button type="button" data-home-filter="restaurant"><span class="ak-home-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v7m4-7v7M6 3v18M16 3c-2 2-3 5-3 8h5V3m-2 8v10" /></svg></span><b>مطاعم ومقاهي</b></button><button type="button" data-home-filter="electronics"><span class="ak-home-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 8H6M10 21h.01M18 21h.01" /></svg></span><b>متاجر إلكترونية</b></button><button type="button" data-home-filter="supermarket"><span class="ak-home-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 7 9-4 9 4-9 4-9-4Zm0 0v10l9 4 9-4V7M12 11v10" /></svg></span><b>طرود وبضائع</b></button><button type="button" data-home-filter="transport"><span class="ak-home-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16h14l1.5-5.5A2 2 0 0 0 18.6 8H5.4a2 2 0 0 0-1.9 2.5L5 16Zm0 0v3h2v-3m12 0v3h-2v-3M4 12h16M7 19h.01M17 19h.01" /></svg></span><b>مواصلات ومركبات</b></button>
  </div>
  <div hidden aria-hidden="true"><button type="button" data-home-filter="produce">خضار وفواكه</button><button type="button" data-home-filter="spices">توابل</button><button type="button" data-home-filter="clothing">ملابس</button><button type="button" data-home-filter="shoes">أحذية</button></div>
- <div class="ak-home-section-head ak-home-featured-heading"><h2>مطاعم مميزة</h2><a href="#market">اكتشف الكل ←</a></div>
- <div id="akHomeFeaturedStores" class="ak-home-featured-stores" aria-live="polite"><div class="ak-home-featured-empty">نجهّز لك خيارات مميزة من متاجر أحمدكو…</div></div>
+ <div class="ak-home-section-head ak-home-featured-heading"><h2>متاجر ومطاعم على أحمدكو</h2><a href="#market">عرض الكل ←</a></div>
+ <div id="akHomeFeaturedStores" class="ak-home-featured-stores" aria-live="polite"><div class="ak-home-featured-empty">جارٍ تحميل المتاجر والمطاعم المنشورة…</div></div>
  <div class="ak-home-section-head"><h2>خدمات أحمدكو</h2><a href="#market">عرض الكل ←</a></div>
  <div class="ak-home-service-grid">
-  <a href="#market"><span>🍽️</span><b>مطاعم ومقاهي</b><small>اطلب وجبتك بسهولة</small></a><a href="#market"><span>🛍️</span><b>متاجر وتسوق</b><small>احتياجاتك من مكان واحد</small></a><a href="customer.html#orderForm"><span>📦</span><b>طرود وشحن</b><small>استلام وتسليم موثوق</small></a><a href="customer.html#orderForm"><span>🚗</span><b>نقل ومواصلات</b><small>وسائل نقل متنوعة</small></a>
+  <a href="#market"><span class="ak-service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v7m4-7v7M6 3v18M16 3c-2 2-3 5-3 8h5V3m-2 8v10"/></svg></span><b>المطاعم والمقاهي</b><small>تصفح القوائم المتاحة</small></a>
+  <a href="#market"><span class="ak-service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 8H6M10 21h.01M18 21h.01"/></svg></span><b>التسوق والمتاجر</b><small>احتياجاتك من المتاجر المنشورة</small></a>
+  <a href="customer.html#orderForm"><span class="ak-service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 7 9-4 9 4-9 4-9-4Zm0 0v10l9 4 9-4V7M12 11v10"/></svg></span><b>الطرود والشحن</b><small>طلب استلام وتسليم</small></a>
+  <a href="customer.html#orderForm"><span class="ak-service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15h18l-1.5-6H5L3 15Zm2 0v4h2v-4m10 0v4h2v-4M6 9l1-3h10l1 3"/></svg></span><b>النقل والمركبات</b><small>حدد نوع الخدمة المطلوبة</small></a>
  </div>
- <div class="ak-home-feature-row"><a class="ak-home-wallet" href="wallet.html"><span class="ak-home-feature-icon">👛</span><span><b>محفظتي</b><small>الرصيد وعمليات الشحن والدفع</small></span><strong>←</strong></a><button class="ak-home-assistant" type="button" id="akHomeAssistantButton"><span class="ak-home-robot">🤖</span><span><b>مساعد أحمدكو</b><small>جاهز لمساعدتك دائماً</small></span><strong>ابدأ المحادثة</strong></button></div>
- <div class="ak-home-quickbar"><a href="customer.html#ordersList"><span>🛒</span><b>طلباتي</b></a><a href="customer.html#orderForm"><span>⚡</span><b>طلب عاجل</b></a><a href="wallet.html"><span>👛</span><b>المحفظة</b></a><a href="#contact"><span>☏</span><b>تواصل معنا</b></a></div>
- <div class="ak-app-trust"><span aria-hidden="true">🛡️</span><span><b>الوضوح أولاً:</b> نراجع تفاصيل طلبك ونؤكد السعر والتوفر قبل اعتماد الخدمة.</span></div>
+ <div class="ak-home-feature-row"><a class="ak-home-wallet" href="wallet.html"><span class="ak-home-feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="3"/><path d="M3 9h18m-5 5h2"/></svg></span><span><b>محفظتي</b><small>الرصيد وعمليات الشحن والدفع</small></span><strong>←</strong></a><button class="ak-home-assistant" type="button" id="akHomeAssistantButton"><span class="ak-home-robot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3m-5 4a5 5 0 0 1 10 0v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5v-2a2 2 0 0 1 2-2h1Zm10 0h1a2 2 0 0 1 2 2v2a5 5 0 0 1-5 5m-5-7h.01M15 13h.01"/></svg></span><span><b>مساعد أحمدكو</b><small>مساعدة في الطلبات والاستفسارات</small></span><strong>ابدأ المحادثة</strong></button></div>
+ <div class="ak-app-trust"><span class="ak-trust-icon-small" aria-hidden="true">✓</span><span><b>آلية عمل واضحة:</b> نراجع التوفر ونتفق على أجرة الخدمة معك قبل اعتماد الطلب.</span></div>
 </section>
 <section id="publicAnnouncement" class="public-announcement" aria-live="polite"><h2 id="publicAnnouncementTitle"></h2><p id="publicAnnouncementText"></p></section>
 <main>
@@ -2678,16 +2759,55 @@ function menuFirst(list){
 function renderHomeFeatured(list){
  const host=document.getElementById("akHomeFeaturedStores");
  if(!host)return;
- host.innerHTML="";
+ host.replaceChildren();
  const featured=menuFirst(list).slice(0,5);
- if(!featured.length){host.innerHTML='<div class="ak-home-featured-empty">ستظهر المطاعم والمتاجر هنا فور تفعيلها في أحمدكو.</div>';return;}
+ if(!featured.length){
+  const empty=document.createElement("div");
+  empty.className="ak-home-featured-empty";
+  empty.textContent="لا توجد متاجر أو مطاعم منشورة حالياً. ستظهر الخيارات هنا عند اعتمادها وتفعيلها.";
+  host.appendChild(empty);
+  return;
+ }
  featured.forEach(store=>{
   const button=document.createElement("button");
   button.type="button";
   button.className="ak-home-featured-card";
-  const name=String(store.store_name||"مطعم أو متجر");
-  const type=String(store.store_type||"restaurant").toLowerCase();
-  button.innerHTML='<span class="ak-home-featured-art" aria-hidden="true"><i>'+icon(type,name)+'</i><em>AHMEDKO</em></span><span class="ak-home-featured-info"><b>'+esc(name)+'</b><small>'+(storeHasMenu(store)?"قائمة متاحة · اطلب الآن":"اكتشف المتجر · اطلب عبر أحمدكو")+'</small></span><span class="ak-home-featured-arrow" aria-hidden="true">‹</span>';
+  const name=String(store.store_name||"متجر أحمدكو");
+  const art=document.createElement("span");
+  art.className="ak-home-featured-art";
+  art.setAttribute("aria-hidden","true");
+  const monogram=document.createElement("span");
+  monogram.className="ak-home-featured-monogram";
+  monogram.textContent=Array.from(name.trim())[0]||"أ";
+  art.appendChild(monogram);
+  const photo=typeof store.image_url==="string"&&/^https:\/\//i.test(store.image_url)?store.image_url:"";
+  if(photo){
+   const image=document.createElement("img");
+   image.className="ak-home-featured-photo";
+   image.src=photo;
+   image.alt="";
+   image.loading="lazy";
+   image.decoding="async";
+   image.referrerPolicy="no-referrer";
+   image.addEventListener("error",()=>image.remove(),{once:true});
+   art.appendChild(image);
+  }
+  const brand=document.createElement("em");
+  brand.textContent="AHMEDKO";
+  art.appendChild(brand);
+  const info=document.createElement("span");
+  info.className="ak-home-featured-info";
+  const title=document.createElement("b");
+  title.textContent=name;
+  const detail=document.createElement("small");
+  detail.textContent=storeHasMenu(store)?"قائمة منتجات متاحة":"عرض التفاصيل والتواصل";
+  info.append(title,detail);
+  const arrow=document.createElement("span");
+  arrow.className="ak-home-featured-arrow";
+  arrow.setAttribute("aria-hidden","true");
+  arrow.textContent="‹";
+  button.setAttribute("aria-label","عرض تفاصيل "+name);
+  button.append(art,info,arrow);
   button.addEventListener("click",()=>openStoreDetails(store));
   host.appendChild(button);
  });
