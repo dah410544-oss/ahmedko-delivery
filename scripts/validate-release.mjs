@@ -146,7 +146,8 @@ if (!publicSite.includes('releases/latest') ||
     !publicSite.includes('application/vnd.android.package-archive') ||
     !publicSite.includes('browser_download_url') ||
     !publicSite.includes('ahmedko-official-apk-metadata-v1') ||
-    !publicSite.includes('cacheMaxAge') ||
+    !publicSite.includes('releases/download/android-v215/app-release.apk') ||
+    !publicSite.includes('cacheMaxAge=5*60*1000') ||
     publicSite.includes('git/ref/tags/') ||
     publicSite.includes('build-info.json')) {
   throw new Error("The download portal must quickly discover and cache the latest official APK while validating release asset integrity.");
