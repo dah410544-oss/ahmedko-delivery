@@ -185,6 +185,17 @@ if (masaratHome.includes("قيد التجهيز") ||
   throw new Error("The native app must describe the current Masarat transfer paths consistently and must not show obsolete under-preparation or parcel-shipping labels.");
 }
 
+const catalogReliabilityMarkers = [
+  'id="catalogRefreshButton"',
+  'window.addEventListener("online"',
+  'window.addEventListener("offline"',
+  "أنت غير متصل بالإنترنت",
+  "تم تحديث بيانات أحمدكو بنجاح."
+];
+if (catalogReliabilityMarkers.some(marker => !appSource.includes(marker) || !bundledApp.includes(marker))) {
+  throw new Error("The customer app must expose clear refresh, offline, reconnection and successful-sync states in the final Android bundle.");
+}
+
 const homeDesignMarkers = [
   'class="ak-home-hero"',
   'class="ak-home-scooter"',

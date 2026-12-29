@@ -92,7 +92,7 @@ section{padding:42px 6%;background:var(--bg)}.heading{margin-bottom:20px}.headin
 .store-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.store{background:linear-gradient(145deg,#102849,#0c2240);border:1px solid #294466;border-radius:18px;padding:17px;min-width:0;box-shadow:0 8px 22px #0002;transition:transform .2s,border-color .2s}.store:hover{transform:translateY(-3px);border-color:#F5C32B88}.store h3{margin:0 0 7px;font-size:17px;color:#fff}.meta{font-size:12px;color:#B9C7D9;line-height:2}
 .actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}.small{font-size:12px;padding:9px 11px;border-radius:9px;text-decoration:none;border:0;display:inline-block;font-weight:bold;cursor:pointer;transition:transform .2s}
 .menu-tag{display:inline-block;margin:3px 0 8px;padding:3px 9px;border-radius:20px;background:#f5c32b22;border:1px solid #f5c32b66;color:#f5c32b;font-size:11px;font-weight:bold}.menu-tag.no-menu{background:#ffffff0b;border-color:#ffffff22;color:#b9c7d9}.menu{margin-top:13px;padding:13px;border-radius:13px;background:#071A35;border:1px solid #294466;color:#fff}.menu h4{margin:0 0 10px}.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product{background:#102849;border:1px solid #294466;border-radius:12px;padding:11px;min-width:0}.product h5{margin:5px 0;font-size:13px;color:#fff}.product p{font-size:11px;color:var(--muted);margin:0}.price{font-weight:900;color:var(--yellow);margin-top:7px}
-.notice{background:#102849;border:1px solid #294466;border-radius:14px;padding:17px;text-align:center;color:var(--muted);font-size:13px}.notice.error{color:#ffd5d5;background:#3a1823;border-color:#7e3445}
+.notice{background:#102849;border:1px solid #294466;border-radius:14px;padding:17px;text-align:center;color:var(--muted);font-size:13px}.notice.error{color:#ffd5d5;background:#3a1823;border-color:#7e3445}.catalog-status-row{display:flex;gap:10px;align-items:stretch;margin-bottom:12px}.catalog-status-row .notice{flex:1;min-width:0}.catalog-refresh{flex:0 0 auto;border:1px solid #f5c32b88;border-radius:12px;background:#f5c32b;color:#071a35;font-weight:800;padding:0 16px;cursor:pointer}.catalog-refresh:disabled{opacity:.55;cursor:wait}@media(max-width:420px){.catalog-status-row{flex-direction:column}.catalog-refresh{min-height:42px}}
 .contact{background:linear-gradient(130deg,#102849,#071A35);border:1px solid #294466;border-radius:22px;margin:14px 6% 34px;padding:27px;box-shadow:0 12px 30px #0003}.contact p{color:#d2dbea;font-size:13px}.contact a{color:var(--yellow);text-decoration:none}
 .contact a.btn.yellow{color:var(--navy)!important;}
 .contact a.btn.yellow:hover{color:var(--navy)!important;}.contact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.contact-item{padding:14px;border:1px solid #ffffff22;border-radius:13px;background:#ffffff08}
@@ -1707,7 +1707,7 @@ body.ak-native-app .ak-store-filters button{min-height:38px!important}
  <button type="button" data-filter="store" aria-pressed="false">🏪 متاجر متنوعة</button>
  <button type="button" data-filter="menu" aria-pressed="false">📋 لديها قائمة</button>
 </div>
- <div id="storeStatus" class="notice" role="status">جارٍ تحميل بيانات المطاعم والمتاجر…</div>
+ <div class="catalog-status-row"><div id="storeStatus" class="notice" role="status" aria-live="polite">جارٍ تحميل بيانات المطاعم والمتاجر…</div><button id="catalogRefreshButton" class="catalog-refresh" type="button">↻ تحديث البيانات</button></div>
  <div id="storeGrid" class="store-grid"></div>
 </section>
 <section id="ahmedko-merchant-partner" class="ak-merchant-partner" aria-labelledby="ak-merchant-title">
@@ -2778,7 +2778,15 @@ function saveCatalogCache(key,value){
 }
 async function init(){
  if(catalogLoading){catalogRefreshQueued=true;return;}
+ if(!navigator.onLine){
+  const cached=readCatalogCache("stores");
+  if(cached.length&&!stores.length){stores=cached;render(stores);}
+  setStatus(cached.length?"أنت غير متصل بالإنترنت. نعرض آخر بيانات محفوظة؛ ستتم المزامنة عند عودة الاتصال.":"لا يوجد اتصال بالإنترنت حالياً. تحقق من الشبكة ثم اضغط تحديث البيانات.",true);
+  return;
+ }
  catalogLoading=true;
+ const refreshButton=document.getElementById("catalogRefreshButton");
+ if(refreshButton){refreshButton.disabled=true;refreshButton.textContent="جارٍ التحديث…";}
  lastCatalogRefresh=Date.now();
  try{
  stores=readCatalogCache("stores");
@@ -2801,6 +2809,8 @@ async function init(){
  mergeLocalMenu("local-saada-shafout",saadaShafoutOriginalMenuData);
  if(Array.isArray(window.AUTO_O2_MENU))mergeLocalMenu(autoStoreId,window.AUTO_O2_MENU);
  render(stores);
+ if(!navigator.onLine){setStatus("أنت غير متصل بالإنترنت. نعرض آخر بيانات محفوظة؛ ستتم المزامنة عند عودة الاتصال.",true);return;}
+ setStatus(stores.length?"تم عرض البيانات المحفوظة بسرعة؛ جارٍ التحقق من أحدث بيانات أحمدكو…":"جارٍ تحميل أحدث بيانات أحمدكو…");
  const results=await Promise.allSettled([
   readTable("stores",{select:"id,store_name,contact_name,phone,address,store_type,is_active",is_active:"eq.true",order:"store_name.asc"}),
   readTable("product_categories",{select:"id,store_id,name,is_active",is_active:"eq.true",order:"name.asc"}),
@@ -2869,10 +2879,14 @@ async function init(){
  products=products.filter(product=>product&&typeof product==="object");
  categories=categories.filter(category=>category&&typeof category==="object");
  if(searchBox.value.trim())filterRestaurants();else render(stores);
- if(results.some(r=>r.status==="rejected")&&stores.length)setStatus("تظهر المطاعم المتاحة. تعذر تحديث بعض البيانات من الخادم الآن؛ يمكنك البحث واستخدام البيانات المحفوظة.",true);
- else{setStatus("تم تحديث بيانات أحمدكو.");setTimeout(()=>{if(statusBox.textContent==="تم تحديث بيانات أحمدكو.")statusBox.hidden=true;},3500);}
+ const failedCount=results.filter(r=>r.status==="rejected").length;
+ if(failedCount===3)setStatus(stores.length?"تعذر الاتصال بالخادم. نعرض آخر نسخة محفوظة ويمكنك المحاولة لاحقاً.":"تعذر تحميل البيانات. تحقق من الاتصال ثم أعد المحاولة.",true);
+ else if(failedCount>0)setStatus("تم تحديث جزء من البيانات؛ بعض الأقسام لم تستجب. نعرض البيانات المتاحة والمحفوظه.",true);
+ else{setStatus("تم تحديث بيانات أحمدكو بنجاح.");setTimeout(()=>{if(statusBox.textContent==="تم تحديث بيانات أحمدكو بنجاح.")statusBox.hidden=true;},3500);}
  }finally{
   catalogLoading=false;
+  const refreshButton=document.getElementById("catalogRefreshButton");
+  if(refreshButton){refreshButton.disabled=false;refreshButton.textContent="↻ تحديث البيانات";}
   if(catalogRefreshQueued){catalogRefreshQueued=false;setTimeout(()=>init(),250);}
  }
 }
@@ -2882,9 +2896,12 @@ searchBox.addEventListener("keydown",event=>{if(event.key==="Enter"){event.preve
 searchBox.addEventListener("keydown",event=>{if(event.key==="Escape"){searchBox.value="";filterRestaurants();}});
 // Refresh the catalog only when it may be stale; avoid repeated full re-renders.
 const CATALOG_REFRESH_INTERVAL=180000;
-window.addEventListener("focus",()=>{if(Date.now()-lastCatalogRefresh>CATALOG_REFRESH_INTERVAL)init();});
-document.addEventListener("visibilitychange",()=>{if(!document.hidden&&Date.now()-lastCatalogRefresh>CATALOG_REFRESH_INTERVAL)init();});
-setInterval(()=>{if(!document.hidden&&Date.now()-lastCatalogRefresh>CATALOG_REFRESH_INTERVAL)init();},CATALOG_REFRESH_INTERVAL);
+document.getElementById("catalogRefreshButton")?.addEventListener("click",()=>init());
+window.addEventListener("online",()=>{setStatus("عاد الاتصال بالإنترنت. جارٍ تحديث بيانات أحمدكو…");init();});
+window.addEventListener("offline",()=>{setStatus("انقطع الاتصال. يمكنك متابعة البيانات المحفوظة؛ ستتم المزامنة تلقائياً عند عودة الشبكة.",true);});
+window.addEventListener("focus",()=>{if(navigator.onLine&&Date.now()-lastCatalogRefresh>CATALOG_REFRESH_INTERVAL)init();});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&navigator.onLine&&Date.now()-lastCatalogRefresh>CATALOG_REFRESH_INTERVAL)init();});
+setInterval(()=>{if(!document.hidden&&navigator.onLine&&Date.now()-lastCatalogRefresh>CATALOG_REFRESH_INTERVAL)init();},CATALOG_REFRESH_INTERVAL);
 let catalogRealtimeClient=null;
 let catalogRealtimeTimer=null;
 try{
