@@ -125,11 +125,11 @@ h1{grid-column:1;font-size:clamp(38px,5.8vw,64px);margin:17px 0 8px;line-height:
 <p class="lead">أحمدكو للنقل والتوصيل والخدمات اللوجستية. حلول مرنة للأفراد والمتاجر، بأسطول ووسائل توصيل متنوعة وخدمة تضع راحتك في المقدمة.</p>
 <div class="actions" aria-label="تحميل تطبيق أحمدكو">
 <div class="actions-title"><span>تطبيق أحمدكو الرسمي</span><span class="chip">Android</span></div>
-<a id="apkDownload" class="btn apk" href="#" aria-disabled="true" rel="noopener">
+<a id="apkDownload" class="btn apk" href="https://github.com/dah410544-oss/ahmedko-delivery/releases/download/android-v215/app-release.apk" rel="noopener">
 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M4 17v3h16v-3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-<span id="buttonText">جارٍ التحقق من الإصدار الرسمي</span>
+<span id="buttonText">تحميل آخر إصدار رسمي</span>
 </a>
-<p id="downloadStatus" class="status" role="status">يتم التحقق من ملف Android الرسمي قبل إتاحة التحميل.</p>
+<p id="downloadStatus" class="status" role="status">يمكنك تنزيل آخر ملف APK منشور مباشرة؛ نتحقق من وجود إصدار أحدث في الخلفية.</p>
 <a id="webAppInstall" class="btn web" href="./app/">فتح النسخة الإلكترونية</a><a class="btn web" href="https://wa.me/972598407547" target="_blank" rel="noopener noreferrer">تواصل عبر واتساب</a>
 </div>
 </section>
@@ -177,7 +177,7 @@ h1{grid-column:1;font-size:clamp(38px,5.8vw,64px);margin:17px 0 8px;line-height:
 <script>
 (async()=>{
  const button=document.getElementById("apkDownload"),label=document.getElementById("buttonText"),status=document.getElementById("downloadStatus");
- const cacheKey="ahmedko-official-apk-metadata-v1",cacheMaxAge=12*60*60*1000;
+ const cacheKey="ahmedko-official-apk-metadata-v1",cacheMaxAge=5*60*1000;
  const validRelease=release=>{
   if(!release||!/^android-v[0-9]+$/i.test(release.tag_name||"")||release.draft||release.prerelease||!Array.isArray(release.assets))return null;
   const asset=release.assets.find(item=>item.name==="app-release.apk"&&item.size>0&&item.content_type==="application/vnd.android.package-archive"&&/^sha256:[0-9a-f]{64}$/i.test(item.digest||"")&&/^https:\/\/github\.com\/dah410544-oss\/ahmedko-delivery\/releases\/download\//.test(item.browser_download_url||""));
@@ -210,7 +210,7 @@ h1{grid-column:1;font-size:clamp(38px,5.8vw,64px);margin:17px 0 8px;line-height:
   try{localStorage.setItem(cacheKey,JSON.stringify({checkedAt:Date.now(),release}));}catch(_){}
  }catch(e){
   if(cached){status.textContent=status.textContent+" · تعذّر تحديث معلومات الإصدار الآن.";}
-  else{label.textContent="تعذّر التحقق من التحميل";status.textContent="تعذّر الاتصال بمصدر الإصدارات الرسمي. أعد تحميل الصفحة لاحقاً.";}
+  else{label.textContent="تحميل آخر إصدار متاح";status.textContent="تعذّر التحقق اللحظي من وجود تحديث أحدث؛ رابط التحميل المباشر ما زال متاحاً.";}
  }
 })();
 </script>
