@@ -8,6 +8,10 @@ on:
   # Signed Android builds are manual or explicitly version-tagged.
   # Do not rebuild a full APK/AAB for every website, catalogue, or documentation commit.
   push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/android-release.yml"
     tags:
       - "android-v*"
   workflow_dispatch:
