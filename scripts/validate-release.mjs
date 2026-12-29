@@ -199,17 +199,21 @@ if (catalogReliabilityMarkers.some(marker => !appSource.includes(marker) || !bun
 
 const homeDesignMarkers = [
   'class="ak-home-hero"',
-  'class="ak-home-scooter"',
+  'class="ak-route-visual"',
   'class="ak-home-categories"',
   'class="ak-home-service-grid"',
   'id="akHomeAssistantButton"',
-  'class="mobile-bottom-nav"'
+  'class="mobile-bottom-nav"',
+  'ak-home-featured-photo',
+  'ak-global-home-redesign-v1'
 ];
 if (homeDesignMarkers.some(marker => !appSource.includes(marker) || !bundledApp.includes(marker)) ||
     !appSource.includes('كل خدمات النقل') ||
     !appSource.includes('أسطول ووسائل توصيل متنوعة') ||
-    !appSource.includes('content:"♛"')) {
-  throw new Error("The Ahmedko reference-inspired native home design is incomplete or missing from the bundled Android app.");
+    !appSource.includes('content:"♛"') ||
+    appSource.includes('class="ak-home-scooter"') ||
+    appSource.includes('class="ak-home-quickbar"')) {
+  throw new Error("The current premium native home design is incomplete or the bundled Android app contains retired decorative/duplicate home elements.");
 }
 
 if (!appSource.includes('id="akHomeSearch"') ||
