@@ -200,8 +200,13 @@ jobs:
           APKSIGNER="$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -n 1)"
           test -n "$APKSIGNER"
           "$APKSIGNER" verify --verbose --print-certs "$APK"
+          AAPT="$(find "$ANDROID_HOME/build-tools" -name aapt -type f | sort -V | tail -n 1)"
+          test -n "$AAPT"
+          BADGING="$("$AAPT" dump badging "$APK")"
+          grep -F "package: name='com.ahmedko.delivery' versionCode='${GITHUB_RUN_NUMBER}' versionName='1.0.0'" <<< "$BADGING"
           jarsigner -verify "$AAB"
-          echo "Signed release outputs verified."
+          sha256sum "$APK" "$AAB"
+          echo "Signed APK identity, version code, certificate and AAB signature verified."
 
       - name: Upload signed release files
         uses: actions/upload-artifact@v7
@@ -211,10 +216,11 @@ jobs:
             android/app/build/outputs/apk/release/app-release.apk
             android/app/build/outputs/bundle/release/app-release.aab
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 90
 
       - name: Publish verified Android release
-        if: ${{ inputs.publish_release == true }}
+        # Publish only explicitly tagged, owner-approved, or release: commits on main.
+        if: ${{ (github.event_name == 'push' && (startsWith(github.ref, 'refs/tags/android-v') || (github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message || '', 'release:')))) || inputs.publish_release == true }}
         env:
           GH_TOKEN: ${{ github.token }}
           BUILD_NUMBER: ${{ github.run_number }}
