@@ -639,6 +639,9 @@ function handleOfficeRealtime(table,payload){
   officeToast("🛵 طلب انضمام سائق جديد","وصل طلب انضمام من "+(row.full_name||"سائق جديد"),"./admin.html#drivers");
  }else if(table==="store_orders"&&payload.eventType==="INSERT"){
   officeToast("🏪 طلب مطعم جديد","وصل طلب جديد إلى أحد شركاء أحمدكو","./admin.html#stores");
+ }else if(table==="wallet_topup_requests"){
+  if(payload.eventType==="INSERT")officeToast("💳 طلب شحن جديد","وصل طلب شحن جديد إلى محفظة أحد العملاء. راجع الإيصال قبل الاعتماد.","./admin.html#wallet");
+  if($("page-wallet")?.classList.contains("active"))loadWalletTopups();
  }
  refreshAdminData(true);
 }
@@ -648,6 +651,7 @@ function startAdminRealtime(){
   .on("postgres_changes",{event:"*",schema:"public",table:"orders"},payload=>handleOfficeRealtime("orders",payload))
   .on("postgres_changes",{event:"INSERT",schema:"public",table:"drivers"},payload=>handleOfficeRealtime("drivers",payload))
   .on("postgres_changes",{event:"INSERT",schema:"public",table:"store_orders"},payload=>handleOfficeRealtime("store_orders",payload))
+  .on("postgres_changes",{event:"*",schema:"public",table:"wallet_topup_requests"},payload=>handleOfficeRealtime("wallet_topup_requests",payload))
   .subscribe(status=>{
    const state=$("office-alert-state");
    if(state&&status==="SUBSCRIBED")state.textContent=officeNotificationPermission==="granted"?"الاتصال الفوري نشط؛ تنبيهات النظام مسموحة على هذا الجهاز، وتحتاج بقاء لوحة المكتب مفتوحة.":"الاتصال الفوري نشط؛ فعّل إذن إشعارات النظام على هذا الجهاز. التنبيهات الخلفية غير مفعّلة بعد.";
