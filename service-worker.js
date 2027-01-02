@@ -20,7 +20,7 @@ self.addEventListener("push", event => {
   let payload = {};
   try { payload = event.data ? event.data.json() : {}; }
   catch { payload = { body: event.data ? event.data.text() : "" }; }
-  const title = payload.title || "أحمدكو ديلفري";
+  const title = payload.title || "أحمدكو";
   const options = { body: payload.body || payload.message || "لديك تحديث جديد من أحمدكو.", icon: appUrl("icon.svg"), badge: appUrl("icon.svg"), tag: payload.tag || "ahmedko-update", renotify: Boolean(payload.renotify), requireInteraction: Boolean(payload.requireInteraction), vibrate: Array.isArray(payload.vibrate) ? payload.vibrate : [160, 80, 160], data: { url: payload.url || appUrl("index.html") } };
   event.waitUntil(self.registration.showNotification(title, options));
 });
