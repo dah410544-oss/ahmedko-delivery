@@ -223,32 +223,32 @@ footer{padding-bottom:calc(22px + env(safe-area-inset-bottom))}
 <section class="panel" id="topupPanel">
  <div class="section-kicker">إضافة رصيد</div>
  <h2>أضف رصيداً</h2>
- <p class="hint">اختر طريقة الدفع، وحدد المبلغ، ثم اتبع التعليمات. لا تحوّل قبل استلام بيانات الدفع المعتمدة من المكتب.</p>
+ <p class="hint">هذه الصفحة مخصّصة لشحن رصيد تطبيق أحمدكو فقط. اختر وسيلة الدفع والمبلغ، ثم اطلب بيانات التحويل الرسمية من المكتب عبر واتساب. لا تنفّذ أي تحويل قبل استلام البيانات والتحقق من اسم المستفيد.</p>
  <div class="methods" role="group" aria-label="وسيلة الدفع">
   <button class="method" type="button" data-method="palpay" aria-pressed="true"><b>💙 PalPay</b><small>تحويل USSD</small></button>
   <button class="method" type="button" data-method="jawwal" aria-pressed="false"><b>📱 جوال Pay</b><small>قائمة الخدمة</small></button>
   <button class="method" type="button" data-method="bank" aria-pressed="false"><b>🏦 بنك فلسطين</b><small>تحويل بنكي</small></button>
  </div>
- <label for="amount">2. مبلغ التحويل (شيكل)</label>
+ <label for="amount">مبلغ شحن محفظة التطبيق (شيكل)</label>
  <input id="amount" type="number" inputmode="decimal" min="1" max="50000" step="0.01" placeholder="مثال: 50">
  <div class="quick-amounts" aria-label="مبالغ شحن سريعة"><button type="button" data-amount="20">20 ₪</button><button type="button" data-amount="50">50 ₪</button><button type="button" data-amount="100">100 ₪</button><button type="button" data-amount="200">200 ₪</button></div>
  <div class="recipient" id="bankRecipient" hidden>
   <div><small id="recipientLabel">بيانات التحويل البنكي</small><strong style="direction:rtl;font-size:14px;letter-spacing:0">تُرسل من المكتب بعد تأكيد الطلب</strong></div>
  </div>
- <div class="note" id="methodNote">بعد فتح التحويل، تأكد من ظهور اسم المستفيد الصحيح قبل التأكيد.</div>
- <button class="primary" id="startTransfer" type="button">طلب بيانات الدفع عبر واتساب</button>
+ <div class="note" id="methodNote">اطلب بيانات الدفع المعتمدة أولاً، وتأكد من اسم المستفيد والمبلغ قبل تأكيد التحويل.</div>
+ <button class="primary" id="startTransfer" type="button">طلب بيانات الدفع المعتمدة عبر واتساب</button>
  <div id="status" aria-live="polite"></div>
 </section>
 <section class="panel">
- <div class="section-kicker">تأكيد الشحن</div>
- <h2>أرسِل تفاصيل عملية الشحن</h2>
- <p class="hint">اطلب بيانات الاستلام المعتمدة من المكتب أولاً. بعد تنفيذ التحويل أدخل مرجع العملية إن توفر، ثم أرسل طلب المراجعة.</p>
+ <div class="section-kicker">الخطوة الثانية · بعد تنفيذ التحويل</div>
+ <h2>أرسل إثبات شحن رصيد التطبيق</h2>
+ <p class="hint">بعد إتمام التحويل إلى البيانات التي زوّدك بها المكتب، أدخل مرجع العملية وأرفق الإيصال إن توفر، ثم أرسل الطلب للمراجعة. لا يُضاف الرصيد تلقائياً قبل التحقق من وصول المبلغ.</p>
  <label for="reference">رقم مرجع العملية (اختياري)</label>
  <input id="reference" maxlength="100" placeholder="رقم العملية من إيصال التحويل">
  <label for="receiptFile">صورة إيصال التحويل (اختياري — صورة أو PDF، حتى 5MB)</label>
  <input id="receiptFile" type="file" accept="image/jpeg,image/png,image/webp,application/pdf">
  <p class="hint">سيُحفظ الإيصال في مساحة خاصة، ولا يظهر إلا لصاحب الطلب ومكتب أحمدكو المخوّل.</p>
- <button class="secondary" id="notifyOffice" type="button">تسجيل طلب الشحن وإبلاغ المكتب</button>
+ <button class="secondary" id="notifyOffice" type="button">إرسال إثبات الشحن للمراجعة</button>
  <div class="note safe">لن يُضاف الرصيد بمجرد فتح التحويل أو إرسال رسالة. يعتمد المكتب المبلغ بعد التحقق من وصوله فعلياً.</div>
 </section>
 <section class="note safe">
@@ -279,7 +279,7 @@ async function showWalletNotice(title,body,tag){
 }
 document.getElementById("enableWalletNotifications").addEventListener("click",async()=>{
  if(!("Notification" in window)){statusEl.textContent="هذا المتصفح لا يدعم تنبيهات النظام؛ ستبقى تحديثات الرصيد ظاهرة داخل المحفظة.";return;}
- try{const permission=await Notification.requestPermission();statusEl.textContent=permission==="granted"?"تم تفعيل تنبيهات المحفظة أثناء استخدام التطبيق ووجود الصفحة نشطة.":"لم تسمح بتنبيهات النظام؛ يمكنك متابعة التحديثات داخل المحفظة.";if(permission==="granted")await showWalletNotice("أحمدكو ديلفري","سننبهك عند رصد تحديث جديد للمحفظة أثناء فتح التطبيق.","wallet-enabled");}
+ try{const permission=await Notification.requestPermission();statusEl.textContent=permission==="granted"?"تم تفعيل تنبيهات المحفظة أثناء استخدام التطبيق ووجود الصفحة نشطة.":"لم تسمح بتنبيهات النظام؛ يمكنك متابعة التحديثات داخل المحفظة.";if(permission==="granted")await showWalletNotice("أحمدكو","سننبهك عند رصد تحديث جديد للمحفظة أثناء فتح التطبيق.","wallet-enabled");}
  catch(_){statusEl.textContent="تعذر تفعيل تنبيهات النظام. ستظل حالة الرصيد ظاهرة داخل المحفظة.";}
 });
 document.querySelectorAll("[data-amount]").forEach(b=>b.addEventListener("click",()=>{amountEl.value=b.dataset.amount;statusEl.textContent="تم اختيار "+b.dataset.amount+" شيكل.";}));
@@ -417,7 +417,7 @@ document.getElementById("notifyOffice").addEventListener("click",async()=>{
    walletAccountState.textContent="تم تسجيل طلبك، لكن تعذر تحديث عرض الرصيد الآن. اضغط «تحديث الرصيد» لاحقاً.";
    statusEl.textContent="تم تسجيل الطلب بنجاح. تعذر تحديث السجل مؤقتاً، ولم يُلغَ الطلب.";
   }
-  const msg="مرحباً أحمدكو، تم تسجيل طلب شحن محفظتي في التطبيق.\nرقم الطلب: "+requestId+"\nوسيلة الدفع: "+config[selected].title+"\nأرقام خدمة العملاء: 0598407547 و0598463438\nالمبلغ: "+amount+" ₪\nمرجع العملية: "+(ref||"لم يُدخل")+"\nيرجى مطابقة الدفعة وإشعاري بعد المراجعة.";
+  const msg="مرحباً أحمدكو، أرسل إثبات تحويل شحن رصيد تطبيق أحمدكو للمراجعة.\nرقم الطلب: "+requestId+"\nوسيلة الدفع: "+config[selected].title+"\nأرقام خدمة العملاء: 0598407547 و0598463438\nالمبلغ: "+amount+" ₪\nمرجع العملية: "+(ref||"لم يُدخل")+"\nيرجى مطابقة الدفعة وإشعاري بعد المراجعة.";
   window.location.href="https://wa.me/972598407547?text="+encodeURIComponent(msg);
  }catch(e){
   statusEl.textContent=requestId
