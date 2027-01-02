@@ -288,15 +288,15 @@ const paymentAccountEl=document.getElementById("paymentAccount");
 const paymentExtraEl=document.getElementById("paymentExtra");
 const recipientLabelEl=document.getElementById("recipientLabel");
 const paymentDetails={
- palpay:{title:"PalPay",label:"رقم محفظة PalPay",account:"0598407547",extra:"رقم الدفع المعتمد للشحن"},
- jawwal:{title:"جوال Pay",label:"رقم محفظة جوال Pay",account:"0598407547",extra:"رقم الدفع المعتمد للشحن"},
- bank:{title:"بنك فلسطين",label:"رقم الحساب البنكي",account:"570183",extra:"رقم جوال مرتبط/للتواصل: 0598407547"}
+ palpay:{title:"PalPay",label:"رقم محفظة PalPay",account:"0598407547",beneficiary:"أحمد سمير الدحبور",extra:"رقم الدفع المعتمد للشحن"},
+ jawwal:{title:"جوال Pay",label:"رقم محفظة جوال Pay",account:"0598407547",beneficiary:"أحمد سمير الدحبور",extra:"رقم الدفع المعتمد للشحن"},
+ bank:{title:"بنك فلسطين",label:"رقم الحساب البنكي",account:"570183",beneficiary:"أحمد سمير الدحبور",extra:"رقم الجوال المرتبط: 0598407547"}
 };
 function renderPaymentDetails(){
  const d=paymentDetails[selected];
  recipientLabelEl.textContent=d.label;
  paymentAccountEl.textContent=d.account;
- paymentExtraEl.textContent=d.extra;
+ paymentExtraEl.textContent="اسم المستفيد: "+d.beneficiary+" · "+d.extra;
  noteEl.textContent="قبل تأكيد التحويل، تحقق من ظهور اسم المستفيد الصحيح ومطابقة المبلغ. لا تشارك رمز التحقق أو الرقم السري مع أي شخص.";
  startBtn.textContent="نسخ بيانات الدفع";
 }
