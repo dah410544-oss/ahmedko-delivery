@@ -95,7 +95,7 @@ button:active{transform:scale(.98)}
 .method{position:relative;gap:4px;display:flex;flex-direction:column;justify-content:center}
 .method[aria-pressed=true]:after{content:"✓";position:absolute;top:5px;left:7px;width:18px;height:18px;display:grid;place-items:center;border-radius:50%;background:#f5c32b;color:#071a35;font-size:11px;font-weight:900}
 .quick-amounts button{min-height:42px}
-#walletHistoryPanel,#walletPayOrdersPanel,#topupPanel{scroll-margin-top:14px}
+#walletHistoryPanel,#walletStoreOrdersPanel,#walletPayOrdersPanel,#topupPanel{scroll-margin-top:14px}
 #status{padding:8px 10px;border-radius:10px;background:rgba(245,195,43,.07)}
 input,button,a{ -webkit-tap-highlight-color:transparent}
 button:focus-visible,a:focus-visible{outline:3px solid #f5c32b;outline-offset:3px}
@@ -187,7 +187,8 @@ footer{padding-bottom:calc(22px + env(safe-area-inset-bottom))}
 </section>
 <nav class="wallet-shortcuts" aria-label="اختصارات المحفظة">
  <a href="#topupPanel"><span>＋</span><b>شحن الرصيد</b><small>أضف رصيداً لمحفظتك</small></a>
- <a href="#walletPayOrdersPanel"><span>↗</span><b>دفع الطلبات</b><small>ادفع أجرة التوصيل</small></a>
+ <a href="#walletStoreOrdersPanel"><span>🛍</span><b>مشترياتي</b><small>طلبات المتاجر والمدفوعات</small></a>
+  <a href="#walletPayOrdersPanel"><span>↗</span><b>أجرة التوصيل</b><small>دفع رسوم التوصيل</small></a>
  <a href="#walletHistoryPanel"><span>≡</span><b>حركات المحفظة</b><small>راجع عملياتك السابقة</small></a>
 </nav>
 <section class="panel" id="loyaltyPanel" hidden>
@@ -209,10 +210,15 @@ footer{padding-bottom:calc(22px + env(safe-area-inset-bottom))}
  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:20px;flex-wrap:wrap"><h3 style="margin:0">الحركات الأخيرة</h3><div style="display:flex;gap:7px;flex-wrap:wrap"><button id="enableWalletNotifications" type="button" class="secondary" style="padding:8px 12px">تفعيل تنبيهات المحفظة</button><button id="refreshWallet" type="button" class="secondary" style="padding:8px 12px">تحديث الرصيد</button></div></div>
  <div id="walletLedger" class="hint" aria-live="polite">جارٍ تحميل الحركات...</div>
 </section>
+<section class="panel" id="walletStoreOrdersPanel">
+ <h2>مشترياتي من أحمدكو</h2>
+ <p class="hint">طلبات المطاعم والمتاجر التي دفعت ثمن منتجاتها من محفظتك. قيمة المنتجات تُخصم عند نجاح الدفع، وأجرة التوصيل منفصلة.</p>
+ <div id="walletStoreOrders" class="hint" aria-live="polite">جارٍ تحميل مشترياتك...</div>
+</section>
 <section class="panel" id="walletPayOrdersPanel">
- <h2>الدفع من رصيد المحفظة</h2>
- <p class="hint">تظهر هنا طلباتك التي أكد المكتب سعرها. يمكنك دفع أجرة التوصيل من رصيدك دون تحويل جديد.</p>
- <div id="walletPayOrders" class="hint" aria-live="polite">جارٍ تحميل الطلبات المستحقة...</div>
+ <h2>دفع أجرة التوصيل</h2>
+ <p class="hint">هذا القسم خاص برسوم التوصيل فقط، ولا يخصم ثمن المنتجات مرة أخرى.</p>
+ <div id="walletPayOrders" class="hint" aria-live="polite">جارٍ تحميل رسوم التوصيل...</div>
 </section>
 <section class="panel" id="topupPanel">
  <div class="section-kicker">إضافة رصيد</div>
@@ -316,15 +322,17 @@ async function loadWallet(){
   return;
  }
  walletAccountState.textContent="حسابك: "+(walletUser.email||walletUser.phone||"عميل أحمدكو");
- const [wallet,requests,ledger,orders]=await Promise.all([
+ const [wallet,requests,ledger,orders,storeOrders]=await Promise.all([
   db.from("customer_wallets").select("balance,currency").eq("user_id",walletUser.id).maybeSingle(),
   db.from("wallet_topup_requests").select("id,amount,payment_method,status,created_at,payment_reference,receipt_path,office_note").eq("user_id",walletUser.id).order("created_at",{ascending:false}).limit(8),
   db.from("wallet_transactions").select("id,order_id,transaction_type,amount,balance_after,description,created_at").eq("user_id",walletUser.id).order("created_at",{ascending:false}).limit(20),
-  db.rpc("get_my_customer_orders")
+  db.rpc("get_my_customer_orders"),
+  db.from("store_orders").select("id,store_id,subtotal,total,status,payment_status,payment_method,paid_at,created_at,delivery_address").eq("customer_id",walletUser.id).order("created_at",{ascending:false}).limit(30)
  ]);
  if(wallet.error)throw wallet.error;
  if(requests.error)throw requests.error;
  if(ledger.error)throw ledger.error;
+ if(storeOrders.error)throw storeOrders.error;
  const currentBalance=Number(wallet.data?.balance||0);
  const currentTopupStatuses=new Map((requests.data||[]).map(r=>[String(r.id),String(r.status||"")]));
  if(previousWalletBalance!==null&&currentBalance!==previousWalletBalance){
@@ -340,6 +348,23 @@ async function loadWallet(){
  }
  previousWalletBalance=currentBalance;
  previousTopupStatuses=currentTopupStatuses;
+ const storeOrdersEl=document.getElementById("walletStoreOrders");
+ const customerStoreOrders=storeOrders.data||[];
+ let storeItems=[];
+ if(customerStoreOrders.length){
+  const itemResult=await db.from("store_order_items").select("order_id,product_name,quantity,unit_price").in("order_id",customerStoreOrders.map(o=>o.id));
+  if(itemResult.error)throw itemResult.error;
+  storeItems=itemResult.data||[];
+ }
+ const groupedStoreItems=new Map();
+ for(const item of storeItems){const list=groupedStoreItems.get(item.order_id)||[];list.push(item);groupedStoreItems.set(item.order_id,list);}
+ const orderStatusLabels={pending:"بانتظار تأكيد المتجر",confirmed:"تم تأكيد الطلب",preparing:"قيد التجهيز",ready:"الطلب جاهز",completed:"مكتمل",cancelled:"ملغي",rejected:"مرفوض"};
+ storeOrdersEl.innerHTML=customerStoreOrders.length?'<div class="wallet-activity-list">'+customerStoreOrders.map(o=>{
+  const items=groupedStoreItems.get(o.id)||[];
+  const itemText=items.map(i=>safeText(i.product_name)+" × "+safeText(String(i.quantity))).join("، ");
+  const paid=o.payment_status==="paid"&&o.payment_method==="wallet";
+  return '<article class="wallet-activity"><span class="wallet-activity-icon">🛍</span><div class="wallet-activity-main"><b>طلب متجر #'+safeText(String(o.id).slice(0,8))+'</b><small>'+(itemText||"تفاصيل المنتجات غير متاحة")+'</small><small>'+safeText(when(o.created_at))+' · '+safeText(orderStatusLabels[o.status]||"حالة الطلب: "+(o.status||"قيد المعالجة"))+'</small><span class="wallet-status '+(paid?"approved":"pending")+'">'+(paid?"مدفوع من المحفظة":"حالة الدفع: "+safeText(o.payment_status||"غير محددة"))+'</span></div><strong class="wallet-activity-amount">'+safeText(money(o.subtotal||o.total))+' ₪</strong></article>';
+ }).join("")+'</div>':'<div class="wallet-empty">لا توجد مشتريات مسجلة على هذا الحساب حتى الآن. ستظهر هنا طلبات المتاجر بعد إتمام الدفع.</div>';
  const payableOrdersEl=document.getElementById("walletPayOrders");
  const paidOrderIds=new Set((ledger.data||[]).filter(t=>t.transaction_type==="delivery_debit"&&t.order_id).map(t=>t.order_id));
  const payable=(orders.data||[]).filter(o=>o.status==="confirmed"&&Number(o.delivery_price)>0&&!paidOrderIds.has(o.order_id));
@@ -352,10 +377,10 @@ async function loadWallet(){
   const state=r.status==="approved"?"approved":r.status==="rejected"?"rejected":"pending";
   return '<article class="wallet-activity"><span class="wallet-activity-icon">↗</span><div class="wallet-activity-main"><b>طلب شحن · '+safeText(money(r.amount))+' ₪</b><small>'+safeText(methodsLabel[r.payment_method]||"وسيلة دفع")+' · '+safeText(when(r.created_at))+'</small><span class="wallet-status '+state+'">'+safeText(labels[r.status]||"قيد المراجعة")+'</span>'+(r.payment_reference?'<small>مرجع العملية: '+safeText(r.payment_reference)+'</small>':'')+(r.receipt_path?'<small>تم إرفاق الإيصال</small>':'')+(r.office_note?'<small>ملاحظة المكتب: '+safeText(r.office_note)+'</small>':'')+'</div><strong class="wallet-activity-amount">'+(r.status==="approved"?"+":"")+safeText(money(r.amount))+' ₪</strong></article>';
  }).join("")+'</div>':'<div class="wallet-empty">لا توجد طلبات شحن مسجلة بعد.</div>';
- const types={topup:"شحن محفظة",adjustment:"تسوية رصيد",delivery_debit:"خصم توصيل",refund:"استرداد"};
+ const types={topup:"شحن محفظة",adjustment:"تسوية رصيد",delivery_debit:"خصم توصيل",store_order_debit:"دفع منتجات متجر",refund:"استرداد"};
  walletLedgerEl.innerHTML=ledger.data.length?'<div class="wallet-activity-list">'+ledger.data.map(t=>{
   const amount=Number(t.amount),positive=amount>=0;
-  const icons={topup:"＋",adjustment:"✦",delivery_debit:"↗",refund:"↩"};
+  const icons={topup:"＋",adjustment:"✦",delivery_debit:"↗",store_order_debit:"🛍",refund:"↩"};
   return '<article class="wallet-activity"><span class="wallet-activity-icon">'+(icons[t.transaction_type]||"•")+'</span><div class="wallet-activity-main"><b>'+safeText(types[t.transaction_type]||"حركة محفظة")+'</b><small>'+safeText(t.description||"حركة محفظة")+'</small><small>'+safeText(when(t.created_at))+' · الرصيد بعد الحركة: '+safeText(money(t.balance_after))+' ₪</small></div><strong class="wallet-activity-amount '+(positive?"wallet-positive":"wallet-negative")+'">'+(positive?"+":"")+safeText(money(amount))+' ₪</strong></article>';
  }).join("")+'</div>':'<div class="wallet-empty">لا توجد حركات مالية مسجلة بعد.</div>';
 }
