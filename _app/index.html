@@ -1902,6 +1902,7 @@ body.ak-native-app .ak-home-quickbar{display:none!important}
   <div class="cart-head"><h2>سلة أحمدكو</h2><button class="cart-close" id="cartClose" type="button">إغلاق ✕</button></div>
   <div class="cart-lines" id="cartLines"><p>السلة فارغة حالياً.</p></div>
   <div class="cart-total" id="cartTotal">الإجمالي: 0 ₪</div>
+  <div id="walletCheckoutInfo" class="notice" style="margin:10px 0;padding:12px;border-radius:12px;background:#f7f9fc;color:#102849">الدفع من محفظة أحمدكو: تُخصم قيمة المنتجات فقط، وتبقى أجرة التوصيل منفصلة.</div>
   <form id="checkoutForm" class="cart-form">
    <input id="buyerName" required maxlength="100" placeholder="اسمك الكامل">
    <input id="buyerPhone" required inputmode="tel" maxlength="20" placeholder="رقم الهاتف">
@@ -2559,105 +2560,106 @@ async function getOrderRpcHeaders(){
  return headers;
 }
 
+let pendingDeliveryOrderForCheckout = null;
 document.getElementById("checkoutForm").addEventListener("submit",async e=>{
  e.preventDefault();
  const status=document.getElementById("checkoutStatus");
  const button=e.currentTarget.querySelector('[type="submit"]');
  const whatsappLink=document.getElementById("checkoutWhatsApp");
+ const walletInfo=document.getElementById("walletCheckoutInfo");
  whatsappLink.hidden=true;
  if(!shoppingCart.length){status.textContent="السلة فارغة.";return;}
  if(new Set(shoppingCart.map(x=>String(x.storeId))).size!==1){status.textContent="لا يمكن جمع منتجات من أكثر من متجر في طلب واحد.";return;}
  const uuidPattern=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
- // Always save the delivery request first. Only create a restaurant-inbox order
- // when both the store and every product are real database UUIDs.
- const catalogIdsAreValid=uuidPattern.test(String(shoppingCart[0].storeId))&&
-  shoppingCart.every(x=>uuidPattern.test(String(x.id)));
- const allItemsPriced=shoppingCart.every(x=>x.price!==null&&Number.isFinite(Number(x.price)));
- const canCreateStoreOrder=catalogIdsAreValid&&allItemsPriced;
+ const catalogIdsAreValid=uuidPattern.test(String(shoppingCart[0].storeId))&&shoppingCart.every(x=>uuidPattern.test(String(x.id)));
+ const allItemsPriced=shoppingCart.every(x=>x.price!==null&&Number.isFinite(Number(x.price))&&Number(x.price)>0);
+ if(!catalogIdsAreValid||!allItemsPriced){
+  status.textContent="لا يمكن الدفع من المحفظة حالياً: تأكد أن جميع المنتجات منشورة في قائمة المتجر وبأسعار محددة وصحيحة.";
+  return;
+ }
  const name=document.getElementById("buyerName").value.trim();
  const phone=document.getElementById("buyerPhone").value.trim();
  const pickupRegion=document.getElementById("buyerPickupRegion").value||null;
  const deliveryRegion=document.getElementById("buyerDeliveryRegion").value||null;
  const pickupRegionLabel=pickupRegion?document.getElementById("buyerPickupRegion").selectedOptions[0].textContent:"";
  const deliveryRegionLabel=deliveryRegion?document.getElementById("buyerDeliveryRegion").selectedOptions[0].textContent:"";
- const pickup=pickupRegionLabel;
- const address=deliveryRegionLabel;
  const vehicle=document.getElementById("buyerVehicle").value;
  const customerNotes=document.getElementById("buyerNotes").value.trim();
  if(!name||!phone||!pickupRegion||!deliveryRegion||!vehicle){
   status.textContent="أكمل الاسم ورقم الهاتف وحدد عنوان الاستلام وعنوان التسليم ووسيلة النقل.";
   return;
  }
- const lines=shoppingCart.map((x,i)=>(i+1)+". "+x.name+" — "+(x.price===null?"السعر عند التواصل":money(x.price)+" ₪")+" × "+x.qty).join("\n");
- const storeAddress=shoppingCart[0].storeAddress||"يُراجع مع المتجر";
- const itemsNote="المتجر: "+shoppingCart[0].store+"\nعنوان المتجر للاستلام: "+storeAddress+"\nمنطقة الاستلام: "+pickupRegionLabel+"\nمنطقة التسليم: "+deliveryRegionLabel+"\nالأصناف:\n"+lines+"\nتفاصيل أكثر: "+(customerNotes||"لا توجد");
- if(canCreateStoreOrder){
-  try{
-   if(!catalogRealtimeClient)throw new Error("تعذر تهيئة حساب العميل.");
-   const {data,error}=await catalogRealtimeClient.auth.getSession();
-   if(error)throw error;
-   if(!data?.session?.user){
-    status.innerHTML="لإرسال الطلب مباشرة إلى صندوق المطعم، سجّل الدخول أولاً عبر البريد الإلكتروني، ثم ارجع إلى السلة لإكمال الطلب. <a href=\"./account.html\" style=\"color:#102849;font-weight:bold\">تسجيل الدخول إلى حسابك</a>";
-    return;
-   }
-  }catch(error){status.textContent="تعذر التحقق من حسابك: "+(error.message||"حاول تسجيل الدخول مجدداً.");return;}
- }
- button.disabled=true;status.textContent="جارٍ حفظ طلبك لدى أحمدكو. سيتم الاتفاق على أجرة التوصيل مع المكتب قبل التأكيد...";
+ button.disabled=true;
  try{
-  const response=await fetch(SUPABASE_URL+"/rest/v1/rpc/create_customer_order",{
-   method:"POST",
-   headers:await getOrderRpcHeaders(),
+  if(!catalogRealtimeClient)throw new Error("تعذر تهيئة حساب العميل.");
+  const {data:sessionData,error:sessionError}=await catalogRealtimeClient.auth.getSession();
+  if(sessionError)throw sessionError;
+  const session=sessionData?.session;
+  if(!session?.user){
+   status.innerHTML="للدفع من محفظة أحمدكو، سجّل الدخول أولاً ثم ارجع إلى السلة. <a href=\"./account.html\" style=\"color:#102849;font-weight:bold\">تسجيل الدخول إلى حسابك</a>";
+   return;
+  }
+  const headers=await getOrderRpcHeaders();
+  const walletUrl=new URL(SUPABASE_URL+"/rest/v1/customer_wallets");
+  walletUrl.searchParams.set("user_id","eq."+session.user.id);
+  walletUrl.searchParams.set("select","balance,currency");
+  const walletResponse=await fetch(walletUrl.toString(),{headers});
+  if(!walletResponse.ok)throw new Error("تعذر قراءة رصيد المحفظة. حاول مجدداً.");
+  const walletRows=await walletResponse.json();
+  const walletBalance=Number(walletRows?.[0]?.balance||0);
+  walletInfo.textContent="رصيد محفظتك الحالي: "+money(walletBalance)+" ₪ — قيمة المنتجات: "+money(shoppingCart.reduce((n,x)=>n+x.price*x.qty,0))+" ₪. أجرة التوصيل منفصلة.";
+  const pickup=pickupRegionLabel;
+  const address=deliveryRegionLabel;
+  const storeAddress=shoppingCart[0].storeAddress||"يُراجع مع المتجر";
+  const lines=shoppingCart.map((x,i)=>(i+1)+". "+x.name+" — "+money(x.price)+" ₪ × "+x.qty).join("\n");
+  const itemsNote="المتجر: "+shoppingCart[0].store+"\nعنوان المتجر للاستلام: "+storeAddress+"\nمنطقة الاستلام: "+pickupRegionLabel+"\nمنطقة التسليم: "+deliveryRegionLabel+"\nالأصناف:\n"+lines+"\nتفاصيل أكثر: "+(customerNotes||"لا توجد");
+  let saved=pendingDeliveryOrderForCheckout;
+  if(!saved){
+   status.textContent="جارٍ تجهيز طلبك والتحقق من المحفظة…";
+   const response=await fetch(SUPABASE_URL+"/rest/v1/rpc/create_customer_order",{
+    method:"POST",headers,
+    body:JSON.stringify({
+     p_customer_name:name,p_customer_phone:phone,p_pickup_address:pickup,p_delivery_address:address,
+     p_pickup_region_id:pickupRegion,p_delivery_region_id:deliveryRegion,p_vehicle_type:vehicle,
+     p_order_type:"restaurant_order",p_notes:itemsNote
+    })
+   });
+   const body=await response.json().catch(()=>null);
+   if(!response.ok)throw new Error(body?.message||body?.details||("تعذر حفظ طلب التوصيل ("+response.status+")."));
+   saved=Array.isArray(body)?body[0]:body;
+   if(!saved?.order_id)throw new Error("لم يرجع النظام رقم طلب التوصيل.");
+   pendingDeliveryOrderForCheckout=saved;
+  }
+  status.textContent="جارٍ تنفيذ الدفع من محفظتك وإرسال الطلب إلى المتجر…";
+  const restaurantResponse=await fetch(SUPABASE_URL+"/rest/v1/rpc/create_store_order_for_delivery",{
+   method:"POST",headers,
    body:JSON.stringify({
-    p_customer_name:name,p_customer_phone:phone,p_pickup_address:pickup,p_delivery_address:address,
-    p_pickup_region_id:pickupRegion,p_delivery_region_id:deliveryRegion,p_vehicle_type:vehicle,
-    p_order_type:"restaurant_order",p_notes:itemsNote
+    p_store_id:shoppingCart[0].storeId,
+    p_delivery_order_id:saved.order_id,
+    p_items:shoppingCart.map(x=>({product_id:x.id,quantity:x.qty})),
+    p_customer_name:name,p_customer_phone:phone,p_delivery_address:address,p_notes:customerNotes||null
    })
   });
-  const body=await response.json().catch(()=>null);
-  if(!response.ok)throw new Error(body?.message||body?.details||("تعذر حفظ الطلب ("+response.status+")."));
-  const saved=Array.isArray(body)?body[0]:body;
-  if(!saved?.order_id)throw new Error("لم يرجع النظام رقم الطلب؛ لم نعرض تأكيداً غير موثوق.");
-  const total=shoppingCart.every(x=>x.price!==null)?money(shoppingCart.reduce((n,x)=>n+x.price*x.qty,0))+" ₪":"يحتاج تأكيد المطعم";
+  const restaurantBody=await restaurantResponse.json().catch(()=>null);
+  if(!restaurantResponse.ok)throw new Error(restaurantBody?.message||restaurantBody?.details||("تعذر إتمام الدفع ("+restaurantResponse.status+")."));
+  const restaurantSaved=Array.isArray(restaurantBody)?restaurantBody[0]:restaurantBody;
+  if(!restaurantSaved?.store_order_id)throw new Error("لم يرجع النظام رقم طلب المتجر.");
   const feeIsSet=saved.delivery_price!==null&&saved.delivery_price!==undefined&&Number(saved.delivery_price)>0;
   const feeText=feeIsSet?Number(saved.delivery_price).toLocaleString("ar-PS")+" ₪":"قيد الاتفاق مع مكتب أحمدكو";
-  let restaurantOrderId=null,restaurantError="";
-  if(canCreateStoreOrder){
-   try{
-    const restaurantResponse=await fetch(SUPABASE_URL+"/rest/v1/rpc/create_store_order_for_delivery",{
-     method:"POST",
-     headers:await getOrderRpcHeaders(),
-     body:JSON.stringify({
-      p_store_id:shoppingCart[0].storeId,
-      p_delivery_order_id:saved.order_id,
-      p_items:shoppingCart.map(x=>({product_id:x.id,quantity:x.qty})),
-      p_customer_name:name,p_customer_phone:phone,p_delivery_address:address,p_notes:customerNotes||null
-     })
-    });
-    const restaurantBody=await restaurantResponse.json().catch(()=>null);
-    if(!restaurantResponse.ok)throw new Error(restaurantBody?.message||restaurantBody?.details||("تعذر إرسال الطلب للمطعم ("+restaurantResponse.status+")."));
-    const restaurantSaved=Array.isArray(restaurantBody)?restaurantBody[0]:restaurantBody;
-    restaurantOrderId=restaurantSaved?.store_order_id||null;
-    if(!restaurantOrderId)throw new Error("لم يرجع النظام رقم طلب المطعم.");
- 
-   }catch(err){restaurantError=err.message||"تعذر تسجيل الطلب في صندوق المطعم.";}
-  }else{
-   restaurantError=!catalogIdsAreValid
-    ?"تم حفظ طلب التوصيل، لكن أصناف قائمة الطعام غير منشورة بعد في قاعدة بيانات المطعم؛ أرسل إشعار واتساب ليصل الطلب للمكتب."
-    :"تم حفظ طلب التوصيل، لكن يوجد صنف بسعر غير محدد (حسب المتوفر)، لذلك أرسل إشعار واتساب ليؤكد المطعم السعر قبل تسجيل طلبه.";
-  }
-  const message="طلب أحمدكو رقم: "+saved.order_id+"\n"+(restaurantOrderId?"رقم طلب المطعم: "+restaurantOrderId+"\n":"")+
-   "الاسم: "+name+"\nالهاتف: "+phone+"\nالمتجر: "+shoppingCart[0].store+"\nعنوان المتجر: "+storeAddress+"\nالاستلام: "+pickup+"\nالتسليم: "+address+"\nوسيلة النقل: "+vehicle+"\nأجرة التوصيل: "+feeText+"\nالأصناف:\n"+lines+"\nقيمة الأصناف: "+total+"\nتفاصيل أكثر: "+(customerNotes||"لا توجد")
-  whatsappLink.href="https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(message);
-  whatsappLink.hidden=false;
-  status.textContent=restaurantOrderId?
-   "تم حفظ طلب التوصيل وإرساله إلى صندوق المطعم بنجاح. رقم التوصيل: "+saved.order_id+" — رقم المطعم: "+restaurantOrderId+" — أجرة التوصيل: "+feeText+".":
-   "تم حفظ طلب التوصيل رقم "+saved.order_id+"، لكن لم يكتمل تسجيله في صندوق المطعم: "+restaurantError+" اضغط واتساب لإبلاغ المكتب ولا تُعد إنشاء الطلب حتى لا يتكرر.";
+  const charged=Number(restaurantSaved.subtotal||0);
+  status.textContent="تم الدفع بنجاح من محفظة أحمدكو ✓ رقم طلب المتجر: "+restaurantSaved.store_order_id+" — المخصوم للمنتجات: "+money(charged)+" ₪ — أجرة التوصيل: "+feeText+" (منفصلة).";
+  whatsappLink.hidden=true;
+  pendingDeliveryOrderForCheckout=null;
   shoppingCart=[];drawCart();
-  // Keep the checkout panel open so the customer can immediately tap the WhatsApp handoff link.
-  whatsappLink.scrollIntoView({behavior:"smooth",block:"center"});
  }catch(error){
-  status.textContent="لم يتم تأكيد الطلب: "+error.message;
- }finally{button.disabled=false;}
+  const message=error?.message||"حدث خطأ غير متوقع.";
+  status.textContent=message;
+  if(/رصيدك غير كافٍ|رصيد المحفظة غير كافٍ/i.test(message)){
+   walletInfo.textContent=message+" اشحن محفظتك ثم اضغط تأكيد الطلب مرة أخرى؛ سيُعاد استخدام طلب التوصيل الحالي ولن يتكرر الخصم.";
+  }
+ }finally{
+  button.disabled=false;
+ }
 });
 
 function openStoreDetails(store){
