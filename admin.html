@@ -1558,7 +1558,7 @@ async function loadWalletTopups(){
   const filter=$("wallet-topup-filter")?.value||"pending";
   const visibleRows=filter==="all"?rows:rows.filter(x=>x.status===filter);
   message.textContent="المعروض: "+visibleRows.length+" — إجمالي الطلبات: "+rows.length+" — بانتظار المراجعة: "+pending.length;
-  if(!visibleRows.length){box.innerHTML='<p class="muted">لا توجد طلبات شحن حتى الآن.</p>';setDiagnostic("طلبات شحن المحفظة",true,"لا توجد طلبات مسجلة.");return;}
+  if(!visibleRows.length){box.innerHTML='<p class="muted">'+(rows.length?"لا توجد طلبات ضمن هذا التصنيف.":"لا توجد طلبات شحن حتى الآن.")+'</p>';setDiagnostic("طلبات شحن المحفظة",true,"تم تحميل "+rows.length+" طلباً، منها "+pending.length+" قيد المراجعة.");return;}
   const labels={palpay:"PalPay",jawwal_pay:"جوال باي",bank_transfer:"تحويل بنكي",cash:"نقداً"};
   const states={pending:"بانتظار المراجعة",approved:"معتمد",rejected:"مرفوض"};
   const receiptLinks={};
