@@ -80,6 +80,27 @@ button:active{transform:scale(.98)}
 #walletHistory{margin-top:10px;color:#d8e4f1;line-height:1.8}
 #notifyOffice:disabled,#startTransfer:disabled{opacity:.6;cursor:wait}
 
+
+/* Focused payment-first layout */
+#topupPanel{margin-top:14px;padding:20px;border:1px solid rgba(245,195,43,.48);background:linear-gradient(150deg,#14365b,#0a203b);box-shadow:0 20px 44px #0004}
+#topupPanel .section-kicker{margin-bottom:2px}
+#topupPanel h2{font-size:21px;margin-bottom:13px}
+#topupPanel .methods{gap:8px}
+#topupPanel .method{min-height:68px;padding:10px 5px;border-radius:14px}
+#topupPanel .method small{font-size:10px}
+#topupPanel label{margin-top:14px}
+#bankRecipient{margin-top:13px;padding:16px;border:1px solid #f5c32b55;background:linear-gradient(120deg,#ffffff12,#ffffff06);border-radius:16px}
+#paymentAccount{font-size:24px!important;display:block;margin:4px 0}
+#paymentExtra{display:block;color:#ffe08a;font-size:11px;line-height:1.7}
+#methodNote{margin-top:9px;padding:8px 10px;font-size:11px;background:transparent;border:0;color:#c8d6e7}
+#topupPanel .primary{margin-top:10px;min-height:52px;border-radius:14px}
+#topupPanel #status{font-size:12px;text-align:center}
+#topupPanel+.panel{padding:16px;margin-top:10px}
+#topupPanel+.panel h2{margin-bottom:8px}
+#topupPanel+.panel .note{margin-top:10px}
+#topupPanel+.panel .secondary{margin-top:12px}
+@media(max-width:480px){#topupPanel{padding:16px}#topupPanel .method b{font-size:12px}#paymentAccount{font-size:21px!important}}
+
 /* AHMEDKO wallet experience — responsive, clear and mobile-first */
 .balance-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .wallet-chip{font-size:11px;font-weight:800;color:#ffe08a;border:1px solid #f5c32b55;background:#f5c32b14;border-radius:30px;padding:5px 10px}
@@ -185,6 +206,37 @@ footer{padding-bottom:calc(22px + env(safe-area-inset-bottom))}
   <small id="walletAccountState">سجّل الدخول لعرض رصيدك بأمان.</small>
  </div>
 </section>
+<section class="panel" id="topupPanel">
+ <div class="section-kicker">شحن المحفظة</div>
+ <h2>اختر وسيلة الدفع</h2>
+ 
+ <div class="methods" role="group" aria-label="وسيلة الدفع">
+  <button class="method" type="button" data-method="palpay" aria-pressed="true"><b>💙 PalPay</b><small>تحويل USSD</small></button>
+  <button class="method" type="button" data-method="jawwal" aria-pressed="false"><b>📱 جوال Pay</b><small>قائمة الخدمة</small></button>
+  <button class="method" type="button" data-method="bank" aria-pressed="false"><b>🏦 بنك فلسطين</b><small>تحويل بنكي</small></button>
+ </div>
+ <label for="amount">المبلغ · شيكل</label>
+ <input id="amount" type="number" inputmode="decimal" min="1" max="50000" step="0.01" placeholder="مثال: 50">
+ <div class="quick-amounts" aria-label="مبالغ شحن سريعة"><button type="button" data-amount="20">20 ₪</button><button type="button" data-amount="50">50 ₪</button><button type="button" data-amount="100">100 ₪</button><button type="button" data-amount="200">200 ₪</button></div>
+ <div class="recipient" id="bankRecipient">
+  <div><small id="recipientLabel">رقم محفظة PalPay</small><strong id="paymentAccount" style="direction:ltr;font-size:21px;letter-spacing:.5px">0598407547</strong><small id="paymentExtra">رقم الدفع المعتمد للشحن</small></div>
+  
+ </div>
+ <div class="note" id="methodNote">راجع اسم المستفيد الظاهر في تطبيق الدفع قبل تأكيد التحويل.</div>
+ <button class="primary" id="startTransfer" type="button">نسخ بيانات الدفع</button>
+ <div id="status" aria-live="polite"></div>
+</section>
+<section class="panel">
+ <h2>تأكيد التحويل</h2>
+ <label for="reference">رقم المرجع (اختياري)</label>
+ <input id="reference" maxlength="100" placeholder="رقم العملية من إيصال التحويل">
+ <label for="receiptFile">إرفاق الإيصال (اختياري · حتى 5MB)</label>
+ <input id="receiptFile" type="file" accept="image/jpeg,image/png,image/webp,application/pdf">
+ 
+ <button class="secondary" id="notifyOffice" type="button">إرسال إثبات الشحن للمراجعة</button>
+ <div class="note safe">يُضاف الرصيد بعد تأكيد التحويل.</div>
+</section>
+
 <nav class="wallet-shortcuts" aria-label="اختصارات المحفظة">
  <a href="#topupPanel"><span>＋</span><b>شحن الرصيد</b></a>
  <a href="#walletStoreOrdersPanel"><span>🛍</span><b>مشترياتي</b></a>
@@ -220,40 +272,8 @@ footer{padding-bottom:calc(22px + env(safe-area-inset-bottom))}
  <p class="hint">رسوم التوصيل فقط.</p>
  <div id="walletPayOrders" class="hint" aria-live="polite">جارٍ تحميل رسوم التوصيل...</div>
 </section>
-<section class="panel" id="topupPanel">
- <div class="section-kicker">إضافة رصيد</div>
- <h2>أضف رصيداً</h2>
- <p class="hint">اختر وسيلة الدفع والمبلغ، ثم حوّل إلى البيانات الظاهرة أدناه.</p>
- <div class="methods" role="group" aria-label="وسيلة الدفع">
-  <button class="method" type="button" data-method="palpay" aria-pressed="true"><b>💙 PalPay</b><small>تحويل USSD</small></button>
-  <button class="method" type="button" data-method="jawwal" aria-pressed="false"><b>📱 جوال Pay</b><small>قائمة الخدمة</small></button>
-  <button class="method" type="button" data-method="bank" aria-pressed="false"><b>🏦 بنك فلسطين</b><small>تحويل بنكي</small></button>
- </div>
- <label for="amount">مبلغ شحن محفظة التطبيق (شيكل)</label>
- <input id="amount" type="number" inputmode="decimal" min="1" max="50000" step="0.01" placeholder="مثال: 50">
- <div class="quick-amounts" aria-label="مبالغ شحن سريعة"><button type="button" data-amount="20">20 ₪</button><button type="button" data-amount="50">50 ₪</button><button type="button" data-amount="100">100 ₪</button><button type="button" data-amount="200">200 ₪</button></div>
- <div class="recipient" id="bankRecipient">
-  <div><small id="recipientLabel">رقم محفظة PalPay</small><strong id="paymentAccount" style="direction:ltr;font-size:21px;letter-spacing:.5px">0598407547</strong><small id="paymentExtra">رقم الدفع المعتمد للشحن</small></div>
-  
- </div>
- <div class="note" id="methodNote">راجع اسم المستفيد الظاهر في تطبيق الدفع قبل تأكيد التحويل.</div>
- <button class="primary" id="startTransfer" type="button">نسخ بيانات الدفع</button>
- <div id="status" aria-live="polite"></div>
-</section>
-<section class="panel">
- <div class="section-kicker">الخطوة الثانية · بعد تنفيذ التحويل</div>
- <h2>أرسل إثبات شحن رصيد التطبيق</h2>
- <p class="hint">أدخل مرجع العملية وأرفق الإيصال إن توفر، ثم أرسل الطلب للمراجعة.</p>
- <label for="reference">رقم مرجع العملية (اختياري)</label>
- <input id="reference" maxlength="100" placeholder="رقم العملية من إيصال التحويل">
- <label for="receiptFile">صورة إيصال التحويل (اختياري — صورة أو PDF، حتى 5MB)</label>
- <input id="receiptFile" type="file" accept="image/jpeg,image/png,image/webp,application/pdf">
- 
- <button class="secondary" id="notifyOffice" type="button">إرسال إثبات الشحن للمراجعة</button>
- <div class="note safe">يُضاف الرصيد بعد تأكيد استلام التحويل من المكتب.</div>
-</section>
 <section class="note safe"><b>تنبيه أمني:</b> لا تشارك الرقم السري أو رمز التحقق مع أي شخص.</section>
-</main>
+
 <footer>© 2027 AHMEDKO</footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -308,7 +328,7 @@ document.querySelectorAll("[data-method]").forEach(btn=>btn.addEventListener("cl
 }));
 async function copyPaymentDetails(){
  const d=paymentDetails[selected];
- const textToCopy=d.title+"\n"+d.label+": "+d.account+"\n"+d.extra;
+ const textToCopy=d.title+"\n"+d.label+": "+d.account+"\nاسم المستفيد: "+d.beneficiary+"\n"+d.extra;
  try{
   if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(textToCopy);
   else{
