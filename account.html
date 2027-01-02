@@ -66,26 +66,7 @@ footer{text-align:center;padding:0 20px 34px;color:#8792a3;font-size:11px}footer
    </div>
   </div>
  </section>
- <section class="split">
-  <div class="team">
-   <div class="eyebrow">بوابة أعضاء فريق أحمدكو</div><h2>دخول فريق AHMEDKO</h2><p>بوابة مخصصة للسائقين والمطاعم والإدارة بحساباتهم المعتمدة.</p>
-   <button id="teamToggle" class="btn light" type="button">دخول فريق أحمدكو</button>
-   <div id="teamArea">
-    <form id="teamForm">
-     <div class="field"><label for="email">البريد الإلكتروني</label><input id="email" type="email" placeholder="البريد المسجل" autocomplete="username" required></div>
-     <div class="field"><label for="password">كلمة المرور</label><input id="password" type="password" placeholder="كلمة المرور" autocomplete="current-password" required></div>
-     <div class="actions"><button id="teamLogin" class="btn gold" type="submit">دخول آمن</button><button id="teamReset" class="btn light" type="button">نسيت كلمة المرور؟</button></div>
-    </form>
-    <div id="teamRecoveryArea" style="display:none">
-     <p class="hint">استخدم الرابط الذي يصلك إلى بريد الفريق لتعيين كلمة مرور جديدة.</p>
-     <div class="field"><label for="teamNewPassword">كلمة المرور الجديدة</label><input id="teamNewPassword" type="password" autocomplete="new-password" minlength="10" placeholder="10 أحرف على الأقل"></div>
-     <div class="actions"><button id="saveTeamPassword" class="btn gold" type="button">حفظ كلمة المرور الجديدة</button></div>
-    </div>
-   </div>
-   <div id="teamMessage" class="message" hidden role="status"></div>
-  </div>
-  <div class="secure"><div class="seal">♢</div><h3>خصوصيتك وأمانك أولويتنا</h3><p>نحرص على حماية بيانات حسابك، وإتاحة الوصول إلى الخدمات والصلاحيات المناسبة لكل مستخدم.</p></div>
- </section>
+
  <section class="panel">
   <div class="panel-head"><div class="ico">♡</div><div><h2>نحن هنا لمساعدتك</h2><p>روابط مهمة للوصول السريع.</p></div></div>
   <div class="quick">
@@ -181,95 +162,6 @@ async function saveBackupPhone(){
   }catch(e){setMsg("backupPhoneMessage","تعذر حفظ الرقم: "+(e.message||"حاول مرة أخرى."),"error");}
   finally{b.disabled=false;}
 }
-
-async function routeStaff(user){
-  setMsg("teamMessage","تم التحقق من بيانات الدخول. جارٍ تحديد صلاحيات حسابك...");
-  $("teamMessage").hidden=false;
-  const admin=await db.from("user_roles").select("role").eq("user_id",user.id).maybeSingle();
-  if(admin.error)throw admin.error;
-  if(admin.data?.role==="admin"){location.replace("./admin.html");return;}
-  const driver=await db.from("drivers").select("id").eq("user_id",user.id).limit(1);
-  if(driver.error)throw driver.error;
-  if(driver.data?.length){location.replace("./driver.html");return;}
-  const store=await db.from("store_users").select("store_id").eq("user_id",user.id).limit(1);
-  if(store.error)throw store.error;
-  if(store.data?.length){location.replace("./restaurant.html");return;}
-  await db.auth.signOut();
-  throw new Error("بيانات الدخول صحيحة، لكن لا توجد صلاحية سائق أو مطعم أو مدير مرتبطة بهذا الحساب. تواصل مع مكتب أحمدكو لتفعيلها.");
-}
-
-$("phoneForm").addEventListener("submit",sendCode);
-$("saveBackupPhone").addEventListener("click",saveBackupPhone);
-$("verifyCode").addEventListener("click",verifyCode);
-$("refreshOrders").addEventListener("click",loadOrders);
-
-$("teamToggle").addEventListener("click",()=>{
-  const on=$("teamArea").style.display!=="block";
-  $("teamArea").style.display=on?"block":"none";
-  $("teamToggle").textContent=on?"إخفاء دخول الفريق":"دخول فريق أحمدكو";
-});
-
-$("teamReset").addEventListener("click",async()=>{
-  const email=$("email").value.trim().toLowerCase();
-  if(!email){setMsg("teamMessage","أدخل البريد الإلكتروني لحساب الفريق أولاً.","error");$("email").focus();return;}
-  const b=$("teamReset");b.disabled=true;
-  setMsg("teamMessage","جارٍ طلب رابط استعادة كلمة المرور...");
-  $("teamMessage").hidden=false;
-  try{
-    const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+window.location.pathname});
-    if(error)throw error;
-    setMsg("teamMessage","إذا كان البريد مسجلاً، فسيصلك رابط آمن لاستعادة كلمة المرور. افحص الوارد والرسائل غير المرغوب فيها.","success");
-  }catch(err){
-    setMsg("teamMessage","تعذر إرسال رابط الاستعادة: "+(err.message||"تحقق من إعدادات البريد وروابط إعادة التوجيه في Supabase."),"error");
-  }finally{b.disabled=false;}
-});
-
-$("saveTeamPassword").addEventListener("click",async()=>{
-  const password=$("teamNewPassword").value;
-  if(password.length<10){setMsg("teamMessage","اجعل كلمة المرور 10 أحرف على الأقل.","error");return;}
-  const b=$("saveTeamPassword");b.disabled=true;
-  try{
-    const {error}=await db.auth.updateUser({password});
-    if(error)throw error;
-    await db.auth.signOut();
-    $("teamRecoveryArea").style.display="none";
-    $("password").value="";
-    setMsg("teamMessage","تم تحديث كلمة المرور. يمكنك الآن تسجيل الدخول إلى حساب الفريق بكلمة المرور الجديدة.","success");
-  }catch(err){
-    setMsg("teamMessage","تعذر تحديث كلمة المرور: "+(err.message||"قد يكون رابط الاستعادة منتهي الصلاحية؛ اطلب رابطاً جديداً."),"error");
-  }finally{b.disabled=false;}
-});
-
-db.auth.onAuthStateChange((event)=>{
-  if(event==="PASSWORD_RECOVERY"){
-    $("teamArea").style.display="block";
-    $("teamRecoveryArea").style.display="block";
-    $("teamMessage").hidden=false;
-    setMsg("teamMessage","تم فتح رابط الاستعادة. أدخل كلمة مرور جديدة لحساب الفريق.");
-    $("teamNewPassword").focus();
-  }
-});
-
-$("teamForm").addEventListener("submit",async e=>{
-  e.preventDefault();
-  const b=$("teamLogin");
-  b.disabled=true;
-  $("teamMessage").hidden=false;
-  setMsg("teamMessage","جارٍ التحقق من الحساب...");
-  try{
-    const {data,error}=await db.auth.signInWithPassword({
-      email:$("email").value.trim(),
-      password:$("password").value
-    });
-    if(error)throw error;
-    if(!data.user)throw new Error("لم يتم العثور على حساب صالح.");
-    await routeStaff(data.user);
-  }catch(err){
-    setMsg("teamMessage",err.message||"تعذر تسجيل الدخول.","error");
-  }finally{
-    b.disabled=false;
-  }
-});
 
 $("logoutCustomer").addEventListener("click",async()=>{
   await db.auth.signOut();
