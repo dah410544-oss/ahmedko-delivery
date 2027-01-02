@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#071A35">
 <meta name="description" content="اطلب من أحمدكو بسهولة: أدخل بيانات الاستلام والتسليم وأرسل طلبك إلى المكتب.">
-<title>اطلب من أحمدكو | أحمدكو ديلفري</title>
+<title>اطلب من أحمدكو | AHMEDKO</title>
 <style>
 :root{--navy:#071A35;--blue:#102849;--yellow:#F5C32B;--white:#fff;--muted:#64748b;--line:#dce3ed;--green:#137a4a}
 *{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#17243a;font-family:Tahoma,Arial,sans-serif;line-height:1.7}
@@ -99,7 +99,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 </details>
 </div>
 </main>
-<footer>AHMEDKO DELIVERY © 2026 · بيانات طلباتك لا تظهر إلا بعد التحقق من حسابك. · <a href="privacy.html">سياسة الخصوصية</a></footer>
+<footer>AHMEDKO © 2027 · بيانات طلباتك لا تظهر إلا بعد التحقق من حسابك. · <a href="privacy.html">سياسة الخصوصية</a></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 "use strict";
@@ -151,7 +151,7 @@ $("orderForm").addEventListener("submit",async event=>{
   const feeIsSet=saved.delivery_price!==null&&saved.delivery_price!==undefined&&Number(saved.delivery_price)>0;
   const feeText=feeIsSet?("أجرة التوصيل المعتمدة: "+Number(saved.delivery_price).toLocaleString("ar-PS")+" ₪"):"أجرة التوصيل: قيد الاتفاق مع مكتب أحمدكو";
   const vehicleLabel=$("vehicleType").selectedOptions[0].textContent;
-  const whatsappText="مرحباً أحمدكو ديلفري، أرسل لكم طلب التوصيل التالي:\n\nرقم الطلب: "+saved.order_id+"\nالاسم: "+payload.p_customer_name+"\nرقم الهاتف: "+payload.p_customer_phone+"\nعنوان الاستلام: "+payload.p_pickup_address+(pickupRegionLabel?"\nمنطقة الاستلام: "+pickupRegionLabel:"")+"\nعنوان التسليم: "+payload.p_delivery_address+(deliveryRegionLabel?"\nمنطقة التسليم: "+deliveryRegionLabel:"")+"\nوسيلة النقل: "+vehicleLabel+"\nتفاصيل إضافية: "+(customerNotes||"لا يوجد")+"\n"+feeText;
+  const whatsappText="مرحباً أحمدكو، أرسل لكم طلب التوصيل التالي:\n\nرقم الطلب: "+saved.order_id+"\nالاسم: "+payload.p_customer_name+"\nرقم الهاتف: "+payload.p_customer_phone+"\nعنوان الاستلام: "+payload.p_pickup_address+(pickupRegionLabel?"\nمنطقة الاستلام: "+pickupRegionLabel:"")+"\nعنوان التسليم: "+payload.p_delivery_address+(deliveryRegionLabel?"\nمنطقة التسليم: "+deliveryRegionLabel:"")+"\nوسيلة النقل: "+vehicleLabel+"\nتفاصيل إضافية: "+(customerNotes||"لا يوجد")+"\n"+feeText;
   const whatsappUrl="https://wa.me/972598407547?text="+encodeURIComponent(whatsappText);
   setMessage("orderMessage","تم استلام طلبك داخل نظام أحمدكو بنجاح ✓\nرقم الطلب: "+saved.order_id+"\n"+feeText+"\nسيظهر الطلب في لوحة المكتب لمراجعته. يمكنك متابعة حالته من حسابك.","success");
   button.disabled=true;
