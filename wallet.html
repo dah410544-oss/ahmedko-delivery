@@ -230,8 +230,8 @@ footer{padding-bottom:calc(22px + env(safe-area-inset-bottom))}
  <h2>إرسال طلب الشحن</h2>
  <label for="reference">رقم المرجع (اختياري)</label>
  <input id="reference" maxlength="100" placeholder="رقم العملية من إيصال التحويل">
- <label for="receiptFile">إرفاق الإيصال (اختياري · حتى 5MB)</label>
- <input id="receiptFile" type="file" accept="image/jpeg,image/png,image/webp,application/pdf">
+ <label for="receiptFile">إرفاق إيصال التحويل · مطلوب</label>
+ <input id="receiptFile" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" required>
  
  <button class="secondary" id="notifyOffice" type="button">إرسال الطلب</button>
  <div class="note safe"></div>
@@ -426,6 +426,7 @@ document.getElementById("notifyOffice").addEventListener("click",async()=>{
   if(!session?.user){statusEl.textContent="سجّل الدخول بالبريد الإلكتروني أولاً قبل تسجيل طلب الشحن.";return;}
   const receipt=document.getElementById("receiptFile").files[0];
   const allowed=["image/jpeg","image/png","image/webp","application/pdf"];
+  if(!receipt)throw new Error("أرفق إيصال التحويل قبل إرسال طلب الشحن.");
   if(receipt&&(!allowed.includes(receipt.type)||receipt.size>5*1024*1024))throw new Error("الإيصال يجب أن يكون JPG أو PNG أو WebP أو PDF، وبحجم لا يتجاوز 5MB.");
   const methods={palpay:"palpay",jawwal:"jawwal_pay",bank:"bank_transfer"};
   const ref=document.getElementById("reference").value.trim();
