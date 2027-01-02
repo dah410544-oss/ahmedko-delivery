@@ -442,14 +442,14 @@ document.getElementById("notifyOffice").addEventListener("click",async()=>{
    if(attach.error)throw new Error("تم رفع الإيصال للطلب "+requestId+" لكن تعذر ربطه: "+attach.error.message+". تواصل مع المكتب واذكر رقم الطلب.");
    receiptAttached=true;
   }
-  statusEl.textContent="تم تسجيل طلب الشحن"+(receiptAttached?" وإرفاق الإيصال":"")+" بانتظار مراجعة المكتب. لا يصبح الرصيد متاحاً إلا بعد اعتماد الدفعة.";
+  statusEl.textContent="تم استلام طلب الشحن رقم "+requestId+(receiptAttached?"، وتم حفظ الإيصال":"")+". يمكنك متابعة حالته من سجل المحفظة.";
+  document.getElementById("amount").value="";
+  document.getElementById("reference").value="";
+  document.getElementById("receiptFile").value="";
   try{await loadWallet();}
   catch(refreshError){
-   walletAccountState.textContent="تم تسجيل طلبك، لكن تعذر تحديث عرض الرصيد الآن. اضغط «تحديث الرصيد» لاحقاً.";
-   statusEl.textContent="تم تسجيل الطلب بنجاح. تعذر تحديث السجل مؤقتاً، ولم يُلغَ الطلب.";
+   walletAccountState.textContent="تم تسجيل طلبك بنجاح. حدّث الصفحة لاحقاً لمشاهدة حالته في سجل المحفظة.";
   }
-  const msg="مرحباً أحمدكو، أرسل إثبات تحويل شحن رصيد تطبيق أحمدكو للمراجعة.\nرقم الطلب: "+requestId+"\nوسيلة الدفع: "+paymentDetails[selected].title+"\nأرقام خدمة العملاء: 0598407547 و0598463438\nالمبلغ: "+amount+" ₪\nمرجع العملية: "+(ref||"لم يُدخل")+"\nيرجى مطابقة الدفعة وإشعاري بعد المراجعة.";
-  window.location.href="https://wa.me/972598407547?text="+encodeURIComponent(msg);
  }catch(e){
   statusEl.textContent=requestId
    ?"تم تسجيل طلبك بنجاح، لكن حدث خطأ بعد التسجيل. لا تعِد الطلب؛ تواصل مع المكتب برقم الطلب "+requestId+"."
