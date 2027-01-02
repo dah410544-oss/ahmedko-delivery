@@ -338,6 +338,10 @@ if (!account.includes('signInWithOtp({email') ||
   throw new Error("Customer email verification or backup phone contact is incomplete.");
 }
 
+if (account.includes('id="teamForm"') || account.includes('id="teamToggle"')) {
+  throw new Error("Staff login must remain outside the customer account page.");
+}
+
 const admin = await readFile("www/admin.html", "utf8");
 if (!admin.includes('signInWithPassword') ||
     !admin.includes('from("user_roles")') ||
@@ -369,6 +373,14 @@ if (!wallet.includes('from("wallet_transactions")') ||
     !wallet.includes('.eq("user_id",walletUser.id)') ||
     !wallet.includes('rpc("wallet_request_topup"')) {
   throw new Error("Customer wallet ledger or user-scoped top-up workflow is incomplete.");
+}
+
+if (!wallet.includes('id="receiptFile" type="file"') ||
+    !wallet.includes('type="file" accept="image/jpeg,image/png,image/webp,application/pdf" required') ||
+    !wallet.includes('if(!receipt)throw new Error') ||
+    !wallet.includes('تم استلام طلب الشحن رقم') ||
+    wallet.includes('window.location.href="https://wa.me/972598407547?text="+encodeURIComponent(msg)')) {
+  throw new Error("Wallet top-up must require a receipt and remain fully inside AHMEDKO without a WhatsApp redirect.");
 }
 
 const serviceWorker = await readFile("www/service-worker.js", "utf8");
