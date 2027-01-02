@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#081a35">
-<title>أحمدكو ديلفري | لوحة الإدارة</title>
+<title>أحمدكو | لوحة الإدارة</title>
 
 <style>
 :root{
@@ -326,7 +326,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 
 <section class="page active" id="page-home">
  <div class="welcome">
-  <h1>مرحباً بك في أحمدكو ديلفري 👋</h1>
+  <h1>مرحباً بك في أحمدكو 👋</h1>
   <p>
    مركز إدارة الطلبات والسائقين والفروع والحسابات.<br>
    <strong>طلبك علينا وراحتك تهمّنا!</strong>
@@ -520,13 +520,27 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 
 <section class="page" id="page-wallet">
  <h2 class="section-title">محافظ العملاء وطلبات الشحن</h2>
+ <div class="stats" style="margin-bottom:16px">
+  <div class="stat"><p>كل الطلبات</p><h2 id="wallet-total-count">—</h2><small>آخر 100 طلب</small></div>
+  <div class="stat"><p>بانتظار المراجعة</p><h2 id="wallet-pending-count">—</h2><small>تحتاج إجراءً من الإدارة</small></div>
+  <div class="stat"><p>طلبات معتمدة</p><h2 id="wallet-approved-count">—</h2><small>أضيف رصيدها</small></div>
+  <div class="stat"><p>طلبات مرفوضة</p><h2 id="wallet-rejected-count">—</h2><small>دون إضافة رصيد</small></div>
+ </div>
  <div class="panel">
-  <div class="toolbar"><h3>طلبات شحن بانتظار المراجعة</h3><button class="primary" type="button" id="refresh-wallet-topups">تحديث الطلبات</button></div>
-  <p class="muted">اعتمد الشحن فقط بعد التأكد من وصول المبلغ فعلياً إلى حساب أحمدكو. الموافقة تضيف الرصيد مرة واحدة وتسجل الحركة في دفتر المحفظة.</p>
+  <div class="toolbar">
+   <h3>طلبات شحن المحفظة</h3>
+   <div class="workflow-controls">
+    <select id="wallet-topup-filter" aria-label="تصفية طلبات الشحن">
+     <option value="pending">بانتظار المراجعة</option><option value="all">كل الطلبات</option><option value="approved">المعتمدة</option><option value="rejected">المرفوضة</option>
+    </select>
+    <button class="primary" type="button" id="refresh-wallet-topups">تحديث</button>
+   </div>
+  </div>
+  <p class="muted">لا تعتمد الشحن إلا بعد مطابقة وصول المبلغ فعلياً إلى حساب أحمدكو. الموافقة تضيف الرصيد مرة واحدة وتسجل الحركة في دفتر المحفظة.</p>
   <div id="wallet-topups-message" class="workflow-status" aria-live="polite">جارٍ تحميل طلبات الشحن...</div>
   <div id="wallet-topups-list"></div>
  </div>
- <div class="panel"><h3>تنبيه محاسبي</h3><p class="muted">لا يوجد ربط دفع آلي حالياً. لا تعتمد صورة تحويل أو رسالة عميل وحدها دون مطابقة العملية في حساب الاستلام. لا يمكن إعادة اعتماد الطلب بعد مراجعته.</p></div>
+ <div class="panel"><h3>مراجعة مالية</h3><p class="muted">صورة الإيصال ليست إثباتاً كافياً وحدها. طابق المبلغ والمرجع في حساب الاستلام قبل الاعتماد. لا يمكن مراجعة الطلب مرتين.</p></div>
 </section>
 
 <section class="page" id="page-announcements">
@@ -568,7 +582,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 </div>
 
 <footer>
- AHMEDKO DELIVERY © 2026<br>
+ AHMEDKO © 2027<br>
  معسكر الشاطئ – شارع حميد
 </footer>
 
@@ -646,7 +660,7 @@ $("enable-office-alerts")?.addEventListener("click",async()=>{
  if(!("Notification" in window)){ $("office-alert-state").textContent="هذا المتصفح لا يدعم إشعارات النظام.";return; }
  try{officeNotificationPermission=await Notification.requestPermission();
   $("office-alert-state").textContent=officeNotificationPermission==="granted"?"تم السماح بإشعارات النظام":"لم يتم السماح بالإشعارات";
-  if(officeNotificationPermission==="granted")officeToast("أحمدكو ديلفري","تم تفعيل إشعارات المكتب على هذا الجهاز.","./admin.html");
+  if(officeNotificationPermission==="granted")officeToast("أحمدكو","تم تفعيل إشعارات المكتب على هذا الجهاز.","./admin.html");
  }catch(_){$("office-alert-state").textContent="تعذر تفعيل الإشعارات.";}
 });
 
@@ -1448,8 +1462,8 @@ async function loadOrderWorkflow(){
    '<div class="workflow-meta">الهاتف: '+escapeHTML(order.customer_phone||"—")+'<br>الاستلام: '+escapeHTML(order.pickup_address||"—")+'<br>التسليم: '+escapeHTML(order.delivery_address||"—")+'<br>تفاصيل الطلب: '+escapeHTML(order.notes||"—")+'<br>المركبة المطلوبة: '+escapeHTML(vehicleLabels[order.vehicle_type]||order.vehicle_type||"غير محددة")+'<br>أجرة السائق المتفق عليها: '+(order.delivery_price===null||order.delivery_price===undefined?"بانتظار الاتفاق عبر واتساب":escapeHTML(order.delivery_price)+" ₪")+'<br>السائق الحالي: '+escapeHTML(driver?.full_name|| (order.driver_id?"معرّف سائق مسجل":"لم يُسند بعد"))+'<br>تاريخ الطلب: '+escapeHTML(created)+'</div>'+
    pricePanel+
    '<div class="workflow-controls"><select class="assign-driver" aria-label="اختيار السائق">'+driverOptions+'</select><button type="button" data-action="assign">إسناد السائق</button><select class="change-status" aria-label="حالة الطلب">'+statusOptions+'</select><button type="button" class="secondary" data-action="status">حفظ الحالة</button>'+
-   (whatsappNumber(order.customer_phone)?'<a class="button" style="margin-top:0;background:#16845b;color:#fff" target="_blank" rel="noopener" href="https://wa.me/'+whatsappNumber(order.customer_phone)+'?text='+encodeURIComponent("مرحباً "+(order.customer_name||"بك")+"، تحديث من أحمدكو ديلفري لطلبك رقم "+order.id+": "+(orderStatusLabels[order.status]||order.status)+". للاستفسار تواصل معنا على 0598407547 أو 0598463438، وللتصعيد الإداري 0597407547.")+'">إبلاغ الزبون عبر واتساب</a>':"")+
-   (driver&&whatsappNumber(driver.phone)?'<a class="button" style="margin-top:0;background:#16845b;color:#fff" target="_blank" rel="noopener" href="https://wa.me/'+whatsappNumber(driver.phone)+'?text='+encodeURIComponent("مهمة توصيل جديدة من أحمدكو ديلفري. رقم الطلب: "+order.id+"\nالزبون: "+(order.customer_name||"—")+"\nهاتف الزبون: "+(order.customer_phone||"—")+"\nالاستلام: "+(order.pickup_address||"—")+"\nالتسليم: "+(order.delivery_address||"—")+"\nالأجرة: "+(order.delivery_price===null||order.delivery_price===undefined?"غير معتمدة بعد":order.delivery_price+" ₪"))+'">إرسال المهمة للسائق عبر واتساب</a>':"")+
+   (whatsappNumber(order.customer_phone)?'<a class="button" style="margin-top:0;background:#16845b;color:#fff" target="_blank" rel="noopener" href="https://wa.me/'+whatsappNumber(order.customer_phone)+'?text='+encodeURIComponent("مرحباً "+(order.customer_name||"بك")+"، تحديث من أحمدكو لطلبك رقم "+order.id+": "+(orderStatusLabels[order.status]||order.status)+". للاستفسار تواصل معنا على 0598407547 أو 0598463438، وللتصعيد الإداري 0597407547.")+'">إبلاغ الزبون عبر واتساب</a>':"")+
+   (driver&&whatsappNumber(driver.phone)?'<a class="button" style="margin-top:0;background:#16845b;color:#fff" target="_blank" rel="noopener" href="https://wa.me/'+whatsappNumber(driver.phone)+'?text='+encodeURIComponent("مهمة توصيل جديدة من أحمدكو. رقم الطلب: "+order.id+"\nالزبون: "+(order.customer_name||"—")+"\nهاتف الزبون: "+(order.customer_phone||"—")+"\nالاستلام: "+(order.pickup_address||"—")+"\nالتسليم: "+(order.delivery_address||"—")+"\nالأجرة: "+(order.delivery_price===null||order.delivery_price===undefined?"غير معتمدة بعد":order.delivery_price+" ₪"))+'">إرسال المهمة للسائق عبر واتساب</a>':"")+
    (order.status==="delivered"?'<button type="button" class="secondary" data-action="earning">مراجعة مستحقات الطلب</button>':"")+'</div>'+
    '<div class="workflow-status" aria-live="polite"></div>';
   const priceButton=card.querySelector('[data-action="approve-price"]');
@@ -1536,16 +1550,23 @@ async function loadWalletTopups(){
    .order("created_at",{ascending:false}).limit(100);
   if(result.error)throw result.error;
   const rows=result.data||[],pending=rows.filter(x=>x.status==="pending");
-  message.textContent="إجمالي الطلبات: "+rows.length+" — بانتظار المراجعة: "+pending.length;
-  if(!rows.length){box.innerHTML='<p class="muted">لا توجد طلبات شحن حتى الآن.</p>';setDiagnostic("طلبات شحن المحفظة",true,"لا توجد طلبات مسجلة.");return;}
+  const count=(id,value)=>{const el=$(id);if(el)el.textContent=String(value);};
+  count("wallet-total-count",rows.length);
+  count("wallet-pending-count",pending.length);
+  count("wallet-approved-count",rows.filter(x=>x.status==="approved").length);
+  count("wallet-rejected-count",rows.filter(x=>x.status==="rejected").length);
+  const filter=$("wallet-topup-filter")?.value||"pending";
+  const visibleRows=filter==="all"?rows:rows.filter(x=>x.status===filter);
+  message.textContent="المعروض: "+visibleRows.length+" — إجمالي الطلبات: "+rows.length+" — بانتظار المراجعة: "+pending.length;
+  if(!visibleRows.length){box.innerHTML='<p class="muted">لا توجد طلبات شحن حتى الآن.</p>';setDiagnostic("طلبات شحن المحفظة",true,"لا توجد طلبات مسجلة.");return;}
   const labels={palpay:"PalPay",jawwal_pay:"جوال باي",bank_transfer:"تحويل بنكي",cash:"نقداً"};
   const states={pending:"بانتظار المراجعة",approved:"معتمد",rejected:"مرفوض"};
   const receiptLinks={};
-  await Promise.all(rows.filter(row=>row.receipt_path).map(async row=>{
+  await Promise.all(visibleRows.filter(row=>row.receipt_path).map(async row=>{
    const signed=await db.storage.from("wallet-receipts").createSignedUrl(row.receipt_path,300);
    if(!signed.error&&signed.data?.signedUrl)receiptLinks[row.id]=signed.data.signedUrl;
   }));
-  box.innerHTML=rows.map(row=>{
+  box.innerHTML=visibleRows.map(row=>{
    const date=row.created_at?new Date(row.created_at).toLocaleString("ar-PS"):"—";
    const actions=row.status==="pending"
     ?'<div class="workflow-controls"><button type="button" data-wallet-action="approve" data-id="'+escapeHTML(row.id)+'">تأكيد وصول المبلغ واعتماد الشحن</button><button type="button" class="secondary" data-wallet-action="reject" data-id="'+escapeHTML(row.id)+'">رفض الطلب</button></div>'
@@ -1577,6 +1598,7 @@ async function loadWalletTopups(){
  }
 }
 $("refresh-wallet-topups")?.addEventListener("click",loadWalletTopups);
+$("wallet-topup-filter")?.addEventListener("change",loadWalletTopups);
 
 async function loadFinanceEarnings(){
  const box=$("earnings-workflow");if(!box)return;
