@@ -334,9 +334,15 @@ const account = await readFile("www/account.html", "utf8");
 if (!account.includes('signInWithOtp({email') ||
     !account.includes('type:"email"') ||
     !account.includes('backup_phone') ||
-    !account.includes('emailRedirectTo:window.location.href') ||
-    !account.includes('signInWithPassword')) {
-  throw new Error("Customer email verification, backup phone contact or staff login is incomplete.");
+    !account.includes('emailRedirectTo:window.location.href')) {
+  throw new Error("Customer email verification or backup phone contact is incomplete.");
+}
+
+const admin = await readFile("www/admin.html", "utf8");
+if (!admin.includes('signInWithPassword') ||
+    !admin.includes('from("user_roles")') ||
+    !admin.includes('result.data.role !== "admin"')) {
+  throw new Error("Separate admin login or server-side admin role verification is incomplete.");
 }
 
 const restaurant = await readFile("www/restaurant.html", "utf8");
