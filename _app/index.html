@@ -2617,7 +2617,7 @@ document.getElementById("checkoutForm").addEventListener("submit",async e=>{
   if(!saved){
    status.textContent="جارٍ تجهيز طلبك والتحقق من المحفظة…";
    const response=await fetch(SUPABASE_URL+"/rest/v1/rpc/create_customer_order",{
-    method:"POST",headers,
+    method:"POST",headers:await getOrderRpcHeaders(),
     body:JSON.stringify({
      p_customer_name:name,p_customer_phone:phone,p_pickup_address:pickup,p_delivery_address:address,
      p_pickup_region_id:pickupRegion,p_delivery_region_id:deliveryRegion,p_vehicle_type:vehicle,
@@ -2632,7 +2632,7 @@ document.getElementById("checkoutForm").addEventListener("submit",async e=>{
   }
   status.textContent="جارٍ تنفيذ الدفع من محفظتك وإرسال الطلب إلى المتجر…";
   const restaurantResponse=await fetch(SUPABASE_URL+"/rest/v1/rpc/create_store_order_for_delivery",{
-   method:"POST",headers,
+   method:"POST",headers:await getOrderRpcHeaders(),
    body:JSON.stringify({
     p_store_id:shoppingCart[0].storeId,
     p_delivery_order_id:saved.order_id,
