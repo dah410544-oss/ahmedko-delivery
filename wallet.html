@@ -290,9 +290,9 @@ const startBtn=document.getElementById("startTransfer");
 let selected="palpay";
 const bankRecipientEl=document.getElementById("bankRecipient");
 const config={
- palpay:{title:"PalPay",button:"طلب بيانات PalPay عبر واتساب",note:"اطلب من المكتب بيانات PalPay الرسمية واسم المستفيد قبل إجراء أي تحويل."},
- jawwal:{title:"جوال Pay",button:"طلب بيانات جوال Pay عبر واتساب",note:"اطلب من المكتب بيانات جوال Pay الرسمية واسم المستفيد قبل إجراء أي تحويل."},
- bank:{title:"بنك فلسطين",button:"طلب بيانات التحويل عبر واتساب",note:"لن نعرض رقم هاتف على أنه حساب بنكي. اطلب بيانات التحويل المعتمدة من المكتب، وتحقق من اسم المستفيد قبل الدفع."}
+ palpay:{title:"PalPay",button:"طلب بيانات الدفع المعتمدة عبر واتساب",note:"اطلب من المكتب بيانات PalPay الرسمية واسم المستفيد قبل إجراء أي تحويل."},
+ jawwal:{title:"جوال Pay",button:"طلب بيانات الدفع المعتمدة عبر واتساب",note:"اطلب من المكتب بيانات جوال Pay الرسمية واسم المستفيد قبل إجراء أي تحويل."},
+ bank:{title:"بنك فلسطين",button:"طلب بيانات الدفع المعتمدة عبر واتساب",note:"لن نعرض رقم هاتف على أنه حساب بنكي. اطلب بيانات التحويل المعتمدة من المكتب، وتحقق من اسم المستفيد قبل الدفع."}
 };
 document.querySelectorAll("[data-method]").forEach(btn=>btn.addEventListener("click",()=>{
  selected=btn.dataset.method;
@@ -306,7 +306,7 @@ function validAmount(){const n=Number(amountEl.value);if(!Number.isFinite(n)||n<
 startBtn.addEventListener("click",()=>{
  const amount=validAmount();if(!amount)return;
  const msg="مرحباً أحمدكو، أريد شحن محفظتي بمبلغ "+amount+" شيكل عبر "+config[selected].title+". يرجى إرسال بيانات الاستلام الرسمية المعتمدة واسم المستفيد قبل أن أنفذ أي تحويل.";
- statusEl.textContent="تحقق من بيانات المستفيد وطريقة الدفع قبل التحويل. رقم الحساب البنكي يظهر عند اختيار التحويل البنكي.";
+ statusEl.textContent="سيطلب منك المكتب بيانات الدفع المعتمدة. لا تحوّل قبل مطابقة اسم المستفيد والمبلغ.";
  window.location.href="https://wa.me/"+officeWhatsApp+"?text="+encodeURIComponent(msg);
 });
 async function loadWallet(){
