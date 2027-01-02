@@ -176,9 +176,9 @@ footer{padding-bottom:calc(22px + env(safe-area-inset-bottom))}
 <header><div class="brand">♛ AHMEDKO</div><a href="index.html">الرئيسية ←</a></header>
 <main>
 <section class="hero">
- <div class="wallet-brandline"><span class="wallet-mark" aria-hidden="true">♛</span><span><b>أحمدكو · AHMEDKO WALLET</b><small>محفظتك وحركاتك المالية في مكان واحد</small></span><span class="wallet-secure">● حسابك الشخصي</span></div>
+ <div class="wallet-brandline"><span class="wallet-mark" aria-hidden="true">♛</span><span><b>أحمدكو · AHMEDKO WALLET</b><small>رصيدك ومدفوعاتك</small></span><span class="wallet-secure">● حسابك الشخصي</span></div>
  <h1>محفظة أحمدكو</h1>
- <p>تابع رصيدك وطلبات الشحن والمدفوعات بوضوح، من حسابك الشخصي.</p>
+ 
  <div class="balance">
   <div class="balance-top"><small>رصيدك المتاح في محفظة أحمدكو</small><span class="wallet-chip">💳 محفظتك</span></div>
   <strong id="walletBalance">— ₪</strong>
@@ -186,10 +186,10 @@ footer{padding-bottom:calc(22px + env(safe-area-inset-bottom))}
  </div>
 </section>
 <nav class="wallet-shortcuts" aria-label="اختصارات المحفظة">
- <a href="#topupPanel"><span>＋</span><b>شحن الرصيد</b><small>أضف رصيداً لمحفظتك</small></a>
- <a href="#walletStoreOrdersPanel"><span>🛍</span><b>مشترياتي</b><small>طلبات المتاجر والمدفوعات</small></a>
-  <a href="#walletPayOrdersPanel"><span>↗</span><b>أجرة التوصيل</b><small>دفع رسوم التوصيل</small></a>
- <a href="#walletHistoryPanel"><span>≡</span><b>حركات المحفظة</b><small>راجع عملياتك السابقة</small></a>
+ <a href="#topupPanel"><span>＋</span><b>شحن الرصيد</b></a>
+ <a href="#walletStoreOrdersPanel"><span>🛍</span><b>مشترياتي</b></a>
+  <a href="#walletPayOrdersPanel"><span>↗</span><b>أجرة التوصيل</b></a>
+ <a href="#walletHistoryPanel"><span>≡</span><b>الحركات</b></a>
 </nav>
 <section class="panel" id="loyaltyPanel" hidden>
  <div class="section-kicker">مكافآت أحمدكو</div>
@@ -204,26 +204,26 @@ footer{padding-bottom:calc(22px + env(safe-area-inset-bottom))}
  <div id="loyaltyHistory" class="hint" aria-live="polite">سجّل الدخول لعرض سجل نقاطك.</div>
 </section>
 <section class="panel" id="walletHistoryPanel">
- <h2>آخر نشاط لمحفظتك</h2>
- <p class="hint" id="walletLoginHint">يظهر رصيدك وسجل عملياتك بعد تسجيل الدخول بحسابك عبر البريد الإلكتروني.</p>
+ <h2>سجل المحفظة</h2>
+ <p class="hint" id="walletLoginHint">سجّل الدخول لعرض عملياتك.</p>
  <div id="walletHistory" class="hint" aria-live="polite">جارٍ التحقق من جلسة الحساب...</div>
- <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:20px;flex-wrap:wrap"><h3 style="margin:0">الحركات الأخيرة</h3><div style="display:flex;gap:7px;flex-wrap:wrap"><button id="enableWalletNotifications" type="button" class="secondary" style="padding:8px 12px">تفعيل تنبيهات المحفظة</button><button id="refreshWallet" type="button" class="secondary" style="padding:8px 12px">تحديث الرصيد</button></div></div>
+ <div style="display:flex;justify-content:flex-end;margin-top:14px"><button id="refreshWallet" type="button" class="secondary" style="padding:8px 12px">تحديث الرصيد</button></div>
  <div id="walletLedger" class="hint" aria-live="polite">جارٍ تحميل الحركات...</div>
 </section>
 <section class="panel" id="walletStoreOrdersPanel">
  <h2>مشترياتي من أحمدكو</h2>
- <p class="hint">طلبات المطاعم والمتاجر التي دفعت ثمن منتجاتها من محفظتك. قيمة المنتجات تُخصم عند نجاح الدفع، وأجرة التوصيل منفصلة.</p>
+ <p class="hint">المنتجات المدفوعة من محفظتك. أجرة التوصيل منفصلة.</p>
  <div id="walletStoreOrders" class="hint" aria-live="polite">جارٍ تحميل مشترياتك...</div>
 </section>
 <section class="panel" id="walletPayOrdersPanel">
  <h2>دفع أجرة التوصيل</h2>
- <p class="hint">هذا القسم خاص برسوم التوصيل فقط، ولا يخصم ثمن المنتجات مرة أخرى.</p>
+ <p class="hint">رسوم التوصيل فقط.</p>
  <div id="walletPayOrders" class="hint" aria-live="polite">جارٍ تحميل رسوم التوصيل...</div>
 </section>
 <section class="panel" id="topupPanel">
  <div class="section-kicker">إضافة رصيد</div>
  <h2>أضف رصيداً</h2>
- <p class="hint">هذه الصفحة مخصّصة لشحن رصيد تطبيق أحمدكو فقط. اختر وسيلة الدفع والمبلغ، ثم اطلب بيانات التحويل الرسمية من المكتب عبر واتساب. لا تنفّذ أي تحويل قبل استلام البيانات والتحقق من اسم المستفيد.</p>
+ <p class="hint">اختر وسيلة الدفع والمبلغ، ثم حوّل إلى البيانات الظاهرة أدناه.</p>
  <div class="methods" role="group" aria-label="وسيلة الدفع">
   <button class="method" type="button" data-method="palpay" aria-pressed="true"><b>💙 PalPay</b><small>تحويل USSD</small></button>
   <button class="method" type="button" data-method="jawwal" aria-pressed="false"><b>📱 جوال Pay</b><small>قائمة الخدمة</small></button>
@@ -234,7 +234,7 @@ footer{padding-bottom:calc(22px + env(safe-area-inset-bottom))}
  <div class="quick-amounts" aria-label="مبالغ شحن سريعة"><button type="button" data-amount="20">20 ₪</button><button type="button" data-amount="50">50 ₪</button><button type="button" data-amount="100">100 ₪</button><button type="button" data-amount="200">200 ₪</button></div>
  <div class="recipient" id="bankRecipient">
   <div><small id="recipientLabel">رقم محفظة PalPay</small><strong id="paymentAccount" style="direction:ltr;font-size:21px;letter-spacing:.5px">0598407547</strong><small id="paymentExtra">رقم الدفع المعتمد للشحن</small></div>
-  <button class="copy" id="copyPayment" type="button">نسخ البيانات</button>
+  
  </div>
  <div class="note" id="methodNote">راجع اسم المستفيد الظاهر في تطبيق الدفع قبل تأكيد التحويل.</div>
  <button class="primary" id="startTransfer" type="button">نسخ بيانات الدفع</button>
@@ -243,18 +243,16 @@ footer{padding-bottom:calc(22px + env(safe-area-inset-bottom))}
 <section class="panel">
  <div class="section-kicker">الخطوة الثانية · بعد تنفيذ التحويل</div>
  <h2>أرسل إثبات شحن رصيد التطبيق</h2>
- <p class="hint">بعد إتمام التحويل إلى البيانات التي زوّدك بها المكتب، أدخل مرجع العملية وأرفق الإيصال إن توفر، ثم أرسل الطلب للمراجعة. لا يُضاف الرصيد تلقائياً قبل التحقق من وصول المبلغ.</p>
+ <p class="hint">أدخل مرجع العملية وأرفق الإيصال إن توفر، ثم أرسل الطلب للمراجعة.</p>
  <label for="reference">رقم مرجع العملية (اختياري)</label>
  <input id="reference" maxlength="100" placeholder="رقم العملية من إيصال التحويل">
  <label for="receiptFile">صورة إيصال التحويل (اختياري — صورة أو PDF، حتى 5MB)</label>
  <input id="receiptFile" type="file" accept="image/jpeg,image/png,image/webp,application/pdf">
- <p class="hint">سيُحفظ الإيصال في مساحة خاصة، ولا يظهر إلا لصاحب الطلب ومكتب أحمدكو المخوّل.</p>
+ 
  <button class="secondary" id="notifyOffice" type="button">إرسال إثبات الشحن للمراجعة</button>
- <div class="note safe">لن يُضاف الرصيد بمجرد فتح التحويل أو إرسال رسالة. يعتمد المكتب المبلغ بعد التحقق من وصوله فعلياً.</div>
+ <div class="note safe">يُضاف الرصيد بعد تأكيد استلام التحويل من المكتب.</div>
 </section>
-<section class="note safe">
- <b>حماية بياناتك:</b> لا تكتب الرقم السري أو رمز التحقق في أحمدكو أو واتساب. أدخله بنفسك داخل خدمة المحفظة الرسمية فقط، وراجع اسم المستفيد والمبلغ قبل الضغط على تأكيد.
-</section>
+<section class="note safe"><b>تنبيه أمني:</b> لا تشارك الرقم السري أو رمز التحقق مع أي شخص.</section>
 </main>
 <footer>© 2027 AHMEDKO</footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -278,11 +276,7 @@ async function showWalletNotice(title,body,tag){
  const options={body,icon:"./icon.svg",badge:"./icon.svg",tag:tag||"ahmedko-wallet",renotify:true,data:{url:"./wallet.html"}};
  try{if("serviceWorker" in navigator){const reg=await navigator.serviceWorker.getRegistration();if(reg)await reg.showNotification(title,options);else new Notification(title,options);}else new Notification(title,options);}catch(_){ }
 }
-document.getElementById("enableWalletNotifications").addEventListener("click",async()=>{
- if(!("Notification" in window)){statusEl.textContent="هذا المتصفح لا يدعم تنبيهات النظام؛ ستبقى تحديثات الرصيد ظاهرة داخل المحفظة.";return;}
- try{const permission=await Notification.requestPermission();statusEl.textContent=permission==="granted"?"تم تفعيل تنبيهات المحفظة أثناء استخدام التطبيق ووجود الصفحة نشطة.":"لم تسمح بتنبيهات النظام؛ يمكنك متابعة التحديثات داخل المحفظة.";if(permission==="granted")await showWalletNotice("أحمدكو","سننبهك عند رصد تحديث جديد للمحفظة أثناء فتح التطبيق.","wallet-enabled");}
- catch(_){statusEl.textContent="تعذر تفعيل تنبيهات النظام. ستظل حالة الرصيد ظاهرة داخل المحفظة.";}
-});
+
 document.querySelectorAll("[data-amount]").forEach(b=>b.addEventListener("click",()=>{amountEl.value=b.dataset.amount;statusEl.textContent="تم اختيار "+b.dataset.amount+" شيكل.";}));
 const amountEl=document.getElementById("amount");
 const statusEl=document.getElementById("status");
@@ -325,7 +319,7 @@ async function copyPaymentDetails(){
  }catch(_){statusEl.textContent="تعذّر النسخ تلقائياً. يمكنك تحديد البيانات ونسخها يدوياً.";}
 }
 startBtn.addEventListener("click",copyPaymentDetails);
-document.getElementById("copyPayment").addEventListener("click",copyPaymentDetails);
+
 async function loadWallet(){
  const {data:{session},error:sessionError}=await db.auth.getSession();
  if(sessionError)throw sessionError;
@@ -434,7 +428,7 @@ document.getElementById("notifyOffice").addEventListener("click",async()=>{
    walletAccountState.textContent="تم تسجيل طلبك، لكن تعذر تحديث عرض الرصيد الآن. اضغط «تحديث الرصيد» لاحقاً.";
    statusEl.textContent="تم تسجيل الطلب بنجاح. تعذر تحديث السجل مؤقتاً، ولم يُلغَ الطلب.";
   }
-  const msg="مرحباً أحمدكو، أرسل إثبات تحويل شحن رصيد تطبيق أحمدكو للمراجعة.\nرقم الطلب: "+requestId+"\nوسيلة الدفع: "+config[selected].title+"\nأرقام خدمة العملاء: 0598407547 و0598463438\nالمبلغ: "+amount+" ₪\nمرجع العملية: "+(ref||"لم يُدخل")+"\nيرجى مطابقة الدفعة وإشعاري بعد المراجعة.";
+  const msg="مرحباً أحمدكو، أرسل إثبات تحويل شحن رصيد تطبيق أحمدكو للمراجعة.\nرقم الطلب: "+requestId+"\nوسيلة الدفع: "+paymentDetails[selected].title+"\nأرقام خدمة العملاء: 0598407547 و0598463438\nالمبلغ: "+amount+" ₪\nمرجع العملية: "+(ref||"لم يُدخل")+"\nيرجى مطابقة الدفعة وإشعاري بعد المراجعة.";
   window.location.href="https://wa.me/972598407547?text="+encodeURIComponent(msg);
  }catch(e){
   statusEl.textContent=requestId
