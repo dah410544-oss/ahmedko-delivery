@@ -276,10 +276,11 @@ if (!storeOrderHardening.includes("auth.uid()") ||
     !storeOrderHardening.includes("to authenticated")) {
   throw new Error("Restaurant checkout must be restricted to the authenticated owner of the delivery order.");
 }
-if (!home.includes("if(canCreateStoreOrder)") ||
+if (!home.includes("if(!catalogIdsAreValid||!allItemsPriced)") ||
     !home.includes("catalogRealtimeClient.auth.getSession()") ||
+    !home.includes("if(!session?.user)") ||
     !home.includes("تسجيل الدخول إلى حسابك")) {
-  throw new Error("Restaurant checkout must request customer sign-in before creating a store order.");
+  throw new Error("Wallet checkout must validate catalog products and require an authenticated customer before creating a store order.");
 }
 
 const appHome = await readFile("www/index.html", "utf8");
