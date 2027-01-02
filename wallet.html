@@ -232,11 +232,12 @@ footer{padding-bottom:calc(22px + env(safe-area-inset-bottom))}
  <label for="amount">مبلغ شحن محفظة التطبيق (شيكل)</label>
  <input id="amount" type="number" inputmode="decimal" min="1" max="50000" step="0.01" placeholder="مثال: 50">
  <div class="quick-amounts" aria-label="مبالغ شحن سريعة"><button type="button" data-amount="20">20 ₪</button><button type="button" data-amount="50">50 ₪</button><button type="button" data-amount="100">100 ₪</button><button type="button" data-amount="200">200 ₪</button></div>
- <div class="recipient" id="bankRecipient" hidden>
-  <div><small id="recipientLabel">بيانات التحويل البنكي</small><strong style="direction:rtl;font-size:14px;letter-spacing:0">تُرسل من المكتب بعد تأكيد الطلب</strong></div>
+ <div class="recipient" id="bankRecipient">
+  <div><small id="recipientLabel">رقم محفظة PalPay</small><strong id="paymentAccount" style="direction:ltr;font-size:21px;letter-spacing:.5px">0598407547</strong><small id="paymentExtra">رقم الدفع المعتمد للشحن</small></div>
+  <button class="copy" id="copyPayment" type="button">نسخ البيانات</button>
  </div>
- <div class="note" id="methodNote">اطلب بيانات الدفع المعتمدة أولاً، وتأكد من اسم المستفيد والمبلغ قبل تأكيد التحويل.</div>
- <button class="primary" id="startTransfer" type="button">طلب بيانات الدفع المعتمدة عبر واتساب</button>
+ <div class="note" id="methodNote">راجع اسم المستفيد الظاهر في تطبيق الدفع قبل تأكيد التحويل.</div>
+ <button class="primary" id="startTransfer" type="button">نسخ بيانات الدفع</button>
  <div id="status" aria-live="polite"></div>
 </section>
 <section class="panel">
@@ -289,26 +290,42 @@ const noteEl=document.getElementById("methodNote");
 const startBtn=document.getElementById("startTransfer");
 let selected="palpay";
 const bankRecipientEl=document.getElementById("bankRecipient");
-const config={
- palpay:{title:"PalPay",button:"طلب بيانات الدفع المعتمدة عبر واتساب",note:"اطلب من المكتب بيانات PalPay الرسمية واسم المستفيد قبل إجراء أي تحويل."},
- jawwal:{title:"جوال Pay",button:"طلب بيانات الدفع المعتمدة عبر واتساب",note:"اطلب من المكتب بيانات جوال Pay الرسمية واسم المستفيد قبل إجراء أي تحويل."},
- bank:{title:"بنك فلسطين",button:"طلب بيانات الدفع المعتمدة عبر واتساب",note:"لن نعرض رقم هاتف على أنه حساب بنكي. اطلب بيانات التحويل المعتمدة من المكتب، وتحقق من اسم المستفيد قبل الدفع."}
+const paymentAccountEl=document.getElementById("paymentAccount");
+const paymentExtraEl=document.getElementById("paymentExtra");
+const recipientLabelEl=document.getElementById("recipientLabel");
+const paymentDetails={
+ palpay:{title:"PalPay",label:"رقم محفظة PalPay",account:"0598407547",extra:"رقم الدفع المعتمد للشحن"},
+ jawwal:{title:"جوال Pay",label:"رقم محفظة جوال Pay",account:"0598407547",extra:"رقم الدفع المعتمد للشحن"},
+ bank:{title:"بنك فلسطين",label:"رقم الحساب البنكي",account:"570183",extra:"رقم جوال مرتبط/للتواصل: 0598407547"}
 };
+function renderPaymentDetails(){
+ const d=paymentDetails[selected];
+ recipientLabelEl.textContent=d.label;
+ paymentAccountEl.textContent=d.account;
+ paymentExtraEl.textContent=d.extra;
+ noteEl.textContent="قبل تأكيد التحويل، تحقق من ظهور اسم المستفيد الصحيح ومطابقة المبلغ. لا تشارك رمز التحقق أو الرقم السري مع أي شخص.";
+ startBtn.textContent="نسخ بيانات الدفع";
+}
 document.querySelectorAll("[data-method]").forEach(btn=>btn.addEventListener("click",()=>{
  selected=btn.dataset.method;
  document.querySelectorAll("[data-method]").forEach(b=>b.setAttribute("aria-pressed",String(b===btn)));
- bankRecipientEl.hidden=selected!=="bank";
- startBtn.textContent=config[selected].button;
- noteEl.textContent=config[selected].note;
+ renderPaymentDetails();
  statusEl.textContent="";
 }));
-function validAmount(){const n=Number(amountEl.value);if(!Number.isFinite(n)||n<1||n>50000){statusEl.textContent="أدخل مبلغاً صحيحاً من 1 إلى 50000 شيكل.";amountEl.focus();return null;}return String(n);}
-startBtn.addEventListener("click",()=>{
- const amount=validAmount();if(!amount)return;
- const msg="مرحباً أحمدكو، أريد شحن محفظتي بمبلغ "+amount+" شيكل عبر "+config[selected].title+". يرجى إرسال بيانات الاستلام الرسمية المعتمدة واسم المستفيد قبل أن أنفذ أي تحويل.";
- statusEl.textContent="سيطلب منك المكتب بيانات الدفع المعتمدة. لا تحوّل قبل مطابقة اسم المستفيد والمبلغ.";
- window.location.href="https://wa.me/"+officeWhatsApp+"?text="+encodeURIComponent(msg);
-});
+async function copyPaymentDetails(){
+ const d=paymentDetails[selected];
+ const textToCopy=d.title+"\n"+d.label+": "+d.account+"\n"+d.extra;
+ try{
+  if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(textToCopy);
+  else{
+   const field=document.createElement("textarea");field.value=textToCopy;field.style.position="fixed";field.style.opacity="0";document.body.appendChild(field);field.select();
+   const ok=document.execCommand("copy");field.remove();if(!ok)throw new Error("copy");
+  }
+  statusEl.textContent="تم نسخ بيانات "+d.title+". راجع اسم المستفيد قبل التحويل.";
+ }catch(_){statusEl.textContent="تعذّر النسخ تلقائياً. يمكنك تحديد البيانات ونسخها يدوياً.";}
+}
+startBtn.addEventListener("click",copyPaymentDetails);
+document.getElementById("copyPayment").addEventListener("click",copyPaymentDetails);
 async function loadWallet(){
  const {data:{session},error:sessionError}=await db.auth.getSession();
  if(sessionError)throw sessionError;
